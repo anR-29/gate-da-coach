@@ -84,6 +84,41 @@ Doosri picture **base** ki hai. Percent hamesha "kis cheez ka percent" hota hai.
 
 **Example:** Upar wale chart me unit "₹ crore" hai. "Total 2024 exports" = 150 + 56 + 240 + 81 = 527 crore.
 
+<figure class="fig">
+<svg viewBox="0 0 440 186" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<text x="40" y="16" fill="currentColor">Exports (₹ crore)</text>
+<circle cx="190" cy="12" r="8" style="fill:none;stroke:var(--mark)" stroke-width="2"/>
+<text x="190" y="16.5" text-anchor="middle" style="fill:var(--mark)" font-size="12">1</text>
+<rect x="292" y="6" width="12" height="12" style="fill:var(--muted);fill-opacity:0.35;stroke:var(--muted)" stroke-width="1"/>
+<text x="308" y="17" fill="currentColor" font-size="12">2023</text>
+<rect x="348" y="6" width="12" height="12" style="fill:var(--mark);fill-opacity:0.7;stroke:var(--mark)" stroke-width="1"/>
+<text x="364" y="17" fill="currentColor" font-size="12">2024</text>
+<circle cx="416" cy="12" r="8" style="fill:none;stroke:var(--mark)" stroke-width="2"/>
+<text x="416" y="16.5" text-anchor="middle" style="fill:var(--mark)" font-size="12">2</text>
+<path d="M50 28V142H430" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<rect x="70" y="94" width="30" height="48" style="fill:var(--muted);fill-opacity:0.25;stroke:var(--muted)" stroke-width="1"/>
+<rect x="102" y="82" width="30" height="60" style="fill:var(--mark);fill-opacity:0.7;stroke:var(--mark)" stroke-width="1"/>
+<rect x="160" y="126" width="30" height="16" style="fill:var(--muted);fill-opacity:0.25;stroke:var(--muted)" stroke-width="1"/>
+<rect x="192" y="119.6" width="30" height="22.4" style="fill:var(--mark);fill-opacity:0.7;stroke:var(--mark)" stroke-width="1"/>
+<rect x="250" y="62" width="30" height="80" style="fill:var(--muted);fill-opacity:0.25;stroke:var(--muted)" stroke-width="1"/>
+<rect x="282" y="46" width="30" height="96" style="fill:var(--mark);fill-opacity:0.7;stroke:var(--mark)" stroke-width="1"/>
+<rect x="340" y="106" width="30" height="36" style="fill:var(--muted);fill-opacity:0.25;stroke:var(--muted)" stroke-width="1"/>
+<rect x="372" y="109.6" width="30" height="32.4" style="fill:var(--mark);fill-opacity:0.7;stroke:var(--mark)" stroke-width="1"/>
+<text x="117" y="78" text-anchor="middle" style="fill:var(--mark)" font-weight="bold">150</text>
+<text x="101" y="157" text-anchor="middle" fill="currentColor">P</text>
+<text x="207" y="115.6" text-anchor="middle" style="fill:var(--mark)" font-weight="bold">56</text>
+<text x="191" y="157" text-anchor="middle" fill="currentColor">Q</text>
+<text x="297" y="42" text-anchor="middle" style="fill:var(--mark)" font-weight="bold">240</text>
+<text x="281" y="157" text-anchor="middle" fill="currentColor">R</text>
+<text x="387" y="105.6" text-anchor="middle" style="fill:var(--mark)" font-weight="bold">81</text>
+<text x="371" y="157" text-anchor="middle" fill="currentColor">S</text>
+<circle cx="322" cy="38" r="8" style="fill:none;stroke:var(--mark)" stroke-width="2"/>
+<text x="322" y="42.5" text-anchor="middle" style="fill:var(--mark)" font-size="12">3</text>
+<text x="220" y="178" text-anchor="middle" style="fill:var(--good)">2024 total = 150 + 56 + 240 + 81 = 527 crore</text>
+</svg>
+<figcaption>Number uthane se pehle teen cheezein dekho: 1 = unit (₹ crore), 2 = legend (kaunsa rang kaunsa saal), 3 = bar ke upar likhi value. Sirf 2024 wale bars jodo: 527 crore.</figcaption>
+</figure>
+
 **Dhyan do:** Question me "2023" likha ho aur tum 2024 ka bar padh lo — legend ek baar zaroor dekho.
 
 ### 2. Percent change aur uska base
@@ -93,6 +128,24 @@ Doosri picture **base** ki hai. Percent hamesha "kis cheez ka percent" hota hai.
 **Kyun old se divide?** Hum poochh rahe hain "purani value ke muqable kitna badla". Purani value hi "100%" hai.
 
 **Example:** Q: $\dfrac{56 - 40}{40} \times 100 = 40\%$.
+
+<figure class="fig">
+<svg viewBox="0 0 440 132" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<text x="8" y="35" fill="currentColor">2023</text>
+<rect x="56" y="18" width="200" height="26" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="2"/>
+<text x="64" y="36" fill="currentColor">40 = base (100%)</text>
+<text x="8" y="73" fill="currentColor">2024</text>
+<rect x="56" y="56" width="200" height="26" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="2"/>
+<rect x="256" y="56" width="80" height="26" style="fill:var(--good);fill-opacity:0.4;stroke:var(--good)" stroke-width="2"/>
+<text x="64" y="74" fill="currentColor">40</text>
+<text x="296" y="74" text-anchor="middle" style="fill:var(--good)" font-weight="bold">+16</text>
+<text x="344" y="74" fill="currentColor">= 56</text>
+<line x1="256" y1="12" x2="256" y2="88" style="stroke:var(--info)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="56" y="106" style="fill:var(--good)">16 ÷ 40 = 40% ✔ (base = old)</text>
+<text x="56" y="124" style="fill:var(--bad)">16 ÷ 56 = 28.6% ✘ (galat base)</text>
+</svg>
+<figcaption>Base hamesha purani value (40) hai, wahi 100% hai. Hara hissa +16 usi 40 ka 40% hai; 56 se divide karna galat base hai.</figcaption>
+</figure>
 
 **Dhyan do:** $\frac{16}{56} = 28.6\%$ — new se divide karna galat base hai. Division se pehle "base = old = 40" likho.
 
@@ -104,6 +157,24 @@ Doosri picture **base** ki hai. Percent hamesha "kis cheez ka percent" hota hai.
 
 **Example:** A = 60, B = 30. A is **200% of** B. A exceeds B **by 100%**. ("200% of" = "100% more".)
 
+<figure class="fig">
+<svg viewBox="0 0 440 126" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<text x="24" y="31" fill="currentColor" font-weight="bold">B</text>
+<rect x="56" y="14" width="120" height="26" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="2"/>
+<text x="116" y="32" text-anchor="middle" fill="currentColor">30 (base)</text>
+<text x="24" y="67" fill="currentColor" font-weight="bold">A</text>
+<rect x="56" y="50" width="120" height="26" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="2"/>
+<rect x="176" y="50" width="120" height="26" style="fill:var(--mark);fill-opacity:0.35;stroke:var(--mark)" stroke-width="2"/>
+<text x="116" y="68" text-anchor="middle" fill="currentColor">30</text>
+<text x="236" y="68" text-anchor="middle" style="fill:var(--mark)" font-weight="bold">extra 30</text>
+<text x="304" y="68" fill="currentColor">= 60</text>
+<line x1="176" y1="8" x2="176" y2="82" style="stroke:var(--info)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="56" y="100" fill="currentColor">A is ?% of B: poora A, 60 ÷ 30 = 200%</text>
+<text x="56" y="118" style="fill:var(--mark)">A exceeds B by ?%: sirf extra, 30 ÷ 30 = 100%</text>
+</svg>
+<figcaption>Poora A, B ka do guna hai (200% of). Par B se zyada sirf extra hissa hai, jo B ke barabar hai (exceeds by 100%).</figcaption>
+</figure>
+
 **Dhyan do:** "Kitne percent zyada" me hamesha difference upar aata hai. Sirf ratio lena "% of" deta hai.
 
 ### 4. Absolute change vs percentage change
@@ -113,6 +184,42 @@ Doosri picture **base** ki hai. Percent hamesha "kis cheez ka percent" hota hai.
 **Shortcut:** Sirf compare karna ho toh har item ka $\text{new}/\text{old}$ nikalo. Jiska ratio sabse bada, wahi sabse tez badha.
 
 **Example:** Ratios: P 1.25, Q 1.40, R 1.20, S 0.90 → % growth me Q first, R absolute me first.
+
+<figure class="fig">
+<svg viewBox="0 0 460 130" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<text x="60" y="14" fill="currentColor">Rupaye me change</text>
+<text x="290" y="14" fill="currentColor">Percent me change</text>
+<text x="14" y="36" fill="currentColor">P</text>
+<rect x="60" y="24" width="75" height="14" style="fill:var(--info);fill-opacity:0.3;stroke:var(--info)" stroke-width="1"/>
+<text x="141" y="36" fill="currentColor">+30</text>
+<text x="244" y="36" fill="currentColor">P</text>
+<rect x="290" y="24" width="62.5" height="14" style="fill:var(--info);fill-opacity:0.3;stroke:var(--info)" stroke-width="1"/>
+<text x="358.5" y="36" fill="currentColor">+25%</text>
+<text x="14" y="56" fill="currentColor">Q</text>
+<rect x="60" y="44" width="40" height="14" style="fill:var(--info);fill-opacity:0.3;stroke:var(--info)" stroke-width="1"/>
+<text x="106" y="56" fill="currentColor">+16</text>
+<text x="244" y="56" style="fill:var(--mark)" font-weight="bold">Q</text>
+<rect x="290" y="44" width="100" height="14" style="fill:var(--mark);fill-opacity:0.7;stroke:var(--mark)" stroke-width="1"/>
+<text x="396" y="56" style="fill:var(--mark)" font-weight="bold">+40%</text>
+<text x="14" y="76" style="fill:var(--mark)" font-weight="bold">R</text>
+<rect x="60" y="64" width="100" height="14" style="fill:var(--mark);fill-opacity:0.7;stroke:var(--mark)" stroke-width="1"/>
+<text x="166" y="76" style="fill:var(--mark)" font-weight="bold">+40</text>
+<text x="244" y="76" fill="currentColor">R</text>
+<rect x="290" y="64" width="50" height="14" style="fill:var(--info);fill-opacity:0.3;stroke:var(--info)" stroke-width="1"/>
+<text x="346" y="76" fill="currentColor">+20%</text>
+<text x="14" y="96" fill="currentColor">S</text>
+<rect x="37.5" y="84" width="22.5" height="14" style="fill:var(--bad);fill-opacity:0.3;stroke:var(--bad)" stroke-width="1"/>
+<text x="66" y="96" style="fill:var(--bad)">−9</text>
+<text x="244" y="96" fill="currentColor">S</text>
+<rect x="265" y="84" width="25" height="14" style="fill:var(--bad);fill-opacity:0.3;stroke:var(--bad)" stroke-width="1"/>
+<text x="296" y="96" style="fill:var(--bad)">−10%</text>
+<line x1="60" y1="20" x2="60" y2="102" stroke="currentColor" stroke-width="1.5"/>
+<line x1="290" y1="20" x2="290" y2="102" stroke="currentColor" stroke-width="1.5"/>
+<text x="14" y="122" style="fill:var(--mark)">Sabse zyada ₹: R (+40)</text>
+<text x="244" y="122" style="fill:var(--mark)">Sabse zyada %: Q (+40%)</text>
+</svg>
+<figcaption>Wahi chaar products, do ranking. Rupaye me R sabse aage (+40), percent me Q sabse aage (+40%). S dono me minus hai.</figcaption>
+</figure>
 
 **Dhyan do:** Answer me % sign tabhi aata hai jab tumne divide kiya ho. "+40" ko "40%" mat likho.
 
@@ -128,6 +235,25 @@ $$\text{new share} = \frac{\text{old share}}{1 + g}.$$
 
 **Example:** Rent = income ka 30%. Income 20% badhi, rent same → $30/1.2 = 25\%$.
 
+<figure class="fig">
+<svg viewBox="0 0 440 128" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<text x="20" y="14" fill="currentColor">Pehle: income 100</text>
+<rect x="20" y="20" width="72" height="26" style="fill:var(--mark);fill-opacity:0.35;stroke:var(--mark)" stroke-width="2"/>
+<rect x="92" y="20" width="168" height="26" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)" stroke-width="2"/>
+<text x="56" y="38" text-anchor="middle" fill="currentColor">Rent 30</text>
+<text x="176" y="38" text-anchor="middle" style="fill:var(--muted)">baaki 70</text>
+<text x="318" y="38" fill="currentColor">30 ÷ 100 = 30%</text>
+<text x="20" y="68" fill="currentColor">Baad: income 120 (+20%), rent wahi 30</text>
+<rect x="20" y="74" width="72" height="26" style="fill:var(--mark);fill-opacity:0.35;stroke:var(--mark)" stroke-width="2"/>
+<rect x="92" y="74" width="216" height="26" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)" stroke-width="2"/>
+<text x="56" y="92" text-anchor="middle" fill="currentColor">Rent 30</text>
+<text x="200" y="92" text-anchor="middle" style="fill:var(--muted)">baaki 90</text>
+<text x="318" y="92" style="fill:var(--mark)" font-weight="bold">30 ÷ 120 = 25%</text>
+<text x="20" y="120" style="fill:var(--good)">Rent wahi, total bada → share chhota: 30% → 25%</text>
+</svg>
+<figcaption>Rent ka tukda dono bars me same (30) hai, par poora bar 100 se 120 ho gaya. Isliye rent ka share 30% se ghat kar 25% ho gaya.</figcaption>
+</figure>
+
 **Dhyan do:** "Rent abhi bhi 30%" maan lena — share tabhi same rehta jab rent bhi 20% badhta.
 
 ### 6. Weighted mean (average of groups)
@@ -137,6 +263,24 @@ $$\text{new share} = \frac{\text{old share}}{1 + g}.$$
 **Formula:** $\bar x = \dfrac{\sum w_i x_i}{\sum w_i}$.
 
 **Example:** Class A: 20 students, avg 60. Class B: 30 students, avg 80. Overall $= \dfrac{20 \times 60 + 30 \times 80}{50} = \dfrac{3600}{50} = 72$. Plain mean $(60+80)/2 = 70$ galat hai.
+
+<figure class="fig">
+<svg viewBox="0 0 440 126" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<text x="70" y="16" text-anchor="middle" style="fill:var(--info)">A: 20 students</text>
+<text x="370" y="16" text-anchor="middle" style="fill:var(--mark)">B: 30 students</text>
+<rect x="50" y="42" width="40" height="20" style="fill:var(--info);fill-opacity:0.3;stroke:var(--info)" stroke-width="2"/>
+<rect x="350" y="32" width="40" height="30" style="fill:var(--mark);fill-opacity:0.3;stroke:var(--mark)" stroke-width="2"/>
+<line x1="50" y1="62" x2="390" y2="62" stroke="currentColor" stroke-width="2"/>
+<line x1="220" y1="55" x2="220" y2="69" style="stroke:var(--bad)" stroke-width="2"/>
+<text x="220" y="50" text-anchor="middle" style="fill:var(--bad)">70 ✘</text>
+<polygon points="250,64 240,80 260,80" style="fill:var(--good);stroke:var(--good)" stroke-width="1"/>
+<text x="250" y="96" text-anchor="middle" style="fill:var(--good)" font-weight="bold">72 ✔</text>
+<text x="70" y="80" text-anchor="middle" fill="currentColor">60</text>
+<text x="370" y="80" text-anchor="middle" fill="currentColor">80</text>
+<text x="220" y="118" text-anchor="middle" fill="currentColor">(20 × 60 + 30 × 80) ÷ 50 = 3600 ÷ 50 = 72</text>
+</svg>
+<figcaption>Class B bada hai (30 students), isliye balance point 80 ki taraf khisakta hai: 72. Beech wala 70 tabhi sahi hota jab dono class barabar size ki hoti.</figcaption>
+</figure>
 
 **Shortcut (deviations):** Ek round number (jaise 60) chuno, har group ka farak lo: $60 + \dfrac{20\times 0 + 30 \times 20}{50} = 60 + 12 = 72$. Chhote numbers, kam galti.
 
@@ -150,6 +294,33 @@ $$\text{new share} = \frac{\text{old share}}{1 + g}.$$
 
 **Example:** 5 din ka sum 1300. 6 din ka average 270 chahiye → 6 din ka sum 1620. Chhatha din $= 1620 - 1300 = 320$.
 
+<figure class="fig">
+<svg viewBox="0 0 440 128" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<text x="20" y="14" fill="currentColor">6 din, average 270 chahiye</text>
+<rect x="20" y="20" width="54" height="26" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)" stroke-width="1.5"/>
+<rect x="74" y="20" width="54" height="26" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)" stroke-width="1.5"/>
+<rect x="128" y="20" width="54" height="26" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)" stroke-width="1.5"/>
+<rect x="182" y="20" width="54" height="26" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)" stroke-width="1.5"/>
+<rect x="236" y="20" width="54" height="26" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)" stroke-width="1.5"/>
+<rect x="290" y="20" width="54" height="26" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)" stroke-width="1.5"/>
+<text x="47" y="38" text-anchor="middle" fill="currentColor">270</text>
+<text x="101" y="38" text-anchor="middle" fill="currentColor">270</text>
+<text x="155" y="38" text-anchor="middle" fill="currentColor">270</text>
+<text x="209" y="38" text-anchor="middle" fill="currentColor">270</text>
+<text x="263" y="38" text-anchor="middle" fill="currentColor">270</text>
+<text x="317" y="38" text-anchor="middle" fill="currentColor">270</text>
+<text x="352" y="38" fill="currentColor">= 1620</text>
+<text x="20" y="68" fill="currentColor">5 din ka sum + chhatha din</text>
+<rect x="20" y="74" width="260" height="26" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)" stroke-width="2"/>
+<rect x="280" y="74" width="64" height="26" style="fill:var(--mark);fill-opacity:0.4;stroke:var(--mark)" stroke-width="2"/>
+<text x="150" y="92" text-anchor="middle" fill="currentColor">5 din = 1300</text>
+<text x="312" y="92" text-anchor="middle" style="fill:var(--mark)" font-weight="bold">320</text>
+<text x="352" y="92" fill="currentColor">= 1620</text>
+<text x="20" y="120" style="fill:var(--mark)">Chhatha din = 1620 − 1300 = 320</text>
+</svg>
+<figcaption>Average 270 ka matlab 6 din ka sum 1620 (dono bars barabar lambe). Usme se 5 din ka 1300 ghatao; jo bacha (320) wahi chhatha din hai.</figcaption>
+</figure>
+
 **Dhyan do:** "270 se kitna upar" type shortcut bhi kaam karta hai: purana avg 260, naya din = $270 + 5 \times (270 - 260) = 320$. Par sum wala tareeka kabhi galat nahi hota.
 
 ### 8. Derived quantity pehle banao
@@ -157,6 +328,26 @@ $$\text{new share} = \frac{\text{old share}}{1 + g}.$$
 **Idea:** Profit = revenue − cost. Agar profit ka % change chahiye, toh pehle **dono saal ka profit** nikalo, phir % change.
 
 **Example:** 2023: revenue 400, cost 340 → profit 60. 2024: revenue 450, cost 372 → profit 78. Profit change $= \frac{18}{60} = 30\%$. Revenue change sirf $\frac{50}{400} = 12.5\%$.
+
+<figure class="fig">
+<svg viewBox="0 0 440 124" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<text x="8" y="32" fill="currentColor">2023</text>
+<rect x="52" y="14" width="238" height="26" style="fill:var(--muted);fill-opacity:0.15;stroke:var(--muted)" stroke-width="2"/>
+<rect x="290" y="14" width="42" height="26" style="fill:var(--good);fill-opacity:0.4;stroke:var(--good)" stroke-width="2"/>
+<text x="171" y="32" text-anchor="middle" style="fill:var(--muted)">cost 340</text>
+<text x="311" y="32" text-anchor="middle" style="fill:var(--good)" font-weight="bold">60</text>
+<text x="340" y="32" fill="currentColor">rev 400</text>
+<text x="8" y="68" fill="currentColor">2024</text>
+<rect x="52" y="50" width="260.4" height="26" style="fill:var(--muted);fill-opacity:0.15;stroke:var(--muted)" stroke-width="2"/>
+<rect x="312.4" y="50" width="54.6" height="26" style="fill:var(--good);fill-opacity:0.4;stroke:var(--good)" stroke-width="2"/>
+<text x="182.2" y="68" text-anchor="middle" style="fill:var(--muted)">cost 372</text>
+<text x="339.7" y="68" text-anchor="middle" style="fill:var(--good)" font-weight="bold">78</text>
+<text x="375" y="68" fill="currentColor">rev 450</text>
+<text x="52" y="98" style="fill:var(--good)">Profit: 60 → 78, +18 ÷ 60 = +30%</text>
+<text x="52" y="116" style="fill:var(--muted)">Revenue: 400 → 450 = +12.5% (ye nahi poocha)</text>
+</svg>
+<figcaption>Pehle har saal ka profit (hara tukda = revenue − cost) nikalo: 60 aur 78. Chhoti base 60 par +18 ka matlab +30%, jabki revenue sirf 12.5% badha.</figcaption>
+</figure>
 
 **Dhyan do:** Revenue ka % change ya cost ka % change ko profit ka % change mat samjho. Chhoti base (profit) par percent bahut jaldi badalta hai.
 
@@ -166,6 +357,27 @@ $$\text{new share} = \frac{\text{old share}}{1 + g}.$$
 
 **Example:** Total exports 450 → 527. Rough: "lagbhag 80 badha, 450 par ≈ 18%". Exact: $77/450 = 17.1\%$. Agar options "more than 15%" aur "more than 20%" hain, toh rough kaafi hai; agar 17% vs 18% hain, exact chahiye.
 
+<figure class="fig">
+<svg viewBox="0 0 440 128" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<text x="220" y="14" text-anchor="middle" fill="currentColor">450 → 527: kitna % badha?</text>
+<line x1="45" y1="54" x2="395" y2="54" stroke="currentColor" stroke-width="1.5"/>
+<path d="M95 50v8M145 50v8M195 50v8M245 50v8M295 50v8M345 50v8" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<line x1="95" y1="26" x2="95" y2="60" style="stroke:var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="345" y1="26" x2="345" y2="60" style="stroke:var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="200.6" cy="54" r="5" style="fill:var(--good);stroke:var(--good)" stroke-width="1"/>
+<circle cx="245" cy="54" r="5" style="fill:none;stroke:var(--mark)" stroke-width="2"/>
+<text x="204.6" y="42" text-anchor="end" style="fill:var(--good)">exact 17.1%</text>
+<text x="241" y="42" style="fill:var(--mark)">rough 18%</text>
+<text x="95" y="76" text-anchor="middle" fill="currentColor">15%</text>
+<text x="195" y="76" text-anchor="middle" fill="currentColor">17%</text>
+<text x="245" y="76" text-anchor="middle" fill="currentColor">18%</text>
+<text x="345" y="76" text-anchor="middle" fill="currentColor">20%</text>
+<text x="220" y="102" text-anchor="middle" style="fill:var(--good)">Options 15% / 20%: rough kaafi (dono beech me)</text>
+<text x="220" y="120" text-anchor="middle" style="fill:var(--bad)">Options 17% / 18%: exact chahiye → 17.1%</text>
+</svg>
+<figcaption>Exact 17.1% aur rough 18% dono 15 aur 20 ke beech girte hain, toh wahan rough chalega. Par 17% aur 18% me se chunna ho toh rough galat taraf le jaayega.</figcaption>
+</figure>
+
 **Dhyan do:** 36/200 ko "about 20%" bolna galat hai — ye 18% hai. Threshold ke paas rounding mat karo.
 
 ### 10. Ratio wale DI: part nahi, jo poocha woh
@@ -173,6 +385,28 @@ $$\text{new share} = \frac{\text{old share}}{1 + g}.$$
 **Idea:** Kabhi chart ke saath ratio condition hoti hai ("hire only into Sales until Eng : Sales = 5 : 4"). Pehle naya part nikalo, phir dekho **total** poocha hai ya part.
 
 **Example:** Eng 120, Sales 60, HR 30. Eng : Sales = 5 : 4 → Sales $= 120 \times 4/5 = 96$. Firm total $= 120 + 96 + 30 = 246$.
+
+<figure class="fig">
+<svg viewBox="0 0 440 138" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<text x="8" y="31" fill="currentColor">Eng</text>
+<rect x="56" y="14" width="240" height="26" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="2"/>
+<path d="M104 14v26M152 14v26M200 14v26M248 14v26" style="fill:none;stroke:var(--info)" stroke-width="1"/>
+<text x="304" y="32" fill="currentColor">120 = 5 × 24</text>
+<text x="8" y="67" fill="currentColor">Sales</text>
+<rect x="56" y="50" width="120" height="26" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="2"/>
+<rect x="176" y="50" width="72" height="26" style="fill:var(--good);fill-opacity:0.4;stroke:var(--good)" stroke-width="2"/>
+<path d="M104 50v26M152 50v26M200 50v26" style="fill:none;stroke:var(--info)" stroke-width="1"/>
+<text x="128" y="68" text-anchor="middle" fill="currentColor">60</text>
+<text x="224" y="68" text-anchor="middle" style="fill:var(--good)" font-weight="bold">+36</text>
+<text x="256" y="68" fill="currentColor">96 = 4 × 24</text>
+<text x="8" y="103" fill="currentColor">HR</text>
+<rect x="56" y="86" width="60" height="26" style="fill:var(--muted);fill-opacity:0.15;stroke:var(--muted)" stroke-width="2"/>
+<text x="86" y="104" text-anchor="middle" fill="currentColor">30</text>
+<text x="124" y="104" style="fill:var(--muted)">← total me ye bhi</text>
+<text x="56" y="130" style="fill:var(--mark)">Total = 120 + 96 + 30 = 246 (96 ya 216 nahi)</text>
+</svg>
+<figcaption>Eng ke 5 dabbe = 120, toh ek dabba 24 aur Sales ko 4 dabbe = 96 chahiye (+36 hire). Poocha total hai: teeno bars jodo, 246.</figcaption>
+</figure>
 
 **Dhyan do:** 96 (sirf Sales) ya 216 (Eng + Sales, HR bhool gaye) — dono trap.
 

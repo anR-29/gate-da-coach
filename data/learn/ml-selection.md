@@ -74,6 +74,20 @@ Dhyan do: generative model ko poori kahaani pata hai ("class 1 ke points kaise d
 - **Supervised:** training data me (input $x$, target $y$) pairs hain. Model $x \to y$ seekhta hai. Example: past students ke (study hours, marks).
 - **Unsupervised:** sirf features $x$, koi target nahi. Kaam: structure dhoondhna — groups (clustering), kam dimensions (PCA), density estimation.
 
+<figure class="fig">
+<svg viewBox="0 0 480 142" xmlns="http://www.w3.org/2000/svg">
+<circle cx="52" cy="62" r="5" style="fill:var(--info)"/><circle cx="70" cy="48" r="5" style="fill:var(--info)"/><circle cx="78" cy="76" r="5" style="fill:var(--info)"/><circle cx="60" cy="88" r="5" style="fill:var(--info)"/><circle cx="92" cy="60" r="5" style="fill:var(--info)"/><circle cx="88" cy="92" r="5" style="fill:var(--info)"/><circle cx="150" cy="58" r="5" style="fill:var(--good)"/><circle cx="168" cy="46" r="5" style="fill:var(--good)"/><circle cx="176" cy="72" r="5" style="fill:var(--good)"/><circle cx="158" cy="86" r="5" style="fill:var(--good)"/><circle cx="190" cy="60" r="5" style="fill:var(--good)"/><circle cx="184" cy="92" r="5" style="fill:var(--good)"/>
+<text x="72" y="114" text-anchor="middle" style="fill:var(--info)" font-size="12">y = A</text><text x="170" y="114" text-anchor="middle" style="fill:var(--good)" font-size="12">y = B</text>
+<circle cx="296" cy="62" r="5" style="fill:var(--muted)"/><circle cx="314" cy="48" r="5" style="fill:var(--muted)"/><circle cx="322" cy="76" r="5" style="fill:var(--muted)"/><circle cx="304" cy="88" r="5" style="fill:var(--muted)"/><circle cx="336" cy="60" r="5" style="fill:var(--muted)"/><circle cx="332" cy="92" r="5" style="fill:var(--muted)"/><circle cx="394" cy="58" r="5" style="fill:var(--muted)"/><circle cx="412" cy="46" r="5" style="fill:var(--muted)"/><circle cx="420" cy="72" r="5" style="fill:var(--muted)"/><circle cx="402" cy="86" r="5" style="fill:var(--muted)"/><circle cx="434" cy="60" r="5" style="fill:var(--muted)"/><circle cx="428" cy="92" r="5" style="fill:var(--muted)"/>
+<circle cx="316" cy="70" r="36" style="fill:none;stroke:var(--mark)" stroke-width="1.5" stroke-dasharray="5 4"/><circle cx="414" cy="70" r="36" style="fill:none;stroke:var(--mark)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="316" y="122" text-anchor="middle" style="fill:var(--mark)" font-size="12">group?</text><text x="414" y="122" text-anchor="middle" style="fill:var(--mark)" font-size="12">group?</text>
+<text x="120" y="18" text-anchor="middle" style="fill:currentColor" font-size="12" font-weight="bold">Supervised: x ke saath y</text><text x="364" y="18" text-anchor="middle" style="fill:currentColor" font-size="12" font-weight="bold">Unsupervised: sirf x</text>
+<text x="120" y="136" text-anchor="middle" style="fill:currentColor" font-size="11">x → y seekho (jaise k-NN)</text><text x="364" y="136" text-anchor="middle" style="fill:currentColor" font-size="11">groups dhoondho (k-means)</text>
+<line x1="240" y1="8" x2="240" y2="134" style="stroke:var(--muted)" stroke-dasharray="3 4"/>
+</svg>
+<figcaption>Left: har point ke saath uska label (rang) diya hai, model x se y batana seekhta hai. Right: wahi points bina label ke; algorithm ko structure (groups) khud dhoondhna hai.</figcaption>
+</figure>
+
 Tiny example: 50,000 customers ki purchase history, koi label nahi, "similar groups dhoondho" → unsupervised clustering.
 
 Dhyan do: naam se dhokha mat khao — **k-means** unsupervised hai, **k-NN** supervised (labels chahiye). Dono me "k" hai, kaam alag.
@@ -87,6 +101,24 @@ Probability output ka matlab regression nahi hai. "Click hoga ya nahi" ki probab
 
 Tiny example: "Kitne din me machine fail hogi" → regression (12.5 din meaningful). "Agle 30 din me fail hogi ya nahi" → classification.
 
+<figure class="fig">
+<svg viewBox="0 0 480 152" xmlns="http://www.w3.org/2000/svg">
+<line x1="44" y1="128" x2="220" y2="128" stroke="currentColor"/><line x1="44" y1="128" x2="44" y2="26" stroke="currentColor"/>
+<line x1="50" y1="112.2" x2="216" y2="32.2" style="stroke:var(--good)" stroke-width="2"/>
+<circle cx="64" cy="105.5" r="4" style="fill:var(--info)"/><circle cx="84" cy="98" r="4" style="fill:var(--info)"/><circle cx="104" cy="80.5" r="4" style="fill:var(--info)"/><circle cx="124" cy="83" r="4" style="fill:var(--info)"/><circle cx="144" cy="63" r="4" style="fill:var(--info)"/><circle cx="164" cy="55.5" r="4" style="fill:var(--info)"/><circle cx="184" cy="53" r="4" style="fill:var(--info)"/><circle cx="204" cy="35.5" r="4" style="fill:var(--info)"/>
+<line x1="147" y1="128" x2="147" y2="65.5" style="stroke:var(--mark)" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="147" y1="65.5" x2="44" y2="65.5" style="stroke:var(--mark)" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="147" cy="65.5" r="4" style="fill:var(--mark)"/>
+<text x="40" y="69.5" text-anchor="end" style="fill:var(--mark)" font-size="11">12.5</text><text x="10" y="22" style="fill:currentColor" font-size="11">din</text><text x="147" y="144" text-anchor="middle" style="fill:var(--mark)" font-size="11">nayi machine</text>
+<text x="126" y="14" text-anchor="middle" style="fill:currentColor" font-size="12" font-weight="bold">Regression: kitne din?</text>
+<line x1="282" y1="122" x2="462" y2="122" stroke="currentColor"/><line x1="282" y1="52" x2="462" y2="52" style="stroke:var(--muted)" stroke-dasharray="3 4"/>
+<polyline points="282,121.9 288,121.9 294,121.8 300,121.7 306,121.6 312,121.3 318,120.9 324,120.3 330,119.3 336,117.9 342,115.7 348,112.5 354,108 360,102.1 366,94.9 372,87 378,79.1 384,71.9 390,66 396,61.5 402,58.3 408,56.1 414,54.7 420,53.7 426,53.1 432,52.7 438,52.4 444,52.3 450,52.2 456,52.1 462,52.1" fill="none" style="stroke:var(--mark)" stroke-width="2"/>
+<circle cx="296" cy="122" r="4" style="fill:var(--info)"/><circle cx="312" cy="122" r="4" style="fill:var(--info)"/><circle cx="326" cy="122" r="4" style="fill:var(--info)"/><circle cx="342" cy="122" r="4" style="fill:var(--info)"/><circle cx="356" cy="122" r="4" style="fill:var(--info)"/><circle cx="384" cy="122" r="4" style="fill:var(--info)"/><circle cx="362" cy="52" r="4" style="fill:var(--good)"/><circle cx="378" cy="52" r="4" style="fill:var(--good)"/><circle cx="394" cy="52" r="4" style="fill:var(--good)"/><circle cx="410" cy="52" r="4" style="fill:var(--good)"/><circle cx="428" cy="52" r="4" style="fill:var(--good)"/><circle cx="446" cy="52" r="4" style="fill:var(--good)"/>
+<text x="286" y="44" style="fill:var(--good)" font-size="11">haan (1)</text><text x="462" y="138" text-anchor="end" style="fill:var(--info)" font-size="11">nahi (0)</text><text x="388" y="96" style="fill:var(--mark)" font-size="11">P(fail)</text>
+<text x="364" y="14" text-anchor="middle" style="fill:currentColor" font-size="12" font-weight="bold">Classification: haan/nahi?</text>
+<line x1="240" y1="8" x2="240" y2="146" style="stroke:var(--muted)" stroke-dasharray="3 4"/>
+</svg>
+<figcaption>Left: target ek number hai (12.5 din bhi chalega), to line/curve fit hoti hai: regression. Right: training labels sirf 0 ya 1 hain; output probability ho tab bhi ye classification hi hai.</figcaption>
+</figure>
+
 Dhyan do: **logistic regression ek classifier hai** — naam me "regression" isliye hai kyunki wo log-odds par linear regression jaisa hai, par output class probability hai.
 
 ### 3. Generative vs discriminative
@@ -99,6 +131,19 @@ Examples: Naive Bayes, LDA, QDA (Gaussian class models).
 
 Tiny example (generative calculation): $P(\text{spam}) = 0.4$, $P(\text{"offer"}\mid\text{spam}) = 0.5$, $P(\text{"offer"}\mid\text{ham}) = 0.1$. Email me "offer" hai:
 $$P(\text{spam}\mid\text{offer}) = \frac{0.5\times0.4}{0.5\times 0.4 + 0.1\times0.6} = \frac{0.20}{0.26} \approx 0.77$$
+
+<figure class="fig">
+<svg viewBox="0 0 470 150" xmlns="http://www.w3.org/2000/svg">
+<rect x="24" y="34" width="200" height="100" style="fill:none;stroke:currentColor"/><line x1="104" y1="34" x2="104" y2="134" stroke="currentColor"/>
+<rect x="24" y="84" width="80" height="50" style="fill:var(--mark);fill-opacity:0.35;stroke:var(--mark)"/><rect x="104" y="124" width="120" height="10" style="fill:var(--info);fill-opacity:0.35;stroke:var(--info)"/>
+<text x="64" y="24" text-anchor="middle" style="fill:currentColor" font-size="12">spam 0.4</text><text x="164" y="24" text-anchor="middle" style="fill:currentColor" font-size="12">ham 0.6</text>
+<text x="64" y="114" text-anchor="middle" style="fill:currentColor" font-size="12" font-weight="bold">0.20</text><text x="164" y="118" text-anchor="middle" style="fill:currentColor" font-size="12" font-weight="bold">0.06</text>
+<text x="64" y="62" text-anchor="middle" style="fill:var(--muted)" font-size="11">offer nahi</text><text x="164" y="78" text-anchor="middle" style="fill:var(--muted)" font-size="11">offer nahi</text>
+<text x="244" y="30" style="fill:currentColor" font-size="11">rangeen = offer wale emails</text><text x="244" y="56" style="fill:var(--mark)" font-size="12">spam: 0.5 × 0.4 = 0.20</text><text x="244" y="76" style="fill:var(--info)" font-size="12">ham: 0.1 × 0.6 = 0.06</text>
+<text x="244" y="108" style="fill:currentColor" font-size="12">P(spam | offer)</text><text x="244" y="128" style="fill:currentColor" font-size="12" font-weight="bold">= 0.20 / 0.26 ≈ 0.77</text>
+</svg>
+<figcaption>Generative route: pehle P(y) (chaudai) aur P(x | y) (rangeen hissa) seekho, phir Bayes rule: orange hissa / saara rangeen hissa = 0.77. Discriminative model ye sab chhod kar seedha P(y | x) seekhta hai.</figcaption>
+</figure>
 
 Dhyan do: classic pair: **Naive Bayes (generative) ↔ logistic regression (discriminative)**. Inhe swap karna common trap hai.
 
@@ -115,6 +160,26 @@ Equal priors → beech ka point. Jis class ka prior bada, boundary doosri class 
 
 Tiny example (alag variance): $\mathcal N(0, 1)$ vs $\mathcal N(0, 4)$, equal priors. Boundary: $-\frac{x^2}{2} = -\frac{x^2}{8} - \ln 2 \Rightarrow x^2 = \frac{\ln 2}{0.375} \approx 1.85$, $|x| \approx 1.36$. Do boundary points ($\pm1.36$) — ek seedhi cut nahi, quadratic.
 
+<figure class="fig">
+<svg viewBox="0 0 480 152" xmlns="http://www.w3.org/2000/svg">
+<line x1="18" y1="122" x2="222" y2="122" stroke="currentColor"/>
+<polyline points="21,121.2 27.6,120 34.2,117.7 40.8,113.6 47.4,107 54,97.4 60.6,85.1 67.2,71.4 73.8,58.7 80.4,49.5 87,46.2 93.6,49.5 100.2,58.7 106.8,71.4 113.4,85.1 120,97.4 126.6,107 133.2,113.6 139.8,117.7 146.4,120 153,121.2 159.6,121.7 166.2,121.9 172.8,122 179.4,122 186,122 192.6,122 199.2,122 205.8,122 212.4,122 219,122" fill="none" style="stroke:var(--info)" stroke-width="2"/>
+<polyline points="21,122 27.6,122 34.2,122 40.8,122 47.4,122 54,122 60.6,122 67.2,122 73.8,121.9 80.4,121.7 87,121.2 93.6,120 100.2,117.7 106.8,113.6 113.4,107 120,97.4 126.6,85.1 133.2,71.4 139.8,58.7 146.4,49.5 153,46.2 159.6,49.5 166.2,58.7 172.8,71.4 179.4,85.1 186,97.4 192.6,107 199.2,113.6 205.8,117.7 212.4,120 219,121.2" fill="none" style="stroke:var(--good)" stroke-width="2"/>
+<line x1="120" y1="28" x2="120" y2="128" style="stroke:var(--bad)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="81" y="38" text-anchor="end" style="fill:var(--info)" font-size="11">class 0</text><text x="159" y="38" style="fill:var(--good)" font-size="11">class 1</text><text x="120" y="142" text-anchor="middle" style="fill:var(--bad)" font-size="11">(μ₀ + μ₁)/2</text>
+<text x="120" y="14" text-anchor="middle" style="fill:currentColor" font-size="12" font-weight="bold">same σ → 1 cut (linear)</text>
+<line x1="258" y1="122" x2="466" y2="122" stroke="currentColor"/>
+<polyline points="262,122 266,122 270,122 274,122 278,122 282,122 286,121.9 290,121.9 294,121.8 298,121.5 302,121.2 306,120.5 310,119.4 314,117.7 318,115.3 322,111.7 326,107 330,100.9 334,93.6 338,85.1 342,76 346,67 350,58.7 354,52 358,47.7 362,46.2 366,47.7 370,52 374,58.7 378,67 382,76 386,85.1 390,93.6 394,100.9 398,107 402,111.7 406,115.3 410,117.7 414,119.4 418,120.5 422,121.2 426,121.5 430,121.8 434,121.9 438,121.9 442,122 446,122 450,122 454,122 458,122 462,122" fill="none" style="stroke:var(--info)" stroke-width="2"/>
+<polyline points="262,120.3 266,119.9 270,119.3 274,118.6 278,117.8 282,116.9 286,115.8 290,114.5 294,113.1 298,111.5 302,109.7 306,107.8 310,105.7 314,103.6 318,101.3 322,99 326,96.7 330,94.5 334,92.3 338,90.3 342,88.6 346,87 350,85.8 354,84.9 358,84.3 362,84.1 366,84.3 370,84.9 374,85.8 378,87 382,88.6 386,90.3 390,92.3 394,94.5 398,96.7 402,99 406,101.3 410,103.6 414,105.7 418,107.8 422,109.7 426,111.5 430,113.1 434,114.5 438,115.8 442,116.9 446,117.8 450,118.6 454,119.3 458,119.9 462,120.3" fill="none" style="stroke:var(--good)" stroke-width="2"/>
+<line x1="334.8" y1="28" x2="334.8" y2="128" style="stroke:var(--bad)" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="389.2" y1="28" x2="389.2" y2="128" style="stroke:var(--bad)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="334.8" y="142" text-anchor="middle" style="fill:var(--bad)" font-size="11">−1.36</text><text x="389.2" y="142" text-anchor="middle" style="fill:var(--bad)" font-size="11">+1.36</text>
+<text x="396" y="56" style="fill:var(--info)" font-size="11">N(0, 1)</text><text x="470" y="96" text-anchor="end" style="fill:var(--good)" font-size="11">N(0, 4)</text>
+<text x="362" y="14" text-anchor="middle" style="fill:currentColor" font-size="12" font-weight="bold">alag σ → 2 cuts (quadratic)</text>
+<line x1="240" y1="8" x2="240" y2="146" style="stroke:var(--muted)" stroke-dasharray="3 4"/>
+</svg>
+<figcaption>Left: dono classes ka phailaav same hai (priors barabar), to curves ek hi jagah kaat-te hain → ek cut, linear boundary (LDA). Right: N(0, 1) aur N(0, 4) do jagah kaat-te hain (±1.36) → quadratic boundary (QDA).</figcaption>
+</figure>
+
 Dhyan do: "shared covariance → quadratic" galat hai; shared → linear.
 
 ### 5. Naive Bayes
@@ -127,6 +192,20 @@ Kyun useful: parameters bahut kam ho jaate hain. $d$ binary features, $K$ classe
 - Full joint $P(x\mid y)$: har class me $2^d - 1$ → $K(2^d - 1) + K - 1$.
 
 Tiny example: $d = 10$, $K = 2$: NB $= 1 + 20 = 21$; full $= 2\cdot1023 + 1 = 2047$. Kam parameters → kam data me bhi estimate ho jaate hain. Isliye text classification (hazaron word features, kuch sau documents) me NB strong baseline hai, aur training ek pass me (counting).
+
+<figure class="fig">
+<svg viewBox="0 0 480 146" xmlns="http://www.w3.org/2000/svg">
+<line x1="98.7" y1="35.9" x2="48.1" y2="80.2" stroke="currentColor" stroke-width="1.5"/><path d="M42 85.5 L45.7 77.5 L50.4 82.9 Z" style="fill:currentColor"/><line x1="102.8" y1="39.2" x2="83.5" y2="74.9" stroke="currentColor" stroke-width="1.5"/><path d="M79.6 81.9 L80.3 73.2 L86.6 76.6 Z" style="fill:currentColor"/><line x1="110.9" y1="41" x2="112.6" y2="72" stroke="currentColor" stroke-width="1.5"/><path d="M113.1 80 L109 72.2 L116.2 71.8 Z" style="fill:currentColor"/><line x1="121.3" y1="35.9" x2="171.9" y2="80.2" stroke="currentColor" stroke-width="1.5"/><path d="M178 85.5 L169.6 82.9 L174.3 77.5 Z" style="fill:currentColor"/>
+<circle cx="110" cy="26" r="14" style="fill:var(--mark);fill-opacity:0.25;stroke:var(--mark)"/><text x="110" y="31" text-anchor="middle" style="fill:currentColor" font-size="13">y</text>
+<circle cx="30" cy="96" r="15" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/><text x="30" y="101" text-anchor="middle" style="fill:currentColor" font-size="13">x₁</text><circle cx="72" cy="96" r="15" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/><text x="72" y="101" text-anchor="middle" style="fill:currentColor" font-size="13">x₂</text><circle cx="114" cy="96" r="15" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/><text x="114" y="101" text-anchor="middle" style="fill:currentColor" font-size="13">x₃</text><circle cx="190" cy="96" r="15" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/><text x="190" y="101" text-anchor="middle" style="fill:currentColor" font-size="13">x₁₀</text><text x="152" y="100" text-anchor="middle" style="fill:currentColor" font-size="13">…</text>
+<text x="8" y="134" style="fill:currentColor" font-size="11">x ke beech koi teer nahi: independent</text>
+<text x="262" y="20" style="fill:currentColor" font-size="11">parameters (d = 10, K = 2)</text>
+<rect x="262" y="46" width="3" height="16" style="fill:var(--good);fill-opacity:0.5;stroke:var(--good)"/><text x="274" y="59" style="fill:var(--good)" font-size="12" font-weight="bold">Naive Bayes: 21</text>
+<rect x="262" y="92" width="204" height="16" style="fill:var(--bad);fill-opacity:0.3;stroke:var(--bad)"/><text x="262" y="86" style="fill:var(--bad)" font-size="12" font-weight="bold">full joint: 2047</text>
+<line x1="244" y1="8" x2="244" y2="138" style="stroke:var(--muted)" stroke-dasharray="3 4"/>
+</svg>
+<figcaption>Left: class y diya ho to har feature sirf y par depend karta hai, features aapas me nahi jude (yahi naive assumption hai). Right: isi wajah se 2047 ki jagah sirf 21 parameters seekhne padte hain.</figcaption>
+</figure>
 
 Dhyan do: "Naive Bayes koi assumption nahi karta" galat — independence hi uska "naive" hissa hai.
 
@@ -142,6 +221,21 @@ Dhyan do: "Naive Bayes koi assumption nahi karta" galat — independence hi uska
 | Labels nahi, groups chahiye | k-means, hierarchical |
 | Features compress karne hain | PCA |
 | Labelled classes ko alag karne wali projection | LDA |
+
+<figure class="fig">
+<svg viewBox="0 0 520 176" xmlns="http://www.w3.org/2000/svg">
+<rect x="4" y="78" width="98" height="28" rx="6" style="fill:none;stroke:currentColor"/><text x="53" y="96" text-anchor="middle" style="fill:currentColor" font-size="12">Labels hain?</text>
+<rect x="132" y="100" width="72" height="28" rx="6" style="fill:none;stroke:currentColor"/><text x="168" y="118" text-anchor="middle" style="fill:currentColor" font-size="12">Target?</text>
+<line x1="70" y1="78" x2="178" y2="28" stroke="currentColor"/><line x1="84" y1="106" x2="132" y2="114" stroke="currentColor"/>
+<line x1="178" y1="28" x2="258" y2="14" stroke="currentColor"/><line x1="178" y1="28" x2="258" y2="34" stroke="currentColor"/>
+<line x1="204" y1="108" x2="258" y2="68" stroke="currentColor"/><line x1="204" y1="122" x2="232" y2="134" stroke="currentColor"/>
+<line x1="232" y1="134" x2="258" y2="100" stroke="currentColor"/><line x1="232" y1="134" x2="258" y2="120" stroke="currentColor"/><line x1="232" y1="134" x2="258" y2="140" stroke="currentColor"/><line x1="232" y1="134" x2="258" y2="160" stroke="currentColor"/>
+<text x="96" y="48" text-anchor="middle" style="fill:var(--info)" font-size="12" font-weight="bold">nahi</text><text x="100" y="126" text-anchor="middle" style="fill:currentColor" font-size="12" font-weight="bold">haan</text>
+<text x="214" y="78" text-anchor="middle" style="fill:var(--good)" font-size="12" font-weight="bold">number</text><text x="206" y="144" text-anchor="middle" style="fill:var(--mark)" font-size="12" font-weight="bold">class</text>
+<text x="266" y="22" style="fill:var(--info)" font-size="12">groups → k-means, hierarchical</text><text x="266" y="42" style="fill:var(--info)" font-size="12">compress → PCA</text><text x="266" y="76" style="fill:var(--good)" font-size="12">linear / ridge regression</text><text x="266" y="108" style="fill:var(--mark)" font-size="12">probability → logistic</text><text x="266" y="128" style="fill:var(--mark)" font-size="12">if–then rules → decision tree</text><text x="266" y="148" style="fill:var(--mark)" font-size="12">kam data, sparse → Naive Bayes</text><text x="266" y="168" style="fill:var(--mark)" font-size="12">max margin → SVM</text>
+</svg>
+<figcaption>Pehle poochho labels hain ya nahi, phir target number hai ya class, aur aakhir me zaroorat (probability, rules, kam data, margin) dekh kar method chuno.</figcaption>
+</figure>
 
 Do aur practical rules:
 - **Distance-based methods** (k-NN, k-means, RBF-kernel SVM) me feature scaling zaroori: km aur grams wale features me bada-range wala distance par haavi ho jaata hai.

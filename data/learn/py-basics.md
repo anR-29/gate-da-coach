@@ -93,6 +93,39 @@ Output:
 <class 'float'> <class 'int'> <class 'float'>
 ```
 
+<figure class="fig">
+<svg viewBox="0 0 452 108" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="py-basics-s1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="10" y="16" font-size="12" fill="currentColor">/ → hamesha float</text>
+<text x="236" y="16" font-size="12" fill="currentColor">// %: float aaya → float</text>
+<text x="10" y="42" font-size="12" fill="currentColor">7 / 2</text>
+<line x1="74" y1="38" x2="104" y2="38" marker-end="url(#py-basics-s1-arrow)" stroke="currentColor"/>
+<rect x="108" y="26" width="90" height="22" rx="11" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)"/>
+<text x="153" y="42" font-size="12" text-anchor="middle" fill="currentColor">3.5 float</text>
+<text x="236" y="42" font-size="12" fill="currentColor">7 // 2</text>
+<line x1="308" y1="38" x2="338" y2="38" marker-end="url(#py-basics-s1-arrow)" stroke="currentColor"/>
+<rect x="342" y="26" width="100" height="22" rx="11" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/>
+<text x="392" y="42" font-size="12" text-anchor="middle" fill="currentColor">3 int</text>
+<text x="10" y="70" font-size="12" fill="currentColor">6 / 2</text>
+<line x1="74" y1="66" x2="104" y2="66" marker-end="url(#py-basics-s1-arrow)" stroke="currentColor"/>
+<rect x="108" y="54" width="90" height="22" rx="11" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)"/>
+<text x="153" y="70" font-size="12" text-anchor="middle" fill="currentColor">3.0 float</text>
+<text x="236" y="70" font-size="12" fill="currentColor">7.0 // 2</text>
+<line x1="308" y1="66" x2="338" y2="66" marker-end="url(#py-basics-s1-arrow)" stroke="currentColor"/>
+<rect x="342" y="54" width="100" height="22" rx="11" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)"/>
+<text x="392" y="70" font-size="12" text-anchor="middle" fill="currentColor">3.0 float</text>
+<text x="10" y="98" font-size="12" fill="currentColor">2 ** -1</text>
+<line x1="74" y1="94" x2="104" y2="94" marker-end="url(#py-basics-s1-arrow)" stroke="currentColor"/>
+<rect x="108" y="82" width="90" height="22" rx="11" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)"/>
+<text x="153" y="98" font-size="12" text-anchor="middle" fill="currentColor">0.5 float</text>
+<text x="236" y="98" font-size="12" fill="currentColor">7 % 2.0</text>
+<line x1="308" y1="94" x2="338" y2="94" marker-end="url(#py-basics-s1-arrow)" stroke="currentColor"/>
+<rect x="342" y="82" width="100" height="22" rx="11" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)"/>
+<text x="392" y="98" font-size="12" text-anchor="middle" fill="currentColor">1.0 float</text>
+</svg>
+<figcaption>/ ka answer hamesha float hota hai, 6 / 2 bhi 3.0. // aur % me dono int ho to int, ek bhi float aaya to answer float.</figcaption>
+</figure>
+
 Dhyan do: `10 / 2 == 5` `True` hai (kyunki `5.0 == 5`), lekin print karoge to `5.0` dikhega, `5` nahi.
 
 ### 2. `//` floor hai, aur `%` us hisaab se
@@ -106,6 +139,38 @@ Isliye recipe: pehle floor nikalo, phir remainder $= a - b\cdot q$. Isse ek rule
 | `-7, 2` | −3.5 | −4 | $-7-(-8)=1$ |
 | `7, -2` | −3.5 | −4 | $7-8=-1$ |
 | `-7, -2` | 3.5 | 3 | $-7-(-6)=-1$ |
+
+<figure class="fig">
+<svg viewBox="0 0 460 118" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="py-basics-s2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="8" y="18" font-size="12" fill="currentColor">-7 // 2 = -4, -7 % 2 = 1</text>
+<text x="452" y="18" font-size="12" text-anchor="end" fill="currentColor">7 // 2 = 3, 7 % 2 = 1</text>
+<line x1="14" y1="70" x2="446" y2="70" stroke="currentColor"/>
+<path d="M30,64V76 M80,64V76 M130,64V76 M180,64V76 M230,64V76 M280,64V76 M330,64V76 M380,64V76 M430,64V76" fill="none" stroke="currentColor"/>
+<circle cx="30" cy="70" r="4.5" style="fill:var(--good);stroke:var(--good)"/>
+<circle cx="380" cy="70" r="4.5" style="fill:var(--good);stroke:var(--good)"/>
+<circle cx="55" cy="70" r="4.5" style="fill:var(--mark);stroke:var(--mark)"/>
+<circle cx="405" cy="70" r="4.5" style="fill:var(--mark);stroke:var(--mark)"/>
+<path d="M30,61 Q42.5,40 53,60" marker-end="url(#py-basics-s2-arrow)" fill="none" style="stroke:var(--mark)"/>
+<text x="42.5" y="40" font-size="12" text-anchor="middle" style="fill:var(--mark)">+1</text>
+<path d="M380,61 Q392.5,40 403,60" marker-end="url(#py-basics-s2-arrow)" fill="none" style="stroke:var(--mark)"/>
+<text x="392.5" y="40" font-size="12" text-anchor="middle" style="fill:var(--mark)">+1</text>
+<text x="30" y="92" font-size="12" text-anchor="middle" style="fill:var(--good)">−8</text>
+<text x="55" y="92" font-size="12" text-anchor="middle" style="fill:var(--mark)">−7</text>
+<text x="80" y="92" font-size="12" text-anchor="middle" fill="currentColor">−6</text>
+<text x="130" y="92" font-size="12" text-anchor="middle" fill="currentColor">−4</text>
+<text x="180" y="92" font-size="12" text-anchor="middle" fill="currentColor">−2</text>
+<text x="230" y="92" font-size="12" text-anchor="middle" fill="currentColor">0</text>
+<text x="280" y="92" font-size="12" text-anchor="middle" fill="currentColor">2</text>
+<text x="330" y="92" font-size="12" text-anchor="middle" fill="currentColor">4</text>
+<text x="380" y="92" font-size="12" text-anchor="middle" style="fill:var(--good)">6</text>
+<text x="405" y="92" font-size="12" text-anchor="middle" style="fill:var(--mark)">7</text>
+<text x="430" y="92" font-size="12" text-anchor="middle" fill="currentColor">8</text>
+<text x="8" y="110" font-size="12" style="fill:var(--good)">floor: left wala multiple (−4)×2</text>
+<text x="452" y="110" font-size="12" text-anchor="end" style="fill:var(--good)">floor: left wala multiple 3×2</text>
+</svg>
+<figcaption>Floor hamesha a ke LEFT wale multiple par rukta hai: −7 ke liye −8, 7 ke liye 6. Remainder wahan se a tak ka right hop hai (+1), isliye divisor positive ho to % kabhi negative nahi.</figcaption>
+</figure>
 
 `divmod(a, b)` dono ek saath deta hai: `divmod(-17, 5)` → $-17/5=-3.4$, floor $-4$, remainder $-17-(-20)=3$ → `(-4, 3)`.
 
@@ -143,6 +208,33 @@ Do khaas baatein:
 - `**` **right-associative** hai: `2 ** 3 ** 2` = `2 ** (3 ** 2)` = `2 ** 9` = `512` (na ki `8 ** 2 = 64`). Ye maths ki tarah hai: $2^{3^2}=2^9$.
 - `**` unary minus se pehle: `-3 ** 2` = `-(3 ** 2)` = `-9`. Bracket lagao to `(-3) ** 2 = 9`.
 
+<figure class="fig">
+<svg viewBox="0 0 440 110" xmlns="http://www.w3.org/2000/svg">
+<text x="10" y="16" font-size="12" fill="currentColor">** right se left chalta hai</text>
+<text x="244" y="16" font-size="12" fill="currentColor">** pehle, minus baad me</text>
+<text x="30" y="45" font-size="15" text-anchor="middle" fill="currentColor">2</text>
+<text x="62" y="45" font-size="15" text-anchor="middle" fill="currentColor">**</text>
+<text x="94" y="45" font-size="15" text-anchor="middle" fill="currentColor">3</text>
+<text x="126" y="45" font-size="15" text-anchor="middle" fill="currentColor">**</text>
+<text x="158" y="45" font-size="15" text-anchor="middle" fill="currentColor">2</text>
+<text x="270" y="45" font-size="15" text-anchor="middle" fill="currentColor">-</text>
+<text x="302" y="45" font-size="15" text-anchor="middle" fill="currentColor">3</text>
+<text x="334" y="45" font-size="15" text-anchor="middle" fill="currentColor">**</text>
+<text x="366" y="45" font-size="15" text-anchor="middle" fill="currentColor">2</text>
+<path d="M84,52 v6 H168 v-6" stroke-width="1.5" fill="none" style="stroke:var(--info)"/>
+<text x="126" y="74" font-size="14" text-anchor="middle" style="fill:var(--info)">9</text>
+<path d="M20,52 V84 H136 V78" stroke-width="1.5" fill="none" style="stroke:var(--mark)"/>
+<text x="70" y="103" font-size="14" text-anchor="middle" font-weight="bold" style="fill:var(--mark)">= 512</text>
+<text x="108" y="103" font-size="12" style="fill:var(--bad)">(64 nahi)</text>
+<path d="M292,52 v6 H376 v-6" stroke-width="1.5" fill="none" style="stroke:var(--info)"/>
+<text x="334" y="74" font-size="14" text-anchor="middle" style="fill:var(--info)">9</text>
+<path d="M260,52 V84 H344 V78" stroke-width="1.5" fill="none" style="stroke:var(--mark)"/>
+<text x="296" y="103" font-size="14" text-anchor="middle" font-weight="bold" style="fill:var(--mark)">= -9</text>
+<text x="328" y="103" font-size="12" style="fill:var(--bad)">(9 nahi)</text>
+</svg>
+<figcaption>2 ** 3 ** 2 me pehle right wala 3 ** 2 = 9 banta hai, phir 2 ** 9 = 512. -3 ** 2 me bhi pehle 3 ** 2 = 9, minus baad me lagta hai: -9.</figcaption>
+</figure>
+
 Tiny example: `2 + 3 * 4 ** 2 // 5 - 1` → `4**2=16` → `3*16=48` → `48//5=9` → `2+9-1=10`.
 
 ```python
@@ -179,12 +271,72 @@ True False False
 True False True
 ```
 
+<figure class="fig">
+<svg viewBox="0 0 440 150" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="py-basics-s4-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="40" y="36" font-size="16" text-anchor="middle" fill="currentColor">1</text>
+<text x="120" y="36" font-size="16" text-anchor="middle" fill="currentColor">3</text>
+<text x="200" y="36" font-size="16" text-anchor="middle" fill="currentColor">3</text>
+<text x="280" y="36" font-size="16" text-anchor="middle" fill="currentColor">2</text>
+<line x1="54" y1="30" x2="106" y2="30" stroke-width="3" style="stroke:var(--good)"/>
+<text x="80" y="22" font-size="12" text-anchor="middle" fill="currentColor">&lt;</text>
+<text x="80" y="50" font-size="12" text-anchor="middle" style="fill:var(--good)">True</text>
+<line x1="134" y1="30" x2="186" y2="30" stroke-width="3" style="stroke:var(--good)"/>
+<text x="160" y="22" font-size="12" text-anchor="middle" fill="currentColor">==</text>
+<text x="160" y="50" font-size="12" text-anchor="middle" style="fill:var(--good)">True</text>
+<line x1="214" y1="30" x2="266" y2="30" stroke-width="3" style="stroke:var(--bad)"/>
+<text x="240" y="22" font-size="12" text-anchor="middle" fill="currentColor">&lt;</text>
+<text x="240" y="50" font-size="12" text-anchor="middle" style="fill:var(--bad)">False</text>
+<text x="306" y="35" font-size="13" style="fill:var(--bad)">→ False</text>
+<text x="306" y="52" font-size="12" style="fill:var(--bad)">ek link toota</text>
+<line x1="8" y1="66" x2="432" y2="66" style="stroke:var(--muted)"/>
+<text x="24" y="100" font-size="14" text-anchor="middle" fill="currentColor">a</text>
+<text x="24" y="128" font-size="14" text-anchor="middle" fill="currentColor">c</text>
+<text x="416" y="115" font-size="14" text-anchor="middle" fill="currentColor">b</text>
+<rect x="120" y="96" width="80" height="28" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)"/>
+<text x="160" y="115" font-size="12" text-anchor="middle" fill="currentColor">[1, 2]</text>
+<rect x="300" y="96" width="80" height="28" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/>
+<text x="340" y="115" font-size="12" text-anchor="middle" fill="currentColor">[1, 2]</text>
+<line x1="34" y1="96" x2="116" y2="105" marker-end="url(#py-basics-s4-arrow)" stroke="currentColor"/>
+<line x1="34" y1="124" x2="116" y2="115" marker-end="url(#py-basics-s4-arrow)" stroke="currentColor"/>
+<line x1="406" y1="110" x2="384" y2="110" marker-end="url(#py-basics-s4-arrow)" stroke="currentColor"/>
+<text x="250" y="107" font-size="12" text-anchor="middle" style="fill:var(--good)">a == b True</text>
+<text x="250" y="123" font-size="12" text-anchor="middle" style="fill:var(--bad)">a is b False</text>
+<text x="160" y="142" font-size="12" text-anchor="middle" style="fill:var(--good)">a is c → True</text>
+</svg>
+<figcaption>Upar: chain 1 &lt; 3 == 3 &lt; 2 ka har link ek alag test hai, sab and se judte hain; ek link toota to False. Neeche: a aur c ek hi list ke do naam (is True); b alag list hai jiski value same hai (== True, is False).</figcaption>
+</figure>
+
 Dhyan do: `a` aur `b` alag-alag banayi gayi lists hain — value same (`==` True) par object alag (`is` False). `c = a` naya object nahi banata.
 
 ### 5. Truthy aur falsy
 `if x:` likhne par Python `x` ko `bool` me badalta hai. Ye values **falsy** (False jaisi) hain:
 `0`, `0.0`, `""` (khaali string), `[]`, `()`, `{}`, `set()`, `None`, `False`.
 **Baaki sab truthy** hai — `[0]` (ek element wali list), `"0"` (ek character wali string), `" "` (space), `-1` bhi.
+
+<figure class="fig">
+<svg viewBox="0 0 440 108" xmlns="http://www.w3.org/2000/svg">
+<text x="10" y="16" font-size="12" style="fill:var(--bad)">falsy = khaali ya zero</text>
+<text x="236" y="16" font-size="12" style="fill:var(--good)">truthy = baaki sab</text>
+<rect x="8" y="24" width="216" height="76" rx="8" style="fill:var(--bad);fill-opacity:0.1;stroke:var(--bad)"/>
+<rect x="234" y="24" width="198" height="76" rx="8" style="fill:var(--good);fill-opacity:0.1;stroke:var(--good)"/>
+<text x="24" y="52" font-size="13" fill="currentColor">0</text>
+<text x="56" y="52" font-size="13" fill="currentColor">0.0</text>
+<text x="102" y="52" font-size="13" fill="currentColor">""</text>
+<text x="142" y="52" font-size="13" fill="currentColor">[]</text>
+<text x="182" y="52" font-size="13" fill="currentColor">()</text>
+<text x="24" y="84" font-size="13" fill="currentColor">{}</text>
+<text x="60" y="84" font-size="13" fill="currentColor">set()</text>
+<text x="118" y="84" font-size="13" fill="currentColor">None</text>
+<text x="168" y="84" font-size="13" fill="currentColor">False</text>
+<text x="250" y="52" font-size="13" fill="currentColor">[0]</text>
+<text x="298" y="52" font-size="13" fill="currentColor">"0"</text>
+<text x="346" y="52" font-size="13" fill="currentColor">" "</text>
+<text x="392" y="52" font-size="13" fill="currentColor">-1</text>
+<text x="250" y="84" font-size="12" fill="currentColor">andar kuch hai → truthy</text>
+</svg>
+<figcaption>Falsy sirf ye hain: zero, khaali container, None aur False. [0], "0" aur " " khaali nahi hain (andar ek cheez hai), isliye truthy.</figcaption>
+</figure>
 
 `bool` asal me `int` ka subtype hai: `True == 1`, `False == 0`, `True + True == 2`. Aur `hash(True) == hash(1) == hash(1.0)` — isliye dict/set me `1`, `1.0`, `True` ek hi key maane jaate hain.
 
@@ -231,6 +383,39 @@ b
 True False
 ```
 
+<figure class="fig">
+<svg viewBox="0 0 460 144" xmlns="http://www.w3.org/2000/svg">
+<text x="8" y="25" font-size="12" fill="currentColor">[] or 0 or "x"</text>
+<rect x="136" y="8" width="44" height="24" fill="none" stroke="currentColor"/>
+<text x="158" y="25" font-size="12" text-anchor="middle" fill="currentColor">[]</text>
+<text x="158" y="45" font-size="12" text-anchor="middle" style="fill:var(--bad)">falsy</text>
+<rect x="186" y="8" width="44" height="24" fill="none" stroke="currentColor"/>
+<text x="208" y="25" font-size="12" text-anchor="middle" fill="currentColor">0</text>
+<text x="208" y="45" font-size="12" text-anchor="middle" style="fill:var(--bad)">falsy</text>
+<rect x="236" y="8" width="44" height="24" stroke-width="2" style="fill:var(--mark);fill-opacity:0.2;stroke:var(--mark)"/>
+<text x="258" y="25" font-size="12" text-anchor="middle" fill="currentColor">"x"</text>
+<text x="258" y="45" font-size="12" text-anchor="middle" style="fill:var(--good)">truthy</text>
+<text x="292" y="25" font-size="12" style="fill:var(--mark)">→ "x": pehla truthy</text>
+<text x="8" y="71" font-size="12" fill="currentColor">3 and 5</text>
+<rect x="136" y="54" width="44" height="24" fill="none" stroke="currentColor"/>
+<text x="158" y="71" font-size="12" text-anchor="middle" fill="currentColor">3</text>
+<text x="158" y="91" font-size="12" text-anchor="middle" style="fill:var(--good)">truthy</text>
+<rect x="186" y="54" width="44" height="24" stroke-width="2" style="fill:var(--mark);fill-opacity:0.2;stroke:var(--mark)"/>
+<text x="208" y="71" font-size="12" text-anchor="middle" fill="currentColor">5</text>
+<text x="208" y="91" font-size="12" text-anchor="middle" style="fill:var(--good)">truthy</text>
+<text x="242" y="71" font-size="12" style="fill:var(--mark)">→ 5: sab truthy, aakhri</text>
+<text x="8" y="117" font-size="12" fill="currentColor">0 and 5</text>
+<rect x="136" y="100" width="44" height="24" stroke-width="2" style="fill:var(--mark);fill-opacity:0.2;stroke:var(--mark)"/>
+<text x="158" y="117" font-size="12" text-anchor="middle" fill="currentColor">0</text>
+<text x="158" y="137" font-size="12" text-anchor="middle" style="fill:var(--bad)">falsy</text>
+<rect x="186" y="100" width="44" height="24" stroke-dasharray="4 3" fill="none" style="stroke:var(--muted)"/>
+<text x="208" y="117" font-size="12" text-anchor="middle" fill="currentColor">5</text>
+<text x="208" y="137" font-size="12" text-anchor="middle" style="fill:var(--muted)">skip</text>
+<text x="242" y="117" font-size="12" style="fill:var(--mark)">→ 0: pehla falsy</text>
+</svg>
+<figcaption>or left se chalta hai aur pehle truthy operand par ruk kar wahi lautata hai; and pehle falsy par rukta hai. Koi na mile to aakhri operand; ruk gaye to aage wala dekha hi nahi jaata.</figcaption>
+</figure>
+
 Dhyan do: `"" or []` → `[]` (dono falsy, isliye aakhri). Output me `True`/`False` likhne se pehle socho operand kaunsa lauta.
 
 ### 7. Float ki chhoti galti
@@ -243,6 +428,21 @@ Output:
 ```
 0.30000000000000004 False True
 ```
+
+<figure class="fig">
+<svg viewBox="0 0 440 102" xmlns="http://www.w3.org/2000/svg">
+<rect x="110" y="36" width="180" height="28" rx="6" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/>
+<line x1="20" y1="50" x2="420" y2="50" stroke="currentColor"/>
+<line x1="200" y1="43" x2="200" y2="57" stroke="currentColor"/>
+<text x="200" y="74" font-size="12" text-anchor="middle" fill="currentColor">0.3</text>
+<circle cx="236" cy="50" r="4.5" style="fill:var(--mark);stroke:var(--mark)"/>
+<line x1="236" y1="22" x2="236" y2="43" style="stroke:var(--mark)"/>
+<text x="120" y="16" font-size="12" style="fill:var(--mark)">0.1 + 0.2 = 0.30000000000000004</text>
+<text x="304" y="42" font-size="12" style="fill:var(--bad)">== 0.3 → False</text>
+<text x="220" y="94" font-size="12" text-anchor="middle" style="fill:var(--good)">tolerance ke andar: abs(diff) &lt; 1e-9 → True</text>
+</svg>
+<figcaption>Zoom karke dekho: 0.1 + 0.2 theek 0.3 par nahi, zara sa right me girta hai, isliye == False. Green patti (chhota tolerance) ke andar ho to barabar maano.</figcaption>
+</figure>
 
 Dhyan do: floats ko `==` se compare mat karo; chhote tolerance se karo.
 
@@ -263,6 +463,40 @@ Output:
 P N YTH PYT HON HON
 PTO NOHTYP '' NOH ON ''
 ```
+
+<figure class="fig">
+<svg viewBox="0 0 440 154" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="py-basics-s8-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="200" y="16" font-size="12" text-anchor="middle" style="fill:var(--mark)">s[1:4] = YTH (4 se pehle ruk)</text>
+<path d="M142,31 v-6 H258 v6" stroke-width="1.5" fill="none" style="stroke:var(--mark)"/>
+<rect x="140" y="50" width="120" height="34" style="fill:var(--mark);fill-opacity:0.2;stroke:var(--mark)"/>
+<path d="M100,50h240v34h-240z M140,50v34 M180,50v34 M220,50v34 M260,50v34 M300,50v34" fill="none" stroke="currentColor"/>
+<text x="8" y="44" font-size="12" fill="currentColor">aage se</text>
+<text x="8" y="99" font-size="12" fill="currentColor">peeche se</text>
+<text x="120" y="73" font-size="16" text-anchor="middle" fill="currentColor">P</text>
+<text x="120" y="44" font-size="12" text-anchor="middle" style="fill:var(--info)">0</text>
+<text x="120" y="99" font-size="12" text-anchor="middle" style="fill:var(--bad)">−6</text>
+<text x="160" y="73" font-size="16" text-anchor="middle" fill="currentColor">Y</text>
+<text x="160" y="44" font-size="12" text-anchor="middle" style="fill:var(--info)">1</text>
+<text x="160" y="99" font-size="12" text-anchor="middle" style="fill:var(--bad)">−5</text>
+<text x="200" y="73" font-size="16" text-anchor="middle" fill="currentColor">T</text>
+<text x="200" y="44" font-size="12" text-anchor="middle" style="fill:var(--info)">2</text>
+<text x="200" y="99" font-size="12" text-anchor="middle" style="fill:var(--bad)">−4</text>
+<text x="240" y="73" font-size="16" text-anchor="middle" fill="currentColor">H</text>
+<text x="240" y="44" font-size="12" text-anchor="middle" style="fill:var(--info)">3</text>
+<text x="240" y="99" font-size="12" text-anchor="middle" style="fill:var(--bad)">−3</text>
+<text x="280" y="73" font-size="16" text-anchor="middle" fill="currentColor">O</text>
+<text x="280" y="44" font-size="12" text-anchor="middle" style="fill:var(--info)">4</text>
+<text x="280" y="99" font-size="12" text-anchor="middle" style="fill:var(--bad)">−2</text>
+<text x="320" y="73" font-size="16" text-anchor="middle" fill="currentColor">N</text>
+<text x="320" y="44" font-size="12" text-anchor="middle" style="fill:var(--info)">5</text>
+<text x="320" y="99" font-size="12" text-anchor="middle" style="fill:var(--bad)">−1</text>
+<line x1="336" y1="112" x2="224" y2="112" stroke-width="2" marker-end="url(#py-basics-s8-arrow)" style="stroke:var(--info)"/>
+<text x="220" y="131" font-size="12" text-anchor="middle" style="fill:var(--info)">s[-1:-4:-1] = NOH (ulta chalo, -4 se pehle ruk)</text>
+<text x="220" y="148" font-size="12" text-anchor="middle" style="fill:var(--bad)">s[-1:-4] = '' (step +1 peeche nahi jaata)</text>
+</svg>
+<figcaption>Slice start se shuru hota hai aur stop se PEHLE ruk jaata hai. Peeche chalna ho to step -1 do: s[-1:-4:-1] N, O, H leta hai aur index -4 (T) se pehle ruk jaata hai.</figcaption>
+</figure>
 
 **Immutable** = string ko badla nahi ja sakta. `upper()`, `lower()`, `replace()` **nayi string** lautate hain; purani waisi hi rehti hai. Agar result kisi variable me nahi rakha, to wo kho gaya.
 
@@ -302,6 +536,39 @@ Output:
 ```
 [2, 5, 8] [10, 7, 4, 1] [] 7
 ```
+
+<figure class="fig">
+<svg viewBox="0 0 440 136" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="py-basics-s9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="8" y="16" font-size="12" style="fill:var(--info)">range(2, 11, 3) → 2 5 8 (11 = stop, nahi aata)</text>
+<line x1="14" y1="66" x2="426" y2="66" stroke="currentColor"/>
+<path d="M30,61V71 M64,61V71 M98,61V71 M132,61V71 M166,61V71 M200,61V71 M234,61V71 M268,61V71 M302,61V71 M336,61V71 M370,61V71 M404,61V71" fill="none" stroke="currentColor"/>
+<text x="30" y="84" font-size="12" text-anchor="middle" fill="currentColor">0</text>
+<text x="64" y="84" font-size="12" text-anchor="middle" fill="currentColor">1</text>
+<text x="98" y="84" font-size="12" text-anchor="middle" fill="currentColor">2</text>
+<text x="132" y="84" font-size="12" text-anchor="middle" fill="currentColor">3</text>
+<text x="166" y="84" font-size="12" text-anchor="middle" fill="currentColor">4</text>
+<text x="200" y="84" font-size="12" text-anchor="middle" fill="currentColor">5</text>
+<text x="234" y="84" font-size="12" text-anchor="middle" fill="currentColor">6</text>
+<text x="268" y="84" font-size="12" text-anchor="middle" fill="currentColor">7</text>
+<text x="302" y="84" font-size="12" text-anchor="middle" fill="currentColor">8</text>
+<text x="336" y="84" font-size="12" text-anchor="middle" fill="currentColor">9</text>
+<text x="370" y="84" font-size="12" text-anchor="middle" fill="currentColor">10</text>
+<text x="404" y="84" font-size="12" text-anchor="middle" fill="currentColor">11</text>
+<path d="M404,30V54 M30,90V114" stroke-width="3" fill="none" style="stroke:var(--bad)"/>
+<path d="M93,42a5,5 0 1,0 10,0a5,5 0 1,0 -10,0z M195,42a5,5 0 1,0 10,0a5,5 0 1,0 -10,0z M297,42a5,5 0 1,0 10,0a5,5 0 1,0 -10,0z" style="fill:var(--info);stroke:var(--info)"/>
+<line x1="106" y1="42" x2="192" y2="42" marker-end="url(#py-basics-s9-arrow)" style="stroke:var(--info)"/>
+<line x1="208" y1="42" x2="294" y2="42" marker-end="url(#py-basics-s9-arrow)" style="stroke:var(--info)"/>
+<line x1="310" y1="42" x2="401" y2="42" marker-end="url(#py-basics-s9-arrow)" style="stroke:var(--info)"/>
+<path d="M365,102a5,5 0 1,0 10,0a5,5 0 1,0 -10,0z M263,102a5,5 0 1,0 10,0a5,5 0 1,0 -10,0z M161,102a5,5 0 1,0 10,0a5,5 0 1,0 -10,0z M59,102a5,5 0 1,0 10,0a5,5 0 1,0 -10,0z" style="fill:var(--mark);stroke:var(--mark)"/>
+<line x1="362" y1="102" x2="276" y2="102" marker-end="url(#py-basics-s9-arrow)" style="stroke:var(--mark)"/>
+<line x1="260" y1="102" x2="174" y2="102" marker-end="url(#py-basics-s9-arrow)" style="stroke:var(--mark)"/>
+<line x1="158" y1="102" x2="72" y2="102" marker-end="url(#py-basics-s9-arrow)" style="stroke:var(--mark)"/>
+<line x1="56" y1="102" x2="33" y2="102" marker-end="url(#py-basics-s9-arrow)" style="stroke:var(--mark)"/>
+<text x="8" y="130" font-size="12" style="fill:var(--mark)">range(10, 0, -3) → 10 7 4 1 (0 = stop, nahi aata)</text>
+</svg>
+<figcaption>Stop ek deewar hai: us par ya uske paar wala number nahi aata. Upar 2 se +3 ke hop: 2 5 8 (11 deewar). Neeche 10 se −3 ke hop: 10 7 4 1 (0 deewar).</figcaption>
+</figure>
 
 Dhyan do: negative step me bhi stop shamil nahi; `range(10, 0, -3)` me $-2$ nahi aata kyunki wo 0 se aage nikal gaya.
 
@@ -343,6 +610,40 @@ empty loop, else chala
 3
 2
 ```
+
+<figure class="fig">
+<svg viewBox="0 0 440 142" xmlns="http://www.w3.org/2000/svg">
+<text x="10" y="14" font-size="12" fill="currentColor">for x in [4, 6, 9, 10]: odd mile to break</text>
+<path d="M10,22h60v26h-60z M76,22h60v26h-60z M10,96h60v26h-60z M142,96h60v26h-60z" fill="none" stroke="currentColor"/>
+<path d="M142,22h60v26h-60z M208,96h60v26h-60z" stroke-width="2" style="fill:var(--bad);fill-opacity:0.15;stroke:var(--bad)"/>
+<path d="M208,22h60v26h-60z M274,96h60v26h-60z" stroke-dasharray="4 3" fill="none" style="stroke:var(--muted)"/>
+<rect x="76" y="96" width="60" height="26" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)"/>
+<rect x="300" y="22" width="130" height="26" stroke-dasharray="4 3" fill="none" style="stroke:var(--bad)"/>
+<text x="365" y="40" font-size="12" text-anchor="middle" style="fill:var(--bad)">else: skip</text>
+<text x="365" y="62" font-size="12" text-anchor="middle" fill="currentColor">(break hua tha)</text>
+<text x="40" y="40" font-size="12" text-anchor="middle" fill="currentColor">4</text>
+<text x="40" y="62" font-size="12" text-anchor="middle" fill="currentColor">even</text>
+<text x="106" y="40" font-size="12" text-anchor="middle" fill="currentColor">6</text>
+<text x="106" y="62" font-size="12" text-anchor="middle" fill="currentColor">even</text>
+<text x="172" y="40" font-size="12" text-anchor="middle" fill="currentColor">9</text>
+<text x="172" y="62" font-size="12" text-anchor="middle" style="fill:var(--bad)">break</text>
+<text x="238" y="40" font-size="12" text-anchor="middle" fill="currentColor">10</text>
+<text x="238" y="62" font-size="12" text-anchor="middle" fill="currentColor">nahi chala</text>
+<text x="10" y="88" font-size="12" fill="currentColor">for n in range(1, 6): 2 par continue, 4 par break</text>
+<text x="40" y="114" font-size="12" text-anchor="middle" fill="currentColor">1</text>
+<text x="40" y="136" font-size="12" text-anchor="middle" fill="currentColor">print 1</text>
+<text x="106" y="114" font-size="12" text-anchor="middle" fill="currentColor">2</text>
+<text x="106" y="136" font-size="12" text-anchor="middle" style="fill:var(--mark)">continue</text>
+<text x="172" y="114" font-size="12" text-anchor="middle" fill="currentColor">3</text>
+<text x="172" y="136" font-size="12" text-anchor="middle" fill="currentColor">print 3</text>
+<text x="238" y="114" font-size="12" text-anchor="middle" fill="currentColor">4</text>
+<text x="238" y="136" font-size="12" text-anchor="middle" style="fill:var(--bad)">break</text>
+<text x="304" y="114" font-size="12" text-anchor="middle" fill="currentColor">5</text>
+<text x="304" y="136" font-size="12" text-anchor="middle" fill="currentColor">nahi chala</text>
+<text x="346" y="114" font-size="12" style="fill:var(--good)">output: 1 3</text>
+</svg>
+<figcaption>break par loop wahin khatam: aage ke items (dashed) chalte hi nahi, aur loop ka else bhi skip. continue sirf us ek round ko chhodta hai, loop aage chalta rehta hai.</figcaption>
+</figure>
 
 Dhyan do: `else` ka matlab "agar condition false" nahi hai; loop ke saath iska matlab hai "break nahi hua".
 

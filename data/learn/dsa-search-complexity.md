@@ -105,6 +105,32 @@ Sabse important baat: koi bhi power of log (jaise $(\log n)^{10}$) kisi bhi chho
 $$E = p \cdot n + (1-p)\cdot\frac{n+1}{2}.$$
 Example: n = 10, p = 0.5 → 0.5·10 + 0.5·5.5 = 7.75.
 
+<figure class="fig">
+<svg viewBox="0 0 460 112" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="dsa-search-complexity-s1-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--info)"/></marker></defs>
+<text x="20" y="16" style="fill:var(--muted)">key is box me ho → itne comparisons</text>
+<text x="410" y="16" text-anchor="middle" style="fill:var(--bad)">absent</text>
+<rect x="20" y="24" width="340" height="30" style="fill:none;stroke:currentColor"/>
+<text x="37" y="44" text-anchor="middle" style="fill:currentColor">1</text>
+<text x="71" y="44" text-anchor="middle" style="fill:currentColor">2</text>
+<text x="105" y="44" text-anchor="middle" style="fill:currentColor">3</text>
+<text x="139" y="44" text-anchor="middle" style="fill:currentColor">4</text>
+<text x="173" y="44" text-anchor="middle" style="fill:currentColor">5</text>
+<text x="207" y="44" text-anchor="middle" style="fill:currentColor">6</text>
+<text x="241" y="44" text-anchor="middle" style="fill:currentColor">7</text>
+<text x="275" y="44" text-anchor="middle" style="fill:currentColor">8</text>
+<text x="309" y="44" text-anchor="middle" style="fill:currentColor">9</text>
+<text x="343" y="44" text-anchor="middle" style="fill:currentColor">10</text>
+<path d="M54,24 v30 M88,24 v30 M122,24 v30 M156,24 v30 M190,24 v30 M224,24 v30 M258,24 v30 M292,24 v30 M326,24 v30" style="fill:none;stroke:currentColor"/>
+<rect x="380" y="24" width="60" height="30" style="fill:none;stroke:var(--bad);stroke-dasharray:4 3"/>
+<text x="410" y="44" text-anchor="middle" style="fill:currentColor">10</text>
+<line x1="22" y1="64" x2="356" y2="64" style="stroke:var(--info)" marker-end="url(#dsa-search-complexity-s1-arrow)"/>
+<text x="20" y="84" style="fill:var(--info)">milne par average = (1 + 2 + … + 10)/10 = 5.5</text>
+<text x="20" y="104" style="fill:currentColor">mix (p = 0.5): 0.5·10 + 0.5·5.5 = 7.75</text>
+</svg>
+<figcaption>n = 10: key jis position par hai utne comparisons lagte hain. Milne par average 5.5, absent par poore 10; mix me dono ko probability se weight karo.</figcaption>
+</figure>
+
 Linear search kisi bhi order me, aur linked list par bhi chalta hai.
 
 Dhyan do: successful aur unsuccessful ka average alag hai; mix wale sawaal me dono ko probability se weight karo.
@@ -138,11 +164,67 @@ def bs(a, x):
 
 3 comparisons, 30 nahi mila.
 
+<figure class="fig">
+<svg viewBox="0 0 500 134" xmlns="http://www.w3.org/2000/svg">
+<path d="M140,22 h48 v28 h-48 z M212,22 h24 v28 h-24 z" style="fill:var(--mark);fill-opacity:0.3;stroke:currentColor"/>
+<rect x="20" y="22" width="288" height="28" style="fill:none;stroke:currentColor"/>
+<text x="32" y="41" text-anchor="middle" style="fill:currentColor">2</text>
+<text x="56" y="41" text-anchor="middle" style="fill:currentColor">5</text>
+<text x="80" y="41" text-anchor="middle" style="fill:currentColor">9</text>
+<text x="104" y="41" text-anchor="middle" style="fill:currentColor">14</text>
+<text x="128" y="41" text-anchor="middle" style="fill:currentColor">20</text>
+<text x="152" y="41" text-anchor="middle" style="fill:currentColor">27</text>
+<text x="176" y="41" text-anchor="middle" style="fill:currentColor">33</text>
+<text x="200" y="41" text-anchor="middle" style="fill:currentColor">40</text>
+<text x="224" y="41" text-anchor="middle" style="fill:currentColor">46</text>
+<text x="248" y="41" text-anchor="middle" style="fill:currentColor">51</text>
+<text x="272" y="41" text-anchor="middle" style="fill:currentColor">58</text>
+<text x="296" y="41" text-anchor="middle" style="fill:currentColor">63</text>
+<path d="M44,22 v28 M68,22 v28 M92,22 v28 M116,22 v28 M140,22 v28 M164,22 v28 M188,22 v28 M212,22 v28 M236,22 v28 M260,22 v28 M284,22 v28" style="fill:none;stroke:currentColor"/>
+<text x="32" y="16" text-anchor="middle" style="fill:var(--muted)">0</text>
+<text x="152" y="16" text-anchor="middle" style="fill:var(--muted)">5</text>
+<text x="176" y="16" text-anchor="middle" style="fill:var(--muted)">6</text>
+<text x="200" y="16" text-anchor="middle" style="fill:var(--muted)">7</text>
+<text x="224" y="16" text-anchor="middle" style="fill:var(--muted)">8</text>
+<text x="296" y="16" text-anchor="middle" style="fill:var(--muted)">11</text>
+<line x1="23" y1="66" x2="305" y2="66" style="stroke:var(--info);stroke-width:4"/>
+<circle cx="152" cy="66" r="5" style="fill:var(--mark);stroke:currentColor"/>
+<text x="318" y="71" style="fill:currentColor">1) 27 &lt; 30: lo = 6</text>
+<line x1="167" y1="84" x2="305" y2="84" style="stroke:var(--info);stroke-width:4"/>
+<circle cx="224" cy="84" r="5" style="fill:var(--mark);stroke:currentColor"/>
+<text x="318" y="89" style="fill:currentColor">2) 46 &gt; 30: hi = 7</text>
+<line x1="167" y1="102" x2="209" y2="102" style="stroke:var(--info);stroke-width:4"/>
+<circle cx="176" cy="102" r="5" style="fill:var(--mark);stroke:currentColor"/>
+<text x="318" y="107" style="fill:currentColor">3) 33 &gt; 30: hi = 5</text>
+<text x="20" y="126" style="fill:var(--bad)">lo = 6 &gt; hi = 5 → 30 absent, 3 comparisons</text>
+</svg>
+<figcaption>x = 30 ka trace. Blue bar = abhi ka lo..hi hissa, orange dot = mid (upar wale index ke neeche). Har probe ke baad bar aadhi: 12 → 6 → 2 → khaali.</figcaption>
+</figure>
+
 Dhyan do: `(6 + 11) // 2 = 8` (17/2 = 8.5 neeche round). Upar round karoge to poora trace badal jaata hai.
 
 ### 3. Binary search: worst case $\lfloor \log_2 n \rfloor + 1$
 
 **Kyun?** n elements me probe ke baad bacha hissa (mid ke ek taraf) zyada se zyada $\lfloor n/2 \rfloor$ hota hai. Size n → ⌊n/2⌋ → ⌊n/4⌋ → … → 1 → 0. Size 1 tak pahunchne me $\lfloor \log_2 n \rfloor$ halvings, aur us last element ka ek aur probe: total $\lfloor \log_2 n \rfloor + 1$.
+
+<figure class="fig">
+<svg viewBox="0 0 460 128" xmlns="http://www.w3.org/2000/svg">
+<text x="8" y="23" style="fill:var(--muted)">probe 1</text>
+<rect x="72" y="10" width="312" height="16" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<text x="392" y="23" style="fill:currentColor">n = 12</text>
+<text x="8" y="47" style="fill:var(--muted)">probe 2</text>
+<rect x="72" y="34" width="156" height="16" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<text x="236" y="47" style="fill:currentColor">≤ 6 bache</text>
+<text x="8" y="71" style="fill:var(--muted)">probe 3</text>
+<rect x="72" y="58" width="78" height="16" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<text x="158" y="71" style="fill:currentColor">≤ 3 bache</text>
+<text x="8" y="95" style="fill:var(--muted)">probe 4</text>
+<rect x="72" y="82" width="26" height="16" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<text x="106" y="95" style="fill:currentColor">1 bacha → aakhri probe</text>
+<text x="72" y="120" style="fill:var(--info)">3 halvings + 1 = 4 probes = ⌊log₂ 12⌋ + 1</text>
+</svg>
+<figcaption>n = 12: har probe ke baad bacha hissa zyada se zyada aadha (12 → 6 → 3 → 1). 3 halvings aur aakhri element ka ek probe = 4 probes.</figcaption>
+</figure>
 
 | n | $\lfloor \log_2 n \rfloor + 1$ |
 |---|---|
@@ -164,6 +246,37 @@ Dhyan do: +1 mat bhoolo (n = 100 ke liye 6 nahi, 7). Aur floor lagao, ceiling na
 - **Duplicates:** sorted [2, 4, 4, 4, 8] me 4 dhoondo → pehla mid = 2 par hi 4 mil gaya, jo leftmost (index 1) nahi hai.
 - **Linked list:** middle tak pahunchne me hi Θ(n) steps, to comparisons log n hon bhi, **time** Θ(n) hai.
 
+<figure class="fig">
+<svg viewBox="0 0 500 98" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="16" style="fill:var(--muted)">unsorted: 3 dhoondo</text>
+<text x="280" y="16" style="fill:var(--muted)">duplicates: 4 dhoondo</text>
+<rect x="20" y="42" width="80" height="30" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<rect x="100" y="42" width="40" height="30" style="fill:var(--mark);fill-opacity:0.3;stroke:currentColor"/>
+<rect x="140" y="42" width="80" height="30" style="fill:var(--bad);fill-opacity:0.2;stroke:var(--bad)"/>
+<rect x="20" y="42" width="200" height="30" style="fill:none;stroke:currentColor"/>
+<text x="40" y="62" text-anchor="middle" style="fill:currentColor">5</text>
+<text x="80" y="62" text-anchor="middle" style="fill:currentColor">1</text>
+<text x="120" y="62" text-anchor="middle" style="fill:currentColor">9</text>
+<text x="160" y="62" text-anchor="middle" style="fill:currentColor">3</text>
+<text x="200" y="62" text-anchor="middle" style="fill:currentColor">7</text>
+<text x="120" y="37" text-anchor="middle" style="fill:currentColor">mid</text>
+<text x="20" y="90" style="fill:var(--info)">3 &lt; 9 → left</text>
+<text x="186" y="90" text-anchor="middle" style="fill:var(--bad)">3 yahan tha</text>
+<rect x="320" y="42" width="40" height="30" style="fill:var(--good);fill-opacity:0.25;stroke:var(--good)"/>
+<rect x="360" y="42" width="40" height="30" style="fill:var(--mark);fill-opacity:0.3;stroke:currentColor"/>
+<rect x="280" y="42" width="200" height="30" style="fill:none;stroke:currentColor"/>
+<text x="300" y="62" text-anchor="middle" style="fill:currentColor">2</text>
+<text x="340" y="62" text-anchor="middle" style="fill:currentColor">4</text>
+<text x="380" y="62" text-anchor="middle" style="fill:currentColor">4</text>
+<text x="420" y="62" text-anchor="middle" style="fill:currentColor">4</text>
+<text x="460" y="62" text-anchor="middle" style="fill:currentColor">8</text>
+<path d="M60,42 v30 M100,42 v30 M140,42 v30 M180,42 v30 M320,42 v30 M360,42 v30 M400,42 v30 M440,42 v30" style="fill:none;stroke:currentColor"/>
+<text x="380" y="37" text-anchor="middle" style="fill:currentColor">mid: mila</text>
+<text x="340" y="90" text-anchor="middle" style="fill:var(--good)">leftmost 4</text>
+</svg>
+<figcaption>Left: unsorted me 3 &lt; 9 dekh kar left hissa (blue) dhoonda, jabki 3 phenke hue right hisse (red) me tha. Right: 4 mid par mil gaya, par wo leftmost 4 (green) nahi hai.</figcaption>
+</figure>
+
 Dhyan do: "binary search O(log n)" sirf sorted + random-access par.
 
 ### 5. Loops gin-na (nested loops)
@@ -177,6 +290,20 @@ for i in range(1, n + 1):
         count += 1
 ```
 Inner chalta hai n − i + 1 baar. Sum = n + (n−1) + … + 1 = $\frac{n(n+1)}{2}$. n = 10 → 55. Θ(n²).
+
+<figure class="fig">
+<svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg">
+<text x="80" y="14" text-anchor="middle" style="fill:var(--muted)">j →</text>
+<rect x="20" y="22" width="120" height="120" style="fill:none;stroke:var(--muted);stroke-dasharray:4 3"/>
+<path d="M20,22 H140 V142 H128 V130 H116 V118 H104 V106 H92 V94 H80 V82 H68 V70 H56 V58 H44 V46 H32 V34 H20 V22 z" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<path d="M32,34 H140 M32,22 V34 M44,46 H140 M44,22 V46 M56,58 H140 M56,22 V58 M68,70 H140 M68,22 V70 M80,82 H140 M80,22 V82 M92,94 H140 M92,22 V94 M104,106 H140 M104,22 V106 M116,118 H140 M116,22 V118 M128,130 H140 M128,22 V130" style="fill:none;stroke:var(--info);stroke-opacity:0.5"/>
+<text x="152" y="33" style="fill:currentColor">i = 1: inner 10 baar</text>
+<text x="152" y="78" style="fill:var(--info)">total = 10 + 9 + … + 1 = 55</text>
+<text x="152" y="98" style="fill:var(--info)">= n(n+1)/2, aadha square → Θ(n²)</text>
+<text x="152" y="141" style="fill:currentColor">i = 10: inner 1 baar</text>
+</svg>
+<figcaption>Example A (n = 10): row i me n − i + 1 cells (j = i se n tak). Bhari hui seedhi = 55 cells, lagbhag aadha n × n square, isliye Θ(n²).</figcaption>
+</figure>
 
 **Example B (teen strictly nested):**
 ```python
@@ -200,6 +327,29 @@ while i <= n:
 ```
 i = 1, 2, 4, …, jab tak ≤ n: iterations = $\lfloor \log_2 n \rfloor + 1$ → Θ(log n). Same for `i //= 2` ya `i //= 3` (base badalne se sirf constant farak).
 
+<figure class="fig">
+<svg viewBox="0 0 500 132" xmlns="http://www.w3.org/2000/svg">
+<text x="8" y="21" style="fill:currentColor">i = 1</text>
+<rect x="64" y="10" width="12" height="12" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<text x="8" y="41" style="fill:currentColor">i = 2</text>
+<rect x="64" y="30" width="24" height="12" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<text x="8" y="61" style="fill:currentColor">i = 4</text>
+<rect x="64" y="50" width="48" height="12" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<text x="8" y="81" style="fill:currentColor">i = 8</text>
+<rect x="64" y="70" width="96" height="12" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<text x="8" y="101" style="fill:currentColor">i = 16</text>
+<rect x="64" y="90" width="192" height="12" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<line x1="304" y1="6" x2="304" y2="112" style="stroke:var(--muted);stroke-dasharray:4 3"/>
+<text x="310" y="16" style="fill:var(--muted)">n = 20</text>
+<text x="8" y="126" style="fill:var(--bad)">i = 32 &gt; n → loop band</text>
+<text x="312" y="44" style="fill:currentColor">5 iterations</text>
+<text x="312" y="62" style="fill:currentColor">= ⌊log₂ 20⌋ + 1</text>
+<text x="312" y="88" style="fill:var(--info)">inner range(i) ho to</text>
+<text x="312" y="106" style="fill:var(--info)">1+2+4+8+16 = 31 &lt; 2n</text>
+</svg>
+<figcaption>n = 20: i har baar double hota hai (1, 2, 4, 8, 16), isliye sirf 5 iterations. Bars ki kul lambai 31 &lt; 2n: geometric sum apne sabse bade term ke order ka hota hai.</figcaption>
+</figure>
+
 **Inner loop dependent ho to sum karo:**
 - Outer doubling, inner `range(n)`: (log n) × n → **Θ(n log n)**.
 - Outer doubling, inner `range(i)`: 1 + 2 + 4 + … + $2^k$ (jahan $2^k \le n$) $= 2^{k+1} - 1 < 2n$ → **Θ(n)**. Geometric sum apne sabse bade term ke barabar order ka hota hai.
@@ -212,6 +362,40 @@ Dhyan do: "do nested loops = n²" ratta mat lagao — dekho variable kaise chal 
 - $\sum_{i=1}^{n} \frac{n}{i} = n\left(1 + \frac12 + \dots + \frac1n\right) = n H_n$, aur $H_n \approx \ln n$ → **Θ(n log n)**. (Jaise: har i ke liye i ke multiples tak chalna.)
 - $\log n! = \Theta(n \log n)$. *Kyun:* $n! \le n^n$ → $\log n! \le n\log n$. Aur n! me aakhri n/2 terms har ek ≥ n/2 → $n! \ge (n/2)^{n/2}$ → $\log n! \ge \frac{n}{2}\log\frac{n}{2}$, jo bhi Θ(n log n) hai.
 
+<figure class="fig">
+<svg viewBox="0 0 510 142" xmlns="http://www.w3.org/2000/svg">
+<rect x="20" y="22" width="18" height="96" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<rect x="44" y="70" width="18" height="48" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<rect x="68" y="86" width="18" height="32" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<rect x="92" y="94" width="18" height="24" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<rect x="116" y="98.8" width="18" height="19.2" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<rect x="140" y="102" width="18" height="16" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<rect x="164" y="104.3" width="18" height="13.7" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<rect x="188" y="106" width="18" height="12" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<rect x="212" y="107.3" width="18" height="10.7" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<rect x="236" y="108.4" width="18" height="9.6" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<rect x="260" y="109.3" width="18" height="8.7" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<rect x="284" y="110" width="18" height="8" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<line x1="14" y1="118" x2="308" y2="118" style="stroke:currentColor"/>
+<text x="29" y="18" text-anchor="middle" style="fill:currentColor">12</text>
+<text x="53" y="66" text-anchor="middle" style="fill:currentColor">6</text>
+<text x="77" y="82" text-anchor="middle" style="fill:currentColor">4</text>
+<text x="101" y="90" text-anchor="middle" style="fill:currentColor">3</text>
+<text x="293" y="106" text-anchor="middle" style="fill:currentColor">1</text>
+<text x="29" y="134" text-anchor="middle" style="fill:var(--muted)">1</text>
+<text x="53" y="134" text-anchor="middle" style="fill:var(--muted)">2</text>
+<text x="77" y="134" text-anchor="middle" style="fill:var(--muted)">3</text>
+<text x="101" y="134" text-anchor="middle" style="fill:var(--muted)">4</text>
+<text x="293" y="134" text-anchor="middle" style="fill:var(--muted)">12</text>
+<text x="197" y="134" text-anchor="middle" style="fill:var(--muted)">…</text>
+<text x="316" y="40" style="fill:currentColor">bar i = n/i, n = 12</text>
+<text x="316" y="62" style="fill:var(--info)">total = 12 × H₁₂ ≈ 37.2</text>
+<text x="316" y="84" style="fill:var(--muted)">(n² hota to 144)</text>
+<text x="316" y="106" style="fill:var(--info)">→ Θ(n log n)</text>
+</svg>
+<figcaption>Σ n/i ke bars (n = 12): 12, 6, 4, 3, … tezi se chhote hote jaate hain. Isliye total n² nahi balki lagbhag n ln n hota hai → Θ(n log n).</figcaption>
+</figure>
+
 Dhyan do: n! khud $c^n$ se bada hai, par uska **log** sirf n log n hai.
 
 ### 8. O, Ω, Θ ki definitions
@@ -222,6 +406,25 @@ Dhyan do: n! khud $c^n$ se bada hai, par uska **log** sirf n log n hai.
 
 **Example:** $f(n) = 2n^2 + 7n$, kya $f = O(n^2)$? $f(n)/n^2 = 2 + 7/n$. n ≥ 4 par $7/n \le 1.75$, to $f \le 3.75\,n^2$. Smallest integer c = 4 (n ≥ 4 ke liye).
 
+<figure class="fig">
+<svg viewBox="0 0 440 152" xmlns="http://www.w3.org/2000/svg">
+<path d="M40,14 V130 H392" style="fill:none;stroke:currentColor"/>
+<line x1="40" y1="82" x2="380" y2="82" style="stroke:var(--info)"/>
+<line x1="40" y1="106" x2="380" y2="106" style="stroke:var(--muted);stroke-dasharray:4 3"/>
+<line x1="152" y1="20" x2="152" y2="130" style="stroke:var(--muted);stroke-dasharray:4 3"/>
+<polyline points="68,22 82,50 96,64 110,72.4 124,78 138,82 152,85 166,87.3 180,89.2 194,90.7 208,92 222,93.1 236,94 250,94.8 264,95.5 278,96.1 292,96.7 306,97.2 320,97.6 334,98 348,98.4 362,98.7 376,99" style="fill:none;stroke:currentColor;stroke-width:2"/>
+<circle cx="124" cy="78" r="3.5" style="fill:var(--bad);stroke:var(--bad)"/>
+<circle cx="152" cy="85" r="3.5" style="fill:var(--good);stroke:var(--good)"/>
+<text x="160" y="34" style="fill:currentColor">f(n)/n² = 2 + 7/n</text>
+<text x="270" y="70" text-anchor="middle" style="fill:var(--good)">n ≥ 4: curve line ke neeche</text>
+<text x="384" y="87" style="fill:var(--info)">c = 4</text>
+<text x="384" y="111" style="fill:var(--muted)">2</text>
+<text x="396" y="134" style="fill:var(--muted)">n</text>
+<text x="152" y="146" text-anchor="middle" style="fill:var(--muted)">n₀ = 4</text>
+</svg>
+<figcaption>f(n)/n² = 2 + 7/n ka curve n ≥ 4 ke baad hamesha line c = 4 ke neeche rehta hai — yahi f = O(n²) ka matlab hai. Chhote n (red dot, n = 3) par upar hona chalta hai.</figcaption>
+</figure>
+
 **Subsequence trap:** $g(n) = n^2$ (n even), $n$ (n odd). Kya $g = \Theta(n^2)$? Nahi — odd n par g = n, jo kisi bhi $c\,n^2$ se neeche gir jaata hai, to $g \ne \Omega(n^2)$. Par $g = O(n^2)$ aur $g = \Omega(n)$ sach hain.
 
 Dhyan do: bound **saare** bade n par chahiye, sirf kuch par nahi.
@@ -229,6 +432,29 @@ Dhyan do: bound **saare** bade n par chahiye, sirf kuch par nahi.
 ### 9. Growth compare karna
 
 **Trick:** dono functions ka log lo, ya ratio ka limit dekho.
+
+<figure class="fig">
+<svg viewBox="0 0 490 150" xmlns="http://www.w3.org/2000/svg">
+<path d="M44,10 V128 H410" style="fill:none;stroke:currentColor"/>
+<line x1="44" y1="128" x2="402.4" y2="25.6" style="stroke:var(--good);stroke-width:2"/>
+<polyline points="45.4,128 46.8,120 48.2,115.3 49.6,112 52.4,107.3 55.2,104 60.8,99.3 66.4,96 77.6,91.3 88.8,88 111.2,83.3 133.6,80 178.4,75.3 223.2,72 244.5,70.7 312.8,67.3 402.4,64" style="fill:none;stroke:var(--info);stroke-width:2"/>
+<line x1="66.4" y1="96" x2="66.4" y2="128" style="stroke:var(--muted);stroke-dasharray:4 3"/>
+<line x1="244.5" y1="70.7" x2="244.5" y2="128" style="stroke:var(--muted);stroke-dasharray:4 3"/>
+<circle cx="66.4" cy="96" r="3.5" style="fill:var(--info);stroke:var(--info)"/>
+<circle cx="66.4" cy="121.6" r="3.5" style="fill:var(--good);stroke:var(--good)"/>
+<circle cx="244.5" cy="70.7" r="3.5" style="fill:currentColor;stroke:currentColor"/>
+<text x="50" y="18" style="fill:var(--muted)">log₂ (value)</text>
+<text x="150" y="52" text-anchor="middle" style="fill:var(--info)">yahan (log n)¹⁰ aage</text>
+<text x="330" y="112" text-anchor="middle" style="fill:var(--good)">yahan se √n aage</text>
+<text x="408" y="30" style="fill:var(--good)">√n</text>
+<text x="408" y="68" style="fill:var(--info)">(log n)¹⁰</text>
+<text x="416" y="132" style="fill:var(--muted)">log₂ n</text>
+<text x="66" y="144" text-anchor="middle" style="fill:var(--muted)">2¹⁶</text>
+<text x="244" y="144" text-anchor="middle" style="fill:var(--muted)">n ≈ 2¹⁴³</text>
+</svg>
+<figcaption>Dono functions ka log₂ plot kiya hai. n = 2¹⁶ par (log n)¹⁰ bahut upar hai, par n ≈ 2¹⁴³ ke baad √n hamesha aage — chhote n se judge mat karo.</figcaption>
+</figure>
+
 - $(\log n)^{10}$ vs $\sqrt n$: log lene par $10 \log\log n$ vs $\frac12 \log n$ → $\sqrt n$ jeetta hai. (Chhote n par ulta dikhta hai: n = 2¹⁶ par $(\log n)^{10} = 16^{10} \approx 10^{12}$ jabki $\sqrt n = 256$. Isliye chhote n se judge mat karo.)
 - **Exponent me constants:** $2^{n+1} = 2 \cdot 2^n = O(2^n)$ (additive constant = sirf factor 2). Par $2^{2n} = 4^n$, aur $4^n / 2^n = 2^n \to \infty$, to $2^{2n} \ne O(2^n)$.
 - **Identity:** $a^{\log_b n} = n^{\log_b a}$ (dono ka $\log_b$ = $\log_b a \cdot \log_b n$). Example: $3^{\log_2 n} = n^{\log_2 3} \approx n^{1.585}$.

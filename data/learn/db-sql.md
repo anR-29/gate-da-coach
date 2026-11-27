@@ -111,6 +111,29 @@ Poore lesson me ye do tables use karenge (SQLite 3.53 me sab queries chala ke ch
 
 Algebra me relation set hota hai; SQL me **bag (multiset)** — duplicate rows reh sakti hain. `SELECT did FROM Emp` 6 rows deta hai (20 do baar, 10 do baar). Duplicates hatane ke liye `SELECT DISTINCT did FROM Emp` → 10, 20, NULL, 40 = **4** rows.
 
+<figure class="fig">
+<svg viewBox="0 0 500 104" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<text x="10" y="26">SELECT did</text>
+<rect x="172" y="10" width="264" height="22" fill="none" stroke="currentColor"/>
+<path d="M216,10 V32 M260,10 V32 M304,10 V32 M348,10 V32 M392,10 V32" fill="none" stroke="currentColor"/>
+<text x="194" y="26" text-anchor="middle">10</text><text x="238" y="26" text-anchor="middle">20</text><text x="282" y="26" text-anchor="middle" style="fill:var(--muted)">10</text><text x="326" y="26" text-anchor="middle">NULL</text><text x="370" y="26" text-anchor="middle">40</text><text x="414" y="26" text-anchor="middle" style="fill:var(--muted)">20</text>
+<text x="444" y="26" font-weight="bold">6 rows</text>
+<text x="10" y="58">DISTINCT did</text>
+<rect x="260" y="42" width="44" height="22" style="fill:var(--mark);fill-opacity:0.2;stroke:none"/>
+<rect x="172" y="42" width="176" height="22" fill="none" stroke="currentColor"/>
+<path d="M216,42 V64 M260,42 V64 M304,42 V64" fill="none" stroke="currentColor"/>
+<text x="194" y="58" text-anchor="middle">10</text><text x="238" y="58" text-anchor="middle">20</text><text x="282" y="58" text-anchor="middle">NULL</text><text x="326" y="58" text-anchor="middle">40</text>
+<text x="356" y="58" font-weight="bold">4 rows</text>
+<text x="10" y="90">COUNT(DISTINCT did)</text>
+<rect x="172" y="74" width="132" height="22" fill="none" stroke="currentColor"/>
+<path d="M216,74 V96 M260,74 V96" fill="none" stroke="currentColor"/>
+<text x="194" y="90" text-anchor="middle">10</text><text x="238" y="90" text-anchor="middle">20</text><text x="282" y="90" text-anchor="middle">40</text>
+<rect x="304" y="74" width="44" height="22" fill="none" style="stroke:var(--muted)" stroke-dasharray="4 3"/><text x="326" y="90" text-anchor="middle" style="fill:var(--muted)">NULL</text><line x1="308" y1="85" x2="344" y2="85" style="stroke:var(--bad)" stroke-width="2"/>
+<text x="356" y="90" font-weight="bold">= 3, NULL bahar</text>
+</svg>
+<figcaption>SELECT did duplicates rakhta hai (6 rows). DISTINCT unhe hatata hai par ek NULL row rakhta hai (4); COUNT(DISTINCT did) NULL ko ginta hi nahi (3).</figcaption>
+</figure>
+
 Dhyan do: `DISTINCT` saare NULLs ko ek maan kar ek NULL row rakhta hai. Lekin `COUNT(DISTINCT did)` NULL ko ginta hi nahi → **3**.
 
 ### 2. INNER, LEFT, FULL join
@@ -137,6 +160,33 @@ FROM Emp e LEFT JOIN Dept d ON e.did = d.did;
 
 6 rows = 4 matches + 2 unmatched (Kabir, Nisha). `FULL OUTER JOIN` me ME (30) bhi aata hai: **7**.
 
+<figure class="fig">
+<svg viewBox="0 0 500 156" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<text x="10" y="16" font-weight="bold">Emp</text><text x="230" y="34" font-weight="bold">Dept</text>
+<rect x="10" y="94" width="104" height="36" style="fill:var(--mark);fill-opacity:0.2;stroke:none"/>
+<rect x="10" y="22" width="104" height="126" fill="none" stroke="currentColor"/>
+<path d="M10,40 H114 M10,58 H114 M10,76 H114 M10,94 H114 M10,112 H114 M10,130 H114 M66,22 V148" fill="none" stroke="currentColor"/>
+<text x="38" y="36" text-anchor="middle" font-weight="bold">name</text><text x="90" y="36" text-anchor="middle" font-weight="bold">did</text>
+<text x="38" y="54" text-anchor="middle">Asha</text><text x="90" y="54" text-anchor="middle">10</text>
+<text x="38" y="72" text-anchor="middle">Ravi</text><text x="90" y="72" text-anchor="middle">20</text>
+<text x="38" y="90" text-anchor="middle">Meena</text><text x="90" y="90" text-anchor="middle">10</text>
+<text x="38" y="108" text-anchor="middle">Kabir</text><text x="90" y="108" text-anchor="middle">NULL</text>
+<text x="38" y="126" text-anchor="middle">Nisha</text><text x="90" y="126" text-anchor="middle">40</text>
+<text x="38" y="144" text-anchor="middle">Arjun</text><text x="90" y="144" text-anchor="middle">20</text>
+<rect x="230" y="94" width="96" height="18" style="fill:var(--info);fill-opacity:0.2;stroke:none"/>
+<rect x="230" y="40" width="96" height="72" fill="none" stroke="currentColor"/>
+<path d="M230,58 H326 M230,76 H326 M230,94 H326 M270,40 V112" fill="none" stroke="currentColor"/>
+<text x="250" y="54" text-anchor="middle" font-weight="bold">did</text><text x="298" y="54" text-anchor="middle" font-weight="bold">dname</text>
+<text x="250" y="72" text-anchor="middle">10</text><text x="298" y="72" text-anchor="middle">CS</text>
+<text x="250" y="90" text-anchor="middle">20</text><text x="298" y="90" text-anchor="middle">EE</text>
+<text x="250" y="108" text-anchor="middle">30</text><text x="298" y="108" text-anchor="middle">ME</text>
+<line x1="114" y1="49" x2="230" y2="67" style="stroke:var(--good)"/><line x1="114" y1="85" x2="230" y2="67" style="stroke:var(--good)"/><line x1="114" y1="67" x2="230" y2="85" style="stroke:var(--good)"/><line x1="114" y1="139" x2="230" y2="85" style="stroke:var(--good)"/>
+<text x="338" y="40" font-weight="bold" style="fill:var(--good)">INNER = 4</text><text x="338" y="62" font-weight="bold" style="fill:var(--mark)">LEFT = 4 + 2 = 6</text><text x="338" y="84" font-weight="bold" style="fill:var(--info)">FULL = 6 + 1 = 7</text>
+<text x="338" y="118">Kabir: NULL = 10</text><text x="338" y="136">→ UNKNOWN, no match</text>
+</svg>
+<figcaption>Lines = matches (INNER, 4). LEFT JOIN Kabir aur Nisha ko bhi NULL ke saath rakhta hai (6); FULL JOIN me bina employee wala ME bhi aata hai (7).</figcaption>
+</figure>
+
 **Kabir match kyun nahi hua?** `NULL = 10` UNKNOWN hai, aur `NULL = NULL` bhi UNKNOWN. Join sirf TRUE pe judta hai. Isliye do NULL values kabhi join nahi hoti.
 
 Dhyan do: LEFT join ke rows = matches + unmatched left rows. Left ki koi row kabhi gayab nahi hoti (jab tak WHERE na hataye).
@@ -157,11 +207,66 @@ WHERE d.dname = 'EE';
 
 P = **6** (sirf Ravi, Arjun ko partner mila; baaki 4 NULL padding ke saath reh gaye). Q = **2** (join ke 6 rows me se sirf dname = 'EE' wali; NULL-padded rows ka `NULL = 'EE'` UNKNOWN → phenk di).
 
+<figure class="fig">
+<svg viewBox="0 0 500 158" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<text x="10" y="16" font-weight="bold">P: filter ON me</text><text x="260" y="16" font-weight="bold">Q: filter WHERE me</text>
+<rect x="10" y="60" width="112" height="18" style="fill:var(--good);fill-opacity:0.2;stroke:none"/>
+<rect x="10" y="132" width="112" height="18" style="fill:var(--good);fill-opacity:0.2;stroke:none"/>
+<rect x="10" y="24" width="112" height="126" fill="none" stroke="currentColor"/>
+<path d="M10,42 H122 M10,60 H122 M10,78 H122 M10,96 H122 M10,114 H122 M10,132 H122 M66,24 V150" fill="none" stroke="currentColor"/>
+<text x="38" y="38" text-anchor="middle" font-weight="bold">name</text><text x="94" y="38" text-anchor="middle" font-weight="bold">dname</text>
+<text x="38" y="56" text-anchor="middle">Asha</text><text x="94" y="56" text-anchor="middle" style="fill:var(--mark)">NULL</text>
+<text x="38" y="74" text-anchor="middle">Ravi</text><text x="94" y="74" text-anchor="middle">EE</text>
+<text x="38" y="92" text-anchor="middle">Meena</text><text x="94" y="92" text-anchor="middle" style="fill:var(--mark)">NULL</text>
+<text x="38" y="110" text-anchor="middle">Kabir</text><text x="94" y="110" text-anchor="middle" style="fill:var(--mark)">NULL</text>
+<text x="38" y="128" text-anchor="middle">Nisha</text><text x="94" y="128" text-anchor="middle" style="fill:var(--mark)">NULL</text>
+<text x="38" y="146" text-anchor="middle">Arjun</text><text x="94" y="146" text-anchor="middle">EE</text>
+<text x="130" y="78">left ki har</text><text x="130" y="96">row bachi</text><text x="130" y="122" font-weight="bold">P = 6</text>
+<rect x="260" y="60" width="112" height="18" style="fill:var(--good);fill-opacity:0.2;stroke:none"/>
+<rect x="260" y="132" width="112" height="18" style="fill:var(--good);fill-opacity:0.2;stroke:none"/>
+<rect x="260" y="24" width="112" height="126" fill="none" stroke="currentColor"/>
+<path d="M260,42 H372 M260,60 H372 M260,78 H372 M260,96 H372 M260,114 H372 M260,132 H372 M316,24 V150" fill="none" stroke="currentColor"/>
+<text x="288" y="38" text-anchor="middle" font-weight="bold">name</text><text x="344" y="38" text-anchor="middle" font-weight="bold">dname</text>
+<text x="288" y="56" text-anchor="middle" style="fill:var(--muted)">Asha</text><text x="344" y="56" text-anchor="middle" style="fill:var(--muted)">CS</text>
+<text x="288" y="74" text-anchor="middle">Ravi</text><text x="344" y="74" text-anchor="middle">EE</text>
+<text x="288" y="92" text-anchor="middle" style="fill:var(--muted)">Meena</text><text x="344" y="92" text-anchor="middle" style="fill:var(--muted)">CS</text>
+<text x="288" y="110" text-anchor="middle" style="fill:var(--muted)">Kabir</text><text x="344" y="110" text-anchor="middle" style="fill:var(--muted)">NULL</text>
+<text x="288" y="128" text-anchor="middle" style="fill:var(--muted)">Nisha</text><text x="344" y="128" text-anchor="middle" style="fill:var(--muted)">NULL</text>
+<text x="288" y="146" text-anchor="middle">Arjun</text><text x="344" y="146" text-anchor="middle">EE</text>
+<line x1="264" y1="51" x2="368" y2="51" style="stroke:var(--bad)" stroke-width="2"/><line x1="264" y1="87" x2="368" y2="87" style="stroke:var(--bad)" stroke-width="2"/><line x1="264" y1="105" x2="368" y2="105" style="stroke:var(--bad)" stroke-width="2"/><line x1="264" y1="123" x2="368" y2="123" style="stroke:var(--bad)" stroke-width="2"/>
+<text x="384" y="78">WHERE ne 4</text><text x="384" y="96">rows phenki</text><text x="384" y="122" font-weight="bold">Q = 2</text>
+</svg>
+<figcaption>ON me filter: jinhe partner nahi mila wo NULL ke saath bachi rehti hain (6). WHERE me filter: join ke baad CS aur NULL wali rows kat jaati hain (2).</figcaption>
+</figure>
+
 Dhyan do: right table pe WHERE filter LEFT JOIN ko practically inner join bana deta hai.
 
 ### 4. NATURAL JOIN
 
 `NATURAL JOIN` **har** same-naam column pe equality lagata hai. Agar Emp(eid, name, did, …) aur kisi table D2(did, name) dono me `name` ho (ek me person ka naam, doosre me dept ka), to condition banegi `did = did AND name = name` → koi row match nahi → **0**.
+
+<figure class="fig">
+<svg viewBox="0 0 420 118" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<text x="10" y="16" font-weight="bold">Emp</text><text x="230" y="16" font-weight="bold">D2</text>
+<rect x="50" y="22" width="56" height="44" style="fill:var(--bad);fill-opacity:0.2;stroke:none"/>
+<rect x="106" y="22" width="40" height="44" style="fill:var(--good);fill-opacity:0.2;stroke:none"/>
+<rect x="10" y="22" width="160" height="44" fill="none" stroke="currentColor"/>
+<path d="M10,44 H170 M50,22 V66 M106,22 V66 M146,22 V66" fill="none" stroke="currentColor"/>
+<text x="30" y="38" text-anchor="middle" font-weight="bold">eid</text><text x="78" y="38" text-anchor="middle" font-weight="bold">name</text><text x="126" y="38" text-anchor="middle" font-weight="bold">did</text><text x="158" y="38" text-anchor="middle" font-weight="bold">…</text>
+<text x="30" y="60" text-anchor="middle">1</text><text x="78" y="60" text-anchor="middle">Asha</text><text x="126" y="60" text-anchor="middle">10</text><text x="158" y="60" text-anchor="middle">…</text>
+<text x="200" y="51" text-anchor="middle" font-size="20">⋈</text>
+<rect x="230" y="22" width="40" height="44" style="fill:var(--good);fill-opacity:0.2;stroke:none"/>
+<rect x="270" y="22" width="56" height="44" style="fill:var(--bad);fill-opacity:0.2;stroke:none"/>
+<rect x="230" y="22" width="96" height="44" fill="none" stroke="currentColor"/>
+<path d="M230,44 H326 M270,22 V66" fill="none" stroke="currentColor"/>
+<text x="250" y="38" text-anchor="middle" font-weight="bold">did</text><text x="298" y="38" text-anchor="middle" font-weight="bold">name</text>
+<text x="250" y="60" text-anchor="middle">10</text><text x="298" y="60" text-anchor="middle">CS</text>
+<text x="340" y="50" font-weight="bold">= 0 rows</text>
+<text x="10" y="90" style="fill:var(--good)">did: 10 = 10 ✓</text><text x="170" y="90" style="fill:var(--bad)">name: Asha = CS ✗</text>
+<text x="10" y="110">har same-naam column match hona chahiye</text>
+</svg>
+<figcaption>NATURAL JOIN did aur name dono pe match maangta hai. did mil gaya, par Asha aur CS kabhi barabar nahi, isliye 0 rows.</figcaption>
+</figure>
 
 Dhyan do: natural join se pehle dono tables ke saare column names compare karo.
 
@@ -174,6 +279,30 @@ Dhyan do: natural join se pehle dono tables ke saare column names compare karo.
 
 **IN vs JOIN:** `SELECT COUNT(*) FROM Dept WHERE did IN (SELECT did FROM Emp)` → CS, EE → **2**. Lekin `SELECT COUNT(*) FROM Dept d JOIN Emp e ON e.did = d.did` → **4**, kyunki har dept apne har employee ke saath ek baar aata hai.
 
+<figure class="fig">
+<svg viewBox="0 0 440 138" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<text x="10" y="16" font-weight="bold">IN: Dept row ek hi baar</text><text x="240" y="16" font-weight="bold">JOIN: har jode ki row</text>
+<rect x="10" y="44" width="96" height="44" style="fill:var(--good);fill-opacity:0.2;stroke:none"/>
+<rect x="10" y="22" width="96" height="88" fill="none" stroke="currentColor"/>
+<path d="M10,44 H106 M10,66 H106 M10,88 H106 M50,22 V110" fill="none" stroke="currentColor"/>
+<text x="30" y="38" text-anchor="middle" font-weight="bold">did</text><text x="78" y="38" text-anchor="middle" font-weight="bold">dname</text>
+<text x="30" y="60" text-anchor="middle">10</text><text x="78" y="60" text-anchor="middle">CS</text>
+<text x="30" y="82" text-anchor="middle">20</text><text x="78" y="82" text-anchor="middle">EE</text>
+<text x="30" y="104" text-anchor="middle" style="fill:var(--muted)">30</text><text x="78" y="104" text-anchor="middle" style="fill:var(--muted)">ME</text>
+<text x="114" y="59" style="fill:var(--good)">✓</text><text x="114" y="81" style="fill:var(--good)">✓</text><text x="114" y="103" style="fill:var(--bad)">✗</text><text x="140" y="70" font-weight="bold">= 2 rows</text>
+<rect x="240" y="44" width="112" height="88" style="fill:var(--good);fill-opacity:0.2;stroke:none"/>
+<rect x="240" y="22" width="112" height="110" fill="none" stroke="currentColor"/>
+<path d="M240,44 H352 M240,66 H352 M240,88 H352 M240,110 H352 M296,22 V132" fill="none" stroke="currentColor"/>
+<text x="268" y="38" text-anchor="middle" font-weight="bold">dname</text><text x="324" y="38" text-anchor="middle" font-weight="bold">name</text>
+<text x="268" y="60" text-anchor="middle">CS</text><text x="324" y="60" text-anchor="middle">Asha</text>
+<text x="268" y="82" text-anchor="middle">CS</text><text x="324" y="82" text-anchor="middle">Meena</text>
+<text x="268" y="104" text-anchor="middle">EE</text><text x="324" y="104" text-anchor="middle">Ravi</text>
+<text x="268" y="126" text-anchor="middle">EE</text><text x="324" y="126" text-anchor="middle">Arjun</text>
+<text x="362" y="81" font-weight="bold">= 4 rows</text>
+</svg>
+<figcaption>IN sirf poochta hai list me hai ya nahi: har dept zyada se zyada ek baar (2). JOIN har employee ke liye dept ko dobara likhta hai (4).</figcaption>
+</figure>
+
 Dhyan do: IN outer rows ko duplicate nahi karta; join karta hai.
 
 ### 6. ALL aur ANY
@@ -184,6 +313,23 @@ Dhyan do: IN outer rows ko duplicate nahi karta; join karta hai.
 **Example:** EE salaries S = {45, 70}.
 - `salary > ALL (S)` ⇔ salary > 70 → sirf Meena (80) → **1**.
 - `salary > ANY (S)` ⇔ salary > 45 → Asha 60, Meena 80, Kabir 50, Arjun 70 → **4**. Ravi (45) barabar hai, bada nahi. Nisha NULL → UNKNOWN.
+
+<figure class="fig">
+<svg viewBox="0 0 500 122" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<text x="476" y="14" text-anchor="end" font-weight="bold" style="fill:var(--mark)">ALL: 70 (max) se bada → 1 row</text>
+<line x1="329" y1="22" x2="480" y2="22" style="stroke:var(--mark)" stroke-width="3"/><circle cx="325" cy="22" r="4" fill="none" style="stroke:var(--mark)"/>
+<text x="62" y="38" font-weight="bold" style="fill:var(--good)">ANY: 45 (min) se bada → 4 rows</text>
+<line x1="54" y1="46" x2="480" y2="46" style="stroke:var(--good)" stroke-width="3"/><circle cx="50" cy="46" r="4" fill="none" style="stroke:var(--good)"/>
+<line x1="30" y1="62" x2="480" y2="62" stroke="currentColor"/>
+<circle cx="50" cy="62" r="5" style="fill:var(--info);stroke:var(--info)"/><text x="50" y="82" text-anchor="middle" font-weight="bold" style="fill:var(--info)">45</text><text x="50" y="98" text-anchor="middle" style="fill:var(--muted)">Ravi</text>
+<circle cx="105" cy="62" r="5" fill="currentColor" stroke="currentColor"/><text x="105" y="82" text-anchor="middle" font-weight="bold">50</text><text x="105" y="98" text-anchor="middle" style="fill:var(--muted)">Kabir</text>
+<circle cx="215" cy="62" r="5" fill="currentColor" stroke="currentColor"/><text x="215" y="82" text-anchor="middle" font-weight="bold">60</text><text x="215" y="98" text-anchor="middle" style="fill:var(--muted)">Asha</text>
+<circle cx="325" cy="62" r="5" style="fill:var(--info);stroke:var(--info)"/><text x="325" y="82" text-anchor="middle" font-weight="bold" style="fill:var(--info)">70</text><text x="325" y="98" text-anchor="middle" style="fill:var(--muted)">Arjun</text>
+<circle cx="435" cy="62" r="5" fill="currentColor" stroke="currentColor"/><text x="435" y="82" text-anchor="middle" font-weight="bold">80</text><text x="435" y="98" text-anchor="middle" style="fill:var(--muted)">Meena</text>
+<text x="10" y="116" style="fill:var(--info)">S = {45, 70} (EE)</text><text x="476" y="116" text-anchor="end" style="fill:var(--muted)">Nisha NULL → UNKNOWN, bahar</text>
+</svg>
+<figcaption>ANY ke liye sabse chhoti value (45) paar karna kaafi hai; ALL ke liye sabse badi (70). Khaali gola = barabar wala included nahi.</figcaption>
+</figure>
 
 **Kyun?** Sabse bade se bada ho to sab se bada hai; sabse chhote se bada ho to kam se kam ek se bada hai.
 
@@ -206,6 +352,19 @@ WHERE NOT EXISTS (SELECT * FROM Emp e WHERE e.did = d.did);
 
 Ye **ME** deta hai. NOT EXISTS sirf poochta hai "koi matching row hai?"; NULL wali rows bas match nahi hoti, poori query kharab nahi karti. Isliye NOT EXISTS **NULL-safe** hai.
 
+<figure class="fig">
+<svg viewBox="0 0 500 104" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<text x="10" y="16" font-weight="bold">ME (did 30): 30 NOT IN (10, 20, NULL, 40) ?</text>
+<rect x="10" y="24" width="90" height="24" rx="5" fill="none" style="stroke:var(--good)"/><text x="55" y="41" text-anchor="middle">30 ≠ 10</text><text x="55" y="64" text-anchor="middle" style="fill:var(--good)">TRUE</text>
+<rect x="108" y="24" width="90" height="24" rx="5" fill="none" style="stroke:var(--good)"/><text x="153" y="41" text-anchor="middle">30 ≠ 20</text><text x="153" y="64" text-anchor="middle" style="fill:var(--good)">TRUE</text>
+<rect x="206" y="24" width="90" height="24" rx="5" style="fill:var(--bad);fill-opacity:0.15;stroke:var(--bad)"/><text x="251" y="41" text-anchor="middle">30 ≠ NULL</text><text x="251" y="64" text-anchor="middle" style="fill:var(--bad)">UNKNOWN</text>
+<rect x="304" y="24" width="90" height="24" rx="5" fill="none" style="stroke:var(--good)"/><text x="349" y="41" text-anchor="middle">30 ≠ 40</text><text x="349" y="64" text-anchor="middle" style="fill:var(--good)">TRUE</text>
+<text x="404" y="41" font-weight="bold">AND = U</text><text x="404" y="64" font-weight="bold" style="fill:var(--bad)">→ 0 rows</text>
+<text x="10" y="92" style="fill:var(--good)">NOT EXISTS: did = 30 wali Emp row nahi → TRUE → ME ✓</text>
+</svg>
+<figcaption>NOT IN me ek NULL se poora AND UNKNOWN ban jaata hai, isliye ME bhi nahi aata. NOT EXISTS sirf matching row dhoondhta hai, isliye ME deta hai.</figcaption>
+</figure>
+
 Dhyan do: NOT IN ki list me ek bhi NULL → result empty. (Fix: subquery me `WHERE did IS NOT NULL`.)
 
 ### 8. Aggregates aur NULL
@@ -220,6 +379,28 @@ Dhyan do: NOT IN ki list me ek bhi NULL → result empty. (Fix: subquery me `WHE
 $$\text{AVG(col)} = \frac{\text{SUM(col)}}{\text{COUNT(col)}} \quad (\text{COUNT(*) nahi})$$
 
 **Example:** `COUNT(*)` = 6, `COUNT(salary)` = 5, `COUNT(bonus)` = 4. `AVG(salary)` = (60 + 45 + 80 + 50 + 70)/5 = 305/5 = **61**. `AVG(bonus)` = (5 + 10 + 0 + 8)/4 = 23/4 = **5.75** (6 se divide karte to 3.83, galat).
+
+<figure class="fig">
+<svg viewBox="0 0 490 118" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<text x="198" y="15" text-anchor="middle" font-weight="bold">COUNT(*) = 6 rows</text>
+<text x="10" y="38">salary</text>
+<rect x="242" y="22" width="44" height="22" style="fill:var(--muted);fill-opacity:0.2;stroke:none"/>
+<rect x="66" y="22" width="264" height="22" fill="none" stroke="currentColor"/>
+<path d="M110,22 V44 M154,22 V44 M198,22 V44 M242,22 V44 M286,22 V44" fill="none" stroke="currentColor"/>
+<text x="88" y="38" text-anchor="middle">60</text><text x="132" y="38" text-anchor="middle">45</text><text x="176" y="38" text-anchor="middle">80</text><text x="220" y="38" text-anchor="middle">50</text><text x="264" y="38" text-anchor="middle" style="fill:var(--muted)">NULL</text><text x="308" y="38" text-anchor="middle">70</text>
+<text x="338" y="33">COUNT(salary) = 5</text><text x="338" y="49" font-weight="bold">AVG = 305/5 = 61</text>
+<text x="10" y="84">bonus</text>
+<rect x="110" y="68" width="44" height="22" style="fill:var(--muted);fill-opacity:0.2;stroke:none"/>
+<rect x="286" y="68" width="44" height="22" style="fill:var(--muted);fill-opacity:0.2;stroke:none"/>
+<rect x="198" y="68" width="44" height="22" style="fill:var(--good);fill-opacity:0.2;stroke:none"/>
+<rect x="66" y="68" width="264" height="22" fill="none" stroke="currentColor"/>
+<path d="M110,68 V90 M154,68 V90 M198,68 V90 M242,68 V90 M286,68 V90" fill="none" stroke="currentColor"/>
+<text x="88" y="84" text-anchor="middle">5</text><text x="132" y="84" text-anchor="middle" style="fill:var(--muted)">NULL</text><text x="176" y="84" text-anchor="middle">10</text><text x="220" y="84" text-anchor="middle" style="fill:var(--good)">0</text><text x="264" y="84" text-anchor="middle">8</text><text x="308" y="84" text-anchor="middle" style="fill:var(--muted)">NULL</text>
+<text x="338" y="79">COUNT(bonus) = 4</text><text x="338" y="95" font-weight="bold">AVG = 23/4 = 5.75</text>
+<text x="220" y="110" text-anchor="middle" style="fill:var(--good)">0 ek value hai, NULL nahi: gino</text>
+</svg>
+<figcaption>COUNT(*) saari 6 rows ginta hai; COUNT(col) aur AVG NULL cells chhod dete hain. Bonus ka AVG 4 se divide hota hai, 6 se nahi.</figcaption>
+</figure>
 
 Isliye hamesha: `COUNT(*) ≥ COUNT(col) ≥ COUNT(DISTINCT col)`.
 
@@ -257,6 +438,29 @@ HAVING COUNT(*) >= 2;
 2. Groups: 10 → 2 rows, NULL → 1, 20 → 1.
 3. HAVING: sirf did 10 → result **(10, 140)**.
 
+<figure class="fig">
+<svg viewBox="0 0 510 156" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<defs><marker id="db-sql-s9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="10" y="16" font-weight="bold">1. WHERE salary ≥ 50</text><text x="190" y="16" font-weight="bold">2. GROUP BY did</text><text x="336" y="16" font-weight="bold">3. HAVING COUNT ≥ 2</text>
+<rect x="10" y="24" width="144" height="126" fill="none" stroke="currentColor"/>
+<path d="M10,42 H154 M10,60 H154 M10,78 H154 M10,96 H154 M10,114 H154 M10,132 H154 M66,24 V150 M114,24 V150" fill="none" stroke="currentColor"/>
+<text x="38" y="38" text-anchor="middle" font-weight="bold">name</text><text x="90" y="38" text-anchor="middle" font-weight="bold">did</text><text x="134" y="38" text-anchor="middle" font-weight="bold">sal</text>
+<text x="38" y="56" text-anchor="middle">Asha</text><text x="90" y="56" text-anchor="middle">10</text><text x="134" y="56" text-anchor="middle">60</text>
+<text x="38" y="74" text-anchor="middle" style="fill:var(--muted)">Ravi</text><text x="90" y="74" text-anchor="middle" style="fill:var(--muted)">20</text><text x="134" y="74" text-anchor="middle" style="fill:var(--muted)">45</text>
+<text x="38" y="92" text-anchor="middle">Meena</text><text x="90" y="92" text-anchor="middle">10</text><text x="134" y="92" text-anchor="middle">80</text>
+<text x="38" y="110" text-anchor="middle">Kabir</text><text x="90" y="110" text-anchor="middle">NULL</text><text x="134" y="110" text-anchor="middle">50</text>
+<text x="38" y="128" text-anchor="middle" style="fill:var(--muted)">Nisha</text><text x="90" y="128" text-anchor="middle" style="fill:var(--muted)">40</text><text x="134" y="128" text-anchor="middle" style="fill:var(--muted)">NULL</text>
+<text x="38" y="146" text-anchor="middle">Arjun</text><text x="90" y="146" text-anchor="middle">20</text><text x="134" y="146" text-anchor="middle">70</text>
+<line x1="14" y1="69" x2="150" y2="69" style="stroke:var(--bad)" stroke-width="2"/><line x1="14" y1="123" x2="150" y2="123" style="stroke:var(--bad)" stroke-width="2"/>
+<line x1="158" y1="87" x2="186" y2="87" stroke="currentColor" marker-end="url(#db-sql-s9-arrow)"/>
+<rect x="190" y="30" width="136" height="24" rx="5" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/><text x="258" y="47" text-anchor="middle">did 10: 60, 80</text><text x="336" y="47" font-weight="bold" style="fill:var(--good)">2 rows ✓ → (10, 140)</text>
+<rect x="190" y="66" width="136" height="24" rx="5" fill="none" style="stroke:var(--muted)"/><text x="258" y="83" text-anchor="middle">did NULL: 50</text><text x="336" y="83" style="fill:var(--bad)">1 row ✗</text>
+<rect x="190" y="102" width="136" height="24" rx="5" fill="none" style="stroke:var(--muted)"/><text x="258" y="119" text-anchor="middle">did 20: 70</text><text x="336" y="119" style="fill:var(--bad)">1 row ✗</text>
+<text x="190" y="146" style="fill:var(--muted)">20 ki 2 rows thi, WHERE ke baad 1</text>
+</svg>
+<figcaption>Pehle WHERE rows kaat-ta hai, phir bachi rows ke groups bante hain, phir HAVING groups kaat-ta hai. Sirf did 10 ke paas 2 rows hain.</figcaption>
+</figure>
+
 Dhyan do: HAVING WHERE se pehle nahi chalta. Group 20 me originally 2 rows thi, par WHERE ke baad 1 bachi.
 
 ### 10. Three-valued logic, boundaries
@@ -268,6 +472,19 @@ Dhyan do: HAVING WHERE se pehle nahi chalta. Group 20 me originally 2 rows thi, 
 **Example:** `WHERE salary > 55 OR salary <= 55` lagta hai sab rows dega, par Nisha (NULL) ke liye U OR U = U → bahar. Result **5**, 6 nahi.
 
 **Example:** `WHERE salary BETWEEN 50 AND 70` → 60, 50, 70 → **3** (50 aur 70 dono included).
+
+<figure class="fig">
+<svg viewBox="0 0 500 88" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<text x="10" y="26" font-weight="bold">salary</text>
+<rect x="332" y="10" width="44" height="22" style="fill:var(--muted);fill-opacity:0.2;stroke:none"/>
+<rect x="156" y="10" width="264" height="22" fill="none" stroke="currentColor"/>
+<path d="M200,10 V32 M244,10 V32 M288,10 V32 M332,10 V32 M376,10 V32" fill="none" stroke="currentColor"/>
+<text x="178" y="26" text-anchor="middle">60</text><text x="222" y="26" text-anchor="middle">45</text><text x="266" y="26" text-anchor="middle">80</text><text x="310" y="26" text-anchor="middle">50</text><text x="354" y="26" text-anchor="middle" style="fill:var(--muted)">NULL</text><text x="398" y="26" text-anchor="middle">70</text>
+<text x="10" y="54">55 se bada OR ≤ 55</text><text x="178" y="54" text-anchor="middle" font-weight="bold" style="fill:var(--good)">T</text><text x="222" y="54" text-anchor="middle" font-weight="bold" style="fill:var(--good)">T</text><text x="266" y="54" text-anchor="middle" font-weight="bold" style="fill:var(--good)">T</text><text x="310" y="54" text-anchor="middle" font-weight="bold" style="fill:var(--good)">T</text><text x="354" y="54" text-anchor="middle" font-weight="bold" style="fill:var(--mark)">U</text><text x="398" y="54" text-anchor="middle" font-weight="bold" style="fill:var(--good)">T</text><text x="428" y="54" font-weight="bold">= 5 rows</text>
+<text x="10" y="76">BETWEEN 50 AND 70</text><text x="178" y="76" text-anchor="middle" font-weight="bold" style="fill:var(--good)">T</text><text x="222" y="76" text-anchor="middle" font-weight="bold" style="fill:var(--bad)">F</text><text x="266" y="76" text-anchor="middle" font-weight="bold" style="fill:var(--bad)">F</text><text x="310" y="76" text-anchor="middle" font-weight="bold" style="fill:var(--good)">T</text><text x="354" y="76" text-anchor="middle" font-weight="bold" style="fill:var(--mark)">U</text><text x="398" y="76" text-anchor="middle" font-weight="bold" style="fill:var(--good)">T</text><text x="428" y="76" font-weight="bold">= 3 rows</text>
+</svg>
+<figcaption>NULL wali row dono queries me U hai, isliye bahar. BETWEEN me 50 aur 70 dono included hain.</figcaption>
+</figure>
 
 Dhyan do: NOT lagane se pehle U ko F mat banao. NOT U = U, aur wo row phir bhi nahi aati.
 

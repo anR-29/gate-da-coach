@@ -72,6 +72,33 @@ Denominator har class ke liye same hai, to **prediction** ke liye bas numerator 
 
 Example: $P(c_1) = 0.3$, $P(x \mid c_1) = 0.5$; $P(c_2) = 0.7$, $P(x \mid c_2) = 0.1$. Scores: $0.15$ aur $0.07$. Posterior $P(c_1 \mid x) = 0.15/0.22 = 0.682$.
 
+<figure class="fig">
+<svg viewBox="0 0 440 166" xmlns="http://www.w3.org/2000/svg">
+<rect x="30" y="28" width="200" height="104" fill="none" style="stroke:var(--muted)" stroke-dasharray="4 3"/>
+<line x1="90" y1="28" x2="90" y2="132" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="30" y="80" width="60" height="52" style="fill:var(--info);fill-opacity:0.3;stroke:var(--info)"/>
+<rect x="90" y="121.6" width="140" height="10.4" style="fill:var(--mark);fill-opacity:0.3;stroke:var(--mark)"/>
+<text x="60" y="20" text-anchor="middle" font-size="13" style="fill:var(--info)">c₁</text>
+<text x="160" y="20" text-anchor="middle" font-size="13" style="fill:var(--mark)">c₂</text>
+<text x="60" y="73" text-anchor="middle" font-size="11" style="fill:var(--info)">0.3×0.5</text>
+<text x="60" y="110" text-anchor="middle" font-size="12" style="fill:var(--info)">= 0.15</text>
+<text x="160" y="114.6" text-anchor="middle" font-size="12" style="fill:var(--mark)">0.7 × 0.1 = 0.07</text>
+<text x="60" y="148" text-anchor="middle" font-size="11" fill="currentColor">prior 0.3</text>
+<text x="160" y="148" text-anchor="middle" font-size="11" fill="currentColor">prior 0.7</text>
+<text x="30" y="163" font-size="11" style="fill:var(--muted)">chaudai = prior, oonchai = likelihood</text>
+<line x1="240" y1="84" x2="267.6" y2="84" stroke="currentColor" stroke-width="2"/>
+<path d="M274,84 L266,88 L266,80 Z" fill="currentColor"/>
+<text x="257" y="74" text-anchor="middle" font-size="11" fill="currentColor">÷ 0.22</text>
+<text x="284" y="56" font-size="12" fill="currentColor">posterior P(c | x)</text>
+<rect x="284" y="66" width="98.2" height="28" style="fill:var(--info);fill-opacity:0.3;stroke:var(--info)"/>
+<rect x="382.2" y="66" width="45.8" height="28" style="fill:var(--mark);fill-opacity:0.3;stroke:var(--mark)"/>
+<text x="333.1" y="85" text-anchor="middle" font-size="12" style="fill:var(--info)">0.682</text>
+<text x="405.1" y="85" text-anchor="middle" font-size="12" style="fill:var(--mark)">0.318</text>
+<text x="284" y="114" font-size="12" fill="currentColor">0.15 / 0.22 = 0.682</text>
+</svg>
+<figcaption>Har class ka score = prior × likelihood = rang wale dabbe ka area. Dono areas ko total 0.22 se divide karo to posterior milta hai.</figcaption>
+</figure>
+
 **Dhyan do:** prior kabhi mat chhodo. Likelihood $c_1$ ka 5 guna hai, phir bhi prior ki wajah se posterior $0.68$ hai, $0.83$ nahi.
 
 ### 2. "Naive" assumption
@@ -79,6 +106,37 @@ Example: $P(c_1) = 0.3$, $P(x \mid c_1) = 0.5$; $P(c_2) = 0.7$, $P(x \mid c_2) =
 $x$ me $d$ features hain. $P(x_1, \dots, x_d \mid c)$ seedha estimate karna mushkil hai (har combination ke liye alag count chahiye — binary features me $2^d$). Naive Bayes maanta hai ki **class pata ho to features ek doosre se independent hain**:
 $$P(x_1, \dots, x_d \mid c) = \prod_{j} P(x_j \mid c).$$
 Ab har feature ka alag-alag count kaafi hai.
+
+<figure class="fig">
+<svg viewBox="0 0 440 158" xmlns="http://www.w3.org/2000/svg">
+<rect x="205" y="8" width="90" height="26" style="fill:var(--mark);fill-opacity:0.2;stroke:var(--mark)"/>
+<text x="250" y="26" text-anchor="middle" font-size="12" fill="currentColor">class c</text>
+<path d="M250,34 L150,60 M250,34 L250,60 M250,34 L350,60" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path d="M150,64 L156.5,57.9 L158.8,65.5 Z" fill="currentColor"/>
+<path d="M250,64 L246,56 L254,56 Z" fill="currentColor"/>
+<path d="M350,64 L341.2,65.5 L343.5,57.9 Z" fill="currentColor"/>
+<rect x="120" y="64" width="60" height="26" fill="none" stroke="currentColor"/>
+<text x="150" y="82" text-anchor="middle" font-size="12" fill="currentColor">x₁</text>
+<rect x="220" y="64" width="60" height="26" fill="none" stroke="currentColor"/>
+<text x="250" y="82" text-anchor="middle" font-size="12" fill="currentColor">x₂</text>
+<rect x="320" y="64" width="60" height="26" fill="none" stroke="currentColor"/>
+<text x="350" y="82" text-anchor="middle" font-size="12" fill="currentColor">x₃</text>
+<path d="M180,77 H220 M280,77 H320" fill="none" style="stroke:var(--bad)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="200" y="71" text-anchor="middle" font-size="13" style="fill:var(--bad)">✕</text>
+<text x="300" y="71" text-anchor="middle" font-size="13" style="fill:var(--bad)">✕</text>
+<path d="M150,90 V116 M250,90 V116 M350,90 V116" fill="none" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="12" y="136" font-size="12" fill="currentColor">P(x | c) =</text>
+<rect x="110" y="116" width="80" height="30" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/>
+<text x="150" y="136" text-anchor="middle" font-size="12" fill="currentColor">P(x₁ | c)</text>
+<rect x="210" y="116" width="80" height="30" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/>
+<text x="250" y="136" text-anchor="middle" font-size="12" fill="currentColor">P(x₂ | c)</text>
+<rect x="310" y="116" width="80" height="30" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/>
+<text x="350" y="136" text-anchor="middle" font-size="12" fill="currentColor">P(x₃ | c)</text>
+<text x="200" y="136" text-anchor="middle" font-size="13" fill="currentColor">×</text>
+<text x="300" y="136" text-anchor="middle" font-size="13" fill="currentColor">×</text>
+</svg>
+<figcaption>Class pata ho to features ke beech koi seedha link nahi (laal ✕). Isliye poori likelihood bas har feature ke apne dabbe ka product hai.</figcaption>
+</figure>
 
 Ye **conditional** independence hai, marginal nahi. Example: "free" aur "offer" words overall saath-saath aate hain (dono spam me common), to marginally dependent hain. NB sirf ye kehta hai ki spam ke andar (ya ham ke andar) ek ka hona doosre ki probability nahi badalta.
 
@@ -92,6 +150,31 @@ Side effect: agar ek feature copy karke do baar daal diya, NB uska evidence **do
 - $P(x_j = v \mid c) = \dfrac{\text{class } c \text{ me } x_j = v \text{ wale rows}}{n_c}$.
 
 Example: 10 emails, 4 spam. Spam me se 3 me "free" hai. $P(\text{spam}) = 0.4$, $P(\text{free} \mid \text{spam}) = 3/4$.
+
+<figure class="fig">
+<svg viewBox="0 0 440 132" xmlns="http://www.w3.org/2000/svg">
+<rect x="30" y="30" width="30" height="30" style="fill:var(--bad);fill-opacity:0.2;stroke:var(--bad)"/>
+<rect x="68" y="30" width="30" height="30" style="fill:var(--bad);fill-opacity:0.2;stroke:var(--bad)"/>
+<rect x="106" y="30" width="30" height="30" style="fill:var(--bad);fill-opacity:0.2;stroke:var(--bad)"/>
+<rect x="144" y="30" width="30" height="30" style="fill:var(--bad);fill-opacity:0.2;stroke:var(--bad)"/>
+<rect x="182" y="30" width="30" height="30" fill="none" style="stroke:var(--muted)"/>
+<rect x="220" y="30" width="30" height="30" fill="none" style="stroke:var(--muted)"/>
+<rect x="258" y="30" width="30" height="30" fill="none" style="stroke:var(--muted)"/>
+<rect x="296" y="30" width="30" height="30" fill="none" style="stroke:var(--muted)"/>
+<rect x="334" y="30" width="30" height="30" fill="none" style="stroke:var(--muted)"/>
+<rect x="372" y="30" width="30" height="30" fill="none" style="stroke:var(--muted)"/>
+<text x="45" y="49" text-anchor="middle" font-size="11" style="fill:var(--bad)">free</text>
+<text x="83" y="49" text-anchor="middle" font-size="11" style="fill:var(--bad)">free</text>
+<text x="121" y="49" text-anchor="middle" font-size="11" style="fill:var(--bad)">free</text>
+<text x="102" y="20" text-anchor="middle" font-size="12" style="fill:var(--bad)">spam: 4 emails</text>
+<text x="292" y="20" text-anchor="middle" font-size="12" style="fill:var(--muted)">ham: 6 emails</text>
+<path d="M30,66 V72 H174 V66" fill="none" style="stroke:var(--bad)" stroke-width="1.5"/>
+<text x="30" y="90" font-size="12" style="fill:var(--bad)">P(free | spam) = 3/4  (3/10 nahi)</text>
+<path d="M30,100 V106 H402 V100" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="30" y="124" font-size="12" fill="currentColor">P(spam) = 4/10 = 0.4</text>
+</svg>
+<figcaption>10 dabbe = 10 emails. Prior poore 10 me se ginte hain, par P(free | spam) sirf spam ke 4 dabbon me se: 3/4.</figcaption>
+</figure>
 
 **Zero problem:** agar koi value class $c$ me kabhi nahi dikhi, to wo factor $0$ hai aur poora product $0$ — baaki features kitna bhi strong evidence dein, posterior $0$ ho jaata hai.
 
@@ -109,6 +192,23 @@ Kyun $+V$: $V$ words me se har ek ko $+1$ mila, to total count $V$ se badha.
 
 Asar: kabhi na dikhe word par $0 \to 1/42$ (bahut bada relative change); frequent word par $5/30 = 0.167 \to 0.143$ (chhota change).
 
+<figure class="fig">
+<svg viewBox="0 0 440 150" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="16" font-size="12" fill="currentColor">"free": 5 baar aaya</text>
+<rect x="20" y="22" width="216.7" height="14" style="fill:var(--muted);fill-opacity:0.35;stroke:var(--muted)"/>
+<text x="244.7" y="34" font-size="12" style="fill:var(--muted)">pehle: 5/30 = 0.167</text>
+<rect x="20" y="40" width="185.7" height="14" style="fill:var(--good);fill-opacity:0.35;stroke:var(--good)"/>
+<text x="213.7" y="52" font-size="12" style="fill:var(--good)">baad: 6/42 = 0.143</text>
+<text x="20" y="82" font-size="12" fill="currentColor">naya word: 0 baar aaya</text>
+<line x1="20" y1="88" x2="20" y2="102" style="stroke:var(--bad)" stroke-width="3"/>
+<text x="28" y="100" font-size="12" style="fill:var(--bad)">pehle: 0/30 = 0 → poora product 0</text>
+<rect x="20" y="106" width="31" height="14" style="fill:var(--good);fill-opacity:0.35;stroke:var(--good)"/>
+<text x="59" y="118" font-size="12" style="fill:var(--good)">baad: 1/42 = 0.024 (zero nahi)</text>
+<text x="20" y="143" font-size="12" fill="currentColor">baad = (count + 1) / (30 + 12)</text>
+</svg>
+<figcaption>Har count me +1 aur denominator me +V = 12. Frequent word ki patti thodi si chhoti hui, par zero wali patti ab zero nahi rahi.</figcaption>
+</figure>
+
 **Dhyan do:** denominator me $+1$ ya $+2$ nahi, $+V$. Binary feature ke liye hi $V = 2$ hai.
 
 ### 5. Galti ki probability
@@ -116,6 +216,19 @@ Asar: kabhi na dikhe word par $0 \to 1/42$ (bahut bada relative change); frequen
 Bayes classifier sabse badi posterior wali class chunta hai. Agar sach me koi doosri class thi to galti. Isliye $x$ par
 $$P(\text{error} \mid x) = 1 - \max_c P(c \mid x).$$
 Example: posteriors $0.682$ aur $0.318$ → predict $c_1$, error probability $0.318$.
+
+<figure class="fig">
+<svg viewBox="0 0 440 104" xmlns="http://www.w3.org/2000/svg">
+<rect x="30" y="34" width="259.1" height="30" style="fill:var(--good);fill-opacity:0.25;stroke:var(--good)"/>
+<rect x="289.1" y="34" width="120.9" height="30" style="fill:var(--bad);fill-opacity:0.25;stroke:var(--bad)"/>
+<text x="159.5" y="54" text-anchor="middle" font-size="12" style="fill:var(--good)">P(c₁ | x) = 0.682</text>
+<text x="349.5" y="54" text-anchor="middle" font-size="12" style="fill:var(--bad)">0.318</text>
+<text x="159.5" y="24" text-anchor="middle" font-size="12" style="fill:var(--good)">sabse bada → predict c₁</text>
+<text x="349.5" y="24" text-anchor="middle" font-size="12" style="fill:var(--bad)">galti ka chance</text>
+<text x="220" y="90" text-anchor="middle" font-size="13" fill="currentColor">P(error | x) = 1 − 0.682 = 0.318</text>
+</svg>
+<figcaption>Poori patti = 1. Jo class chuni uska hissa sahi hone ka chance hai; bacha hua laal hissa hi galti ki probability hai.</figcaption>
+</figure>
 
 **Dhyan do:** sawaal "probability of error" maange to $\max$ posterior nahi, $1 - \max$ likho.
 
@@ -129,6 +242,28 @@ $(x-\mu_2)^2 - (x-\mu_1)^2 = (\mu_2 - \mu_1)(\mu_1 + \mu_2 - 2x)$ — dekho, **$
 $$t = \frac{\mu_1 + \mu_2}{2} + \frac{\sigma^2\ln(\pi_1/\pi_2)}{\mu_2 - \mu_1}.$$
 Example (picture): $\mu_1 = 1$, $\mu_2 = 5$, $\sigma^2 = 2$, $\pi_1 = 0.8$, $\pi_2 = 0.2$: $t = 3 + \dfrac{2 \ln 4}{4} = 3 + 0.693 = 3.69$. Class 1 ($x < t$) ka region bada hua.
 
+<figure class="fig">
+<svg viewBox="0 0 440 178" xmlns="http://www.w3.org/2000/svg">
+<line x1="30" y1="138" x2="410" y2="138" stroke="currentColor"/>
+<polyline points="40,136.1 47.5,134.9 55,133.1 62.5,130.6 70,127.1 77.5,122.3 85,116.2 92.5,108.7 100,99.8 107.5,89.7 115,78.9 122.5,67.8 130,57.2 137.5,47.8 145,40.5 152.5,35.8 160,34.2 167.5,35.8 175,40.5 182.5,47.8 190,57.2 197.5,67.8 205,78.9 212.5,89.7 220,99.8 227.5,108.7 235,116.2 242.5,122.3 250,127.1 257.5,130.6 265,133.1 272.5,134.9 280,136.1 287.5,136.9 295,137.3 302.5,137.6 310,137.8 317.5,137.9 325,137.9 332.5,138 340,138 347.5,138 355,138 362.5,138 370,138 377.5,138 385,138 392.5,138 400,138" fill="none" style="stroke:var(--info)" stroke-width="2.5"/>
+<polyline points="40,138 47.5,138 55,138 62.5,138 70,138 77.5,138 85,138 92.5,138 100,138 107.5,138 115,138 122.5,138 130,137.9 137.5,137.9 145,137.8 152.5,137.7 160,137.5 167.5,137.2 175,136.8 182.5,136.1 190,135.3 197.5,134.1 205,132.6 212.5,130.7 220,128.5 227.5,125.9 235,123.2 242.5,120.4 250,117.8 257.5,115.5 265,113.6 272.5,112.4 280,112 287.5,112.4 295,113.6 302.5,115.5 310,117.8 317.5,120.4 325,123.2 332.5,125.9 340,128.5 347.5,130.7 355,132.6 362.5,134.1 370,135.3 377.5,136.1 385,136.8 392.5,137.2 400,137.5" fill="none" style="stroke:var(--bad)" stroke-width="2.5"/>
+<line x1="220" y1="142" x2="220" y2="46" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="240.8" y1="142" x2="240.8" y2="22" style="stroke:var(--mark)" stroke-width="2"/>
+<line x1="220" y1="52" x2="236" y2="52" style="stroke:var(--mark)" stroke-width="1.5"/>
+<path d="M240.8,52 L234.8,55 L234.8,49 Z" style="fill:var(--mark)"/>
+<text x="246.8" y="30" font-size="12" style="fill:var(--mark)">threshold t = 3.69</text>
+<text x="246.8" y="56" font-size="11" style="fill:var(--mark)">+0.69</text>
+<text x="40" y="30" font-size="12" style="fill:var(--info)">0.8 × N(1, 2)</text>
+<text x="300" y="98" font-size="12" style="fill:var(--bad)">0.2 × N(5, 2)</text>
+<text x="160" y="154" text-anchor="middle" font-size="11" fill="currentColor">μ₁ = 1</text>
+<text x="280" y="154" text-anchor="middle" font-size="11" fill="currentColor">μ₂ = 5</text>
+<text x="220" y="172" text-anchor="middle" font-size="11" style="fill:var(--muted)">midpoint 3</text>
+<text x="170" y="172" text-anchor="end" font-size="12" fill="currentColor">← class 1</text>
+<text x="270.8" y="172" font-size="12" fill="currentColor">class 2 →</text>
+</svg>
+<figcaption>Prior se scale kiye do pahaad jahan ek doosre ko kaat-te hain, wahi threshold hai. Bade prior (0.8) wali class 1 ne seema ko midpoint 3 se 0.69 aage, class 2 ki taraf, khiska diya.</figcaption>
+</figure>
+
 **Dhyan do:** formula me $\sigma^2$ (variance) hai, $\sigma$ nahi. Aur bade prior wali class ka region badhta hai — threshold **doosri** class ki taraf khisakta hai.
 
 ### 7. LDA aur QDA
@@ -138,6 +273,26 @@ $$\ln\pi_k - \tfrac12 (x - \mu_k)^\top\Sigma^{-1}(x - \mu_k) = \ln\pi_k - \tfrac
 $x^\top\Sigma^{-1}x$ term har class me same hai, to do classes compare karte waqt cancel ho jaata hai. Bacha sab $x$ me linear → **boundary hyperplane (linear)**.
 
 Agar har class ka alag $\Sigma_k$ ho to quadratic term cancel nahi hota → **QDA**, boundary quadratic (curve).
+
+<figure class="fig">
+<svg viewBox="0 0 440 172" xmlns="http://www.w3.org/2000/svg">
+<text x="110" y="18" text-anchor="middle" font-size="12" fill="currentColor">LDA: sabka Σ same</text>
+<ellipse cx="70" cy="90" rx="34" ry="24" transform="rotate(-45 70 90)" fill="none" style="stroke:var(--info)" stroke-width="2"/>
+<circle cx="70" cy="90" r="3" style="fill:var(--info)"/>
+<ellipse cx="150" cy="90" rx="34" ry="24" transform="rotate(-45 150 90)" fill="none" style="stroke:var(--bad)" stroke-width="2"/>
+<circle cx="150" cy="90" r="3" style="fill:var(--bad)"/>
+<line x1="91.7" y1="145" x2="128.3" y2="35" style="stroke:var(--mark)" stroke-width="2.5"/>
+<text x="110" y="164" text-anchor="middle" font-size="12" style="fill:var(--mark)">boundary seedhi line</text>
+<text x="330" y="18" text-anchor="middle" font-size="12" fill="currentColor">QDA: har class ka alag Σ</text>
+<circle cx="268" cy="90" r="16.8" fill="none" style="stroke:var(--info)" stroke-width="2"/>
+<circle cx="268" cy="90" r="3" style="fill:var(--info)"/>
+<circle cx="352" cy="90" r="33.6" fill="none" style="stroke:var(--bad)" stroke-width="2"/>
+<circle cx="352" cy="90" r="3" style="fill:var(--bad)"/>
+<path d="M272.4,29 A69,69 0 0 1 272.4,151" fill="none" style="stroke:var(--mark)" stroke-width="2.5"/>
+<text x="330" y="164" text-anchor="middle" font-size="12" style="fill:var(--mark)">boundary mud gayi (curve)</text>
+</svg>
+<figcaption>Baayen: dono clouds ka shape ek jaisa (shared Σ), to boundary seedhi. Daayen: ek cloud chhota, ek bada, to boundary chhote cloud ke gird mud jaati hai.</figcaption>
+</figure>
 
 Priors alag hon to bas constant $\ln\pi_k$ badalta hai → boundary parallel shift, linear hi rehti hai.
 
@@ -155,6 +310,30 @@ $$w \propto S_W^{-1}(\mu_1 - \mu_2).$$
 
 Example (picture): $\mu_1 - \mu_2 = (2, 0)$, $S_W = \begin{pmatrix} 3 & 1 \\ 1 & 3\end{pmatrix}$. $2\times2$ inverse: $\frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a\end{pmatrix} = \frac18\begin{pmatrix} 3 & -1 \\ -1 & 3\end{pmatrix}$. To $w = \frac18(6, -2) \propto (3, -1)$.
 Check: $J(1, 0) = 4/3 = 1.33$, jabki $J(3, -1) = 36/24 = 1.5$ — Fisher direction behtar.
+
+<figure class="fig">
+<svg viewBox="0 0 440 172" xmlns="http://www.w3.org/2000/svg">
+<line x1="14.5" y1="87.2" x2="198.8" y2="148.6" style="stroke:var(--good)" stroke-width="1.5"/>
+<path d="M204.9,150.6 L196,151.9 L198.6,144.3 Z" style="fill:var(--good)"/>
+<ellipse cx="78" cy="56" rx="36.1" ry="25.5" transform="rotate(-45 78 56)" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="2"/>
+<line x1="78" y1="56" x2="62.3" y2="103.1" style="stroke:var(--info)" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="35.8" y1="94.3" x2="88.8" y2="111.9" style="stroke:var(--info)" stroke-width="6"/>
+<circle cx="78" cy="56" r="3.5" style="fill:var(--info)"/>
+<ellipse cx="178" cy="56" rx="36.1" ry="25.5" transform="rotate(-45 178 56)" style="fill:var(--bad);fill-opacity:0.15;stroke:var(--bad)" stroke-width="2"/>
+<line x1="178" y1="56" x2="152.3" y2="133.1" style="stroke:var(--bad)" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="125.8" y1="124.3" x2="178.8" y2="141.9" style="stroke:var(--bad)" stroke-width="6"/>
+<circle cx="178" cy="56" r="3.5" style="fill:var(--bad)"/>
+<text x="78" y="16" text-anchor="middle" font-size="12" style="fill:var(--info)">class 2</text>
+<text x="178" y="16" text-anchor="middle" font-size="12" style="fill:var(--bad)">class 1</text>
+<text x="208.9" y="164.6" text-anchor="middle" font-size="13" style="fill:var(--good)">w</text>
+<text x="250" y="26" font-size="12" style="fill:var(--good)">w ∝ (3, −1) par girao:</text>
+<text x="250" y="46" font-size="12" fill="currentColor">moti patti = parchhai</text>
+<text x="250" y="78" font-size="12" fill="currentColor">J = doori² / phailaav</text>
+<text x="250" y="104" font-size="12" style="fill:var(--good)">(3, −1): J = 1.5</text>
+<text x="250" y="124" font-size="12" style="fill:var(--muted)">(1, 0): J = 1.33</text>
+</svg>
+<figcaption>Dono clouds ko line w par girao. Achhi direction wahi hai jahan parchhaiyan door-door aur patli hon; (3, −1) par ye ratio J sabse bada (1.5) hai.</figcaption>
+</figure>
 
 1-D me (har class ke points ek line par): $J = \dfrac{(\bar x_A - \bar x_B)^2}{s_A^2 + s_B^2}$, jahan $s^2 = \sum(x - \bar x)^2$ class ka scatter.
 

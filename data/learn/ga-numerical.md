@@ -65,6 +65,41 @@ Mean 40 weak (30) ke bahut paas hai, toh weak solution zyada hona chahiye — au
 
 **Example:** Boys : Girls = 5 : 7, girls = 21. Ek part = 21/7 = 3. Total = (5+7) × 3 = **36**.
 
+<figure class="fig">
+<svg viewBox="0 0 440 116" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<text x="115" y="22" text-anchor="middle" style="fill:var(--info)">Boys: 5 dabbe</text>
+<text x="295" y="22" text-anchor="middle" style="fill:var(--mark)">Girls: 7 dabbe = 21</text>
+<rect x="40" y="30" width="30" height="28" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)" stroke-width="2"/>
+<rect x="70" y="30" width="30" height="28" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)" stroke-width="2"/>
+<rect x="100" y="30" width="30" height="28" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)" stroke-width="2"/>
+<rect x="130" y="30" width="30" height="28" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)" stroke-width="2"/>
+<rect x="160" y="30" width="30" height="28" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)" stroke-width="2"/>
+<rect x="190" y="30" width="30" height="28" style="fill:var(--mark);fill-opacity:0.12;stroke:var(--mark)" stroke-width="2"/>
+<rect x="220" y="30" width="30" height="28" style="fill:var(--mark);fill-opacity:0.12;stroke:var(--mark)" stroke-width="2"/>
+<rect x="250" y="30" width="30" height="28" style="fill:var(--mark);fill-opacity:0.12;stroke:var(--mark)" stroke-width="2"/>
+<rect x="280" y="30" width="30" height="28" style="fill:var(--mark);fill-opacity:0.12;stroke:var(--mark)" stroke-width="2"/>
+<rect x="310" y="30" width="30" height="28" style="fill:var(--mark);fill-opacity:0.12;stroke:var(--mark)" stroke-width="2"/>
+<rect x="340" y="30" width="30" height="28" style="fill:var(--mark);fill-opacity:0.12;stroke:var(--mark)" stroke-width="2"/>
+<rect x="370" y="30" width="30" height="28" style="fill:var(--mark);fill-opacity:0.12;stroke:var(--mark)" stroke-width="2"/>
+<text x="55" y="49" text-anchor="middle" fill="currentColor">3</text>
+<text x="85" y="49" text-anchor="middle" fill="currentColor">3</text>
+<text x="115" y="49" text-anchor="middle" fill="currentColor">3</text>
+<text x="145" y="49" text-anchor="middle" fill="currentColor">3</text>
+<text x="175" y="49" text-anchor="middle" fill="currentColor">3</text>
+<text x="205" y="49" text-anchor="middle" fill="currentColor">3</text>
+<text x="235" y="49" text-anchor="middle" fill="currentColor">3</text>
+<text x="265" y="49" text-anchor="middle" fill="currentColor">3</text>
+<text x="295" y="49" text-anchor="middle" fill="currentColor">3</text>
+<text x="325" y="49" text-anchor="middle" fill="currentColor">3</text>
+<text x="355" y="49" text-anchor="middle" fill="currentColor">3</text>
+<text x="385" y="49" text-anchor="middle" fill="currentColor">3</text>
+<path d="M40 64v6h360v-6" style="fill:none;stroke:var(--muted)" stroke-width="1.5"/>
+<text x="220" y="88" text-anchor="middle" fill="currentColor">Ek dabba = 21 ÷ 7 = 3</text>
+<text x="220" y="108" text-anchor="middle" style="fill:var(--good)">Total = 12 dabbe × 3 = 36 (boys 15 + girls 21)</text>
+</svg>
+<figcaption>12 barabar dabbe: girls ke 7 dabbe = 21, toh ek dabba = 3. Total poocha hai, isliye 12 × 3 = 36.</figcaption>
+</figure>
+
 **Dhyan do:** "how many" ke baad wala noun underline karo — students (total), boys (part), ya difference?
 
 ### 2. Mixture: jo nahi daala, woh fixed hai
@@ -74,6 +109,28 @@ Mean 40 weak (30) ke bahut paas hai, toh weak solution zyada hona chahiye — au
 **Method:** (1) Purani quantities nikalo. (2) Fixed component ko naye ratio me rakho. (3) Doosra component nikalo. (4) Answer = naya − purana.
 
 **Example:** 60 L mixture, milk : water = 7 : 3 → milk 42, water 18. Naya ratio 3 : 2 chahiye, milk 42 fixed. 3 parts = 42 → 1 part = 14 → water = 28. Daalna = 28 − 18 = **10 L**.
+
+<figure class="fig">
+<svg viewBox="0 0 440 150" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<text x="40" y="16" fill="currentColor">Pehle: milk : water = 7 : 3 (60 L)</text>
+<rect x="40" y="22" width="210" height="26" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="2"/>
+<rect x="250" y="22" width="90" height="26" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)" stroke-width="2"/>
+<text x="145" y="40" text-anchor="middle" fill="currentColor">Milk 42</text>
+<text x="295" y="40" text-anchor="middle" fill="currentColor">Water 18</text>
+<text x="40" y="72" fill="currentColor">Baad: 3 : 2 chahiye, milk wahi 42</text>
+<rect x="40" y="78" width="210" height="26" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="2"/>
+<rect x="250" y="78" width="90" height="26" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)" stroke-width="2"/>
+<rect x="340" y="78" width="50" height="26" style="fill:var(--good);fill-opacity:0.4;stroke:var(--good)" stroke-width="2"/>
+<path d="M110 78v26M180 78v26M320 78v26" style="fill:none;stroke:var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="145" y="96" text-anchor="middle" fill="currentColor">Milk 42</text>
+<text x="285" y="96" text-anchor="middle" fill="currentColor">18</text>
+<text x="365" y="96" text-anchor="middle" style="fill:var(--good)" font-weight="bold">+10</text>
+<line x1="250" y1="18" x2="250" y2="108" style="stroke:var(--info)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="40" y="124" fill="currentColor">1 dabba = 42 ÷ 3 = 14 → water = 2 × 14 = 28</text>
+<text x="40" y="142" style="fill:var(--good)">Daalna = 28 − 18 = 10 L (28 nahi)</text>
+</svg>
+<figcaption>Milk 42 dono bars me same hai. Naye ratio 3 : 2 me water 28 chahiye; pehle se 18 tha, toh sirf hara hissa (10 L) daalna hai.</figcaption>
+</figure>
 
 **Dhyan do:** 28 likh dena (final water) galat hai — question "how much must be **added**" hai.
 
@@ -87,6 +144,24 @@ Mean 40 weak (30) ke bahut paas hai, toh weak solution zyada hona chahiye — au
 
 **Example:** 30% acid aur 70% acid se 40% banana hai, strong = 20 L. weak : strong = (70−40) : (40−30) = 3 : 1. Toh weak = 3 × 20 = **60 L**.
 
+<figure class="fig">
+<svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<text x="90" y="22" text-anchor="middle" fill="currentColor">Weak 30%</text>
+<text x="330" y="22" text-anchor="middle" fill="currentColor">Strong 70%</text>
+<text x="210" y="67" text-anchor="middle" style="fill:var(--mark)" font-weight="bold">Mean 40%</text>
+<line x1="120" y1="30" x2="174" y2="50.4" style="stroke:var(--muted)" stroke-width="1.5"/>
+<line x1="300" y1="30" x2="246" y2="50.4" style="stroke:var(--muted)" stroke-width="1.5"/>
+<line x1="246" y1="77.6" x2="293.5" y2="95.5" style="stroke:var(--muted)" stroke-width="1.5"/>
+<polygon points="300,98 290,99 293.2,90.6" style="fill:var(--muted);stroke:var(--muted)" stroke-width="1"/>
+<line x1="174" y1="77.6" x2="126.5" y2="95.5" style="stroke:var(--muted)" stroke-width="1.5"/>
+<polygon points="120,98 126.8,90.6 130,99" style="fill:var(--muted);stroke:var(--muted)" stroke-width="1"/>
+<text x="90" y="118" text-anchor="middle" style="fill:var(--good)">70 − 40 = 30</text>
+<text x="330" y="118" text-anchor="middle" style="fill:var(--good)">40 − 30 = 10</text>
+<text x="210" y="142" text-anchor="middle" fill="currentColor">weak : strong = 30 : 10 = 3 : 1 → 60 L : 20 L</text>
+</svg>
+<figcaption>Diagonal ke us paar difference likho: weak ke neeche 30, strong ke neeche 10. Weak : strong = 3 : 1, toh 20 L strong ke saath 60 L weak.</figcaption>
+</figure>
+
 **Dhyan do:** Ratio ulta likhna (1 : 3) bahut common hai. Check: mean weak ke paas hai toh weak zyada hona chahiye.
 
 ### 4. Successive percentage change: multiply karo
@@ -96,6 +171,27 @@ Mean 40 weak (30) ke bahut paas hai, toh weak solution zyada hona chahiye — au
 **Formula:** $p$ phir $q$ change → final factor $(1+p)(1+q)$. Net change $= (1+p)(1+q) - 1$.
 
 **Example:** +20% phir −20%: $1.2 \times 0.8 = 0.96$ → net **−4%**, zero nahi.
+
+<figure class="fig">
+<svg viewBox="0 0 450 144" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<rect x="20" y="20" width="260" height="24" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="2"/>
+<text x="28" y="37" fill="currentColor">Start</text>
+<text x="340" y="37" fill="currentColor">= 100</text>
+<rect x="20" y="54" width="260" height="24" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="2"/>
+<rect x="280" y="54" width="52" height="24" style="fill:var(--good);fill-opacity:0.4;stroke:var(--good)" stroke-width="2"/>
+<text x="28" y="71" fill="currentColor">100 ka +20%</text>
+<text x="306" y="71" text-anchor="middle" style="fill:var(--good)" font-weight="bold">+20</text>
+<text x="340" y="71" fill="currentColor">= 120</text>
+<rect x="20" y="88" width="249.6" height="24" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="2"/>
+<rect x="269.6" y="88" width="62.4" height="24" style="fill:none;stroke:var(--bad)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="28" y="105" fill="currentColor">120 ka −20%</text>
+<text x="300.8" y="105" text-anchor="middle" style="fill:var(--bad)" font-weight="bold">−24</text>
+<text x="340" y="105" fill="currentColor">= 96</text>
+<line x1="280" y1="12" x2="280" y2="118" style="stroke:var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="225" y="136" text-anchor="middle" style="fill:var(--mark)">Net: 1.2 × 0.8 = 0.96 → −4%, zero nahi</text>
+</svg>
+<figcaption>Pehla 20% 100 par laga (+20), doosra 20% 120 par laga (−24). Isliye bar 100 wali line par wapas nahi aata, 96 par rukta hai.</figcaption>
+</figure>
 
 **Dhyan do:** Revenue wala shortcut bhi isi se aata hai: price $c$ fraction se kam, toh quantity factor $> \dfrac{1}{1-c}$ chahiye (20% cut → quantity 1.25 guna se zyada).
 
@@ -110,6 +206,23 @@ Mean 40 weak (30) ke bahut paas hai, toh weak solution zyada hona chahiye — au
 **Example:** $2^{50}$: $\log_{10} 2^{50} = 50 \times 0.301 = 15.05$. Floor = 15, digits = **16**.
 Aur: $\log_2 8 + \log_3 \tfrac19 - \log_5 1 = 3 + (-2) - 0 = $ **1**.
 
+<figure class="fig">
+<svg viewBox="0 0 440 120" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<rect x="70" y="44" width="150" height="28" style="fill:var(--muted);fill-opacity:0.12;stroke:var(--muted)" stroke-width="1.5"/>
+<rect x="220" y="44" width="150" height="28" style="fill:var(--mark);fill-opacity:0.18;stroke:var(--mark)" stroke-width="2"/>
+<text x="145" y="63" text-anchor="middle" style="fill:var(--muted)">15 digits</text>
+<text x="307" y="63" text-anchor="middle" style="fill:var(--mark)" font-weight="bold">16 digits</text>
+<line x1="227.5" y1="30" x2="227.5" y2="72" style="stroke:var(--info)" stroke-width="2"/>
+<circle cx="227.5" cy="30" r="4" style="fill:var(--info);stroke:var(--info)" stroke-width="1"/>
+<text x="237.5" y="29" style="fill:var(--info)" font-size="15">2⁵⁰: log = 15.05</text>
+<text x="70" y="91" text-anchor="middle" fill="currentColor" font-size="15">10¹⁴</text>
+<text x="220" y="91" text-anchor="middle" fill="currentColor" font-size="15">10¹⁵</text>
+<text x="370" y="91" text-anchor="middle" fill="currentColor" font-size="15">10¹⁶</text>
+<text x="220" y="112" text-anchor="middle" fill="currentColor">floor(15.05) = 15 → digits = 15 + 1 = 16 (15 nahi)</text>
+</svg>
+<figcaption>10¹⁵ se 10¹⁶ ke beech har number ke 16 digits hote hain. 2⁵⁰ ka log 15.05 hai, yaani isi patti me: digits = 15 + 1 = 16.</figcaption>
+</figure>
+
 **Dhyan do:** 15 likhna (floor bhool kar +1 nahi karna) — sabse common galti.
 
 ### 6. Averages: hamesha sum me socho
@@ -119,6 +232,35 @@ Aur: $\log_2 8 + \log_3 \tfrac19 - \log_5 1 = 3 + (-2) - 0 = $ **1**.
 **Formula:** Sum $= n \times$ mean. Removed number $= n \cdot \text{old mean} - (n-1)\cdot\text{new mean}$.
 
 **Example:** 5 numbers ka average 18 → sum 90. Ek hataya, 4 ka average 16 → sum 64. Hataya gaya = 90 − 64 = **26**.
+
+<figure class="fig">
+<svg viewBox="0 0 440 112" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<rect x="20" y="12" width="50" height="28" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="2"/>
+<rect x="70" y="12" width="50" height="28" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="2"/>
+<rect x="120" y="12" width="50" height="28" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="2"/>
+<rect x="170" y="12" width="50" height="28" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="2"/>
+<rect x="220" y="12" width="50" height="28" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="2"/>
+<text x="45" y="31" text-anchor="middle" fill="currentColor">18</text>
+<text x="95" y="31" text-anchor="middle" fill="currentColor">18</text>
+<text x="145" y="31" text-anchor="middle" fill="currentColor">18</text>
+<text x="195" y="31" text-anchor="middle" fill="currentColor">18</text>
+<text x="245" y="31" text-anchor="middle" fill="currentColor">18</text>
+<text x="282" y="31" fill="currentColor">sum = 5 × 18 = 90</text>
+<rect x="20" y="54" width="50" height="28" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="2"/>
+<rect x="70" y="54" width="50" height="28" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="2"/>
+<rect x="120" y="54" width="50" height="28" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="2"/>
+<rect x="170" y="54" width="50" height="28" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="2"/>
+<text x="45" y="73" text-anchor="middle" fill="currentColor">16</text>
+<text x="95" y="73" text-anchor="middle" fill="currentColor">16</text>
+<text x="145" y="73" text-anchor="middle" fill="currentColor">16</text>
+<text x="195" y="73" text-anchor="middle" fill="currentColor">16</text>
+<rect x="220" y="54" width="50" height="28" style="fill:var(--mark);fill-opacity:0.25;stroke:var(--mark)" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="245" y="73" text-anchor="middle" style="fill:var(--mark)" font-weight="bold">26</text>
+<text x="282" y="73" fill="currentColor">sum = 4 × 16 = 64</text>
+<text x="220" y="104" text-anchor="middle" style="fill:var(--mark)">Hataya = 90 − 64 = 26 (18 − 16 = 2 galat)</text>
+</svg>
+<figcaption>Average ko barabar dabbon ka sum samjho: pehle 5 × 18 = 90, baad me 4 × 16 = 64. Jo sum kam hua (26) wahi hataya gaya number hai.</figcaption>
+</figure>
 
 **Dhyan do:** "18 − 16 = 2" — averages ko seedha ghatana bilkul galat hai.
 
@@ -130,6 +272,31 @@ Aur: $\log_2 8 + \log_3 \tfrac19 - \log_5 1 = 3 + (-2) - 0 = $ **1**.
 
 **Example:** A 12 din, B 18 din. Saath rate $= \frac1{12} + \frac1{18} = \frac{5}{36}$. 4 din me $\frac{20}{36} = \frac59$ kaam. Bacha $\frac49$. B akela: $\frac49 \div \frac1{18} = $ **8 din**.
 
+<figure class="fig">
+<svg viewBox="0 0 440 116" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<text x="40" y="24" fill="currentColor">saath 4 din = 20</text>
+<text x="400" y="24" text-anchor="end" style="fill:var(--mark)">B akela: 16 ÷ 2 = 8 din</text>
+<rect x="40" y="32" width="30" height="30" style="fill:var(--info);fill-opacity:0.35;stroke:var(--info)" stroke-width="1.5"/>
+<rect x="70" y="32" width="20" height="30" style="fill:var(--mark);fill-opacity:0.35;stroke:var(--mark)" stroke-width="1.5"/>
+<rect x="90" y="32" width="30" height="30" style="fill:var(--info);fill-opacity:0.35;stroke:var(--info)" stroke-width="1.5"/>
+<rect x="120" y="32" width="20" height="30" style="fill:var(--mark);fill-opacity:0.35;stroke:var(--mark)" stroke-width="1.5"/>
+<rect x="140" y="32" width="30" height="30" style="fill:var(--info);fill-opacity:0.35;stroke:var(--info)" stroke-width="1.5"/>
+<rect x="170" y="32" width="20" height="30" style="fill:var(--mark);fill-opacity:0.35;stroke:var(--mark)" stroke-width="1.5"/>
+<rect x="190" y="32" width="30" height="30" style="fill:var(--info);fill-opacity:0.35;stroke:var(--info)" stroke-width="1.5"/>
+<rect x="220" y="32" width="20" height="30" style="fill:var(--mark);fill-opacity:0.35;stroke:var(--mark)" stroke-width="1.5"/>
+<rect x="240" y="32" width="160" height="30" style="fill:var(--mark);fill-opacity:0.1;stroke:var(--mark)" stroke-width="1.5"/>
+<path d="M260 32v30M280 32v30M300 32v30M320 32v30M340 32v30M360 32v30M380 32v30" style="fill:none;stroke:var(--mark)" stroke-width="1"/>
+<path d="M40 66v5h200v-5" style="fill:none;stroke:var(--muted)" stroke-width="1.5"/>
+<text x="40" y="86" text-anchor="middle" style="fill:var(--muted)">0</text>
+<text x="240" y="86" text-anchor="middle" style="fill:var(--muted)">20</text>
+<text x="400" y="86" text-anchor="middle" style="fill:var(--muted)">36</text>
+<text x="20" y="108" fill="currentColor">Kaam = 36 hisse:</text>
+<text x="160" y="108" style="fill:var(--info)">A roz 3 (1/12)</text>
+<text x="290" y="108" style="fill:var(--mark)">B roz 2 (1/18)</text>
+</svg>
+<figcaption>Poora kaam 36 hisson ki tanki hai. Saath me roz 3 + 2 = 5 hisse bharte hain (4 din = 20); bache 16 hisse B akela roz 2 ki rate se 8 din me bharta hai.</figcaption>
+</figure>
+
 **Dhyan do:** "(12 + 18)/2 = 15 din saath me" — galat. Do log saath ho toh time kam hona chahiye, dono se kam.
 
 ### 8. Speed, distance, time (bonus, same rate idea)
@@ -140,6 +307,24 @@ Aur: $\log_2 8 + \log_3 \tfrac19 - \log_5 1 = 3 + (-2) - 0 = $ **1**.
 
 **Example:** Jaate 40 km/h, aate 60 km/h → $\frac{2 \times 40 \times 60}{100} = $ **48 km/h**, 50 nahi.
 
+<figure class="fig">
+<svg viewBox="0 0 440 122" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<text x="220" y="14" text-anchor="middle" style="fill:var(--info)">jaate: 120 km, 40 km/h → 3 h</text>
+<line x1="60" y1="22" x2="373" y2="22" style="stroke:var(--info)" stroke-width="2"/>
+<polygon points="380,22 371,26.5 371,17.5" style="fill:var(--info);stroke:var(--info)" stroke-width="1"/>
+<text x="220" y="44" text-anchor="middle" style="fill:var(--mark)">aate: 120 km, 60 km/h → 2 h</text>
+<line x1="380" y1="52" x2="67" y2="52" style="stroke:var(--mark)" stroke-width="2"/>
+<polygon points="60,52 69,47.5 69,56.5" style="fill:var(--mark);stroke:var(--mark)" stroke-width="1"/>
+<rect x="40" y="66" width="216" height="26" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)" stroke-width="2"/>
+<rect x="256" y="66" width="144" height="26" style="fill:var(--mark);fill-opacity:0.2;stroke:var(--mark)" stroke-width="2"/>
+<path d="M112 66v26M184 66v26M328 66v26" style="fill:none;stroke:var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="148" y="84" text-anchor="middle" fill="currentColor">3 h slow</text>
+<text x="292" y="84" text-anchor="middle" fill="currentColor">2 h fast</text>
+<text x="220" y="114" text-anchor="middle" style="fill:var(--good)">Total 240 km ÷ 5 h = 48 km/h (50 nahi)</text>
+</svg>
+<figcaption>Doori dono taraf same hai (maan lo 120 km), par 40 km/h par 3 ghante lagte hain aur 60 km/h par sirf 2. Zyada time slow speed par beeta, isliye average 48 hai, 50 nahi.</figcaption>
+</figure>
+
 **Dhyan do:** Slow speed par zyada **time** lagta hai, isliye average uski taraf jhukta hai.
 
 ### 9. Dice/coin probability: ordered outcomes gino
@@ -147,6 +332,34 @@ Aur: $\log_2 8 + \log_3 \tfrac19 - \log_5 1 = 3 + (-2) - 0 = $ **1**.
 **Idea:** Do dice = 36 equally likely **ordered** pairs (pehla die, doosra die). Sum equally likely nahi hote.
 
 **Example:** Sum 8: (2,6), (3,5), (4,4), (5,3), (6,2) = 5 → $P = \frac5{36}$. Sum 7 me 6 pairs → $\frac6{36} = \frac16$ (sabse likely sum).
+
+<figure class="fig">
+<svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<text x="10" y="12" style="fill:var(--muted)" font-size="12">row = die 1, column = die 2</text>
+<text x="74" y="27" text-anchor="middle" style="fill:var(--muted)" font-size="12">1</text>
+<text x="94" y="27" text-anchor="middle" style="fill:var(--muted)" font-size="12">2</text>
+<text x="114" y="27" text-anchor="middle" style="fill:var(--muted)" font-size="12">3</text>
+<text x="134" y="27" text-anchor="middle" style="fill:var(--muted)" font-size="12">4</text>
+<text x="154" y="27" text-anchor="middle" style="fill:var(--muted)" font-size="12">5</text>
+<text x="174" y="27" text-anchor="middle" style="fill:var(--muted)" font-size="12">6</text>
+<text x="54" y="46" text-anchor="middle" style="fill:var(--muted)" font-size="12">1</text>
+<text x="54" y="66" text-anchor="middle" style="fill:var(--muted)" font-size="12">2</text>
+<text x="54" y="86" text-anchor="middle" style="fill:var(--muted)" font-size="12">3</text>
+<text x="54" y="106" text-anchor="middle" style="fill:var(--muted)" font-size="12">4</text>
+<text x="54" y="126" text-anchor="middle" style="fill:var(--muted)" font-size="12">5</text>
+<text x="54" y="146" text-anchor="middle" style="fill:var(--muted)" font-size="12">6</text>
+<path d="M164 32h20v20h-20zM144 52h20v20h-20zM124 72h20v20h-20zM104 92h20v20h-20zM84 112h20v20h-20zM64 132h20v20h-20z" style="fill:var(--info);fill-opacity:0.45;stroke:var(--info)" stroke-width="1"/>
+<path d="M164 52h20v20h-20zM144 72h20v20h-20zM124 92h20v20h-20zM104 112h20v20h-20zM84 132h20v20h-20z" style="fill:var(--mark);fill-opacity:0.45;stroke:var(--mark)" stroke-width="1"/>
+<path d="M64 32h20v20h-20z" style="fill:var(--muted);fill-opacity:0.45;stroke:var(--muted)" stroke-width="1"/>
+<path d="M84 32v120M64 52h120M104 32v120M64 72h120M124 32v120M64 92h120M144 32v120M64 112h120M164 32v120M64 132h120" style="fill:none;stroke:var(--muted)" stroke-width="0.8"/>
+<rect x="64" y="32" width="120" height="120" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<text x="204" y="56" style="fill:var(--info)">Sum 7: 6 khane = 6/36</text>
+<text x="204" y="80" style="fill:var(--mark)">Sum 8: 5 khane = 5/36</text>
+<text x="204" y="104" style="fill:var(--muted)">Sum 2: 1 khana = 1/36</text>
+<text x="204" y="138" fill="currentColor">Total = 36 ordered pairs</text>
+</svg>
+<figcaption>Row = pehla die, column = doosra die: 36 barabar khane. Sum 7 ki tirchhi line me 6 khane hain, sum 8 me 5, sum 2 me sirf 1 — isliye sums equally likely nahi.</figcaption>
+</figure>
 
 **Dhyan do:** "Sum 2 se 12 tak 11 values, toh har ek 1/11" — galat; sum 2 ka sirf ek pair hai, sum 7 ke chhe.
 
@@ -158,6 +371,37 @@ Aur: $\log_2 8 + \log_3 \tfrac19 - \log_5 1 = 3 + (-2) - 0 = $ **1**.
 
 **Example:** 10% growth: $72/10 = 7.2$. Check: $1.1^7 = 1.949 < 2$, $1.1^8 = 2.144 > 2$. Pehli baar double se zyada: **8 saal**.
 
+<figure class="fig">
+<svg viewBox="0 0 440 140" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<path d="M40 118H430" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<rect x="50" y="76" width="28" height="42" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="1.5"/>
+<rect x="92" y="71.8" width="28" height="46.2" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="1.5"/>
+<rect x="134" y="67.2" width="28" height="50.8" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="1.5"/>
+<rect x="176" y="62.1" width="28" height="55.9" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="1.5"/>
+<rect x="218" y="56.5" width="28" height="61.5" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="1.5"/>
+<rect x="260" y="50.4" width="28" height="67.6" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="1.5"/>
+<rect x="302" y="43.6" width="28" height="74.4" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="1.5"/>
+<rect x="344" y="36.2" width="28" height="81.8" style="fill:var(--bad);fill-opacity:0.3;stroke:var(--bad)" stroke-width="1.5"/>
+<rect x="386" y="28" width="28" height="90" style="fill:var(--good);fill-opacity:0.3;stroke:var(--good)" stroke-width="1.5"/>
+<text x="64" y="133" text-anchor="middle" style="fill:var(--muted)" font-size="12">0</text>
+<text x="106" y="133" text-anchor="middle" style="fill:var(--muted)" font-size="12">1</text>
+<text x="148" y="133" text-anchor="middle" style="fill:var(--muted)" font-size="12">2</text>
+<text x="190" y="133" text-anchor="middle" style="fill:var(--muted)" font-size="12">3</text>
+<text x="232" y="133" text-anchor="middle" style="fill:var(--muted)" font-size="12">4</text>
+<text x="274" y="133" text-anchor="middle" style="fill:var(--muted)" font-size="12">5</text>
+<text x="316" y="133" text-anchor="middle" style="fill:var(--muted)" font-size="12">6</text>
+<text x="358" y="133" text-anchor="middle" style="fill:var(--muted)" font-size="12">7</text>
+<text x="400" y="133" text-anchor="middle" style="fill:var(--muted)" font-size="12">8</text>
+<line x1="40" y1="34" x2="430" y2="34" style="stroke:var(--mark)" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="8" y="28" style="fill:var(--mark)">2× (double)</text>
+<text x="64" y="71" text-anchor="middle" fill="currentColor" font-size="12">1.00</text>
+<text x="358" y="20" text-anchor="middle" style="fill:var(--bad)" font-size="12">1.949</text>
+<text x="400" y="20" text-anchor="middle" style="fill:var(--good)" font-size="12">2.144</text>
+<text x="4" y="133" style="fill:var(--muted)" font-size="12">saal</text>
+</svg>
+<figcaption>Har saal bar 1.1 guna hota hai. Saal 7 par 1.949 (2× line se neeche), saal 8 par 2.144 (upar) — isliye answer 8 hai, rule of 72 wala 7 nahi.</figcaption>
+</figure>
+
 **Dhyan do:** 7 likhna (rule of 72 ko round karke) — off-by-one trap.
 
 ### 11. Estimation aur number series
@@ -166,6 +410,44 @@ Aur: $\log_2 8 + \log_3 \tfrac19 - \log_5 1 = 3 + (-2) - 0 = $ **1**.
 $\dfrac{49.8 \times 0.0198}{0.251} \approx \dfrac{50 \times 2\times10^{-2}}{2.5 \times 10^{-1}} = \dfrac{1}{0.25} = 4$. (Exact ≈ 3.93.)
 
 **Series:** Differences dekho, ya ratio, ya $2^n$ / squares ke paas. 3, 7, 15, 31, 63: differences 4, 8, 16, 32 (double ho rahe) → agla difference 64 → **127**. Ya pattern "×2 + 1" ($2^n - 1$).
+
+<figure class="fig">
+<svg viewBox="0 0 480 134" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<text x="60" y="18" text-anchor="middle" fill="currentColor">49.8</text>
+<text x="115" y="18" text-anchor="middle" fill="currentColor">×</text>
+<text x="180" y="18" text-anchor="middle" fill="currentColor">0.0198</text>
+<text x="245" y="18" text-anchor="middle" fill="currentColor">÷</text>
+<text x="310" y="18" text-anchor="middle" fill="currentColor">0.251</text>
+<text x="60" y="36" text-anchor="middle" style="fill:var(--muted)">↓</text>
+<text x="180" y="36" text-anchor="middle" style="fill:var(--muted)">↓</text>
+<text x="310" y="36" text-anchor="middle" style="fill:var(--muted)">↓</text>
+<text x="60" y="54" text-anchor="middle" style="fill:var(--info)">50</text>
+<text x="115" y="54" text-anchor="middle" style="fill:var(--info)">×</text>
+<text x="180" y="54" text-anchor="middle" style="fill:var(--info)">2×10⁻²</text>
+<text x="245" y="54" text-anchor="middle" style="fill:var(--info)">÷</text>
+<text x="310" y="54" text-anchor="middle" style="fill:var(--info)">2.5×10⁻¹</text>
+<text x="346" y="54" style="fill:var(--good)">≈ 4 (exact 3.93)</text>
+<line x1="20" y1="66" x2="460" y2="66" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="40" y="124" text-anchor="middle" fill="currentColor">3</text>
+<text x="110" y="124" text-anchor="middle" fill="currentColor">7</text>
+<text x="180" y="124" text-anchor="middle" fill="currentColor">15</text>
+<text x="250" y="124" text-anchor="middle" fill="currentColor">31</text>
+<text x="320" y="124" text-anchor="middle" fill="currentColor">63</text>
+<text x="390" y="124" text-anchor="middle" style="fill:var(--mark)" font-weight="bold">127</text>
+<path d="M52 108Q75 86 98 108" style="fill:none;stroke:var(--info)" stroke-width="1.5"/>
+<path d="M122 108Q145 86 168 108" style="fill:none;stroke:var(--info)" stroke-width="1.5"/>
+<path d="M192 108Q215 86 238 108" style="fill:none;stroke:var(--info)" stroke-width="1.5"/>
+<path d="M262 108Q285 86 308 108" style="fill:none;stroke:var(--info)" stroke-width="1.5"/>
+<path d="M332 108Q355 86 378 108" style="fill:none;stroke:var(--mark)" stroke-width="1.5"/>
+<text x="75" y="90" text-anchor="middle" style="fill:var(--info)">+4</text>
+<text x="145" y="90" text-anchor="middle" style="fill:var(--info)">+8</text>
+<text x="215" y="90" text-anchor="middle" style="fill:var(--info)">+16</text>
+<text x="285" y="90" text-anchor="middle" style="fill:var(--info)">+32</text>
+<text x="355" y="90" text-anchor="middle" style="fill:var(--mark)">+64</text>
+<text x="416" y="124" style="fill:var(--muted)">gap ×2</text>
+</svg>
+<figcaption>Upar: har number ko round karke power of 10 alag rakho, answer lagbhag 4. Neeche: gaps 4, 8, 16, 32 double ho rahe hain, agla gap 64, toh 63 + 64 = 127.</figcaption>
+</figure>
 
 **Dhyan do:** Estimation me decimal ka ek place khona = answer 10 guna galat. Isliye $a \times 10^k$ form likho.
 

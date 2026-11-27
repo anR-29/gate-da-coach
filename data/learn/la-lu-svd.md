@@ -69,6 +69,28 @@ $U$ ki pehli row = $A$ ki pehli row.
 3. $L=\begin{pmatrix}1&0\\2&1\end{pmatrix}$, $U=\begin{pmatrix}2&3\\0&1\end{pmatrix}$.
 4. Check: $LU$ ka $(2,2)$ entry $=2\cdot3+1\cdot1=7$ ✓.
 
+<figure class="fig">
+<svg viewBox="0 0 400 122" xmlns="http://www.w3.org/2000/svg">
+<text y="18" font-size="12" text-anchor="middle" fill="currentColor"><tspan x="44">A</tspan><tspan x="126">L</tspan><tspan x="210">U</tspan></text>
+<path d="M20 28 h-5 v52 h5" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<path d="M68 28 h5 v52 h-5" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<path d="M102 28 h-5 v52 h5" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<path d="M150 28 h5 v52 h-5" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<path d="M186 28 h-5 v52 h5" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<path d="M234 28 h5 v52 h-5" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<circle cx="112" cy="67.5" r="11" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)" stroke-width="1.5"/>
+<circle cx="224" cy="67.5" r="11" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="1.5"/>
+<text y="46" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="30">2</tspan><tspan x="58">3</tspan><tspan x="112">1</tspan><tspan x="140">0</tspan><tspan x="196">2</tspan><tspan x="224">3</tspan></text>
+<text y="59" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="84">=</tspan><tspan x="168">×</tspan></text>
+<text y="72" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="30">4</tspan><tspan x="58">7</tspan><tspan x="112">2</tspan><tspan x="140">1</tspan><tspan x="196">0</tspan><tspan x="224">1</tspan></text>
+<text x="254" y="36" font-size="12" style="fill:var(--mark)">l₂₁ = 4/2 = 2</text>
+<text x="254" y="58" font-size="12" style="fill:var(--info)">u₂₂ = 7 − 2·3 = 1</text>
+<text x="254" y="80" font-size="12" fill="currentColor">U row 1 = A row 1</text>
+<text x="200" y="110" font-size="12" text-anchor="middle" fill="currentColor">R₂ − 2R₁: (4,7) − 2(2,3) = (0,1)</text>
+</svg>
+<figcaption>Row 2 me se 2 × row 1 ghataya. Multiplier 2 L me diagonal ke neeche baith gaya (plus sign ke saath), aur U me 7 − 2·3 = 1 bacha.</figcaption>
+</figure>
+
 **Dhyan do:** $u_{22}$ me $a_{22}$ ko seedha copy mat karo, aur ghatao (add nahi). $L$ me $+2$ jaata hai, $-2$ nahi — kyunki $A=LU$ me $L$ "wapas jodne" ka kaam karta hai.
 
 ### 2. $3\times3$ LU poora
@@ -81,12 +103,55 @@ $U$ ki pehli row = $A$ ki pehli row.
 4. Column 2, pivot $1$: $l_{32}=2/1=2$; $R_3-2R_2=(0,2,5)-(0,2,2)=(0,0,3)$.
 5. $U=\begin{pmatrix}2&1&1\\0&1&1\\0&0&3\end{pmatrix}$, $L=\begin{pmatrix}1&0&0\\2&1&0\\-1&2&1\end{pmatrix}$.
 
+<figure class="fig">
+<svg viewBox="0 0 440 128" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="la-lu-svd-s2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mark)"/></marker>
+</defs>
+<text y="18" font-size="12" text-anchor="middle" fill="currentColor"><tspan x="58">A</tspan><tspan x="218">column 1 saaf</tspan><tspan x="378">U</tspan></text>
+<path d="M16 28 h-5 v72 h5 M98 28 h5 v72 h-5" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<path d="M176 28 h-5 v72 h5 M258 28 h5 v72 h-5" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<path d="M336 28 h-5 v72 h5 M418 28 h5 v72 h-5" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<circle cx="30" cy="39.5" r="11" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="1.5"/>
+<circle cx="218" cy="63.5" r="11" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="1.5"/>
+<rect x="207" y="77" width="22" height="20" rx="3" style="fill:var(--mark);fill-opacity:0.25;stroke:var(--mark)" stroke-width="1.5"/>
+<text y="44" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="30">2</tspan><tspan x="58">1</tspan><tspan x="86">1</tspan><tspan x="190">2</tspan><tspan x="218">1</tspan><tspan x="246">1</tspan><tspan x="350">2</tspan><tspan x="378">1</tspan><tspan x="406">1</tspan></text>
+<text y="68" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="30">4</tspan><tspan x="58">3</tspan><tspan x="86">3</tspan><tspan x="190">0</tspan><tspan x="218">1</tspan><tspan x="246">1</tspan><tspan x="350">0</tspan><tspan x="378">1</tspan><tspan x="406">1</tspan></text>
+<text y="92" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="30">−2</tspan><tspan x="58">1</tspan><tspan x="86">4</tspan><tspan x="190">0</tspan><tspan x="218">2</tspan><tspan x="246">5</tspan><tspan x="350">0</tspan><tspan x="378">0</tspan><tspan x="406">3</tspan></text>
+<line x1="110" y1="72" x2="164" y2="72" style="stroke:var(--mark)" stroke-width="2" marker-end="url(#la-lu-svd-s2-a)"/>
+<line x1="270" y1="72" x2="324" y2="72" style="stroke:var(--mark)" stroke-width="2" marker-end="url(#la-lu-svd-s2-a)"/>
+<text y="46" font-size="12" text-anchor="middle" style="fill:var(--mark)"><tspan x="137">l₂₁ = 2</tspan><tspan x="297">l₃₂ =</tspan></text>
+<text y="62" font-size="12" text-anchor="middle" style="fill:var(--mark)"><tspan x="137">l₃₁ = −1</tspan><tspan x="297">2/1 = 2</tspan></text>
+<text x="220" y="120" font-size="12" text-anchor="middle" fill="currentColor">l₃₂ updated row se: 2/1 (original 1 se nahi)</text>
+</svg>
+<figcaption>Pehle column 1 saaf karo (multipliers 2, −1), phir column 2. l₃₂ beech wale matrix ke rang wale 2 aur gol pivot 1 se banta hai: 2/1 = 2.</figcaption>
+</figure>
+
 **Dhyan do:** $l_{32}$ *updated* row 3 se nikalta hai ($2/1$), original $a_{32}=1$ se nahi. Ye sabse common 3×3 galti hai.
 
 ### 3. $LU$ ka koi bhi entry
 $(LU)_{ij}=$ (row $i$ of $L$) · (column $j$ of $U$), saare terms ke saath: $\sum_k l_{ik}u_{kj}$.
 
 **Example:** upar wale $L,U$ se $(3,3)$: $(-1)(1)+(2)(1)+(1)(3)=-1+2+3=4=a_{33}$ ✓.
+
+<figure class="fig">
+<svg viewBox="0 0 380 112" xmlns="http://www.w3.org/2000/svg">
+<text y="16" font-size="12" text-anchor="middle" fill="currentColor"><tspan x="58">L</tspan><tspan x="168">U</tspan></text>
+<rect x="19" y="73" width="78" height="22" rx="3" style="fill:var(--mark);fill-opacity:0.2;stroke:var(--mark)" stroke-width="1.5"/>
+<rect x="185" y="25" width="22" height="70" rx="3" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)" stroke-width="1.5"/>
+<path d="M16 24 h-5 v72 h5 M100 24 h5 v72 h-5" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<path d="M128 24 h-5 v72 h5 M210 24 h5 v72 h-5" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<text y="40" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="30">1</tspan><tspan x="58">0</tspan><tspan x="86">0</tspan><tspan x="140">2</tspan><tspan x="168">1</tspan><tspan x="196">1</tspan></text>
+<text y="64" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="30">2</tspan><tspan x="58">1</tspan><tspan x="86">0</tspan><tspan x="114">×</tspan><tspan x="140">0</tspan><tspan x="168">1</tspan><tspan x="196">1</tspan></text>
+<text y="88" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="30">−1</tspan><tspan x="58">2</tspan><tspan x="86">1</tspan><tspan x="140">0</tspan><tspan x="168">0</tspan><tspan x="196">3</tspan></text>
+<text x="232" y="22" font-size="12" fill="currentColor">row 3 · column 3</text>
+<text x="232" y="44" font-size="12" fill="currentColor">(−1)(1) = −1</text>
+<text x="232" y="62" font-size="12" fill="currentColor">(2)(1) = 2</text>
+<text x="232" y="80" font-size="12" fill="currentColor">(1)(3) = 3</text>
+<text x="232" y="102" font-size="12" style="fill:var(--good)">sum = 4 = a₃₃ ✓</text>
+</svg>
+<figcaption>(3,3) entry ke liye L ki row 3 aur U ka column 3 lo, teeno jodiyan multiply karke jodo: −1 + 2 + 3 = 4. Sirf aakhri term 3 lena galat hai.</figcaption>
+</figure>
 
 **Dhyan do:** sirf diagonal terms $l_{33}u_{33}=3$ multiply karke ruk jaana galat; row·column ke saare terms jodo, har sign ke saath.
 
@@ -96,6 +161,29 @@ $(LU)_{ij}=$ (row $i$ of $L$) · (column $j$ of $U$), saare terms ke saath: $\su
 Agar beech me pivot $0$ ho aur uske neeche non-zero entry ho, to row swap karna padega: $PA=LU$ ($P$ permutation matrix).
 
 **Example:** $\begin{pmatrix}0&1\\1&0\end{pmatrix}$: pehla pivot $0$, neeche $1$ — LU nahi (bina swap). Lekin $\begin{pmatrix}1&1\\1&1\end{pmatrix}$ singular hone ke bawajood LU rakhta hai: $l_{21}=1$, $u_{22}=1-1=0$, to $U=\begin{pmatrix}1&1\\0&0\end{pmatrix}$.
+
+<figure class="fig">
+<svg viewBox="0 0 400 140" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="la-lu-svd-s4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--good)"/></marker>
+</defs>
+<rect x="10" y="10" width="180" height="120" rx="8" style="fill:none;stroke:var(--bad)" stroke-width="2"/>
+<path d="M74 26 h-5 v48 h5 M126 26 h5 v48 h-5" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<circle cx="86" cy="37.5" r="11" style="fill:var(--bad);fill-opacity:0.15;stroke:var(--bad)" stroke-width="1.5"/>
+<text y="42" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="86">0</tspan><tspan x="114">1</tspan><tspan x="236">1</tspan><tspan x="260">1</tspan><tspan x="330">1</tspan><tspan x="354">1</tspan></text>
+<text y="66" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="86">1</tspan><tspan x="114">0</tspan><tspan x="236">1</tspan><tspan x="260">1</tspan><tspan x="330">0</tspan><tspan x="354">0</tspan></text>
+<text x="100" y="98" font-size="12" text-anchor="middle" fill="currentColor">pivot 0, neeche 1</text>
+<text x="100" y="118" font-size="12" text-anchor="middle" style="fill:var(--bad)">bina swap LU nahi ✗</text>
+<rect x="210" y="10" width="180" height="120" rx="8" style="fill:none;stroke:var(--good)" stroke-width="2"/>
+<path d="M226 26 h-5 v48 h5 M270 26 h5 v48 h-5" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<line x1="282" y1="50" x2="308" y2="50" style="stroke:var(--good)" stroke-width="2" marker-end="url(#la-lu-svd-s4-a)"/>
+<path d="M320 26 h-5 v48 h5 M364 26 h5 v48 h-5" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<circle cx="354" cy="61.5" r="11" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)" stroke-width="1.5"/>
+<text x="300" y="98" font-size="12" text-anchor="middle" fill="currentColor">aakhri pivot 0: theek</text>
+<text x="300" y="118" font-size="12" text-anchor="middle" style="fill:var(--good)">LU hai, U singular ✓</text>
+</svg>
+<figcaption>Baayein: pehla pivot 0 hai aur uske neeche 1, to bina row swap LU nahi banta. Daayein: [1 1; 1 1] singular hai par 0 sirf aakhri pivot me aaya, LU ban jaata hai.</figcaption>
+</figure>
 
 **Dhyan do:** "singular $\Rightarrow$ LU nahi" galat hai. Asli rukawat hai: zero pivot *aur* uske neeche koi non-zero jo eliminate karna ho. Aakhri pivot $0$ ho to koi dikkat nahi (bas $U$ singular hoga).
 
@@ -108,12 +196,73 @@ Agar beech me pivot $0$ ho aur uske neeche non-zero entry ho, to row swap karna 
 2. $Ux=y$: $3x_3=3\Rightarrow x_3=1$; $x_2+x_3=2\Rightarrow x_2=1$; $2x_1+x_2+x_3=4\Rightarrow x_1=1$.
 3. $x=(1,1,1)$. Check: $A(1,1,1)=(4,10,3)$ ✓. Aur $\det A=2\cdot1\cdot3=6$.
 
+<figure class="fig">
+<svg viewBox="0 0 420 142" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="la-lu-svd-s5-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+<marker id="la-lu-svd-s5-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mark)"/></marker>
+<marker id="la-lu-svd-s5-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--info)"/></marker>
+</defs>
+<text y="22" font-size="12" text-anchor="middle" style="fill:var(--muted)"><tspan x="30">b</tspan><tspan x="200">y</tspan><tspan x="372">x</tspan></text>
+<text y="48" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="30">4</tspan><tspan x="200">4</tspan><tspan x="372">1</tspan></text>
+<text y="70" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="30">10</tspan><tspan x="200">2</tspan><tspan x="372">1</tspan></text>
+<text y="92" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="30">3</tspan><tspan x="200">3</tspan><tspan x="372">1</tspan></text>
+<polygon points="80,32 80,100 148,100" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)" stroke-width="1.5"/>
+<line x1="92" y1="52" x2="92" y2="92" style="stroke:var(--mark)" stroke-width="2" marker-end="url(#la-lu-svd-s5-m)"/>
+<text x="116" y="92" font-size="13" text-anchor="middle" style="fill:var(--mark)">L</text>
+<polygon points="252,32 320,32 320,100" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="1.5"/>
+<line x1="308" y1="84" x2="308" y2="42" style="stroke:var(--info)" stroke-width="2" marker-end="url(#la-lu-svd-s5-i)"/>
+<text x="278" y="50" font-size="13" text-anchor="middle" style="fill:var(--info)">U</text>
+<line x1="48" y1="66" x2="72" y2="66" style="stroke:var(--muted)" stroke-width="2" marker-end="url(#la-lu-svd-s5-c)"/>
+<line x1="156" y1="66" x2="180" y2="66" style="stroke:var(--muted)" stroke-width="2" marker-end="url(#la-lu-svd-s5-c)"/>
+<line x1="220" y1="66" x2="244" y2="66" style="stroke:var(--muted)" stroke-width="2" marker-end="url(#la-lu-svd-s5-c)"/>
+<line x1="328" y1="66" x2="352" y2="66" style="stroke:var(--muted)" stroke-width="2" marker-end="url(#la-lu-svd-s5-c)"/>
+<text x="114" y="118" font-size="12" text-anchor="middle" style="fill:var(--mark)">Ly = b: forward</text>
+<text x="286" y="118" font-size="12" text-anchor="middle" style="fill:var(--info)">Ux = y: back</text>
+<text x="210" y="136" font-size="12" text-anchor="middle" fill="currentColor">det A = U ka diagonal: 2 × 1 × 3 = 6</text>
+</svg>
+<figcaption>Do aasaan triangular solve: pehle Ly = b upar se neeche (y = 4, 2, 3), phir Ux = y neeche se upar (x = 1, 1, 1). det A = U ke diagonal ka product = 6.</figcaption>
+</figure>
+
 **Dhyan do:** fayda ye hai ki $L,U$ ek baar banao, phir naye $b$ ke liye sirf do triangular solves — har baar elimination nahi.
 
 ### 6. SVD: $A=U\Sigma V^T$
 **Statement:** koi bhi $m\times n$ real $A$ ko likh sakte hain
 $$A=U\Sigma V^T,$$
 $U$ ($m\times m$) aur $V$ ($n\times n$) orthogonal, $\Sigma$ ($m\times n$) diagonal with $\sigma_1\ge\sigma_2\ge\cdots\ge0$. Ye $\sigma_i$ singular values hain. Picture: $V^T$ ghumata hai, $\Sigma$ axes ke along kheenchta hai, $U$ phir ghumata hai. Column form: $Av_i=\sigma_iu_i$.
+
+<figure class="fig">
+<svg viewBox="0 0 420 134" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="la-lu-svd-s6-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--info)"/></marker>
+</defs>
+<circle cx="38" cy="60" r="22" style="fill:none;stroke:var(--muted)" stroke-width="1.5"/>
+<line x1="38" y1="60" x2="53.6" y2="44.4" style="stroke:var(--good)" stroke-width="2.5"/>
+<line x1="38" y1="60" x2="22.4" y2="44.4" style="stroke:var(--mark)" stroke-width="2.5"/>
+<circle cx="128" cy="60" r="22" style="fill:none;stroke:var(--muted)" stroke-width="1.5"/>
+<line x1="128" y1="60" x2="150" y2="60" style="stroke:var(--good)" stroke-width="2.5"/>
+<line x1="128" y1="60" x2="128" y2="38" style="stroke:var(--mark)" stroke-width="2.5"/>
+<ellipse cx="232" cy="60" rx="35" ry="15" style="fill:none;stroke:var(--muted)" stroke-width="1.5"/>
+<line x1="232" y1="60" x2="267" y2="60" style="stroke:var(--good)" stroke-width="2.5"/>
+<line x1="232" y1="60" x2="232" y2="45" style="stroke:var(--mark)" stroke-width="2.5"/>
+<ellipse cx="375" cy="60" rx="35" ry="15" transform="rotate(-30 375 60)" style="fill:none;stroke:var(--muted)" stroke-width="1.5"/>
+<line x1="375" y1="60" x2="405.3" y2="42.5" style="stroke:var(--good)" stroke-width="2.5"/>
+<line x1="375" y1="60" x2="367.5" y2="47" style="stroke:var(--mark)" stroke-width="2.5"/>
+<line x1="68" y1="60" x2="98" y2="60" style="stroke:var(--info)" stroke-width="2" marker-end="url(#la-lu-svd-s6-a)"/>
+<line x1="158" y1="60" x2="188" y2="60" style="stroke:var(--info)" stroke-width="2" marker-end="url(#la-lu-svd-s6-a)"/>
+<line x1="290" y1="60" x2="320" y2="60" style="stroke:var(--info)" stroke-width="2" marker-end="url(#la-lu-svd-s6-a)"/>
+<text y="50" font-size="13" text-anchor="middle" style="fill:var(--info)"><tspan x="83">Vᵀ</tspan><tspan x="173">Σ</tspan><tspan x="305">U</tspan></text>
+<text x="56" y="40" font-size="12" style="fill:var(--good)">v₁</text>
+<text x="4" y="40" font-size="12" style="fill:var(--mark)">v₂</text>
+<text x="270" y="56" font-size="12" style="fill:var(--good)">σ₁</text>
+<text x="238" y="40" font-size="12" style="fill:var(--mark)">σ₂</text>
+<text x="380" y="30" font-size="12" style="fill:var(--good)">σ₁u₁</text>
+<text x="336" y="30" font-size="12" style="fill:var(--mark)">σ₂u₂</text>
+<text y="106" font-size="12" text-anchor="middle" fill="currentColor"><tspan x="38">circle</tspan><tspan x="128">ghuma</tspan><tspan x="232">kheencha</tspan><tspan x="375">phir ghuma</tspan></text>
+<text x="210" y="127" font-size="12" text-anchor="middle" fill="currentColor">A = U Σ Vᵀ: pehle Vᵀ, phir Σ, phir U</text>
+</svg>
+<figcaption>Vᵀ unit circle ko ghumata hai (v₁, v₂ axes par aa jaate hain), Σ axes ke along σ₁, σ₂ guna kheenchta hai, U ellipse ko phir ghuma deta hai.</figcaption>
+</figure>
 
 (Notation clash: yahan $U$ orthogonal hai; LU wala $U$ alag cheez hai.)
 
@@ -130,6 +279,29 @@ $AA^T=U(\Sigma\Sigma^T)U^T$ ke non-zero eigenvalues bhi wahi $\sigma_i^2$ hain (
 2. Eigenvalues: trace $10$, det $25-9=16$: $\lambda^2-10\lambda+16=(\lambda-8)(\lambda-2)$.
 3. $\sigma_1=\sqrt8=2\sqrt2\approx2.83$, $\sigma_2=\sqrt2\approx1.41$ (figure wala matrix).
 
+<figure class="fig">
+<svg viewBox="0 0 440 112" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="la-lu-svd-s7-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+<marker id="la-lu-svd-s7-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mark)"/></marker>
+</defs>
+<rect x="6" y="20" width="70" height="62" rx="6" style="fill:none;stroke:var(--muted)" stroke-width="1.5"/>
+<rect x="122" y="20" width="70" height="62" rx="6" style="fill:none;stroke:var(--muted)" stroke-width="1.5"/>
+<rect x="238" y="20" width="60" height="62" rx="6" style="fill:none;stroke:var(--muted)" stroke-width="1.5"/>
+<rect x="344" y="20" width="90" height="62" rx="6" style="fill:var(--mark);fill-opacity:0.12;stroke:var(--mark)" stroke-width="1.5"/>
+<text y="36" font-size="12" text-anchor="middle" style="fill:var(--info)"><tspan x="41">A</tspan><tspan x="157">AᵀA</tspan><tspan x="268">λ</tspan><tspan x="389">σ</tspan></text>
+<text y="56" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="27">2</tspan><tspan x="55">2</tspan><tspan x="143">5</tspan><tspan x="171">3</tspan><tspan x="268">8</tspan><tspan x="389">√8 ≈ 2.83</tspan></text>
+<text y="74" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="27">−1</tspan><tspan x="55">1</tspan><tspan x="143">3</tspan><tspan x="171">5</tspan><tspan x="268">2</tspan><tspan x="389">√2 ≈ 1.41</tspan></text>
+<line x1="80" y1="52" x2="118" y2="52" style="stroke:var(--muted)" stroke-width="2" marker-end="url(#la-lu-svd-s7-c)"/>
+<line x1="196" y1="52" x2="234" y2="52" style="stroke:var(--muted)" stroke-width="2" marker-end="url(#la-lu-svd-s7-c)"/>
+<line x1="302" y1="52" x2="340" y2="52" style="stroke:var(--mark)" stroke-width="2.5" marker-end="url(#la-lu-svd-s7-m)"/>
+<text y="43" font-size="12" text-anchor="middle" style="fill:var(--muted)"><tspan x="99">AᵀA</tspan><tspan x="215">eigen</tspan></text>
+<text x="321" y="43" font-size="13" font-weight="bold" text-anchor="middle" style="fill:var(--mark)">√</text>
+<text x="220" y="102" font-size="12" text-anchor="middle" fill="currentColor">check: σ₁σ₂ = 4 = |det A|,  σ₁² + σ₂² = 10</text>
+</svg>
+<figcaption>Teen kadam: AᵀA banao, uske eigenvalues (8, 2) nikalo, phir square root lo: σ = 2.83 aur 1.41. Aakhri kadam (root) mat bhoolo.</figcaption>
+</figure>
+
 **$2\times2$ shortcut:** $\sigma_1\sigma_2=|\det A|$ aur $\sigma_1^2+\sigma_2^2=\sum a_{ij}^2$. Yahan $|\det A|=2+2=4=2\sqrt2\cdot\sqrt2$ ✓, aur $4+4+1+1=10=8+2$ ✓.
 
 **Non-square example:** $A=\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix}$ ($3\times2$): $A^TA=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, eigenvalues $3,1$, to $\sigma=\sqrt3,1$. ($AA^T$ $3\times3$ hai, eigenvalues $3,1,0$.)
@@ -144,6 +316,23 @@ $AA^T=U(\Sigma\Sigma^T)U^T$ ke non-zero eigenvalues bhi wahi $\sigma_i^2$ hain (
 
 **Example:** $3\times3$ $A$ ke singular values $4,2,0$: rank $2$, $\|A\|_2=4$, $\|A\|_F^2=16+4+0=20$, $\det A=0$.
 
+<figure class="fig">
+<svg viewBox="0 0 400 124" xmlns="http://www.w3.org/2000/svg">
+<line x1="20" y1="110" x2="175" y2="110" style="stroke:var(--muted)" stroke-width="1"/>
+<rect x="30" y="38" width="34" height="72" style="fill:var(--info);fill-opacity:0.3;stroke:var(--info)" stroke-width="1.5"/>
+<rect x="80" y="74" width="34" height="36" style="fill:var(--info);fill-opacity:0.3;stroke:var(--info)" stroke-width="1.5"/>
+<line x1="130" y1="110" x2="164" y2="110" style="stroke:var(--bad)" stroke-width="3"/>
+<text x="47" y="30" font-size="12" text-anchor="middle" fill="currentColor">σ₁ = 4</text>
+<text x="97" y="66" font-size="12" text-anchor="middle" fill="currentColor">σ₂ = 2</text>
+<text x="147" y="100" font-size="12" text-anchor="middle" style="fill:var(--bad)">σ₃ = 0</text>
+<text x="190" y="34" font-size="12" fill="currentColor">rank = 2 (non-zero σ)</text>
+<text x="190" y="56" font-size="12" fill="currentColor">‖A‖₂ = 4 (sabse bada σ)</text>
+<text x="190" y="78" font-size="12" fill="currentColor">‖A‖F² = 16 + 4 + 0 = 20</text>
+<text x="190" y="100" font-size="12" fill="currentColor">|det A| = 4 × 2 × 0 = 0</text>
+</svg>
+<figcaption>Singular values 4, 2, 0 ke teen dande: do non-zero hain to rank 2, sabse lamba 4 hi ‖A‖₂ hai, squares ka sum 20 Frobenius norm² hai, aur product 0 hi |det A| hai.</figcaption>
+</figure>
+
 **Dhyan do:** $\|A\|_F^2=\sum\sigma_i^2$ (squares ka sum), $(\sum\sigma_i)^2$ nahi.
 
 ### 9. Rank-one $uv^T$ aur symmetric matrices
@@ -152,6 +341,25 @@ $$\sigma_1=\|u\|\,\|v\|,\quad\text{baaki sab }0.$$
 Equal (ya proportional) columns wala matrix rank one hai — ek hi non-zero $\sigma$.
 
 **Example:** $\begin{pmatrix}1&1\\1&1\\0&0\end{pmatrix}=(1,1,0)^T(1,1)$: $\sigma_1=\sqrt2\cdot\sqrt2=2$, $\sigma_2=0$.
+
+<figure class="fig">
+<svg viewBox="0 0 420 128" xmlns="http://www.w3.org/2000/svg">
+<rect x="16" y="27" width="28" height="74" rx="4" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="1.5"/>
+<rect x="76" y="52" width="56" height="24" rx="4" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)" stroke-width="1.5"/>
+<path d="M172 27 h-5 v74 h5 M224 27 h5 v74 h-5" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<text x="30" y="18" font-size="12" text-anchor="middle" style="fill:var(--info)">u</text>
+<text x="104" y="44" font-size="12" text-anchor="middle" style="fill:var(--mark)">vᵀ</text>
+<text x="198" y="18" font-size="12" text-anchor="middle" fill="currentColor">uvᵀ</text>
+<text y="44" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="30">1</tspan><tspan x="184">1</tspan><tspan x="212">1</tspan></text>
+<text y="68" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="30">1</tspan><tspan x="60">×</tspan><tspan x="90">1</tspan><tspan x="118">1</tspan><tspan x="152">=</tspan><tspan x="184">1</tspan><tspan x="212">1</tspan></text>
+<text y="92" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="30">0</tspan><tspan x="184">0</tspan><tspan x="212">0</tspan></text>
+<text x="246" y="40" font-size="12" fill="currentColor">‖u‖ = √2, ‖v‖ = √2</text>
+<text x="246" y="62" font-size="13" font-weight="bold" style="fill:var(--good)">σ₁ = √2 × √2 = 2</text>
+<text x="246" y="84" font-size="12" fill="currentColor">σ₂ = 0 (rank 1)</text>
+<text x="210" y="120" font-size="12" text-anchor="middle" style="fill:var(--muted)">symmetric A me: σ = |λ| (general A me nahi)</text>
+</svg>
+<figcaption>Rank-one matrix = column u × row vᵀ. Uska ek hi non-zero singular value hai: dono lengths ka product √2 × √2 = 2; doosra 0.</figcaption>
+</figure>
 
 **Symmetric:** $A=Q\Lambda Q^T$. Negative $\lambda$ ka sign $U$ me daal do, to $\sigma_i=|\lambda_i|$. Symmetric PSD me $\sigma_i=\lambda_i$.
 

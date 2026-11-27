@@ -100,6 +100,28 @@ $$P(A)=\frac{\text{favourable outcomes}}{\text{total outcomes}}=\frac{|A|}{|S|}$
 
 Example: ek fair die par even number: $A=\{2,4,6\}$, $S=\{1,\dots,6\}$, to $P(A)=3/6=1/2$.
 
+<figure class="fig">
+<svg viewBox="0 0 360 94" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="13" fill="currentColor">S: die ke 6 outcomes</text>
+<rect x="20" y="28" width="32" height="32" fill="none" stroke="currentColor"/>
+<text x="36" y="49" text-anchor="middle" font-size="13" fill="currentColor">1</text>
+<rect x="56" y="28" width="32" height="32" style="fill:var(--mark);fill-opacity:0.4;stroke:var(--mark)"/>
+<text x="72" y="49" text-anchor="middle" font-size="13" fill="currentColor">2</text>
+<rect x="92" y="28" width="32" height="32" fill="none" stroke="currentColor"/>
+<text x="108" y="49" text-anchor="middle" font-size="13" fill="currentColor">3</text>
+<rect x="128" y="28" width="32" height="32" style="fill:var(--mark);fill-opacity:0.4;stroke:var(--mark)"/>
+<text x="144" y="49" text-anchor="middle" font-size="13" fill="currentColor">4</text>
+<rect x="164" y="28" width="32" height="32" fill="none" stroke="currentColor"/>
+<text x="180" y="49" text-anchor="middle" font-size="13" fill="currentColor">5</text>
+<rect x="200" y="28" width="32" height="32" style="fill:var(--mark);fill-opacity:0.4;stroke:var(--mark)"/>
+<text x="216" y="49" text-anchor="middle" font-size="13" fill="currentColor">6</text>
+<text x="250" y="42" font-size="13" fill="currentColor">favourable: 3</text>
+<text x="250" y="60" font-size="13" fill="currentColor">total: 6</text>
+<text x="126" y="84" text-anchor="middle" font-size="13" fill="currentColor">P(even) = 3/6 = 1/2</text>
+</svg>
+<figcaption>Rangeen khaane event A (even) hain: 3 favourable, total 6. Ye division tabhi sahi hai jab har khaana barabar chance wala ho.</figcaption>
+</figure>
+
 Dhyan do: ye formula **sirf** tab chalta hai jab outcomes equally likely hon. "Sum 2 se 12 tak 11 values hain, to $P(\text{sum}=7)=1/11$" — galat, kyunki sums equally likely nahi hain.
 
 ### 2. Dice aur coins: hamesha ordered outcomes
@@ -118,6 +140,37 @@ $$P(\max=k)=\frac{k^2-(k-1)^2}{36}.$$
 
 Example: max $=3$: $(9-4)/36=5/36$. List karke dekho: (3,1),(3,2),(3,3),(1,3),(2,3) = 5. ✓
 
+<figure class="fig">
+<svg viewBox="0 0 380 160" xmlns="http://www.w3.org/2000/svg">
+<text x="130" y="13" text-anchor="middle" font-size="11" fill="currentColor">die 2 →</text>
+<text x="6" y="98" font-size="11" fill="currentColor">die 1</text>
+<rect x="70" y="34" width="40" height="40" style="fill:var(--info);fill-opacity:0.25"/>
+<rect x="70" y="74" width="60" height="20" style="fill:var(--mark);fill-opacity:0.7"/>
+<rect x="110" y="34" width="20" height="40" style="fill:var(--mark);fill-opacity:0.7"/>
+<path d="M70 34V154M90 34V154M110 34V154M130 34V154M150 34V154M170 34V154M190 34V154M70 34H190M70 54H190M70 74H190M70 94H190M70 114H190M70 134H190M70 154H190" fill="none" stroke="currentColor" stroke-width="1"/>
+<rect x="70" y="34" width="60" height="60" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<text x="80" y="28" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<text x="60" y="48" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<text x="100" y="28" text-anchor="middle" font-size="11" fill="currentColor">2</text>
+<text x="60" y="68" text-anchor="middle" font-size="11" fill="currentColor">2</text>
+<text x="120" y="28" text-anchor="middle" font-size="11" fill="currentColor">3</text>
+<text x="60" y="88" text-anchor="middle" font-size="11" fill="currentColor">3</text>
+<text x="140" y="28" text-anchor="middle" font-size="11" fill="currentColor">4</text>
+<text x="60" y="108" text-anchor="middle" font-size="11" fill="currentColor">4</text>
+<text x="160" y="28" text-anchor="middle" font-size="11" fill="currentColor">5</text>
+<text x="60" y="128" text-anchor="middle" font-size="11" fill="currentColor">5</text>
+<text x="180" y="28" text-anchor="middle" font-size="11" fill="currentColor">6</text>
+<text x="60" y="148" text-anchor="middle" font-size="11" fill="currentColor">6</text>
+<text x="210" y="60" font-size="13" fill="currentColor">3×3 block: 9 cells</text>
+<rect x="210" y="72" width="12" height="12" style="fill:var(--info);fill-opacity:0.25;stroke:var(--info)"/>
+<text x="228" y="83" font-size="13" fill="currentColor">dono ≤ 2: 4 cells</text>
+<rect x="210" y="94" width="12" height="12" style="fill:var(--mark);fill-opacity:0.7"/>
+<text x="228" y="105" font-size="13" fill="currentColor">max = 3: 9 − 4 = 5</text>
+<text x="210" y="132" font-size="13" fill="currentColor">P(max = 3) = 5/36</text>
+</svg>
+<figcaption>Max = 3 wale khaane ek L banate hain: moti border wale 3×3 block (9) me se andar ka 2×2 block (4) hatao, 5 bache. Isliye 5/36.</figcaption>
+</figure>
+
 Dhyan do: {1,6} likhne ka matlab do outcomes hai, (1,6) aur (6,1). Unordered gin loge to probability aadhi aayegi.
 
 ### 3. Complement aur "at least one"
@@ -133,6 +186,22 @@ Agar $n$ independent trials hain aur har trial me success ka chance $p$ hai, to 
 $$P(\ge 1 \text{ success})=1-(1-p)^n.$$
 
 Example: 4 pumps, har ek ke fail hone ki prob 0.2, independent. $P(\text{kam se kam ek fail})=1-0.8^4=1-0.4096=0.5904$.
+
+<figure class="fig">
+<svg viewBox="0 0 440 92" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="16" font-size="13" fill="currentColor">Poori probability = 1 (4 pumps)</text>
+<rect x="20" y="24" width="164" height="44" style="fill:var(--muted);fill-opacity:0.25;stroke:var(--muted)"/>
+<rect x="184" y="24" width="236" height="44" style="fill:var(--mark);fill-opacity:0.35;stroke:var(--mark)"/>
+<text x="102.0" y="42" text-anchor="middle" font-size="13" fill="currentColor">koi fail nahi</text>
+<text x="102.0" y="60" text-anchor="middle" font-size="13" fill="currentColor">0.8⁴ = 0.4096</text>
+<text x="302.0" y="42" text-anchor="middle" font-size="13" fill="currentColor">kam se kam ek fail</text>
+<text x="302.0" y="60" text-anchor="middle" font-size="13" fill="currentColor">1 − 0.4096 = 0.5904</text>
+<text x="20" y="84" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<text x="184" y="84" text-anchor="middle" font-size="11" fill="currentColor">0.4096</text>
+<text x="420" y="84" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+</svg>
+<figcaption>Poori patti = 1. "Koi fail nahi" sirf ek case hai (0.8 chaar baar guna). Baaki sab "kam se kam ek fail" hai, isliye 1 me se ghatao.</figcaption>
+</figure>
 
 **Kitne trials chahiye?** Chahiye $1-q^n\ge c$, yani $q^n\le 1-c$. Dono taraf $\ln$ lo: $n\ln q\le\ln(1-c)$. Ab $\ln q$ negative hai (kyunki $q<1$), aur negative se divide karne par sign ulat jaata hai:
 
@@ -157,6 +226,28 @@ Iske saath teen aur cheezein:
 
 Example: $P(A)=0.5$, $P(B)=0.3$, $P(A\cap B)=0.1$. Union $=0.7$, neither $=0.3$, exactly one $=0.5+0.3-0.2=0.6$.
 
+<figure class="fig">
+<svg viewBox="0 0 460 146" xmlns="http://www.w3.org/2000/svg">
+<defs><clipPath id="ps-counting-s4-clip"><circle cx="95" cy="73" r="52"/></clipPath></defs>
+<rect x="10" y="8" width="242" height="130" fill="none" stroke="currentColor"/>
+<circle cx="95" cy="73" r="52" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/>
+<circle cx="155" cy="73" r="52" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/>
+<circle cx="155" cy="73" r="52" clip-path="url(#ps-counting-s4-clip)" style="fill:var(--mark);fill-opacity:0.5"/>
+<text x="40" y="26" text-anchor="middle" font-size="13" fill="currentColor">A</text>
+<text x="210" y="26" text-anchor="middle" font-size="13" fill="currentColor">B</text>
+<text x="68" y="78" text-anchor="middle" font-size="14" fill="currentColor">0.4</text>
+<text x="125" y="78" text-anchor="middle" font-size="14" fill="currentColor">0.1</text>
+<text x="182" y="78" text-anchor="middle" font-size="14" fill="currentColor">0.2</text>
+<text x="229" y="68" text-anchor="middle" font-size="11" fill="currentColor">bahar</text>
+<text x="229" y="84" text-anchor="middle" font-size="14" fill="currentColor">0.3</text>
+<text x="262" y="40" font-size="13" fill="currentColor">union: 0.5+0.3−0.1 = 0.7</text>
+<text x="262" y="68" font-size="13" fill="currentColor">neither: 1 − 0.7 = 0.3</text>
+<text x="262" y="96" font-size="13" fill="currentColor">exactly 1: 0.4+0.2 = 0.6</text>
+<text x="262" y="124" font-size="13" fill="currentColor">overlap ek hi baar gino</text>
+</svg>
+<figcaption>Beech ka 0.1 dono gheron me hai, isliye jodte waqt ek baar ghatao. Teen tukde 0.4 + 0.1 + 0.2 = union 0.7; bahar 0.3.</figcaption>
+</figure>
+
 **Divisibility:** "1 se $N$ tak, $a$ se divisible" ki ginti $\lfloor N/a\rfloor$ hai ($\lfloor\ \rfloor$ = neeche round). "$a$ **aur** $b$ dono se divisible" matlab $\text{lcm}(a,b)$ ke multiples. Example 1–200, 4 ya 10 se: $50+20-\lfloor200/20\rfloor=50+20-10=60$.
 
 Dhyan do: 4 aur 10 ka overlap 40 ke multiples nahi, **20** ke multiples hain (lcm, product nahi). 20 khud 4 aur 10 dono se divisible hai.
@@ -171,6 +262,34 @@ $$|A\cup B\cup C|=|A|+|B|+|C|-|A\cap B|-|A\cap C|-|B\cap C|+|A\cap B\cap C|.$$
 
 Example: 80 users; A 40, B 30, C 25; AB 12, AC 8, BC 10; ABC 4. Union $=95-30+4=69$. None $=80-69=11$.
 
+<figure class="fig">
+<svg viewBox="0 0 460 198" xmlns="http://www.w3.org/2000/svg">
+<defs><clipPath id="ps-counting-s5-clipa"><circle cx="110" cy="74" r="55"/></clipPath><clipPath id="ps-counting-s5-clipc"><circle cx="145" cy="130" r="55"/></clipPath></defs>
+<rect x="10" y="4" width="260" height="190" fill="none" stroke="currentColor"/>
+<circle cx="110" cy="74" r="55" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)"/>
+<circle cx="180" cy="74" r="55" style="fill:var(--good);fill-opacity:0.12;stroke:var(--good)"/>
+<circle cx="145" cy="130" r="55" style="fill:var(--muted);fill-opacity:0.12;stroke:var(--muted)"/>
+<g clip-path="url(#ps-counting-s5-clipa)"><circle cx="180" cy="74" r="55" clip-path="url(#ps-counting-s5-clipc)" style="fill:var(--mark);fill-opacity:0.6"/></g>
+<text x="42" y="20" text-anchor="middle" font-size="13" fill="currentColor">A (40)</text>
+<text x="248" y="20" text-anchor="middle" font-size="13" fill="currentColor">B (30)</text>
+<text x="58" y="176" text-anchor="middle" font-size="13" fill="currentColor">C (25)</text>
+<text x="82" y="66" text-anchor="middle" font-size="14" fill="currentColor">24</text>
+<text x="208" y="66" text-anchor="middle" font-size="14" fill="currentColor">12</text>
+<text x="145" y="168" text-anchor="middle" font-size="14" fill="currentColor">11</text>
+<text x="145" y="54" text-anchor="middle" font-size="14" fill="currentColor">8</text>
+<text x="108" y="116" text-anchor="middle" font-size="14" fill="currentColor">4</text>
+<text x="182" y="116" text-anchor="middle" font-size="14" fill="currentColor">6</text>
+<text x="145" y="98" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">4</text>
+<text x="233" y="182" text-anchor="middle" font-size="13" fill="currentColor">none 11</text>
+<text x="280" y="40" font-size="13" fill="currentColor">singles 40+30+25 = 95</text>
+<text x="280" y="68" font-size="13" fill="currentColor">− pairs 12+8+10 = 30</text>
+<text x="280" y="96" font-size="13" fill="currentColor">+ triple 4</text>
+<text x="280" y="124" font-size="13" fill="currentColor">union 95 − 30 + 4 = 69</text>
+<text x="280" y="152" font-size="13" fill="currentColor">none 80 − 69 = 11</text>
+</svg>
+<figcaption>Beech wala 4 singles me teen baar gina, pairs ghatane par teen baar hata, isliye +4 wapas. Saaton tukde jodo to bhi 69 hi aata hai.</figcaption>
+</figure>
+
 Dhyan do: triple ko jodna mat bhoolna — ye sabse common galti hai.
 
 ### 6. Combinations: jaldi recap
@@ -180,6 +299,25 @@ $\binom{n}{r}$ = $n$ cheezon me se $r$ chunne ke tareeke, jab **order matter nah
 $$\binom{n}{r}=\frac{n!}{r!(n-r)!},\quad \binom{n}{2}=\frac{n(n-1)}{2},\quad \binom{n}{3}=\frac{n(n-1)(n-2)}{6}.$$
 
 Example: $\binom{7}{2}=\frac{7\cdot6}{2}=21$, $\binom{8}{3}=\frac{8\cdot7\cdot6}{6}=56$.
+
+<figure class="fig">
+<svg viewBox="0 0 440 90" xmlns="http://www.w3.org/2000/svg">
+<rect x="30" y="26" width="50" height="30" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/>
+<rect x="90" y="26" width="50" height="30" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/>
+<text x="55" y="46" text-anchor="middle" font-size="13" fill="currentColor">A, B</text>
+<text x="115" y="46" text-anchor="middle" font-size="13" fill="currentColor">B, A</text>
+<text x="85" y="16" text-anchor="middle" font-size="11" fill="currentColor">2 alag orders</text>
+<text x="85" y="78" text-anchor="middle" font-size="13" fill="currentColor">ordered: 7×6 = 42</text>
+<line x1="160" y1="41" x2="252" y2="41" stroke="currentColor" stroke-width="2"/>
+<polygon points="252,36 262,41 252,46" fill="currentColor"/>
+<text x="208" y="32" text-anchor="middle" font-size="13" fill="currentColor">÷ 2</text>
+<rect x="285" y="26" width="80" height="30" style="fill:var(--mark);fill-opacity:0.35;stroke:var(--mark)"/>
+<text x="325" y="46" text-anchor="middle" font-size="13" fill="currentColor">{A, B}</text>
+<text x="325" y="16" text-anchor="middle" font-size="11" fill="currentColor">ek hi jodi</text>
+<text x="325" y="78" text-anchor="middle" font-size="13" fill="currentColor">unordered: C(7,2) = 21</text>
+</svg>
+<figcaption>AB aur BA ek hi jodi hai. Isliye 42 ordered pairs ko 2 se divide karo: 21. Divide bhoole to 42 reh jaata hai.</figcaption>
+</figure>
 
 Dhyan do: $\binom72$ ko 42 likhna (2 se divide bhool gaye) bahut common hai. 42 to ordered pairs ki ginti hai.
 
@@ -194,6 +332,31 @@ Bina wapas daale nikalne par do sahi tareeke hain:
 **Kyun same?** Ordered ginti me har unordered pair $2!$ baar aata hai, upar bhi aur neeche bhi. $\frac{4\cdot3}{7\cdot6}=\frac{\binom42\cdot2!}{\binom72\cdot2!}$, to $2!$ cut ho jaata hai.
 
 **Galat (mixed) route:** upar ordered $4\cdot3=12$, neeche unordered $\binom72=21$: $12/21=4/7$ — double answer. Upar-neeche dono same type ke hone chahiye.
+
+<figure class="fig">
+<svg viewBox="0 0 460 114" xmlns="http://www.w3.org/2000/svg">
+<text x="80" y="16" text-anchor="middle" font-size="13" fill="currentColor">Route 1: ordered</text>
+<text x="230" y="16" text-anchor="middle" font-size="13" fill="currentColor">Route 2: unordered</text>
+<text x="380" y="16" text-anchor="middle" font-size="13" style="fill:var(--bad)">Mixed: galat</text>
+<rect x="18" y="24" width="124" height="26" style="fill:var(--info);fill-opacity:0.18;stroke:var(--info)"/>
+<text x="80" y="42" text-anchor="middle" font-size="13" fill="currentColor">4×3 = 12</text>
+<rect x="18" y="60" width="124" height="26" style="fill:var(--info);fill-opacity:0.18;stroke:var(--info)"/>
+<text x="80" y="78" text-anchor="middle" font-size="13" fill="currentColor">7×6 = 42</text>
+<rect x="168" y="24" width="124" height="26" style="fill:var(--good);fill-opacity:0.18;stroke:var(--good)"/>
+<text x="230" y="42" text-anchor="middle" font-size="13" fill="currentColor">C(4,2) = 6</text>
+<rect x="168" y="60" width="124" height="26" style="fill:var(--good);fill-opacity:0.18;stroke:var(--good)"/>
+<text x="230" y="78" text-anchor="middle" font-size="13" fill="currentColor">C(7,2) = 21</text>
+<rect x="318" y="24" width="124" height="26" style="fill:var(--info);fill-opacity:0.18;stroke:var(--info)"/>
+<text x="380" y="42" text-anchor="middle" font-size="13" fill="currentColor">4×3 = 12</text>
+<rect x="318" y="60" width="124" height="26" style="fill:var(--good);fill-opacity:0.18;stroke:var(--good)"/>
+<text x="380" y="78" text-anchor="middle" font-size="13" fill="currentColor">C(7,2) = 21</text>
+<path d="M14 55H146M164 55H296M314 55H446" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="80" y="106" text-anchor="middle" font-size="13" style="fill:var(--good)">= 2/7 ✓</text>
+<text x="230" y="106" text-anchor="middle" font-size="13" style="fill:var(--good)">= 2/7 ✓</text>
+<text x="380" y="106" text-anchor="middle" font-size="13" style="fill:var(--bad)">= 4/7 ✗ (double)</text>
+</svg>
+<figcaption>Upar aur neeche ek hi type (ek hi rang) ho to dono routes 2/7 dete hain. Mixed me upar ordered aur neeche unordered hai, to answer double (4/7) ho jaata hai.</figcaption>
+</figure>
 
 "Exactly 2 white out of 3" jaise sawaal me sequential route lo to har order (WWB, WBW, BWW) alag jodna padta hai; isliye combination route aksar aasaan hai.
 
@@ -212,6 +375,32 @@ Check trick: neeche wale numbers jodo: $k+(n-k)=n$. Upar wale: $K+(N-K)=N$. Dono
 **Mean:** $E[X]=n\cdot\frac{K}{N}$. Har ek draw ke special hone ka chance (akele dekho to) $K/N$ hai, aur $n$ draws hain.
 
 Example: 8 men, 4 women, committee of 3, exactly 1 woman: $\frac{\binom41\binom82}{\binom{12}3}=\frac{4\cdot28}{220}=\frac{112}{220}\approx0.509$. Check: lower $1+2=3$, upper $4+8=12$. ✓ Mean women $=3\cdot\frac4{12}=1$.
+
+<figure class="fig">
+<svg viewBox="0 0 460 122" xmlns="http://www.w3.org/2000/svg">
+<text x="85" y="16" text-anchor="middle" font-size="13" fill="currentColor">4 women: 1 chuno</text>
+<text x="310" y="16" text-anchor="middle" font-size="13" fill="currentColor">8 men: 2 chuno</text>
+<rect x="20" y="24" width="130" height="40" fill="none" style="stroke:var(--info)"/>
+<rect x="180" y="24" width="260" height="40" fill="none" style="stroke:var(--good)"/>
+<circle cx="43" cy="44" r="9" style="fill:var(--mark);stroke:var(--mark)"/>
+<circle cx="71" cy="44" r="9" style="fill:none;stroke:var(--info)"/>
+<circle cx="99" cy="44" r="9" style="fill:none;stroke:var(--info)"/>
+<circle cx="127" cy="44" r="9" style="fill:none;stroke:var(--info)"/>
+<circle cx="202" cy="44" r="9" style="fill:var(--mark);stroke:var(--mark)"/>
+<circle cx="233" cy="44" r="9" style="fill:var(--mark);stroke:var(--mark)"/>
+<circle cx="264" cy="44" r="9" style="fill:none;stroke:var(--good)"/>
+<circle cx="295" cy="44" r="9" style="fill:none;stroke:var(--good)"/>
+<circle cx="326" cy="44" r="9" style="fill:none;stroke:var(--good)"/>
+<circle cx="357" cy="44" r="9" style="fill:none;stroke:var(--good)"/>
+<circle cx="388" cy="44" r="9" style="fill:none;stroke:var(--good)"/>
+<circle cx="419" cy="44" r="9" style="fill:none;stroke:var(--good)"/>
+<text x="85" y="86" text-anchor="middle" font-size="13" fill="currentColor">C(4,1) = 4</text>
+<text x="165" y="86" text-anchor="middle" font-size="14" fill="currentColor">×</text>
+<text x="310" y="86" text-anchor="middle" font-size="13" fill="currentColor">C(8,2) = 28</text>
+<text x="230" y="112" text-anchor="middle" font-size="13" fill="currentColor">P = 4×28 / C(12,3) = 112/220 ≈ 0.509</text>
+</svg>
+<figcaption>Special group (women) se 1 aur baaki group (men) se 2 chuno, dono ginti guna karo: 112. Neeche 12 me se 3 chunne ke saare 220 tareeke.</figcaption>
+</figure>
 
 Dhyan do: yahan binomial mat lagao. Har draw ke baad special ka anupaat badalta hai (pehla draw $4/12$, agar woman aayi to agla $3/11$), isliye $p$ constant nahi. Binomial sirf constant $p$ aur independent trials ke liye hai.
 

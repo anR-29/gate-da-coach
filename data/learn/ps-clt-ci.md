@@ -86,6 +86,20 @@ $$E[S]=n\mu,\qquad \text{Var}(S)=n\sigma^2,\qquad \text{SD}(S)=\sigma\sqrt n.$$
 
 **Example:** $n=36$, mean 5, SD 6. $E[S]=180$, $\text{Var}(S)=36\cdot36=1296$, $\text{SD}(S)=6\sqrt{36}=36$.
 
+<figure class="fig">
+<svg viewBox="0 0 420 120" xmlns="http://www.w3.org/2000/svg">
+<rect x="20" y="14" width="16" height="16" style="fill:var(--mark);fill-opacity:0.5;stroke:var(--mark)"/>
+<rect x="20" y="14" width="96" height="96" fill="none" stroke="currentColor"/>
+<path d="M36 14V110M20 30H116 M52 14V110M20 46H116 M68 14V110M20 62H116 M84 14V110M20 78H116 M100 14V110M20 94H116" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.5"/>
+<text x="132" y="24" font-size="13" style="fill:var(--mark)">1 khana = Var(X) = 6² = 36</text>
+<text x="132" y="46" font-size="13" fill="currentColor">36 khane: Var(S) = 36 × 36 = 1296</text>
+<text x="132" y="68" font-size="13" style="fill:var(--good)">side: SD(S) = √1296 = 36</text>
+<text x="132" y="90" font-size="13" style="fill:var(--bad)">✗ SD(S) = 36 × 6 = 216</text>
+<text x="132" y="112" font-size="13" style="fill:var(--muted)">E[S] = 36 × 5 = 180</text>
+</svg>
+<figcaption>Har chhota khana ek X ka variance 36 hai (side = SD 6). 36 khane milke area 1296 ka bada square banate hain: variance judti hai, par side (SD) sirf 36 hoti hai, 216 nahi.</figcaption>
+</figure>
+
 **Dhyan do:** SD add nahi hoti, variance add hoti hai. $\text{SD}(S)=n\sigma=216$ likhna sabse common galti hai.
 
 ### 2. Sample mean $\bar X$ aur standard error
@@ -96,6 +110,28 @@ $$E[\bar X]=\frac{n\mu}{n}=\mu,\qquad \text{Var}(\bar X)=\frac{n\sigma^2}{n^2}=\
 "Standard error" (SE) bas sample mean ki SD ka naam hai.
 
 **Example:** $\sigma=6$, $n=36$: $SE=6/6=1$. Matlab ek bill ka spread 6 hai, par 36 bills ke average ka spread sirf 1.
+
+<figure class="fig">
+<svg viewBox="0 0 400 118" xmlns="http://www.w3.org/2000/svg">
+<line x1="200" y1="8" x2="200" y2="98" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="8" y="24" font-size="13" fill="currentColor">n = 1</text>
+<line x1="92" y1="20" x2="308" y2="20" style="stroke:var(--info)" stroke-width="6"/>
+<text x="318" y="24" font-size="13" fill="currentColor">σ = 6</text>
+<text x="8" y="46" font-size="13" fill="currentColor">n = 4</text>
+<line x1="146" y1="42" x2="254" y2="42" style="stroke:var(--info)" stroke-width="6"/>
+<text x="318" y="46" font-size="13" fill="currentColor">6/√4 = 3</text>
+<text x="8" y="68" font-size="13" fill="currentColor">n = 9</text>
+<line x1="164" y1="64" x2="236" y2="64" style="stroke:var(--info)" stroke-width="6"/>
+<text x="318" y="68" font-size="13" fill="currentColor">6/√9 = 2</text>
+<text x="8" y="90" font-size="13" style="fill:var(--good)">n = 36</text>
+<line x1="182" y1="86" x2="218" y2="86" style="stroke:var(--good)" stroke-width="6"/>
+<text x="318" y="90" font-size="13" style="fill:var(--good)">6/√36 = 1</text>
+<text x="200" y="113" text-anchor="middle" font-size="13" fill="currentColor">μ</text>
+<text x="8" y="113" font-size="13" style="fill:var(--muted)">n = sample size</text>
+<text x="350" y="113" text-anchor="middle" font-size="13" style="fill:var(--muted)">SE = σ/√n</text>
+</svg>
+<figcaption>Har bar μ ke aas-paas ±1 SD ka spread hai. Ek observation ka spread 6; n badhao to average ka spread σ/√n ki tarah sikudta hai, n = 36 par sirf 1.</figcaption>
+</figure>
 
 **Dhyan do:** $SE\neq\sigma/n$ aur $SE\neq\sigma^2/n$. $\sigma^2/n$ variance hai, SE nahi.
 
@@ -109,6 +145,32 @@ Kaise use karein: (a) mean aur SE nikalo, (b) $z=(\text{value}-\text{mean})/SE$,
 
 **Example:** $n=64$, $\mu=10$, $\sigma=8$. $P(\bar X>11)$? $SE=8/8=1$, $z=(11-10)/1=1$, $P=1-\Phi(1)=1-0.8413=0.1587$.
 
+<figure class="fig">
+<svg viewBox="0 0 480 148" xmlns="http://www.w3.org/2000/svg">
+<line x1="12" y1="110" x2="124" y2="110" stroke="currentColor"/>
+<polyline points="16,110 16,40 22.5,55.5 29,67.5 35.5,76.9 42,84.2 48.5,89.9 55,94.4 61.5,97.8 68,100.5 74.5,102.6 81,104.3 87.5,105.5 94,106.5 100.5,107.3 107,107.9 113.5,108.4 120,108.7" fill="none" style="stroke:var(--info)" stroke-width="2"/>
+<text x="68" y="24" text-anchor="middle" font-size="13" style="fill:var(--info)">ek X: skewed</text>
+<text x="68" y="126" text-anchor="middle" font-size="13" style="fill:var(--muted)">μ = 10, σ = 8</text>
+<line x1="130" y1="76" x2="161" y2="76" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="168,76 161,79.5 161,72.5" fill="currentColor"/>
+<text x="148" y="66" text-anchor="middle" font-size="13" fill="currentColor">n = 64</text>
+<text x="148" y="94" text-anchor="middle" font-size="13" fill="currentColor">average</text>
+<polygon points="374,110 374,61.5 378.4,66.3 382.8,71.1 387.2,75.6 391.6,80 396,84 400.4,87.8 404.8,91.1 409.2,94.2 413.6,96.8 418,99.2 422.4,101.2 426.8,102.9 431.2,104.3 435.6,105.5 440,106.5 444.4,107.3 448.8,107.9 453.2,108.4 457.6,108.8 462,109.1 462,110" style="fill:var(--mark);fill-opacity:0.45"/>
+<polyline points="198,109.1 206.8,108.4 215.6,107.3 224.4,105.5 233.2,102.9 242,99.2 250.8,94.2 259.6,87.8 268.4,80 277.2,71.1 286,61.5 294.8,51.9 303.6,43.2 312.4,36.2 321.2,31.6 330,30 338.8,31.6 347.6,36.2 356.4,43.2 365.2,51.9 374,61.5 382.8,71.1 391.6,80 400.4,87.8 409.2,94.2 418,99.2 426.8,102.9 435.6,105.5 444.4,107.3 453.2,108.4 462,109.1" fill="none" style="stroke:var(--good)" stroke-width="2"/>
+<line x1="190" y1="110" x2="470" y2="110" stroke="currentColor"/>
+<text x="330" y="18" text-anchor="middle" font-size="13" style="fill:var(--good)">x̄ ka curve: bell, SE = 8/√64 = 1</text>
+<text x="286" y="126" text-anchor="middle" font-size="13" fill="currentColor">9</text>
+<text x="330" y="126" text-anchor="middle" font-size="13" fill="currentColor">10</text>
+<text x="374" y="126" text-anchor="middle" font-size="13" fill="currentColor">11</text>
+<text x="418" y="126" text-anchor="middle" font-size="13" fill="currentColor">12</text>
+<text x="400" y="52" font-size="13" style="fill:var(--mark)">P(x̄ &gt; 11)</text>
+<text x="400" y="68" font-size="13" style="fill:var(--mark)">= 0.1587</text>
+<line x1="404" y1="73" x2="388" y2="100" style="stroke:var(--mark)"/>
+<text x="374" y="142" text-anchor="middle" font-size="13" fill="currentColor">z = (11−10)/1 = 1</text>
+</svg>
+<figcaption>Ek X skewed hai, par 64 ka average x̄ bell curve banata hai: centre 10, SE 1. Isliye 11 ke aage ka area z = 1 ki right tail hai: 0.1587.</figcaption>
+</figure>
+
 **Dhyan do:** CLT $\bar X$ (ya sum) ke baare me hai, ek akele $X$ ke baare me nahi. Skewed data ka ek observation normal nahi ban jaata.
 
 ### 4. Binomial ka normal approximation
@@ -117,6 +179,26 @@ Kaise use karein: (a) mean aur SE nikalo, (b) $z=(\text{value}-\text{mean})/SE$,
 $$\text{Bin}(n,p)\approx N\big(np,\ np(1-p)\big),\qquad z=\frac{x-np}{\sqrt{np(1-p)}}.$$
 
 **Example:** fair coin 100 baar: mean 50, variance 25, SD 5. $P(\text{heads}\ge60)\approx P(Z\ge2)=1-0.9772=0.0228$.
+
+<figure class="fig">
+<svg viewBox="0 0 440 158" xmlns="http://www.w3.org/2000/svg">
+<polyline points="34,122 34,121 46,121 46,120.2 58,120.2 58,118.8 70,118.8 70,116.7 82,116.7 82,113.6 94,113.6 94,109.2 106,109.2 106,103.3 118,103.3 118,95.7 130,95.7 130,86.5 142,86.5 142,76 154,76 154,64.8 166,64.8 166,53.6 178,53.6 178,43.4 190,43.4 190,35.2 202,35.2 202,29.9 214,29.9 214,28.1 226,28.1 226,29.9 238,29.9 238,35.2 250,35.2 250,43.4 262,43.4 262,53.6 274,53.6 274,64.8 286,64.8 286,76 298,76 298,86.5 310,86.5 310,95.7 322,95.7 322,103.3 334,103.3 334,109.2 346,109.2 346,113.6 358,113.6 358,116.7 370,116.7 370,118.8 382,118.8 382,120.2 394,120.2 394,121 406,121 406,122" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)" stroke-width="1"/>
+<polygon points="340,122 340,109.3 346,111.6 352,113.6 358,115.3 364,116.7 370,117.9 376,118.8 382,119.5 388,120.1 394,120.6 400,121 406,121.2 406,122" style="fill:var(--mark);fill-opacity:0.6"/>
+<polyline points="34,121.2 46,120.6 58,119.5 70,117.9 82,115.3 94,111.6 106,106.5 118,99.8 130,91.4 142,81.6 154,70.6 166,59.2 178,48.3 190,38.9 202,32 214,28.3 226,28.3 238,32 250,38.9 262,48.3 274,59.2 286,70.6 298,81.6 310,91.4 322,99.8 334,106.5 346,111.6 358,115.3 370,117.9 382,119.5 394,120.6 406,121.2" fill="none" stroke="currentColor" stroke-width="2"/>
+<line x1="30" y1="122" x2="410" y2="122" stroke="currentColor"/>
+<text x="100" y="138" text-anchor="middle" font-size="13" fill="currentColor">40</text>
+<text x="220" y="138" text-anchor="middle" font-size="13" fill="currentColor">50</text>
+<text x="340" y="138" text-anchor="middle" font-size="13" fill="currentColor">60</text>
+<text x="220" y="14" text-anchor="middle" font-size="13" fill="currentColor">Bin(100, 0.5) bars ≈ N(50, 25) curve</text>
+<text x="44" y="60" font-size="13" style="fill:var(--muted)">mean 50</text>
+<text x="44" y="76" font-size="13" style="fill:var(--muted)">SD = √25 = 5</text>
+<text x="350" y="70" font-size="13" style="fill:var(--mark)">P(X ≥ 60)</text>
+<text x="350" y="86" font-size="13" style="fill:var(--mark)">≈ P(Z ≥ 2)</text>
+<text x="350" y="102" font-size="13" style="fill:var(--mark)">= 0.0228</text>
+<text x="340" y="154" text-anchor="middle" font-size="13" fill="currentColor">z = (60−50)/5 = 2</text>
+</svg>
+<figcaption>Bars asli Binomial(100, 0.5) hain, line normal curve N(50, 25): dono lagbhag ek. Isliye 60 ya zyada heads ka chance = z = 2 ke aage ki tail, 0.0228.</figcaption>
+</figure>
 
 **Dhyan do:** $N(np,np(1-p))$ me dusra number **variance** hai. Standardise karte waqt uska root (SD) lo. $z=10/25$ likhna galat hai.
 
@@ -132,6 +214,27 @@ Yahan $z_{\alpha/2}$ wo point hai jiske right me $\alpha/2$ area hai (dono tails
 
 **Example:** $n=64$, $\sigma=16$, $\bar x=50$, 95%: $SE=16/8=2$, $E=1.96\times2=3.92$, CI $=(46.08,\ 53.92)$, width $7.84$.
 
+<figure class="fig">
+<svg viewBox="0 0 420 110" xmlns="http://www.w3.org/2000/svg">
+<text x="210" y="14" text-anchor="middle" font-size="13" fill="currentColor">margin E = 1.96 × SE = 1.96 × 2 = 3.92</text>
+<line x1="30" y1="60" x2="390" y2="60" stroke="currentColor"/>
+<line x1="72.8" y1="60" x2="347.2" y2="60" style="stroke:var(--good)" stroke-width="6"/>
+<path d="M72.8 50V70M347.2 50V70" fill="none" style="stroke:var(--good)" stroke-width="2"/>
+<circle cx="210" cy="60" r="5" style="fill:var(--mark)"/>
+<line x1="204" y1="42" x2="81.8" y2="42" style="stroke:var(--mark)" stroke-width="1.5"/>
+<polygon points="74.8,42 81.8,38.5 81.8,45.5" style="fill:var(--mark)"/>
+<line x1="216" y1="42" x2="338.2" y2="42" style="stroke:var(--mark)" stroke-width="1.5"/>
+<polygon points="345.2,42 338.2,45.5 338.2,38.5" style="fill:var(--mark)"/>
+<text x="141" y="35" text-anchor="middle" font-size="13" style="fill:var(--mark)">− 3.92</text>
+<text x="279" y="35" text-anchor="middle" font-size="13" style="fill:var(--mark)">+ 3.92</text>
+<text x="72.8" y="86" text-anchor="middle" font-size="13" style="fill:var(--good)">46.08</text>
+<text x="210" y="86" text-anchor="middle" font-size="13" style="fill:var(--mark)">x̄ = 50</text>
+<text x="347.2" y="86" text-anchor="middle" font-size="13" style="fill:var(--good)">53.92</text>
+<text x="210" y="105" text-anchor="middle" font-size="13" fill="currentColor">width = 2 × 3.92 = 7.84</text>
+</svg>
+<figcaption>Interval ka centre x̄ = 50 hai aur dono taraf margin 3.92 jaata hai: 46.08 se 53.92 tak. Poori width = 2 × margin = 7.84.</figcaption>
+</figure>
+
 **Dhyan do:** 95% ke liye $z_{0.025}=1.96$ use hota hai, $z_{0.05}=1.645$ nahi — kyunki 5% dono tails me baant-ta hai.
 
 ### 6. Confidence interval jab $\sigma$ pata na ho ($t$-interval)
@@ -143,6 +246,19 @@ $$\bar x\pm t_{\alpha/2,\,n-1}\frac{s}{\sqrt n}\qquad(\text{data normal, }\sigma
 
 **Example:** $n=9$, $\bar x=30$, $s=6$, $t_{0.025,8}=2.306$. $SE=6/3=2$, margin $=4.612$, CI $=(25.388,\ 34.612)$.
 
+<figure class="fig">
+<svg viewBox="0 0 420 118" xmlns="http://www.w3.org/2000/svg">
+<text x="210" y="22" text-anchor="middle" font-size="13" style="fill:var(--good)">t (df 8): 30 ± 2.306 × 2 → (25.388, 34.612)</text>
+<line x1="71.6" y1="40" x2="348.4" y2="40" style="stroke:var(--good)" stroke-width="6"/>
+<circle cx="210" cy="40" r="4" style="fill:var(--mark)"/>
+<text x="210" y="70" text-anchor="middle" font-size="13" style="fill:var(--bad)">z: 30 ± 1.96 × 2 → (26.08, 33.92) ✗ patla</text>
+<line x1="92.4" y1="86" x2="327.6" y2="86" style="stroke:var(--bad)" stroke-width="6"/>
+<circle cx="210" cy="86" r="4" style="fill:var(--mark)"/>
+<text x="210" y="112" text-anchor="middle" font-size="13" style="fill:var(--mark)">x̄ = 30</text>
+</svg>
+<figcaption>Wahi data, do intervals. σ unknown aur n chhota hai, to t (df 8) ka multiplier 2.306 lagta hai, z ke 1.96 se bada. Isliye sahi interval thoda chauda hai.</figcaption>
+</figure>
+
 **Dhyan do:** df $=n-1=8$, $n=9$ nahi. Aur chhote $n$ me $z$ lagana galat hai — interval zarurat se patla banega.
 
 ### 7. Width kis cheez se badalti hai
@@ -153,6 +269,34 @@ Margin $=z\cdot\sigma/\sqrt n$. Har factor alag se dekho:
 - $\sigma$ bada → width badhti hai.
 - $\bar x$ badalne se width nahi badalti, sirf interval khisakta hai.
 
+<figure class="fig">
+<svg viewBox="0 0 460 134" xmlns="http://www.w3.org/2000/svg">
+<line x1="240" y1="8" x2="240" y2="114" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="8" y="22" font-size="13" fill="currentColor">base (n, 95%)</text>
+<line x1="190" y1="18" x2="290" y2="18" style="stroke:var(--info)" stroke-width="6"/>
+<circle cx="240" cy="18" r="3" fill="currentColor"/>
+<text x="352" y="22" font-size="13" style="fill:var(--info)">width W</text>
+<text x="8" y="44" font-size="13" fill="currentColor">n × 4</text>
+<line x1="215" y1="40" x2="265" y2="40" style="stroke:var(--good)" stroke-width="6"/>
+<circle cx="240" cy="40" r="3" fill="currentColor"/>
+<text x="352" y="44" font-size="13" style="fill:var(--good)">width aadhi</text>
+<text x="8" y="66" font-size="13" fill="currentColor">95% → 99%</text>
+<line x1="174.3" y1="62" x2="305.7" y2="62" style="stroke:var(--bad)" stroke-width="6"/>
+<circle cx="240" cy="62" r="3" fill="currentColor"/>
+<text x="352" y="66" font-size="13" style="fill:var(--bad)">width ×1.31</text>
+<text x="8" y="88" font-size="13" fill="currentColor">σ × 2</text>
+<line x1="140" y1="84" x2="340" y2="84" style="stroke:var(--bad)" stroke-width="6"/>
+<circle cx="240" cy="84" r="3" fill="currentColor"/>
+<text x="352" y="88" font-size="13" style="fill:var(--bad)">width double</text>
+<text x="8" y="110" font-size="13" fill="currentColor">x̄ badla</text>
+<line x1="220" y1="106" x2="320" y2="106" style="stroke:var(--mark)" stroke-width="6"/>
+<circle cx="270" cy="106" r="3" fill="currentColor"/>
+<text x="352" y="110" font-size="13" style="fill:var(--mark)">width same</text>
+<text x="240" y="129" text-anchor="middle" font-size="13" fill="currentColor">x̄</text>
+</svg>
+<figcaption>Upar wali bar base interval hai. n ko 4 guna karo to aadhi; confidence ya σ badhao to chaudi; x̄ badle to width wahi, bas jagah badalti hai.</figcaption>
+</figure>
+
 **Dhyan do:** "Higher confidence → narrower" ulta hai. Higher confidence hamesha wider.
 
 ### 8. Sample size formula
@@ -161,11 +305,61 @@ Margin $=z\cdot\sigma/\sqrt n$. Har factor alag se dekho:
 
 **Example:** $\sigma=5$, $E=1$, 95%: $(1.96\times5)^2=9.8^2=96.04$ → $n=97$.
 
+<figure class="fig">
+<svg viewBox="0 0 430 148" xmlns="http://www.w3.org/2000/svg">
+<line x1="40" y1="125" x2="390" y2="125" stroke="currentColor"/>
+<line x1="40" y1="18" x2="40" y2="125" stroke="currentColor"/>
+<polyline points="40,32 52,44.7 64,54.1 76,61.4 88,67.3 100,72.2 112,76.3 124,79.8 136,82.9 148,85.6 160,88.1 172,90.3 184,92.2 196,94 208,95.7 220,97.2 232,98.6 244,99.9 256,101.1 268,102.2 280,103.3 292,104.3 304,105.2 316,106.1 328,106.9 340,107.7 352,108.5 364,109.2 376,109.9" fill="none" style="stroke:var(--info)" stroke-width="2"/>
+<line x1="40" y1="97.5" x2="376" y2="97.5" style="stroke:var(--mark)" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="384" y="101.5" font-size="13" style="fill:var(--mark)">E = 1</text>
+<line x1="222.5" y1="97.5" x2="222.5" y2="125" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="222.5" cy="97.5" r="4" style="fill:var(--mark)"/>
+<text x="222.5" y="141" text-anchor="middle" font-size="13" style="fill:var(--mark)">n = 96.04</text>
+<text x="40" y="141" text-anchor="middle" font-size="13" fill="currentColor">20</text>
+<text x="376" y="141" text-anchor="middle" font-size="13" fill="currentColor">160</text>
+<text x="60" y="24" font-size="13" style="fill:var(--info)">margin = 1.96 × 5/√n</text>
+<text x="240" y="44" font-size="13" style="fill:var(--bad)">n = 96 → 1.0002 &gt; 1 ✗</text>
+<text x="240" y="62" font-size="13" style="fill:var(--good)">n = 97 → 0.995 ≤ 1 ✓</text>
+<text x="240" y="80" font-size="13" fill="currentColor">upar round: n = 97</text>
+</svg>
+<figcaption>n badhne se margin ghatta hai. Curve E = 1 ki line ko n = 96.04 par kaat-ta hai: 96 abhi line ke upar hai, isliye upar round karke n = 97.</figcaption>
+</figure>
+
 **Dhyan do:** Hamesha **upar** round karo. $n=96$ par margin $1.96\times5/\sqrt{96}\approx1.0002>1$ — condition fail.
 
 ### 9. Sahi interpretation
 
 **Idea:** $\mu$ ek fixed number hai (unknown). Random cheez $\bar X$ hai, isliye interval random hai — *data aane se pehle*. "95%" ka matlab: agar ye procedure baar-baar chalayein, to lagbhag 95% intervals $\mu$ ko cover karenge (figure 2).
+
+<figure class="fig">
+<svg viewBox="0 0 440 128" xmlns="http://www.w3.org/2000/svg">
+<line x1="70" y1="50" x2="430" y2="50" style="stroke:var(--mark)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="8" y="54" font-size="13" style="fill:var(--mark)">μ fixed</text>
+<line x1="84" y1="37.1" x2="84" y2="84.1" style="stroke:var(--good)" stroke-width="3"/>
+<line x1="101.5" y1="29.8" x2="101.5" y2="76.8" style="stroke:var(--good)" stroke-width="3"/>
+<line x1="119" y1="20.9" x2="119" y2="67.9" style="stroke:var(--good)" stroke-width="3"/>
+<line x1="136.5" y1="34.7" x2="136.5" y2="81.7" style="stroke:var(--good)" stroke-width="3"/>
+<line x1="154" y1="37.5" x2="154" y2="84.5" style="stroke:var(--good)" stroke-width="3"/>
+<line x1="171.5" y1="27.2" x2="171.5" y2="74.2" style="stroke:var(--good)" stroke-width="3"/>
+<line x1="189" y1="54.4" x2="189" y2="101.4" style="stroke:var(--bad)" stroke-width="3"/>
+<text x="196" y="99.9" font-size="13" style="fill:var(--bad)">miss!</text>
+<line x1="206.5" y1="10.1" x2="206.5" y2="57.1" style="stroke:var(--good)" stroke-width="3"/>
+<line x1="224" y1="16.2" x2="224" y2="63.2" style="stroke:var(--good)" stroke-width="3"/>
+<line x1="241.5" y1="18.6" x2="241.5" y2="65.6" style="stroke:var(--good)" stroke-width="3"/>
+<line x1="259" y1="24.7" x2="259" y2="71.7" style="stroke:var(--good)" stroke-width="3"/>
+<line x1="276.5" y1="15.5" x2="276.5" y2="62.5" style="stroke:var(--good)" stroke-width="3"/>
+<line x1="294" y1="15.8" x2="294" y2="62.8" style="stroke:var(--good)" stroke-width="3"/>
+<line x1="311.5" y1="26.6" x2="311.5" y2="73.6" style="stroke:var(--good)" stroke-width="3"/>
+<line x1="329" y1="36.3" x2="329" y2="83.3" style="stroke:var(--good)" stroke-width="3"/>
+<line x1="346.5" y1="34.3" x2="346.5" y2="81.3" style="stroke:var(--good)" stroke-width="3"/>
+<line x1="364" y1="28.1" x2="364" y2="75.1" style="stroke:var(--good)" stroke-width="3"/>
+<line x1="381.5" y1="39.5" x2="381.5" y2="86.5" style="stroke:var(--good)" stroke-width="3"/>
+<line x1="399" y1="20.4" x2="399" y2="67.4" style="stroke:var(--good)" stroke-width="3"/>
+<line x1="416.5" y1="15.3" x2="416.5" y2="62.3" style="stroke:var(--good)" stroke-width="3"/>
+<text x="220" y="123" text-anchor="middle" font-size="13" fill="currentColor">20 samples → 20 intervals; 19 me μ andar, 1 miss</text>
+</svg>
+<figcaption>μ ki line hilti nahi; har naye sample ka interval alag jagah girta hai. 20 me se 19 intervals μ ko pakadte hain, ek chook jaata hai. Yahi "95%" ka matlab hai.</figcaption>
+</figure>
 
 Ek baar interval compute ho gaya, jaise $(12.1,\ 15.3)$, to $\mu$ ya to andar hai ya nahi — probability 0 ya 1, hume pata nahi kaunsa. Isliye "$P(12.1<\mu<15.3)=0.95$" technically galat hai.
 
@@ -176,6 +370,26 @@ Ek baar interval compute ho gaya, jaise $(12.1,\ 15.3)$, to $\mu$ ya to andar ha
 Two-sided test $H_0:\mu=\mu_0$ at level $\alpha$ tab hi reject karta hai jab $\mu_0$ $(1-\alpha)$ CI ke **bahar** ho. Kyun? Dono same inequality $|\bar x-\mu_0|>z_{\alpha/2}\,SE$ check karte hain.
 
 **Example:** 95% CI $(48,56)$. $H_0:\mu=50$ → 50 andar → 5% pe reject nahi. $H_0:\mu=57$ → bahar → reject.
+
+<figure class="fig">
+<svg viewBox="0 0 420 102" xmlns="http://www.w3.org/2000/svg">
+<line x1="30" y1="54" x2="390" y2="54" stroke="currentColor"/>
+<line x1="96" y1="54" x2="320" y2="54" style="stroke:var(--good)" stroke-width="6"/>
+<path d="M96 44V64M320 44V64" fill="none" style="stroke:var(--good)" stroke-width="2"/>
+<text x="240" y="42" text-anchor="middle" font-size="13" style="fill:var(--good)">95% CI (48, 56)</text>
+<circle cx="152" cy="54" r="5" style="fill:var(--info)"/>
+<circle cx="348" cy="54" r="5" style="fill:var(--bad)"/>
+<text x="152" y="30" text-anchor="middle" font-size="13" style="fill:var(--info)">μ₀ = 50</text>
+<text x="348" y="30" text-anchor="middle" font-size="13" style="fill:var(--bad)">μ₀ = 57</text>
+<text x="96" y="78" text-anchor="middle" font-size="13" fill="currentColor">48</text>
+<text x="152" y="78" text-anchor="middle" font-size="13" fill="currentColor">50</text>
+<text x="320" y="78" text-anchor="middle" font-size="13" fill="currentColor">56</text>
+<text x="348" y="78" text-anchor="middle" font-size="13" fill="currentColor">57</text>
+<text x="152" y="96" text-anchor="middle" font-size="13" style="fill:var(--info)">andar → reject nahi</text>
+<text x="348" y="96" text-anchor="middle" font-size="13" style="fill:var(--bad)">bahar → reject</text>
+</svg>
+<figcaption>50 interval ke andar hai, to H₀: μ = 50 reject nahi hota. 57 bahar hai, to H₀: μ = 57 reject. CI aur two-sided test ek hi baat check karte hain.</figcaption>
+</figure>
 
 **Dhyan do:** Ye link sirf **two-sided** test aur matching level ($\alpha$ ↔ $1-\alpha$) ke liye hai.
 

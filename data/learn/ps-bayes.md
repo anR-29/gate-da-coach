@@ -71,6 +71,20 @@ Isliye $P(H_1)+\dots+P(H_k)=1$. In probabilities ko **prior** kehte hain — res
 
 Example: factory ka har item machine A, B ya C me se exactly ek se bana: $P(A)=0.5$, $P(B)=0.3$, $P(C)=0.2$; sum $=1$. ✓ Beemar/theek ($D$, $D^c$) bhi ek partition hai.
 
+<figure class="fig">
+<svg viewBox="0 0 440 80" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="16" font-size="13" fill="currentColor">Saare items = 1</text>
+<rect x="20" y="24" width="200" height="30" style="fill:var(--info);fill-opacity:0.25;stroke:var(--info)"/>
+<text x="120" y="44" text-anchor="middle" font-size="13" fill="currentColor">A 0.5</text>
+<rect x="220" y="24" width="120" height="30" style="fill:var(--good);fill-opacity:0.25;stroke:var(--good)"/>
+<text x="280" y="44" text-anchor="middle" font-size="13" fill="currentColor">B 0.3</text>
+<rect x="340" y="24" width="80" height="30" style="fill:var(--mark);fill-opacity:0.25;stroke:var(--mark)"/>
+<text x="380" y="44" text-anchor="middle" font-size="13" fill="currentColor">C 0.2</text>
+<text x="220" y="72" text-anchor="middle" font-size="13" fill="currentColor">0.5 + 0.3 + 0.2 = 1 (priors)</text>
+</svg>
+<figcaption>Poori patti teen tukdon me kati hai: tukde overlap nahi karte aur kuch bacha nahi. Isliye priors ka sum 1.</figcaption>
+</figure>
+
 Dhyan do: priors ka sum 1 na aaye to koi cause chhoot gaya ya number galat padha.
 
 ### 2. Likelihood aur branch weight
@@ -83,6 +97,27 @@ $$P(E\cap H_i)=P(E\mid H_i)\,P(H_i).$$
 
 A: $0.02\times0.5=0.010$. B: $0.04\times0.3=0.012$. C: $0.05\times0.2=0.010$.
 
+<figure class="fig">
+<svg viewBox="0 0 460 120" xmlns="http://www.w3.org/2000/svg">
+<circle cx="20" cy="65" r="4" fill="currentColor"/>
+<path d="M24 63L146 27M24 65H146M24 67L146 103" fill="none" stroke="currentColor"/>
+<path d="M154 25H286M154 65H286M154 105H286" fill="none" style="stroke:var(--mark)" stroke-width="2.5"/>
+<text x="88" y="30" text-anchor="middle" font-size="13" fill="currentColor">A 0.5</text>
+<text x="112" y="60" text-anchor="middle" font-size="13" fill="currentColor">B 0.3</text>
+<text x="88" y="110" text-anchor="middle" font-size="13" fill="currentColor">C 0.2</text>
+<circle cx="150" cy="25" r="4" fill="currentColor"/>
+<text x="220" y="19" text-anchor="middle" font-size="13" fill="currentColor">def 0.02</text>
+<text x="296" y="29" font-size="13" fill="currentColor">0.5 × 0.02 = 0.010</text>
+<circle cx="150" cy="65" r="4" fill="currentColor"/>
+<text x="220" y="59" text-anchor="middle" font-size="13" fill="currentColor">def 0.04</text>
+<text x="296" y="69" font-size="13" fill="currentColor">0.3 × 0.04 = 0.012</text>
+<circle cx="150" cy="105" r="4" fill="currentColor"/>
+<text x="220" y="99" text-anchor="middle" font-size="13" fill="currentColor">def 0.05</text>
+<text x="296" y="109" font-size="13" fill="currentColor">0.2 × 0.05 = 0.010</text>
+</svg>
+<figcaption>Har raah ka weight = prior × likelihood (yahan sirf defective wali raahein dikhayi hain). Likelihoods 0.02, 0.04, 0.05 alag machines ki rates hain, unka sum 1 nahi hota.</figcaption>
+</figure>
+
 Dhyan do: likelihoods ka sum 1 hona zaroori **nahi** (0.02+0.04+0.05=0.11). Sirf priors ka sum 1 hota hai.
 
 ### 3. Total probability theorem
@@ -92,6 +127,26 @@ $E$ kisi na kisi cause ke saath hi hota hai, aur causes disjoint hain. To $E$ ke
 $$P(E)=\sum_i P(E\mid H_i)\,P(H_i).$$
 
 Example: $P(\text{def})=0.010+0.012+0.010=0.032$.
+
+<figure class="fig">
+<svg viewBox="0 0 440 106" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="16" font-size="13" fill="currentColor">1000 items</text>
+<rect x="20" y="24" width="200" height="34" style="fill:var(--info);fill-opacity:0.15;stroke:currentColor"/>
+<rect x="20" y="24" width="4" height="34" style="fill:var(--bad)"/>
+<text x="120" y="46" text-anchor="middle" font-size="13" fill="currentColor">A: 500</text>
+<text x="20" y="76" font-size="13" fill="currentColor">10 def</text>
+<rect x="220" y="24" width="120" height="34" style="fill:var(--good);fill-opacity:0.15;stroke:currentColor"/>
+<rect x="220" y="24" width="4.8" height="34" style="fill:var(--bad)"/>
+<text x="280" y="46" text-anchor="middle" font-size="13" fill="currentColor">B: 300</text>
+<text x="220" y="76" font-size="13" fill="currentColor">12 def</text>
+<rect x="340" y="24" width="80" height="34" style="fill:var(--muted);fill-opacity:0.15;stroke:currentColor"/>
+<rect x="340" y="24" width="4" height="34" style="fill:var(--bad)"/>
+<text x="380" y="46" text-anchor="middle" font-size="13" fill="currentColor">C: 200</text>
+<text x="340" y="76" font-size="13" fill="currentColor">10 def</text>
+<text x="220" y="98" text-anchor="middle" font-size="13" fill="currentColor">10 + 12 + 10 = 32 → P(def) = 32/1000 = 0.032</text>
+</svg>
+<figcaption>1000 items me har machine ke defective alag gino (har tukde ke shuru ki patli gehri patti), phir jodo: 32. A ka hissa sabse bada hai, isliye uski kam rate ka wazan sabse zyada.</figcaption>
+</figure>
 
 Ye ek **weighted average** hai: har rate ko uske share se weight kiya. Simple average $(0.02+0.04+0.05)/3\approx0.037$ galat hai, kyunki machine A (sabse kam defect rate wali) sabse zyada items banati hai.
 
@@ -107,6 +162,22 @@ Upar: sirf **wo ek branch** jiske baare me poochha. Neeche: $E$ tak pahunchne wa
 
 Example: $P(C\mid\text{def})=\frac{0.010}{0.032}=0.3125$. Similarly $P(A\mid\text{def})=0.010/0.032=0.3125$, $P(B\mid\text{def})=0.012/0.032=0.375$.
 
+<figure class="fig">
+<svg viewBox="0 0 440 84" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="16" font-size="13" fill="currentColor">Naya space: sirf 32 defective items</text>
+<rect x="20" y="24" width="125" height="32" style="fill:var(--muted);fill-opacity:0.15;stroke:currentColor"/>
+<text x="82.5" y="45" text-anchor="middle" font-size="13" fill="currentColor">A: 10</text>
+<text x="82.5" y="74" text-anchor="middle" font-size="13" fill="currentColor">10/32 = 0.3125</text>
+<rect x="145" y="24" width="150" height="32" style="fill:var(--muted);fill-opacity:0.15;stroke:currentColor"/>
+<text x="220" y="45" text-anchor="middle" font-size="13" fill="currentColor">B: 12</text>
+<text x="220" y="74" text-anchor="middle" font-size="13" fill="currentColor">12/32 = 0.375</text>
+<rect x="295" y="24" width="125" height="32" style="fill:var(--mark);fill-opacity:0.5;stroke:var(--mark)"/>
+<text x="357.5" y="45" text-anchor="middle" font-size="13" fill="currentColor">C: 10</text>
+<text x="357.5" y="74" text-anchor="middle" font-size="13" fill="currentColor">10/32 = 0.3125</text>
+</svg>
+<figcaption>Defective mila, to sirf ye 32 items bache. Unme C ke 10 hain: 10/32 = 0.3125. Upar ek branch, neeche saari branches ka sum; teeno posteriors ka sum 1.</figcaption>
+</figure>
+
 **Check:** $0.3125+0.375+0.3125=1$. Posteriors (result ke baad wale beliefs) ka sum hamesha 1, kyunki sab ka denominator same hai aur numerators jod kar denominator ban jaate hain.
 
 Dhyan do: C ka prior sirf 0.2 tha, par defective dekh kar 0.3125 ho gaya — C ka defect rate sabse zyada hai, isliye evidence C ki taraf jhukta hai. A ka prior 0.5 tha, wo ghat kar 0.3125 reh gaya.
@@ -120,6 +191,37 @@ Dhyan do: C ka prior sirf 0.2 tha, par defective dekh kar 0.3125 ho gaya — C k
 5. Posterior = poochhi gayi branch ÷ sum.
 
 Tree hamesha pehle banao, phir numbers daalo. Bahut se sawaal (total probability) step 4 par hi khatam hote hain; Bayes wale step 5 tak jaate hain.
+
+<figure class="fig">
+<svg viewBox="0 0 460 118" xmlns="http://www.w3.org/2000/svg">
+<rect x="10" y="68" width="440" height="20" style="fill:var(--mark);fill-opacity:0.2"/>
+<path d="M10 24H450M10 92H450" fill="none" stroke="currentColor"/>
+<text x="100" y="16" text-anchor="middle" font-size="13" fill="currentColor">1 prior</text>
+<text x="200" y="16" text-anchor="middle" font-size="13" fill="currentColor">2 × likelihood</text>
+<text x="310" y="16" text-anchor="middle" font-size="13" fill="currentColor">3 = product</text>
+<text x="410" y="16" text-anchor="middle" font-size="13" fill="currentColor">5 ÷ sum</text>
+<text x="30" y="42" text-anchor="middle" font-size="13" fill="currentColor">A</text>
+<text x="100" y="42" text-anchor="middle" font-size="13" fill="currentColor">0.5</text>
+<text x="200" y="42" text-anchor="middle" font-size="13" fill="currentColor">0.02</text>
+<text x="310" y="42" text-anchor="middle" font-size="13" fill="currentColor">0.010</text>
+<text x="410" y="42" text-anchor="middle" font-size="13" fill="currentColor">0.3125</text>
+<text x="30" y="62" text-anchor="middle" font-size="13" fill="currentColor">B</text>
+<text x="100" y="62" text-anchor="middle" font-size="13" fill="currentColor">0.3</text>
+<text x="200" y="62" text-anchor="middle" font-size="13" fill="currentColor">0.04</text>
+<text x="310" y="62" text-anchor="middle" font-size="13" fill="currentColor">0.012</text>
+<text x="410" y="62" text-anchor="middle" font-size="13" fill="currentColor">0.375</text>
+<text x="30" y="82" text-anchor="middle" font-size="13" fill="currentColor">C</text>
+<text x="100" y="82" text-anchor="middle" font-size="13" fill="currentColor">0.2</text>
+<text x="200" y="82" text-anchor="middle" font-size="13" fill="currentColor">0.05</text>
+<text x="310" y="82" text-anchor="middle" font-size="13" fill="currentColor">0.010</text>
+<text x="410" y="82" text-anchor="middle" font-size="13" fill="currentColor">0.3125</text>
+<text x="30" y="110" text-anchor="middle" font-size="13" fill="currentColor">sum</text>
+<text x="100" y="110" text-anchor="middle" font-size="13" fill="currentColor">1 ✓</text>
+<text x="310" y="110" text-anchor="middle" font-size="13" font-weight="bold" style="fill:var(--mark)">4: 0.032</text>
+<text x="410" y="110" text-anchor="middle" font-size="13" fill="currentColor">1 ✓</text>
+</svg>
+<figcaption>Recipe ek table hai: prior × likelihood = product (step 3), products ka sum = P(E) (step 4), product ÷ sum = posterior (step 5). Rangeen row = poochhi gayi branch C.</figcaption>
+</figure>
 
 Dhyan do: step 3 ka product (joint) answer nahi hai. "Given $E$" hai to step 5 tak jaana zaroori hai.
 
@@ -136,6 +238,24 @@ $$P(D\mid+)=\frac{s\,\pi}{s\,\pi+(1-c)(1-\pi)}.$$
 
 Example (picture wala): $s=0.90$, $c=0.95$, $\pi=0.01$: $\frac{0.009}{0.009+0.05\times0.99}=\frac{0.009}{0.0585}\approx0.154$.
 
+<figure class="fig">
+<svg viewBox="0 0 460 114" xmlns="http://www.w3.org/2000/svg">
+<rect x="110" y="26" width="150" height="56" style="fill:var(--mark);fill-opacity:0.18"/>
+<rect x="110" y="26" width="150" height="28" style="fill:var(--mark);fill-opacity:0.3"/>
+<path d="M110 26H410V82H110ZM260 26V82M110 54H410" fill="none" stroke="currentColor"/>
+<text x="185" y="18" text-anchor="middle" font-size="13" fill="currentColor">test +</text>
+<text x="335" y="18" text-anchor="middle" font-size="13" fill="currentColor">test −</text>
+<text x="10" y="45" font-size="13" fill="currentColor">D 0.01</text>
+<text x="10" y="73" font-size="13" fill="currentColor">Dᶜ 0.99</text>
+<text x="185" y="45" text-anchor="middle" font-size="13" fill="currentColor">sensitivity 0.90</text>
+<text x="335" y="45" text-anchor="middle" font-size="13" fill="currentColor">miss 0.10</text>
+<text x="185" y="73" text-anchor="middle" font-size="13" fill="currentColor">false + 0.05</text>
+<text x="335" y="73" text-anchor="middle" font-size="13" fill="currentColor">specificity 0.95</text>
+<text x="230" y="104" text-anchor="middle" font-size="13" fill="currentColor">P(D | +) = 0.01×0.90 / 0.0585 ≈ 0.154</text>
+</svg>
+<figcaption>Har row ek asli haalat hai aur 1 tak jodti hai: sensitivity aur specificity row ke andar ki baatein hain. Posterior ke liye rangeen "+" column padho, rows ko prevalence (0.01, 0.99) se weight karke.</figcaption>
+</figure>
+
 **Base rate effect:** $\pi$ chhota ho to neeche $(1-c)(1-\pi)$ wala term bada rehta hai, aur $P(D\mid+)$ chhota. $\pi$ badhe to $P(D\mid+)$ badhta hai. Agar $\pi=0.5$ aur $s=c$, to $P(D\mid+)=\frac{0.5s}{0.5s+0.5(1-s)}=s$.
 
 Dhyan do: sensitivity $P(+\mid D)$ hai, posterior $P(D\mid+)$ hai. "Test 95% sensitive hai to positive wala 95% beemar" — ye reverse conditional wali galti hai.
@@ -150,11 +270,49 @@ Odds se probability: $P=\frac{\text{odds}}{1+\text{odds}}$.
 
 Example: $\pi=0.02$, $s=0.90$, false-positive 0.10. Prior odds $=2/98=1/49$, LR $=0.90/0.10=9$, posterior odds $=9/49$. $P(D\mid+)=\frac{9}{49+9}=\frac{9}{58}\approx0.155$. (Recipe se check: $\frac{0.018}{0.018+0.098}\approx0.155$. ✓)
 
+<figure class="fig">
+<svg viewBox="0 0 460 108" xmlns="http://www.w3.org/2000/svg">
+<rect x="10" y="8" width="110" height="42" fill="none" stroke="currentColor"/>
+<rect x="150" y="8" width="140" height="42" fill="none" stroke="currentColor"/>
+<rect x="320" y="8" width="130" height="42" style="fill:var(--mark);fill-opacity:0.2;stroke:var(--mark)"/>
+<text x="65" y="24" text-anchor="middle" font-size="11" fill="currentColor">prior odds</text>
+<text x="65" y="42" text-anchor="middle" font-size="13" fill="currentColor">1 : 49</text>
+<text x="220" y="24" text-anchor="middle" font-size="11" fill="currentColor">likelihood ratio</text>
+<text x="220" y="42" text-anchor="middle" font-size="13" fill="currentColor">0.90/0.10 = 9</text>
+<text x="385" y="24" text-anchor="middle" font-size="11" fill="currentColor">posterior odds</text>
+<text x="385" y="42" text-anchor="middle" font-size="13" fill="currentColor">9 : 49</text>
+<text x="135" y="35" text-anchor="middle" font-size="15" fill="currentColor">×</text>
+<text x="305" y="35" text-anchor="middle" font-size="15" fill="currentColor">=</text>
+<rect x="10" y="60" width="68.3" height="20" style="fill:var(--mark);fill-opacity:0.5;stroke:var(--mark)"/>
+<rect x="78.3" y="60" width="371.7" height="20" style="fill:var(--muted);fill-opacity:0.2;stroke:var(--muted)"/>
+<text x="44.15" y="75" text-anchor="middle" font-size="13" fill="currentColor">9</text>
+<text x="264.15" y="75" text-anchor="middle" font-size="13" fill="currentColor">49</text>
+<text x="230" y="100" text-anchor="middle" font-size="13" fill="currentColor">P(D | +) = 9/(9+49) = 9/58 ≈ 0.155</text>
+</svg>
+<figcaption>Prior odds 1:49 ko likelihood ratio 9 se guna karo: 9:49. Probability ke liye poore 9 + 49 = 58 hisson me se 9 lo: 9/58, 9/49 nahi.</figcaption>
+</figure>
+
 Dhyan do: odds aur probability alag hain. Odds 9/49 ka matlab probability 9/58 hai, 9/49 nahi.
 
 ### 8. Transfer problems
 
 "Urn A se ek ball urn B me daali, phir B se nikaali" — yahan **cause** hai "kaunsi ball transfer hui". Do branches: white transfer hui ya black. Har branch me B ka naya content alag hai (aur B me ab ek ball zyada hai). Dono branches ko weight karke jodo.
+
+<figure class="fig">
+<svg viewBox="0 0 460 110" xmlns="http://www.w3.org/2000/svg">
+<rect x="10" y="40" width="70" height="30" fill="none" stroke="currentColor"/>
+<text x="45" y="60" text-anchor="middle" font-size="13" fill="currentColor">Urn A</text>
+<path d="M80 55L200 25M80 55L200 85" fill="none" stroke="currentColor"/>
+<text x="135" y="22" text-anchor="middle" font-size="13" fill="currentColor">white gayi</text>
+<text x="135" y="98" text-anchor="middle" font-size="13" fill="currentColor">black gayi</text>
+<rect x="205" y="8" width="245" height="32" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)"/>
+<rect x="205" y="70" width="245" height="32" style="fill:var(--good);fill-opacity:0.12;stroke:var(--good)"/>
+<text x="327" y="29" text-anchor="middle" font-size="13" fill="currentColor">B me 6 + 1 white = 7 balls</text>
+<text x="327" y="91" text-anchor="middle" font-size="13" fill="currentColor">B me 6 + 1 black = 7 balls</text>
+<text x="327" y="60" text-anchor="middle" font-size="13" style="fill:var(--mark)">dono me ÷ 7 (6 nahi)</text>
+</svg>
+<figcaption>Cause = kaunsi ball transfer hui. Har branch me B ka content alag hai, par dono me B ab 7 balls ka hai. Dono branches ko weight karke jodo.</figcaption>
+</figure>
 
 Dhyan do: B ka size badal jaata hai. Agar B me pehle 6 balls thi to ab 7 hain — denominator 7 lo.
 

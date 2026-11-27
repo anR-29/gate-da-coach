@@ -119,6 +119,36 @@ Har level par kul mila kar n elements copy hote hain, aur levels $\log_2 n$ hain
 
 **Example:** [5, 2, 8, 1, 9, 3] me inversions: (5,2), (5,1), (5,3), (2,1), (8,1), (8,3), (9,3) = **7**.
 
+<figure class="fig">
+<svg viewBox="0 0 440 114" xmlns="http://www.w3.org/2000/svg">
+<text x="8" y="40" style="fill:var(--bad)">7 inversions</text>
+<rect x="144" y="58" width="240" height="30" style="fill:none;stroke:currentColor"/>
+<text x="164" y="78" text-anchor="middle" style="fill:currentColor">5</text>
+<text x="204" y="78" text-anchor="middle" style="fill:currentColor">2</text>
+<text x="244" y="78" text-anchor="middle" style="fill:currentColor">8</text>
+<text x="284" y="78" text-anchor="middle" style="fill:currentColor">1</text>
+<text x="324" y="78" text-anchor="middle" style="fill:currentColor">9</text>
+<text x="364" y="78" text-anchor="middle" style="fill:currentColor">3</text>
+<path d="M184,58 v30 M224,58 v30 M264,58 v30 M304,58 v30 M344,58 v30" style="fill:none;stroke:currentColor"/>
+<path d="M164,56 Q184,40 204,56" style="fill:none;stroke:var(--bad)"/>
+<path d="M164,56 Q224,8 284,56" style="fill:none;stroke:var(--bad)"/>
+<path d="M164,56 Q264,-24 364,56" style="fill:none;stroke:var(--bad)"/>
+<path d="M204,56 Q244,24 284,56" style="fill:none;stroke:var(--bad)"/>
+<path d="M244,56 Q264,40 284,56" style="fill:none;stroke:var(--bad)"/>
+<path d="M244,56 Q304,8 364,56" style="fill:none;stroke:var(--bad)"/>
+<path d="M324,56 Q344,40 364,56" style="fill:none;stroke:var(--bad)"/>
+<text x="8" y="106" style="fill:var(--muted)">right me chhote:</text>
+<text x="164" y="106" text-anchor="middle" style="fill:var(--info)">3</text>
+<text x="204" y="106" text-anchor="middle" style="fill:var(--info)">1</text>
+<text x="244" y="106" text-anchor="middle" style="fill:var(--info)">2</text>
+<text x="284" y="106" text-anchor="middle" style="fill:var(--info)">0</text>
+<text x="324" y="106" text-anchor="middle" style="fill:var(--info)">1</text>
+<text x="364" y="106" text-anchor="middle" style="fill:var(--info)">0</text>
+<text x="392" y="106" style="fill:var(--info)">= 7</text>
+</svg>
+<figcaption>Har red arc ek inversion hai: bada element pehle, chhota baad me. Neeche har element ke right me kitne chhote hain: 3 + 1 + 2 + 0 + 1 + 0 = 7.</figcaption>
+</figure>
+
 - Sorted array: 0 inversions. Reversed array: har pair ulta → $\binom{n}{2} = \frac{n(n-1)}{2}$.
 
 **Kyun important?** Ek **adjacent swap** (padosi badalna) exactly ek inversion hatata hai. Isliye bubble sort ke swaps = insertion sort ke shifts = inversions.
@@ -145,6 +175,41 @@ for i in range(n - 1):            # pass i+1
 | 3 | 3 ↔ 8 | [1, 2, 3, 5, 9, 8] |
 | 4 | 5 already in place (self-swap) | [1, 2, 3, 5, 9, 8] |
 | 5 | 8 ↔ 9 | [1, 2, 3, 5, 8, 9] |
+
+<figure class="fig">
+<svg viewBox="0 0 460 154" xmlns="http://www.w3.org/2000/svg">
+<path d="M20,68 h38 v30 h-38 z M20,116 h76 v30 h-76 z" style="fill:var(--good);fill-opacity:0.25;stroke:var(--good)"/>
+<path d="M134,20 h38 v30 h-38 z M58,68 h38 v30 h-38 z M210,116 h38 v30 h-38 z" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<rect x="20" y="20" width="228" height="30" style="fill:none;stroke:currentColor"/>
+<text x="39" y="40" text-anchor="middle" style="fill:currentColor">5</text>
+<text x="77" y="40" text-anchor="middle" style="fill:currentColor">2</text>
+<text x="115" y="40" text-anchor="middle" style="fill:currentColor">8</text>
+<text x="153" y="40" text-anchor="middle" style="fill:currentColor">1</text>
+<text x="191" y="40" text-anchor="middle" style="fill:currentColor">9</text>
+<text x="229" y="40" text-anchor="middle" style="fill:currentColor">3</text>
+<text x="258" y="40" style="fill:currentColor">pass 1: min 1 ↔ 5</text>
+<rect x="20" y="68" width="228" height="30" style="fill:none;stroke:currentColor"/>
+<text x="39" y="88" text-anchor="middle" style="fill:currentColor">1</text>
+<text x="77" y="88" text-anchor="middle" style="fill:currentColor">2</text>
+<text x="115" y="88" text-anchor="middle" style="fill:currentColor">8</text>
+<text x="153" y="88" text-anchor="middle" style="fill:currentColor">5</text>
+<text x="191" y="88" text-anchor="middle" style="fill:currentColor">9</text>
+<text x="229" y="88" text-anchor="middle" style="fill:currentColor">3</text>
+<text x="258" y="88" style="fill:currentColor">pass 2: min 2, self-swap</text>
+<rect x="20" y="116" width="228" height="30" style="fill:none;stroke:currentColor"/>
+<text x="39" y="136" text-anchor="middle" style="fill:currentColor">1</text>
+<text x="77" y="136" text-anchor="middle" style="fill:currentColor">2</text>
+<text x="115" y="136" text-anchor="middle" style="fill:currentColor">8</text>
+<text x="153" y="136" text-anchor="middle" style="fill:currentColor">5</text>
+<text x="191" y="136" text-anchor="middle" style="fill:currentColor">9</text>
+<text x="229" y="136" text-anchor="middle" style="fill:currentColor">3</text>
+<text x="258" y="136" style="fill:currentColor">pass 3: min 3 ↔ 8</text>
+<path d="M58,20 v30 M96,20 v30 M134,20 v30 M172,20 v30 M210,20 v30 M58,68 v30 M96,68 v30 M134,68 v30 M172,68 v30 M210,68 v30 M58,116 v30 M96,116 v30 M134,116 v30 M172,116 v30 M210,116 v30" style="fill:none;stroke:currentColor"/>
+<path d="M39,18 Q96,-4 153,18" style="fill:none;stroke:var(--info)"/>
+<path d="M115,114 Q172,92 229,114" style="fill:none;stroke:var(--info)"/>
+</svg>
+<figcaption>Har row = us pass se pehle ka array. Bache hisse ka minimum (blue) us hisse ke pehle box se swap hota hai; green = final ho chuke. Pass 2 me swap khud se hai, phir bhi wo ek pass hai.</figcaption>
+</figure>
 
 **Counts:**
 - Comparisons hamesha $(n-1) + (n-2) + \dots + 1 = \frac{n(n-1)}{2}$ — input kaisa bhi ho (n = 6 → 15). Isliye best case bhi Θ(n²).
@@ -174,6 +239,42 @@ for i in range(1, n):             # pass i inserts a[i]
 | 3 | 1 | 3 (8, 5, 2) | [1, 2, 5, 8, 9, 3] |
 | 4 | 9 | 0 | [1, 2, 5, 8, 9, 3] |
 | 5 | 3 | 3 (9, 8, 5) | [1, 2, 3, 5, 8, 9] |
+
+<figure class="fig">
+<svg viewBox="0 0 460 154" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="dsa-sorting-s3-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:currentColor"/></marker></defs>
+<path d="M20,20 h114 v30 h-114 z M20,68 h152 v30 h-152 z M20,116 h190 v30 h-190 z" style="fill:var(--good);fill-opacity:0.25;stroke:var(--good)"/>
+<path d="M134,20 h38 v30 h-38 z M172,68 h38 v30 h-38 z M210,116 h38 v30 h-38 z" style="fill:var(--mark);fill-opacity:0.3;stroke:currentColor"/>
+<rect x="20" y="20" width="228" height="30" style="fill:none;stroke:currentColor"/>
+<text x="39" y="40" text-anchor="middle" style="fill:currentColor">2</text>
+<text x="77" y="40" text-anchor="middle" style="fill:currentColor">5</text>
+<text x="115" y="40" text-anchor="middle" style="fill:currentColor">8</text>
+<text x="153" y="40" text-anchor="middle" style="fill:currentColor">1</text>
+<text x="191" y="40" text-anchor="middle" style="fill:currentColor">9</text>
+<text x="229" y="40" text-anchor="middle" style="fill:currentColor">3</text>
+<text x="258" y="40" style="fill:currentColor">pass 3: key 1, 3 shifts</text>
+<rect x="20" y="68" width="228" height="30" style="fill:none;stroke:currentColor"/>
+<text x="39" y="88" text-anchor="middle" style="fill:currentColor">1</text>
+<text x="77" y="88" text-anchor="middle" style="fill:currentColor">2</text>
+<text x="115" y="88" text-anchor="middle" style="fill:currentColor">5</text>
+<text x="153" y="88" text-anchor="middle" style="fill:currentColor">8</text>
+<text x="191" y="88" text-anchor="middle" style="fill:currentColor">9</text>
+<text x="229" y="88" text-anchor="middle" style="fill:currentColor">3</text>
+<text x="258" y="88" style="fill:currentColor">pass 4: key 9, 0 shifts</text>
+<rect x="20" y="116" width="228" height="30" style="fill:none;stroke:currentColor"/>
+<text x="39" y="136" text-anchor="middle" style="fill:currentColor">1</text>
+<text x="77" y="136" text-anchor="middle" style="fill:currentColor">2</text>
+<text x="115" y="136" text-anchor="middle" style="fill:currentColor">5</text>
+<text x="153" y="136" text-anchor="middle" style="fill:currentColor">8</text>
+<text x="191" y="136" text-anchor="middle" style="fill:currentColor">9</text>
+<text x="229" y="136" text-anchor="middle" style="fill:currentColor">3</text>
+<text x="258" y="136" style="fill:currentColor">pass 5: key 3, 3 shifts</text>
+<path d="M58,20 v30 M96,20 v30 M134,20 v30 M172,20 v30 M210,20 v30 M58,68 v30 M96,68 v30 M134,68 v30 M172,68 v30 M210,68 v30 M58,116 v30 M96,116 v30 M134,116 v30 M172,116 v30 M210,116 v30" style="fill:none;stroke:currentColor"/>
+<path d="M153,18 Q96,-6 39,17" style="fill:none;stroke:currentColor" marker-end="url(#dsa-sorting-s3-arrow)"/>
+<path d="M229,114 Q172,90 115,113" style="fill:none;stroke:currentColor" marker-end="url(#dsa-sorting-s3-arrow)"/>
+</svg>
+<figcaption>Har row = us pass se pehle ka array: green = sorted hissa, orange = key. Key apne se bade har element ke paar left jaati hai; jitne bade paar kiye utne shifts (3, 0, 3).</figcaption>
+</figure>
 
 **Counts:**
 - Shifts = inversions = 1 + 3 + 3 = 7. (Har shift ek inversion theek karta hai: key apne se bade, left wale element ke paar jaata hai.)
@@ -207,6 +308,41 @@ Figure 1 me trace dekho. Pass p ke baad last p positions final hain.
 - [5, 1, 2, 3, 4]: 5 right jaata hai (ek pass me), baaki sirf 1 slot left → 2 passes.
 - [2, 3, 4, 5, 1]: 1 ko 4 slots left → 5, par limit n − 1 = 4 → 4 passes.
 
+<figure class="fig">
+<svg viewBox="0 0 496 148" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="dsa-sorting-s4-left" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--info)"/></marker><marker id="dsa-sorting-s4-right" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--good)"/></marker></defs>
+<path d="M120,20 h36 v30 h-36 z M156,112 h36 v30 h-36 z" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<rect x="12" y="66" width="36" height="30" style="fill:var(--good);fill-opacity:0.25;stroke:var(--good)"/>
+<rect x="12" y="20" width="216" height="30" style="fill:none;stroke:currentColor"/>
+<text x="30" y="40" text-anchor="middle" style="fill:currentColor">5</text>
+<text x="66" y="40" text-anchor="middle" style="fill:currentColor">2</text>
+<text x="102" y="40" text-anchor="middle" style="fill:currentColor">8</text>
+<text x="138" y="40" text-anchor="middle" style="fill:currentColor">1</text>
+<text x="174" y="40" text-anchor="middle" style="fill:currentColor">9</text>
+<text x="210" y="40" text-anchor="middle" style="fill:currentColor">3</text>
+<text x="240" y="40" style="fill:currentColor">3 slots left → 3 + 1 = 4 passes</text>
+<rect x="12" y="66" width="180" height="30" style="fill:none;stroke:currentColor"/>
+<text x="30" y="86" text-anchor="middle" style="fill:currentColor">5</text>
+<text x="66" y="86" text-anchor="middle" style="fill:currentColor">1</text>
+<text x="102" y="86" text-anchor="middle" style="fill:currentColor">2</text>
+<text x="138" y="86" text-anchor="middle" style="fill:currentColor">3</text>
+<text x="174" y="86" text-anchor="middle" style="fill:currentColor">4</text>
+<text x="240" y="86" style="fill:currentColor">1 slot left → 1 + 1 = 2 passes</text>
+<rect x="12" y="112" width="180" height="30" style="fill:none;stroke:currentColor"/>
+<text x="30" y="132" text-anchor="middle" style="fill:currentColor">2</text>
+<text x="66" y="132" text-anchor="middle" style="fill:currentColor">3</text>
+<text x="102" y="132" text-anchor="middle" style="fill:currentColor">4</text>
+<text x="138" y="132" text-anchor="middle" style="fill:currentColor">5</text>
+<text x="174" y="132" text-anchor="middle" style="fill:currentColor">1</text>
+<text x="240" y="132" style="fill:currentColor">4 slots left → limit n − 1 = 4</text>
+<path d="M48,20 v30 M84,20 v30 M120,20 v30 M156,20 v30 M192,20 v30 M48,66 v30 M84,66 v30 M120,66 v30 M156,66 v30 M48,112 v30 M84,112 v30 M120,112 v30 M156,112 v30" style="fill:none;stroke:currentColor"/>
+<line x1="138" y1="13" x2="30" y2="13" style="stroke:var(--info);stroke-width:2" marker-end="url(#dsa-sorting-s4-left)"/>
+<line x1="30" y1="59" x2="174" y2="59" style="stroke:var(--good);stroke-width:2" marker-end="url(#dsa-sorting-s4-right)"/>
+<line x1="174" y1="105" x2="30" y2="105" style="stroke:var(--info);stroke-width:2" marker-end="url(#dsa-sorting-s4-left)"/>
+</svg>
+<figcaption>Blue: chhote element 1 ko left jaana hai, har pass me sirf 1 slot. Green: bada element 5 ek hi pass me right end tak (baaki sab bas 1 slot left). Passes = sabse lamba left safar + 1, max n − 1.</figcaption>
+</figure>
+
 **Best case:** sorted input → ek clean pass → Θ(n). **Stable:** sirf strict `>` par swap.
 
 Dhyan do: last wala no-swap pass bhi gino (jab tak loop limit pehle khatam na ho).
@@ -218,6 +354,40 @@ Dhyan do: last wala no-swap pass bhi gino (jab tak loop limit pehle khatam na ho
 **Example:** [2, 9, 14, 20] + [5, 7, 11]:
 1. 2 vs 5 → 2. 2. 9 vs 5 → 5. 3. 9 vs 7 → 7. 4. 9 vs 11 → 9. 5. 14 vs 11 → 11. Ab y khaali → 14, 20 copy.
 **5 comparisons.**
+
+<figure class="fig">
+<svg viewBox="0 0 400 124" xmlns="http://www.w3.org/2000/svg">
+<text x="8" y="30" style="fill:currentColor">x</text>
+<rect x="28" y="10" width="176" height="30" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<rect x="28" y="10" width="176" height="30" style="fill:none;stroke:currentColor"/>
+<text x="50" y="30" text-anchor="middle" style="fill:currentColor">2</text>
+<text x="94" y="30" text-anchor="middle" style="fill:currentColor">9</text>
+<text x="138" y="30" text-anchor="middle" style="fill:currentColor">14</text>
+<text x="182" y="30" text-anchor="middle" style="fill:currentColor">20</text>
+<text x="236" y="30" style="fill:currentColor">y</text>
+<rect x="256" y="10" width="132" height="30" style="fill:var(--good);fill-opacity:0.25;stroke:var(--good)"/>
+<rect x="256" y="10" width="132" height="30" style="fill:none;stroke:currentColor"/>
+<text x="278" y="30" text-anchor="middle" style="fill:currentColor">5</text>
+<text x="322" y="30" text-anchor="middle" style="fill:currentColor">7</text>
+<text x="366" y="30" text-anchor="middle" style="fill:currentColor">11</text>
+<text x="8" y="86" style="fill:currentColor">output</text>
+<path d="M64,66 h44 v30 h-44 z M196,66 h44 v30 h-44 z M284,66 h88 v30 h-88 z" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<path d="M108,66 h88 v30 h-88 z M240,66 h44 v30 h-44 z" style="fill:var(--good);fill-opacity:0.25;stroke:var(--good)"/>
+<rect x="64" y="66" width="308" height="30" style="fill:none;stroke:currentColor"/>
+<text x="86" y="86" text-anchor="middle" style="fill:currentColor">2</text>
+<text x="130" y="86" text-anchor="middle" style="fill:currentColor">5</text>
+<text x="174" y="86" text-anchor="middle" style="fill:currentColor">7</text>
+<text x="218" y="86" text-anchor="middle" style="fill:currentColor">9</text>
+<text x="262" y="86" text-anchor="middle" style="fill:currentColor">11</text>
+<text x="306" y="86" text-anchor="middle" style="fill:currentColor">14</text>
+<text x="350" y="86" text-anchor="middle" style="fill:currentColor">20</text>
+<path d="M72,10 v30 M116,10 v30 M160,10 v30 M300,10 v30 M344,10 v30 M108,66 v30 M152,66 v30 M196,66 v30 M240,66 v30 M284,66 v30 M328,66 v30" style="fill:none;stroke:currentColor"/>
+<path d="M66,101 H282 M286,101 H370" style="fill:none;stroke:var(--muted)"/>
+<text x="174" y="118" text-anchor="middle" style="fill:var(--muted)">5 comparisons</text>
+<text x="328" y="118" text-anchor="middle" style="fill:var(--muted)">seedha copy</text>
+</svg>
+<figcaption>Blue = x se aaye, green = y se aaye. Pehle 5 output elements ek-ek comparison se nikle; y khaali hote hi 14, 20 bina comparison ke copy. Isliye 5, m + n − 1 = 6 nahi.</figcaption>
+</figure>
 
 **Range:** min(m, n) (ek run poora pehle khatam, jaise [1,2] + [5,6,7] → 2) se lekar m + n − 1 (dono aakhir tak interleave) tak.
 
@@ -303,6 +473,35 @@ Divide and conquer ka time: $T(n) = a\,T(n/b) + f(n)$ — a subproblems, har ek 
 2. Barabar ($f = \Theta(n^{\log_b a})$) → har level same kaam, $\log n$ levels → $\Theta(n^{\log_b a}\log n)$. (Agar $f = n^{\log_b a}\log^k n$ → $\Theta(n^{\log_b a}\log^{k+1} n)$.)
 3. f bada (aur regular) → root dominate → $\Theta(f(n))$.
 
+<figure class="fig">
+<svg viewBox="0 0 480 182" xmlns="http://www.w3.org/2000/svg">
+<path d="M138.4,29.9 L91.6,54.1 M161.6,29.9 L208.4,54.1 M70.9,69.3 L54.1,86.7 M89.1,69.3 L105.9,86.7 M210.9,69.3 L194.1,86.7 M229.1,69.3 L245.9,86.7" style="fill:none;stroke:currentColor"/>
+<circle cx="150" cy="24" r="13" style="fill:var(--mark);fill-opacity:0.3;stroke:currentColor"/>
+<text x="150" y="29" text-anchor="middle" style="fill:currentColor">16</text>
+<circle cx="80" cy="60" r="13" style="fill:none;stroke:currentColor"/>
+<text x="80" y="65" text-anchor="middle" style="fill:currentColor">8</text>
+<circle cx="220" cy="60" r="13" style="fill:none;stroke:currentColor"/>
+<text x="220" y="65" text-anchor="middle" style="fill:currentColor">8</text>
+<circle cx="45" cy="96" r="13" style="fill:none;stroke:currentColor"/>
+<text x="45" y="101" text-anchor="middle" style="fill:currentColor">4</text>
+<circle cx="115" cy="96" r="13" style="fill:none;stroke:currentColor"/>
+<text x="115" y="101" text-anchor="middle" style="fill:currentColor">4</text>
+<circle cx="185" cy="96" r="13" style="fill:none;stroke:currentColor"/>
+<text x="185" y="101" text-anchor="middle" style="fill:currentColor">4</text>
+<circle cx="255" cy="96" r="13" style="fill:none;stroke:currentColor"/>
+<text x="255" y="101" text-anchor="middle" style="fill:currentColor">4</text>
+<text x="150" y="128" text-anchor="middle" style="fill:var(--muted)">… size 2 ke 8 nodes …</text>
+<text x="150" y="150" text-anchor="middle" style="fill:var(--muted)">… size 1 ke 16 leaves …</text>
+<text x="300" y="29" style="fill:var(--info)">1 × 16 = 16</text>
+<text x="300" y="65" style="fill:var(--info)">2 × 8 = 16</text>
+<text x="300" y="101" style="fill:var(--info)">4 × 4 = 16</text>
+<text x="300" y="128" style="fill:var(--info)">8 × 2 = 16</text>
+<text x="300" y="150" style="fill:var(--info)">16 × 1 = 16</text>
+<text x="20" y="175" style="fill:currentColor">5 levels × 16 = 80 kaam; nodes 1+2+4+8+16 = 31 calls</text>
+</svg>
+<figcaption>T(n) = 2T(n/2) + n ka recursion tree, n = 16. Right me har level: nodes × kaam = 16, har level barabar — tie case, isliye n × levels = n log n jaisa. Saare nodes = calls = 31.</figcaption>
+</figure>
+
 | Recurrence | $n^{\log_b a}$ | Case | Answer |
 |---|---|---|---|
 | $2T(n/2) + n$ | n | equal | n log n |
@@ -331,6 +530,27 @@ Dhyan do: exponent $\log_b a$ hai, $a/b$ nahi ($3T(n/2)$ me 1.585, 1.5 nahi). Ti
 | Bubble (flag) | n | n² | Yes | swaps = inversions |
 | Merge | n log n | n log n | Yes | Θ(n) extra space |
 | Quick (end pivot) | n log n | n² | No | sorted/reversed/equal → n² |
+
+<figure class="fig">
+<svg viewBox="0 0 440 160" xmlns="http://www.w3.org/2000/svg">
+<path d="M200,24 V136 M300,24 V136 M400,24 V136" style="fill:none;stroke:var(--muted);stroke-dasharray:4 3"/>
+<text x="200" y="16" text-anchor="middle" style="fill:currentColor">n</text>
+<text x="300" y="16" text-anchor="middle" style="fill:currentColor">n log n</text>
+<text x="400" y="16" text-anchor="middle" style="fill:currentColor">n²</text>
+<text x="8" y="45" style="fill:currentColor">Selection</text>
+<circle cx="400" cy="40" r="5" style="fill:var(--bad);stroke:var(--bad)"/>
+<text x="8" y="67" style="fill:currentColor">Insertion</text>
+<line x1="200" y1="62" x2="400" y2="62" style="stroke:var(--good);stroke-width:6;stroke-linecap:round"/>
+<text x="8" y="89" style="fill:currentColor">Bubble (flag)</text>
+<line x1="200" y1="84" x2="400" y2="84" style="stroke:var(--good);stroke-width:6;stroke-linecap:round"/>
+<text x="8" y="111" style="fill:currentColor">Merge</text>
+<circle cx="300" cy="106" r="5" style="fill:var(--good);stroke:var(--good)"/>
+<text x="8" y="133" style="fill:currentColor">Quick (end pivot)</text>
+<line x1="300" y1="128" x2="400" y2="128" style="stroke:var(--bad);stroke-width:6;stroke-linecap:round"/>
+<text x="220" y="154" text-anchor="middle" style="fill:var(--muted)">green = stable, red = unstable</text>
+</svg>
+<figcaption>Har bar best case (left sira) se worst case (right sira) tak jaati hai. Selection aur merge sirf ek point: input kaisa bhi ho, same order ka time. Green = stable, red = unstable.</figcaption>
+</figure>
 
 ## Solved examples
 

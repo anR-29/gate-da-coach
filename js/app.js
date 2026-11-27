@@ -1,12 +1,12 @@
-import { cfg, setCfg, onChange, sync, syncState, testConnection, exportJson, importJson } from './store.js?v=202611280011';
+import { cfg, setCfg, onChange, sync, syncState, testConnection, exportJson, importJson } from './store.js?v=202611280037';
 import {
   content, loadContent, derive, dueCards, planStatus, newSession, loadSession, saveSession, nextItem, submit,
   endSession, sessionCounts, targets, timeUp, skillStats, today, addDays, INTERVALS, MASTERED_AFTER, HOLD_DAYS, TRAP_CLASSES,
   TARGET, target72, focusSkills, dayStatus, PARTS, getOrder, setOrder, sessionAttempts, natHint, topicShort, dayCarry, grade, dataUrl, partHasItem,
   reviewLeft, reviewBudgetMin, REVIEW_MIN, REVIEW_MIN_BACKLOG, BACKLOG, isLeech, LEECH_FAILS, RELEARN_PER_DAY,
-} from './engine.js?v=202611280011';
-import { md, typeset, esc, fmtDate, pct } from './render.js?v=202611280011';
-import { loadMock, startMock, showExam, viewMockResult, mockShare, MOCK_MIN } from './mock.js?v=202611280011';
+} from './engine.js?v=202611280037';
+import { md, typeset, esc, fmtDate, pct } from './render.js?v=202611280037';
+import { loadMock, startMock, showExam, viewMockResult, mockShare, MOCK_MIN } from './mock.js?v=202611280037';
 
 const main = document.getElementById('main');
 const IDLE_MS = 5 * 60000;
@@ -1509,7 +1509,9 @@ function lessonBlocks(art) {
     const els = [h];
     for (let n = h.nextElementSibling; n && !/^H[1-3]$/.test(n.tagName); n = n.nextElementSibling) els.push(n);
     if (els.length < 2) continue; // a heading with nothing under it
-    const body = words(els.slice(1).map((e) => e.textContent).join(' '));
+    // figures are left out of the index: a step is matched on what its text teaches, so
+    // adding a picture to a step never moves a question to another step
+    const body = words(els.slice(1).filter((e) => e.tagName !== 'FIGURE').map((e) => e.textContent).join(' '));
     const counts = new Map();
     body.forEach((t) => counts.set(t, (counts.get(t) || 0) + 1));
     blocks.push({ h, els, section, head: new Set(words(h.textContent)), counts, len: body.length });
@@ -1906,7 +1908,7 @@ setInterval(() => {
 // ---------- boot ----------
 
 async function boot() {
-  const store = await import('./store.js?v=202611280011');
+  const store = await import('./store.js?v=202611280037');
   window.__store = store;
   main.innerHTML = '<section class="card"><p class="muted">Loading…</p></section>';
   await loadContent();

@@ -77,6 +77,30 @@ Teen **row operations** solution set nahi badalte: (1) do rows swap, (2) row ko 
 **Example:** $x+y+z=6,\ 2x+y-z=1,\ x-y+2z=5$ →
 $$[A|b]=\left(\begin{array}{ccc|c}1&1&1&6\\2&1&-1&1\\1&-1&2&5\end{array}\right).$$
 
+<figure class="fig">
+<svg viewBox="0 0 480 112" xmlns="http://www.w3.org/2000/svg">
+<text x="14" y="47" font-size="13" fill="currentColor">x + y + z = 6</text>
+<text x="14" y="71" font-size="13" fill="currentColor">2x + y − z = 1</text>
+<text x="14" y="95" font-size="13" fill="currentColor">x − y + 2z = 5</text>
+<line x1="140" y1="66" x2="175" y2="66" style="stroke:var(--muted)" stroke-width="2"/>
+<path d="M184,66 L175,70 L175,62 z" style="fill:var(--muted);stroke:var(--muted)" stroke-width="1"/>
+<rect x="290" y="30" width="30" height="72" style="fill:var(--mark);fill-opacity:0.18;stroke:var(--mark)" stroke-width="1"/>
+<path d="M203,28 H197 V104 H203 M317,28 H323 V104 H317" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<line x1="290" y1="30" x2="290" y2="102" style="stroke:var(--muted)" stroke-width="1.5"/>
+<text x="215" y="46.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="245" y="46.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="275" y="46.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="305" y="46.7" text-anchor="middle" font-size="13" style="fill:var(--mark)">6</text>
+<text x="215" y="70.7" text-anchor="middle" font-size="13" fill="currentColor">2</text><text x="245" y="70.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="275" y="70.7" text-anchor="middle" font-size="13" fill="currentColor">−1</text><text x="305" y="70.7" text-anchor="middle" font-size="13" style="fill:var(--mark)">1</text>
+<text x="215" y="94.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="245" y="94.7" text-anchor="middle" font-size="13" fill="currentColor">−1</text><text x="275" y="94.7" text-anchor="middle" font-size="13" fill="currentColor">2</text><text x="305" y="94.7" text-anchor="middle" font-size="13" style="fill:var(--mark)">5</text>
+<text x="215" y="20" text-anchor="middle" font-size="12" style="fill:var(--info)">x</text>
+<text x="245" y="20" text-anchor="middle" font-size="12" style="fill:var(--info)">y</text>
+<text x="275" y="20" text-anchor="middle" font-size="12" style="fill:var(--info)">z</text>
+<text x="305" y="20" text-anchor="middle" font-size="12" style="fill:var(--mark)">b</text>
+<text x="338" y="50" font-size="12" style="fill:var(--info)">A: coefficients</text>
+<text x="338" y="70" font-size="12" style="fill:var(--mark)">b: right side</text>
+<text x="338" y="94" font-size="12" font-weight="bold" style="fill:var(--bad)">row op b pe bhi!</text>
+</svg>
+<figcaption>Har equation ek row, har variable ek column; right side b alag column me (line ke baad). Row operations poori row pe lagte hain — b wali entry pe bhi.</figcaption>
+</figure>
+
 **Dhyan do:** Row operation $b$ wale column pe bhi lagta hai — wahan ka sign/arithmetic sabse zyada galat hota hai.
 
 ### 2. Gaussian elimination aur back substitution
@@ -91,6 +115,38 @@ $$[A|b]=\left(\begin{array}{ccc|c}1&1&1&6\\2&1&-1&1\\1&-1&2&5\end{array}\right).
 
 Solution $(1,2,3)$. Check: $2+2-3=1$ ✓, $1-2+6=5$ ✓.
 
+<figure class="fig">
+<svg viewBox="0 0 500 112" xmlns="http://www.w3.org/2000/svg">
+<path d="M17,28 H11 V104 H17 M123,28 H129 V104 H123" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<line x1="98" y1="30" x2="98" y2="102" style="stroke:var(--muted)" stroke-width="1.5"/>
+<text x="28" y="46.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="56" y="46.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="84" y="46.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="112" y="46.7" text-anchor="middle" font-size="13" fill="currentColor">6</text>
+<text x="28" y="70.7" text-anchor="middle" font-size="13" fill="currentColor">2</text><text x="56" y="70.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="84" y="70.7" text-anchor="middle" font-size="13" fill="currentColor">−1</text><text x="112" y="70.7" text-anchor="middle" font-size="13" fill="currentColor">1</text>
+<text x="28" y="94.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="56" y="94.7" text-anchor="middle" font-size="13" fill="currentColor">−1</text><text x="84" y="94.7" text-anchor="middle" font-size="13" fill="currentColor">2</text><text x="112" y="94.7" text-anchor="middle" font-size="13" fill="currentColor">5</text>
+<text x="70" y="18" text-anchor="middle" font-size="12" fill="currentColor">[A | b]</text>
+<line x1="136" y1="70" x2="203" y2="70" style="stroke:var(--muted)" stroke-width="2"/>
+<path d="M212,70 L203,74 L203,66 z" style="fill:var(--muted);stroke:var(--muted)" stroke-width="1"/>
+<text x="174" y="44" text-anchor="middle" font-size="11" fill="currentColor">R₂ − 2R₁</text>
+<text x="174" y="60" text-anchor="middle" font-size="11" fill="currentColor">R₃ − R₁</text>
+<text x="174" y="88" text-anchor="middle" font-size="11" fill="currentColor">R₃ − 2R₂</text>
+<path d="M227,28 H221 V104 H227 M333,28 H339 V104 H333" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<line x1="308" y1="30" x2="308" y2="102" style="stroke:var(--muted)" stroke-width="1.5"/>
+<text x="238" y="46.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="266" y="46.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="294" y="46.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="322" y="46.7" text-anchor="middle" font-size="13" fill="currentColor">6</text>
+<text x="238" y="70.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text><text x="266" y="70.7" text-anchor="middle" font-size="13" fill="currentColor">−1</text><text x="294" y="70.7" text-anchor="middle" font-size="13" fill="currentColor">−3</text><text x="322" y="70.7" text-anchor="middle" font-size="13" fill="currentColor">−11</text>
+<text x="238" y="94.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text><text x="266" y="94.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text><text x="294" y="94.7" text-anchor="middle" font-size="13" fill="currentColor">7</text><text x="322" y="94.7" text-anchor="middle" font-size="13" fill="currentColor">21</text>
+<circle cx="238" cy="42" r="10.5" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)" stroke-width="2"/>
+<circle cx="266" cy="66" r="10.5" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)" stroke-width="2"/>
+<circle cx="294" cy="90" r="10.5" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)" stroke-width="2"/>
+<text x="280" y="18" text-anchor="middle" font-size="12" fill="currentColor">echelon form</text>
+<text x="352" y="18" font-size="12" fill="currentColor">back substitution</text>
+<text x="352" y="47" font-size="12" fill="currentColor">→ x = 1 (aakhir)</text>
+<text x="352" y="71" font-size="12" fill="currentColor">→ y = 2</text>
+<text x="352" y="95" font-size="12" style="fill:var(--mark)">→ z = 3 (pehle)</text>
+<line x1="486" y1="96" x2="486" y2="43" style="stroke:var(--mark)" stroke-width="2"/>
+<path d="M486,34 L490.1,43 L481.9,43 z" style="fill:var(--mark);stroke:var(--mark)" stroke-width="1"/>
+</svg>
+<figcaption>Row operations se pivots (gole) ke neeche sab 0 ho gaya — seedhi jaisi shape. Ab neeche wali row se shuru karo: z = 3, phir y = 2, phir x = 1.</figcaption>
+</figure>
+
 **Dhyan do:** Aakhri step me hamesha original equations me daal kar check karo — 10 second ka kaam, poora sawaal bachata hai.
 
 ### 3. Rank
@@ -98,6 +154,39 @@ Solution $(1,2,3)$. Check: $2+2-3=1$ ✓, $1-2+6=5$ ✓.
 **Idea:** Row reduce karne ke baad **pivots ki ginti** = rank. Ye teen cheezon ke barabar hai: independent rows ki ginti, independent columns ki ginti, column space ka dimension. Isliye $\operatorname{rank}A=\operatorname{rank}A^T$.
 
 **Example:** $\begin{pmatrix}1&1&2&0\\2&3&1&1\\3&4&3&2\end{pmatrix}$. Lagta hai $R_3=R_1+R_2$? $R_1+R_2=(3,4,3,1)$, par $R_3=(3,4,3,2)$ — aakhri entry alag! Reduce: $R_2-2R_1=(0,1,-3,1)$, $R_3-3R_1=(0,1,-3,2)$, phir $R_3-R_2=(0,0,0,1)$ → 3 pivots → rank 3.
+
+<figure class="fig">
+<svg viewBox="0 0 500 128" xmlns="http://www.w3.org/2000/svg">
+<path d="M13,26 H7 V102 H13 M111,26 H117 V102 H111" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<text x="23" y="44.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="49" y="44.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="75" y="44.7" text-anchor="middle" font-size="13" fill="currentColor">2</text><text x="101" y="44.7" text-anchor="middle" font-size="13" fill="currentColor">0</text>
+<text x="23" y="68.7" text-anchor="middle" font-size="13" fill="currentColor">2</text><text x="49" y="68.7" text-anchor="middle" font-size="13" fill="currentColor">3</text><text x="75" y="68.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="101" y="68.7" text-anchor="middle" font-size="13" fill="currentColor">1</text>
+<text x="23" y="92.7" text-anchor="middle" font-size="13" fill="currentColor">3</text><text x="49" y="92.7" text-anchor="middle" font-size="13" fill="currentColor">4</text><text x="75" y="92.7" text-anchor="middle" font-size="13" fill="currentColor">3</text><text x="101" y="92.7" text-anchor="middle" font-size="13" fill="currentColor">2</text>
+<circle cx="101" cy="88" r="10.5" style="fill:none;stroke:var(--bad)" stroke-width="2"/>
+<text x="62" y="17" text-anchor="middle" font-size="12" fill="currentColor">A</text>
+<line x1="120" y1="74" x2="179" y2="74" style="stroke:var(--muted)" stroke-width="2"/>
+<path d="M188,74 L179,78 L179,70 z" style="fill:var(--muted);stroke:var(--muted)" stroke-width="1"/>
+<text x="154" y="50" text-anchor="middle" font-size="11" fill="currentColor">R₂ − 2R₁</text>
+<text x="154" y="65" text-anchor="middle" font-size="11" fill="currentColor">R₃ − 3R₁</text>
+<path d="M199,26 H193 V102 H199 M297,26 H303 V102 H297" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<text x="209" y="44.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="235" y="44.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="261" y="44.7" text-anchor="middle" font-size="13" fill="currentColor">2</text><text x="287" y="44.7" text-anchor="middle" font-size="13" fill="currentColor">0</text>
+<text x="209" y="68.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text><text x="235" y="68.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="261" y="68.7" text-anchor="middle" font-size="13" fill="currentColor">−3</text><text x="287" y="68.7" text-anchor="middle" font-size="13" fill="currentColor">1</text>
+<text x="209" y="92.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text><text x="235" y="92.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="261" y="92.7" text-anchor="middle" font-size="13" fill="currentColor">−3</text><text x="287" y="92.7" text-anchor="middle" font-size="13" fill="currentColor">2</text>
+<line x1="306" y1="74" x2="363" y2="74" style="stroke:var(--muted)" stroke-width="2"/>
+<path d="M372,74 L363,78 L363,70 z" style="fill:var(--muted);stroke:var(--muted)" stroke-width="1"/>
+<text x="339" y="65" text-anchor="middle" font-size="11" fill="currentColor">R₃ − R₂</text>
+<path d="M383,26 H377 V102 H383 M481,26 H487 V102 H481" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<text x="393" y="44.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="419" y="44.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="445" y="44.7" text-anchor="middle" font-size="13" fill="currentColor">2</text><text x="471" y="44.7" text-anchor="middle" font-size="13" fill="currentColor">0</text>
+<text x="393" y="68.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text><text x="419" y="68.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="445" y="68.7" text-anchor="middle" font-size="13" fill="currentColor">−3</text><text x="471" y="68.7" text-anchor="middle" font-size="13" fill="currentColor">1</text>
+<text x="393" y="92.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text><text x="419" y="92.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text><text x="445" y="92.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text><text x="471" y="92.7" text-anchor="middle" font-size="13" fill="currentColor">1</text>
+<circle cx="393" cy="40" r="10.5" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)" stroke-width="2"/>
+<circle cx="419" cy="64" r="10.5" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)" stroke-width="2"/>
+<circle cx="471" cy="88" r="10.5" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)" stroke-width="2"/>
+<text x="432" y="17" text-anchor="middle" font-size="12" fill="currentColor">echelon form</text>
+<text x="8" y="120" font-size="12" style="fill:var(--bad)">R₁ + R₂ = (3, 4, 3, 1) ≠ R₃</text>
+<text x="492" y="120" text-anchor="end" font-size="12" font-weight="bold" style="fill:var(--mark)">3 pivots → rank 3</text>
+</svg>
+<figcaption>Dekhne me R₃ = R₁ + R₂ lagta hai, par aakhri entry alag hai (laal gola). Reduce karne pe 3 pivots milte hain, koi zero row nahi — rank 3. Pivots gino, andaza mat lagao.</figcaption>
+</figure>
 
 **Dhyan do:** (a) Reduce karne se pehle non-zero rows mat gino. (b) Sirf multiples nahi, **combinations** bhi dekho. (c) "Near-miss" rows me har entry check karo. (d) Ek dependency milne ke baad ruk mat jao.
 
@@ -114,6 +203,43 @@ Nullity $=2=4-2$ ✓.
 
 **Example (sirf numbers):** $5\times7$, rank 3 → nullity $7-3=4$; $\dim N(A^T)=5-3=2$.
 
+<figure class="fig">
+<svg viewBox="0 0 500 148" xmlns="http://www.w3.org/2000/svg">
+<rect x="20" y="34" width="34" height="48" style="fill:var(--good);fill-opacity:0.18;stroke:var(--good)" stroke-width="1"/>
+<rect x="54" y="34" width="34" height="48" style="fill:var(--mark);fill-opacity:0.18;stroke:var(--mark)" stroke-width="1"/>
+<rect x="88" y="34" width="34" height="48" style="fill:var(--good);fill-opacity:0.18;stroke:var(--good)" stroke-width="1"/>
+<rect x="122" y="34" width="34" height="48" style="fill:var(--mark);fill-opacity:0.18;stroke:var(--mark)" stroke-width="1"/>
+<path d="M23,32 H17 V84 H23 M153,32 H159 V84 H153" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<text x="37" y="50.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="71" y="50.7" text-anchor="middle" font-size="13" fill="currentColor">2</text><text x="105" y="50.7" text-anchor="middle" font-size="13" fill="currentColor">0</text><text x="139" y="50.7" text-anchor="middle" font-size="13" fill="currentColor">3</text>
+<text x="37" y="74.7" text-anchor="middle" font-size="13" fill="currentColor">0</text><text x="71" y="74.7" text-anchor="middle" font-size="13" fill="currentColor">0</text><text x="105" y="74.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="139" y="74.7" text-anchor="middle" font-size="13" fill="currentColor">−1</text>
+<circle cx="37" cy="46" r="10.5" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)" stroke-width="2"/>
+<circle cx="105" cy="70" r="10.5" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)" stroke-width="2"/>
+<text x="37" y="24" text-anchor="middle" font-size="12" fill="currentColor">x₁</text>
+<text x="37" y="98" text-anchor="middle" font-size="11" style="fill:var(--good)">pivot</text>
+<text x="71" y="24" text-anchor="middle" font-size="12" fill="currentColor">x₂</text>
+<text x="71" y="98" text-anchor="middle" font-size="11" style="fill:var(--mark)">free</text>
+<text x="105" y="24" text-anchor="middle" font-size="12" fill="currentColor">x₃</text>
+<text x="105" y="98" text-anchor="middle" font-size="11" style="fill:var(--good)">pivot</text>
+<text x="139" y="24" text-anchor="middle" font-size="12" fill="currentColor">x₄</text>
+<text x="139" y="98" text-anchor="middle" font-size="11" style="fill:var(--mark)">free</text>
+<text x="8" y="120" font-size="12" font-weight="bold" fill="currentColor">rank 2 + nullity 2 = 4</text>
+<text x="8" y="138" font-size="12" style="fill:var(--muted)">(har free column = 1 solution)</text>
+<text x="270" y="24" font-size="12" fill="currentColor">5×7 matrix, rank 3:</text>
+<rect x="270" y="36" width="30" height="28" style="fill:var(--good);fill-opacity:0.25;stroke:var(--good)" stroke-width="1.5"/>
+<rect x="300" y="36" width="30" height="28" style="fill:var(--good);fill-opacity:0.25;stroke:var(--good)" stroke-width="1.5"/>
+<rect x="330" y="36" width="30" height="28" style="fill:var(--good);fill-opacity:0.25;stroke:var(--good)" stroke-width="1.5"/>
+<rect x="360" y="36" width="30" height="28" style="fill:var(--mark);fill-opacity:0.25;stroke:var(--mark)" stroke-width="1.5"/>
+<rect x="390" y="36" width="30" height="28" style="fill:var(--mark);fill-opacity:0.25;stroke:var(--mark)" stroke-width="1.5"/>
+<rect x="420" y="36" width="30" height="28" style="fill:var(--mark);fill-opacity:0.25;stroke:var(--mark)" stroke-width="1.5"/>
+<rect x="450" y="36" width="30" height="28" style="fill:var(--mark);fill-opacity:0.25;stroke:var(--mark)" stroke-width="1.5"/>
+<text x="315" y="82" text-anchor="middle" font-size="12" style="fill:var(--good)">rank 3</text>
+<text x="420" y="82" text-anchor="middle" font-size="12" style="fill:var(--mark)">nullity 4</text>
+<text x="270" y="110" font-size="12" font-weight="bold" fill="currentColor">7 columns = 3 + 4</text>
+<text x="270" y="130" font-size="12" style="fill:var(--bad)">n = columns (rows 5 nahi!)</text>
+</svg>
+<figcaption>Har column ya to pivot column hai (hara) ya free (narangi). Pivot columns gino = rank, free columns gino = nullity; dono milkar n = columns ki ginti. Rows ki ginti yahan kaam nahi aati.</figcaption>
+</figure>
+
 **Dhyan do:** Nullity me $n$ (columns) se ghatao, $m$ (rows) se nahi.
 
 ### 5. Rank ke inequalities aur do khaas facts
@@ -125,6 +251,28 @@ Nullity $=2=4-2$ ✓.
 
 **Example:** $4\times4$, $A^2=0$, $A\neq0$: rank 1 ya 2, nullity 3 ya 2. Jaise $A$ jisme sirf $a_{13}=a_{24}=1$ ho: $A^2=0$, rank 2.
 
+<figure class="fig">
+<svg viewBox="0 0 480 150" xmlns="http://www.w3.org/2000/svg">
+<path d="M19,28 H13 V120 H19 M117,28 H123 V120 H117" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<text x="29" y="45.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text><text x="55" y="45.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text><text x="81" y="45.7" text-anchor="middle" font-size="13" font-weight="bold" style="fill:var(--mark)">1</text><text x="107" y="45.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text>
+<text x="29" y="67.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text><text x="55" y="67.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text><text x="81" y="67.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text><text x="107" y="67.7" text-anchor="middle" font-size="13" font-weight="bold" style="fill:var(--mark)">1</text>
+<text x="29" y="89.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text><text x="55" y="89.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text><text x="81" y="89.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text><text x="107" y="89.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text>
+<text x="29" y="111.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text><text x="55" y="111.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text><text x="81" y="111.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text><text x="107" y="111.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text>
+<circle cx="81" cy="41" r="9.5" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)" stroke-width="2"/>
+<circle cx="107" cy="63" r="9.5" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)" stroke-width="2"/>
+<text x="68" y="18" text-anchor="middle" font-size="12" fill="currentColor">A (A² = 0)</text>
+<text x="8" y="140" font-size="12" font-weight="bold" style="fill:var(--mark)">2 pivots → rank 2</text>
+<rect x="170" y="10" width="300" height="108" rx="6" style="fill:none;stroke:var(--muted)" stroke-width="1.5"/>
+<text x="182" y="28" font-size="12" style="fill:var(--muted)">input space ℝ⁴ (n = 4)</text>
+<rect x="184" y="38" width="220" height="70" rx="6" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="1.5"/>
+<text x="196" y="56" font-size="12" style="fill:var(--info)">null space: dim n − r</text>
+<rect x="198" y="66" width="134" height="32" rx="6" style="fill:var(--good);fill-opacity:0.25;stroke:var(--good)" stroke-width="1.5"/>
+<text x="265" y="87" text-anchor="middle" font-size="12" style="fill:var(--good)">col space: dim r</text>
+<text x="170" y="140" font-size="12" font-weight="bold" fill="currentColor">fit tabhi: r ≤ n − r → r ≤ n/2 = 2</text>
+</svg>
+<figcaption>A² = 0 ka matlab A(Ax) = 0: column space ka har vector null space ke andar hai. Chhota dabba bade me tabhi aayega jab r ≤ n − r, yaani rank ≤ n/2. Yahan n = 4, rank 2.</figcaption>
+</figure>
+
 **Dhyan do:** $\operatorname{rank}(AB)=\operatorname{rank}A$ sirf tab guaranteed jab $B$ invertible ho, "square" kaafi nahi.
 
 ### 6. Consistency: solution hai ya nahi?
@@ -134,6 +282,31 @@ $$\text{consistent}\iff\operatorname{rank}A=\operatorname{rank}[A\,|\,b].$$
 Row reduction me ye aise dikhta hai: koi row $(0\ 0\cdots0\,|\,c)$ with $c\neq0$ aaye → $0=c$ → **inconsistent**.
 
 **Example:** $x+2y=4,\ 2x+4y=9$. $R_2-2R_1=(0,0\,|\,1)$ → $0=1$ → no solution. $\operatorname{rank}A=1$, $\operatorname{rank}[A|b]=2$.
+
+<figure class="fig">
+<svg viewBox="0 0 480 122" xmlns="http://www.w3.org/2000/svg">
+<path d="M19,28 H13 V80 H19 M103,28 H109 V80 H103" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<line x1="76" y1="30" x2="76" y2="78" style="stroke:var(--muted)" stroke-width="1.5"/>
+<text x="31" y="46.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="61" y="46.7" text-anchor="middle" font-size="13" fill="currentColor">2</text><text x="91" y="46.7" text-anchor="middle" font-size="13" fill="currentColor">4</text>
+<text x="31" y="70.7" text-anchor="middle" font-size="13" fill="currentColor">2</text><text x="61" y="70.7" text-anchor="middle" font-size="13" fill="currentColor">4</text><text x="91" y="70.7" text-anchor="middle" font-size="13" fill="currentColor">9</text>
+<text x="61" y="18" text-anchor="middle" font-size="12" fill="currentColor">[A | b]</text>
+<line x1="116" y1="54" x2="169" y2="54" style="stroke:var(--muted)" stroke-width="2"/>
+<path d="M178,54 L169,58 L169,50 z" style="fill:var(--muted);stroke:var(--muted)" stroke-width="1"/>
+<text x="147" y="45" text-anchor="middle" font-size="11" fill="currentColor">R₂ − 2R₁</text>
+<rect x="186" y="54" width="60" height="24" style="fill:var(--muted);fill-opacity:0.25;stroke:var(--muted)" stroke-width="1"/>
+<path d="M189,28 H183 V80 H189 M273,28 H279 V80 H273" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<line x1="246" y1="30" x2="246" y2="78" style="stroke:var(--muted)" stroke-width="1.5"/>
+<text x="201" y="46.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="231" y="46.7" text-anchor="middle" font-size="13" fill="currentColor">2</text><text x="261" y="46.7" text-anchor="middle" font-size="13" fill="currentColor">4</text>
+<text x="201" y="70.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text><text x="231" y="70.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text><text x="261" y="70.7" text-anchor="middle" font-size="13" font-weight="bold" style="fill:var(--bad)">1</text>
+<circle cx="201" cy="42" r="10.5" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)" stroke-width="2"/>
+<circle cx="261" cy="66" r="10.5" style="fill:var(--bad);fill-opacity:0.15;stroke:var(--bad)" stroke-width="2"/>
+<text x="294" y="40" font-size="12" fill="currentColor">rank A = 1</text>
+<text x="294" y="58" font-size="12" fill="currentColor">rank [A|b] = 2</text>
+<text x="294" y="80" font-size="12" font-weight="bold" style="fill:var(--bad)">0 = 1 ✗ → no solution</text>
+<text x="14" y="112" font-size="12" style="fill:var(--good)">9 ki jagah 8 hota → (0 0 | 0): redundant row, theek hai ✓</text>
+</svg>
+<figcaption>A wale hisse me row poori 0 ho gayi par b wali entry 1 bachi (laal gola): 0 = 1, yaani koi solution nahi. rank A = 1, rank [A|b] = 2 — barabar nahi.</figcaption>
+</figure>
 
 **Dhyan do:** Poori zero row $(0\cdots0\,|\,0)$ problem nahi hai — wo sirf ek redundant equation hai.
 
@@ -146,6 +319,31 @@ Row reduction me ye aise dikhta hai: koi row $(0\ 0\cdots0\,|\,c)$ with $c\neq0$
 **General solution = particular solution + null space.** Agar $Ax_p=b$ aur $Ax_h=0$ to $A(x_p+x_h)=b$.
 
 **Example:** RREF $\left(\begin{array}{ccc|c}1&0&-1&2\\0&1&3&-1\\0&0&0&0\end{array}\right)$. $z$ free: $x=2+z$, $y=-1-3z$. Solution $=(2,-1,0)+t(1,-3,1)$. ($t=1$: $(3,-4,1)$ ✓.)
+
+<figure class="fig">
+<svg viewBox="0 0 500 136" xmlns="http://www.w3.org/2000/svg">
+<rect x="76" y="34" width="30" height="48" style="fill:var(--mark);fill-opacity:0.18;stroke:var(--mark)" stroke-width="1"/>
+<rect x="16" y="82" width="120" height="24" style="fill:var(--muted);fill-opacity:0.25;stroke:var(--muted)" stroke-width="1"/>
+<path d="M19,32 H13 V108 H19 M133,32 H139 V108 H133" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<line x1="106" y1="34" x2="106" y2="106" style="stroke:var(--muted)" stroke-width="1.5"/>
+<text x="31" y="50.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="61" y="50.7" text-anchor="middle" font-size="13" fill="currentColor">0</text><text x="91" y="50.7" text-anchor="middle" font-size="13" fill="currentColor">−1</text><text x="121" y="50.7" text-anchor="middle" font-size="13" fill="currentColor">2</text>
+<text x="31" y="74.7" text-anchor="middle" font-size="13" fill="currentColor">0</text><text x="61" y="74.7" text-anchor="middle" font-size="13" fill="currentColor">1</text><text x="91" y="74.7" text-anchor="middle" font-size="13" fill="currentColor">3</text><text x="121" y="74.7" text-anchor="middle" font-size="13" fill="currentColor">−1</text>
+<text x="31" y="98.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text><text x="61" y="98.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text><text x="91" y="98.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text><text x="121" y="98.7" text-anchor="middle" font-size="13" style="fill:var(--muted)">0</text>
+<circle cx="31" cy="46" r="10.5" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)" stroke-width="2"/>
+<circle cx="61" cy="70" r="10.5" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)" stroke-width="2"/>
+<text x="31" y="24" text-anchor="middle" font-size="12" fill="currentColor">x</text>
+<text x="61" y="24" text-anchor="middle" font-size="12" fill="currentColor">y</text>
+<text x="91" y="24" text-anchor="middle" font-size="12" style="fill:var(--mark)">z</text>
+<text x="8" y="126" font-size="12" font-weight="bold" style="fill:var(--mark)">r = 2 &lt; n = 3 → z free</text>
+<text x="492" y="20" text-anchor="end" font-size="12" fill="currentColor">solution = (2, −1, 0) + t·(1, −3, 1)</text>
+<line x1="280" y1="112" x2="488" y2="36" style="stroke:var(--good)" stroke-width="2.5"/>
+<circle cx="316" cy="98.8" r="5" style="fill:currentColor;stroke:currentColor" stroke-width="1"/>
+<circle cx="396" cy="69.6" r="5" style="fill:currentColor;stroke:currentColor" stroke-width="1"/>
+<text x="326" y="116.8" font-size="12" fill="currentColor">t = 0: (2, −1, 0)</text>
+<text x="388" y="59.6" text-anchor="end" font-size="12" fill="currentColor">t = 1: (3, −4, 1)</text>
+</svg>
+<figcaption>2 pivots, 3 unknowns: z free hai, isliye solutions ek poori line hain — particular point (2, −1, 0) se shuru, null space ki direction (1, −3, 1) me. Zero row koi problem nahi.</figcaption>
+</figure>
 
 **Dhyan do:** "Singular ⇒ no solution" galat. Singular ($\det=0$) ka matlab: **no ya infinitely many** — right side check karo.
 
@@ -163,6 +361,32 @@ $A$ $m\times n$, rank $r$ (hamesha $r\le\min(m,n)$):
 
 **Example:** $3\times5$, rank 3 → har $b$ solvable, par nullity 2 → hamesha infinite. $A^T$ ($5\times3$, rank 3) → $A^Ty=c$ ka at most ek solution.
 
+<figure class="fig">
+<svg viewBox="0 0 500 154" xmlns="http://www.w3.org/2000/svg">
+<text x="16" y="20" font-size="12" fill="currentColor">wide 3×5, rank 3</text>
+<rect x="76" y="40" width="40" height="60" style="fill:var(--mark);fill-opacity:0.25;stroke:var(--mark)" stroke-width="1"/>
+<rect x="16" y="40" width="100" height="60" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<text x="290" y="20" font-size="12" fill="currentColor">tall 5×3, rank 3</text>
+<rect x="290" y="90" width="60" height="40" style="fill:var(--bad);fill-opacity:0.25;stroke:var(--bad)" stroke-width="1"/>
+<rect x="290" y="30" width="60" height="100" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<circle cx="26" cy="50" r="6" style="fill:var(--good);stroke:var(--good)" stroke-width="1"/>
+<circle cx="300" cy="40" r="6" style="fill:var(--good);stroke:var(--good)" stroke-width="1"/>
+<circle cx="46" cy="70" r="6" style="fill:var(--good);stroke:var(--good)" stroke-width="1"/>
+<circle cx="320" cy="60" r="6" style="fill:var(--good);stroke:var(--good)" stroke-width="1"/>
+<circle cx="66" cy="90" r="6" style="fill:var(--good);stroke:var(--good)" stroke-width="1"/>
+<circle cx="340" cy="80" r="6" style="fill:var(--good);stroke:var(--good)" stroke-width="1"/>
+<text x="128" y="54" font-size="12" style="fill:var(--good)">har b solvable ✓</text>
+<text x="128" y="74" font-size="12" style="fill:var(--mark)">2 free columns</text>
+<text x="128" y="94" font-size="12" fill="currentColor">→ hamesha infinite</text>
+<text x="362" y="54" font-size="12" style="fill:var(--good)">max ek solution</text>
+<text x="362" y="100" font-size="12" style="fill:var(--bad)">2 rows: no pivot</text>
+<text x="362" y="120" font-size="12" style="fill:var(--bad)">→ kuch b fail ✗</text>
+<text x="16" y="146" font-size="12" font-weight="bold" fill="currentColor">n &gt; m: kabhi unique nahi</text>
+<text x="290" y="146" font-size="12" font-weight="bold" fill="currentColor">m &gt; n: kabhi onto nahi</text>
+</svg>
+<figcaption>Hare gole = pivots. Wide matrix (zyada unknowns): pivots ke baad free columns bachti hain, to solution kabhi unique nahi. Tall matrix (zyada equations): kuch rows bina pivot ki, to har b ke liye solution nahi.</figcaption>
+</figure>
+
 **Dhyan do:** Wide matrix ($n>m$) one-to-one nahi ho sakta; tall matrix ($m>n$) onto nahi ho sakta.
 
 ### 9. Parameter wale sawaal
@@ -170,6 +394,31 @@ $A$ $m\times n$, rank $r$ (hamesha $r\le\min(m,n)$):
 **Idea:** Square system me $k$ ho to: (1) $\det A=0$ wali $k$ nikalo — sirf wahi "trouble" values hain; baaki sab $k$ pe unique. (2) Trouble $k$ pe $\operatorname{rank}A$ vs $\operatorname{rank}[A|b]$ compare karo: barabar → infinite, alag → none.
 
 **Example:** $x+y=2,\ x+ky=2$. $\det=k-1$ → trouble $k=1$. $k=1$ pe dono equations same → infinite. $k\neq1$ → unique.
+
+<figure class="fig">
+<svg viewBox="0 0 480 118" xmlns="http://www.w3.org/2000/svg">
+<line x1="30" y1="52" x2="231" y2="52" style="stroke:var(--good)" stroke-width="3"/>
+<line x1="249" y1="52" x2="447" y2="52" style="stroke:var(--good)" stroke-width="3"/>
+<path d="M456,52 L447,56 L447,48 z" style="fill:var(--good);stroke:var(--good)" stroke-width="1"/>
+<line x1="100" y1="47" x2="100" y2="57" style="stroke:var(--muted)" stroke-width="1.5"/>
+<text x="100" y="72" text-anchor="middle" font-size="11" style="fill:var(--muted)">−1</text>
+<line x1="170" y1="47" x2="170" y2="57" style="stroke:var(--muted)" stroke-width="1.5"/>
+<text x="170" y="72" text-anchor="middle" font-size="11" style="fill:var(--muted)">0</text>
+<line x1="310" y1="47" x2="310" y2="57" style="stroke:var(--muted)" stroke-width="1.5"/>
+<text x="310" y="72" text-anchor="middle" font-size="11" style="fill:var(--muted)">2</text>
+<line x1="380" y1="47" x2="380" y2="57" style="stroke:var(--muted)" stroke-width="1.5"/>
+<text x="380" y="72" text-anchor="middle" font-size="11" style="fill:var(--muted)">3</text>
+<circle cx="240" cy="52" r="7" style="fill:var(--mark);fill-opacity:0.3;stroke:var(--mark)" stroke-width="2"/>
+<text x="466" y="56" font-size="12" fill="currentColor">k</text>
+<text x="240" y="18" text-anchor="middle" font-size="12" style="fill:var(--mark)">det = k − 1 = 0</text>
+<text x="118" y="38" text-anchor="middle" font-size="12" style="fill:var(--good)">k ≠ 1: unique (2, 0)</text>
+<text x="362" y="38" text-anchor="middle" font-size="12" style="fill:var(--good)">k ≠ 1: unique (2, 0)</text>
+<line x1="240" y1="60" x2="240" y2="78" style="stroke:var(--mark)" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text x="240" y="92" text-anchor="middle" font-size="12" style="fill:var(--mark)">k = 1 (trouble): dono equations same</text>
+<text x="240" y="110" text-anchor="middle" font-size="12" font-weight="bold" style="fill:var(--mark)">rank A = rank [A|b] = 1 → infinite</text>
+</svg>
+<figcaption>det = k − 1 sirf k = 1 pe zero hai: wahi ek trouble value. Baaki har k pe unique solution. Trouble value pe det dekh kar ruko mat — rank compare karo: yahan infinite.</figcaption>
+</figure>
 
 **Dhyan do:** $\det=0$ milte hi "no solution" mat likho; step (2) zaroori hai.
 

@@ -104,6 +104,34 @@ $\sigma_p(R)$ = R ki wo rows jinke liye condition $p$ **true** hai. Columns wais
 
 **Example:** $\sigma_{B = p}(R)$ = {(1, p), (3, p), (5, p)} — 3 rows.
 
+<figure class="fig">
+<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<defs><marker id="db-relalg-s1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="10" y="16" font-weight="bold">R</text>
+<rect x="10" y="42" width="80" height="20" style="fill:var(--mark);fill-opacity:0.2;stroke:none"/>
+<rect x="10" y="82" width="80" height="20" style="fill:var(--mark);fill-opacity:0.2;stroke:none"/>
+<rect x="10" y="122" width="80" height="20" style="fill:var(--mark);fill-opacity:0.2;stroke:none"/>
+<rect x="10" y="22" width="80" height="120" fill="none" stroke="currentColor"/>
+<path d="M10,42 H90 M10,62 H90 M10,82 H90 M10,102 H90 M10,122 H90 M50,22 V142" fill="none" stroke="currentColor"/>
+<text x="30" y="36" text-anchor="middle" font-weight="bold">A</text><text x="70" y="36" text-anchor="middle" font-weight="bold">B</text>
+<text x="30" y="56" text-anchor="middle">1</text><text x="70" y="56" text-anchor="middle">p</text>
+<text x="30" y="76" text-anchor="middle">2</text><text x="70" y="76" text-anchor="middle">q</text>
+<text x="30" y="96" text-anchor="middle">3</text><text x="70" y="96" text-anchor="middle">p</text>
+<text x="30" y="116" text-anchor="middle">4</text><text x="70" y="116" text-anchor="middle">r</text>
+<text x="30" y="136" text-anchor="middle">5</text><text x="70" y="136" text-anchor="middle">p</text>
+<line x1="100" y1="82" x2="196" y2="82" stroke="currentColor" marker-end="url(#db-relalg-s1-arrow)"/><text x="148" y="74" text-anchor="middle" font-weight="bold">σ B = p</text>
+<rect x="206" y="62" width="80" height="60" style="fill:var(--mark);fill-opacity:0.2;stroke:none"/>
+<rect x="206" y="42" width="80" height="80" fill="none" stroke="currentColor"/>
+<path d="M206,62 H286 M206,82 H286 M206,102 H286 M246,42 V122" fill="none" stroke="currentColor"/>
+<text x="226" y="56" text-anchor="middle" font-weight="bold">A</text><text x="266" y="56" text-anchor="middle" font-weight="bold">B</text>
+<text x="226" y="76" text-anchor="middle">1</text><text x="266" y="76" text-anchor="middle">p</text>
+<text x="226" y="96" text-anchor="middle">3</text><text x="266" y="96" text-anchor="middle">p</text>
+<text x="226" y="116" text-anchor="middle">5</text><text x="266" y="116" text-anchor="middle">p</text>
+<text x="296" y="86" font-weight="bold">3 rows</text><text x="246" y="140" text-anchor="middle" style="fill:var(--muted)">columns same</text>
+</svg>
+<figcaption>σ sirf rows chunta hai: B = p wali 3 rows bachi, columns A aur B waise hi rahe.</figcaption>
+</figure>
+
 Conditions jodne ke rules:
 - $\sigma_{p \land q}(R) = \sigma_p(\sigma_q(R))$ — AND matlab do filter ek ke baad ek (**cascade**). Order badal sakte ho (**commute**).
 - $\sigma_{p \lor q}(R) = \sigma_p(R) \cup \sigma_q(R)$ — OR matlab dono filters ke results ka union.
@@ -117,6 +145,41 @@ Dhyan do: OR ↔ ∪, AND ↔ ∩. OR ko ∩ padhna common galti hai.
 $\pi_L(R)$ = sirf list $L$ wale columns rakho, aur **duplicate tuples hatao**.
 
 **Example:** $\pi_B(R)$: B values p, q, p, r, p → set {p, q, r} = **3** tuples, 5 nahi.
+
+<figure class="fig">
+<svg viewBox="0 0 440 150" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<defs><marker id="db-relalg-s2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="10" y="16" font-weight="bold">R</text>
+<rect x="50" y="22" width="40" height="120" style="fill:var(--info);fill-opacity:0.2;stroke:none"/>
+<rect x="10" y="22" width="80" height="120" fill="none" stroke="currentColor"/>
+<path d="M10,42 H90 M10,62 H90 M10,82 H90 M10,102 H90 M10,122 H90 M50,22 V142" fill="none" stroke="currentColor"/>
+<text x="30" y="36" text-anchor="middle" font-weight="bold">A</text><text x="70" y="36" text-anchor="middle" font-weight="bold">B</text>
+<text x="30" y="56" text-anchor="middle">1</text><text x="70" y="56" text-anchor="middle">p</text>
+<text x="30" y="76" text-anchor="middle">2</text><text x="70" y="76" text-anchor="middle">q</text>
+<text x="30" y="96" text-anchor="middle">3</text><text x="70" y="96" text-anchor="middle">p</text>
+<text x="30" y="116" text-anchor="middle">4</text><text x="70" y="116" text-anchor="middle">r</text>
+<text x="30" y="136" text-anchor="middle">5</text><text x="70" y="136" text-anchor="middle">p</text>
+<line x1="100" y1="82" x2="146" y2="82" stroke="currentColor" marker-end="url(#db-relalg-s2-arrow)"/><text x="123" y="74" text-anchor="middle" font-weight="bold">π B</text>
+<rect x="156" y="32" width="40" height="100" fill="none" stroke="currentColor"/>
+<path d="M156,52 H196 M156,72 H196 M156,92 H196 M156,112 H196" fill="none" stroke="currentColor"/>
+<text x="176" y="46" text-anchor="middle">p</text>
+<text x="176" y="66" text-anchor="middle">q</text>
+<text x="176" y="86" text-anchor="middle" style="fill:var(--muted)">p</text>
+<text x="176" y="106" text-anchor="middle">r</text>
+<text x="176" y="126" text-anchor="middle" style="fill:var(--muted)">p</text>
+<line x1="162" y1="82" x2="190" y2="82" style="stroke:var(--bad)" stroke-width="2"/><line x1="162" y1="122" x2="190" y2="122" style="stroke:var(--bad)" stroke-width="2"/>
+<line x1="206" y1="82" x2="302" y2="82" stroke="currentColor" marker-end="url(#db-relalg-s2-arrow)"/><text x="254" y="74" text-anchor="middle">distinct</text>
+<rect x="312" y="42" width="40" height="80" style="fill:var(--info);fill-opacity:0.2;stroke:none"/>
+<rect x="312" y="42" width="40" height="80" fill="none" stroke="currentColor"/>
+<path d="M312,62 H352 M312,82 H352 M312,102 H352" fill="none" stroke="currentColor"/>
+<text x="332" y="56" text-anchor="middle" font-weight="bold">B</text>
+<text x="332" y="76" text-anchor="middle">p</text>
+<text x="332" y="96" text-anchor="middle">q</text>
+<text x="332" y="116" text-anchor="middle">r</text>
+<text x="362" y="80" font-weight="bold">3 tuples</text><text x="362" y="98" style="fill:var(--muted)">(5 nahi)</text>
+</svg>
+<figcaption>π B ke baad p teen baar aata hai, par set me ek hi baar ginte hain. Isliye 3 tuples, 5 nahi.</figcaption>
+</figure>
 
 Dhyan do: "σ ke baad kitni rows thi" aur "π ke baad kitne tuples" alag cheezein hain. π ke baad hamesha distinct gino.
 
@@ -133,6 +196,32 @@ $$|R \bowtie S| = \sum_v \text{count}_R(v)\cdot \text{count}_S(v)$$
 **Kyun?** $v$ wali har R row, $v$ wali har S row ke saath judti hai — ek chhota product.
 
 **Example:** B = p: R me 3, S me 1 → 3. B = q: R me 1, S me 2 → 2. r aur s ka koi partner nahi. Total = **5**.
+
+<figure class="fig">
+<svg viewBox="0 0 450 150" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<text x="10" y="16" font-weight="bold">R</text><text x="200" y="16" font-weight="bold">S</text>
+<rect x="10" y="22" width="80" height="120" fill="none" stroke="currentColor"/>
+<path d="M10,42 H90 M10,62 H90 M10,82 H90 M10,102 H90 M10,122 H90 M50,22 V142" fill="none" stroke="currentColor"/>
+<text x="30" y="36" text-anchor="middle" font-weight="bold">A</text><text x="70" y="36" text-anchor="middle" font-weight="bold">B</text>
+<text x="30" y="56" text-anchor="middle">1</text><text x="70" y="56" text-anchor="middle">p</text>
+<text x="30" y="76" text-anchor="middle">2</text><text x="70" y="76" text-anchor="middle">q</text>
+<text x="30" y="96" text-anchor="middle">3</text><text x="70" y="96" text-anchor="middle">p</text>
+<text x="30" y="116" text-anchor="middle" style="fill:var(--muted)">4</text><text x="70" y="116" text-anchor="middle" style="fill:var(--muted)">r</text>
+<text x="30" y="136" text-anchor="middle">5</text><text x="70" y="136" text-anchor="middle">p</text>
+<rect x="200" y="22" width="80" height="100" fill="none" stroke="currentColor"/>
+<path d="M200,42 H280 M200,62 H280 M200,82 H280 M200,102 H280 M240,22 V122" fill="none" stroke="currentColor"/>
+<text x="220" y="36" text-anchor="middle" font-weight="bold">B</text><text x="260" y="36" text-anchor="middle" font-weight="bold">C</text>
+<text x="220" y="56" text-anchor="middle">p</text><text x="260" y="56" text-anchor="middle">x</text>
+<text x="220" y="76" text-anchor="middle">q</text><text x="260" y="76" text-anchor="middle">y</text>
+<text x="220" y="96" text-anchor="middle">q</text><text x="260" y="96" text-anchor="middle">z</text>
+<text x="220" y="116" text-anchor="middle" style="fill:var(--muted)">s</text><text x="260" y="116" text-anchor="middle" style="fill:var(--muted)">w</text>
+<line x1="90" y1="52" x2="200" y2="52" style="stroke:var(--info)"/><line x1="90" y1="92" x2="200" y2="52" style="stroke:var(--info)"/><line x1="90" y1="132" x2="200" y2="52" style="stroke:var(--info)"/>
+<line x1="90" y1="72" x2="200" y2="72" style="stroke:var(--mark)"/><line x1="90" y1="72" x2="200" y2="92" style="stroke:var(--mark)"/>
+<text x="292" y="50" style="fill:var(--info)">p: 3 × 1 = 3</text><text x="292" y="72" style="fill:var(--mark)">q: 1 × 2 = 2</text><text x="292" y="94" style="fill:var(--muted)">r, s: partner nahi</text>
+<text x="292" y="120" font-weight="bold">R ⋈ S = 5 rows</text><text x="292" y="142" style="fill:var(--muted)">R × S = 5 × 4 = 20</text>
+</svg>
+<figcaption>Har line ek joined row hai. p ki 3 × 1 = 3 lines, q ki 1 × 2 = 2 lines; (4, r) aur (s, w) ko partner nahi mila. Total 5.</figcaption>
+</figure>
 
 | A | B | C |
 |---|---|---|
@@ -155,6 +244,27 @@ Inner join me partner-less rows gayab ho jaati hain. Outer join unhe NULL laga k
 
 **Example:** Inner = 5. R ki unmatched: (4, r). S ki unmatched: (s, w). Left outer = 5 + 1 = 6, full outer = 5 + 1 + 1 = **7**. Full outer ki extra rows: (4, r, NULL) aur (NULL, s, w).
 
+<figure class="fig">
+<svg viewBox="0 0 480 160" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<rect x="10" y="116" width="136" height="18" style="fill:var(--mark);fill-opacity:0.2;stroke:none"/>
+<rect x="10" y="134" width="136" height="18" style="fill:var(--info);fill-opacity:0.2;stroke:none"/>
+<rect x="10" y="8" width="136" height="144" fill="none" stroke="currentColor"/>
+<path d="M10,26 H146 M10,44 H146 M10,62 H146 M10,80 H146 M10,98 H146 M10,116 H146 M10,134 H146 M58,8 V152 M98,8 V152" fill="none" stroke="currentColor"/>
+<text x="34" y="22" text-anchor="middle" font-weight="bold">A</text><text x="78" y="22" text-anchor="middle" font-weight="bold">B</text><text x="122" y="22" text-anchor="middle" font-weight="bold">C</text>
+<text x="34" y="40" text-anchor="middle">1</text><text x="78" y="40" text-anchor="middle">p</text><text x="122" y="40" text-anchor="middle">x</text>
+<text x="34" y="58" text-anchor="middle">2</text><text x="78" y="58" text-anchor="middle">q</text><text x="122" y="58" text-anchor="middle">y</text>
+<text x="34" y="76" text-anchor="middle">2</text><text x="78" y="76" text-anchor="middle">q</text><text x="122" y="76" text-anchor="middle">z</text>
+<text x="34" y="94" text-anchor="middle">3</text><text x="78" y="94" text-anchor="middle">p</text><text x="122" y="94" text-anchor="middle">x</text>
+<text x="34" y="112" text-anchor="middle">5</text><text x="78" y="112" text-anchor="middle">p</text><text x="122" y="112" text-anchor="middle">x</text>
+<text x="34" y="130" text-anchor="middle">4</text><text x="78" y="130" text-anchor="middle">r</text><text x="122" y="130" text-anchor="middle" style="fill:var(--mark)">NULL</text>
+<text x="34" y="148" text-anchor="middle" style="fill:var(--info)">NULL</text><text x="78" y="148" text-anchor="middle">s</text><text x="122" y="148" text-anchor="middle">w</text>
+<path d="M150,28 H156 V114 H150" fill="none" stroke="currentColor"/><text x="164" y="75">inner = 5</text>
+<text x="156" y="130" style="fill:var(--mark)">+ R ki unmatched (4, r): left outer = 6</text>
+<text x="156" y="148" style="fill:var(--info)">+ S ki unmatched (s, w): full outer = 7</text>
+</svg>
+<figcaption>Upar ki 5 rows inner join hain. Left outer (4, r) ko NULL ke saath wapas laata hai, full outer (s, w) ko bhi: 5, 6, 7.</figcaption>
+</figure>
+
 Dhyan do: full outer = inner + unmatched R + unmatched S. Unmatched rows ek-ek baar hi aati hain.
 
 ### 5. Set operations: ∪, ∩, −
@@ -162,6 +272,19 @@ Dhyan do: full outer = inner + unmatched R + unmatched S. Unmatched rows ek-ek b
 Ye tabhi chalti hain jab dono relations **union-compatible** hon: same number of columns, same domains. Aur ye **poore tuple** ko compare karti hain.
 
 **R2** = {(1, x), (2, y), (3, z)}, **S2** = {(2, y), (3, x), (5, z)}
+
+<figure class="fig">
+<svg viewBox="0 0 490 158" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<rect x="10" y="24" width="220" height="76" rx="10" fill="none" style="stroke:var(--info)" stroke-width="2"/><rect x="150" y="32" width="220" height="76" rx="10" fill="none" style="stroke:var(--mark)" stroke-width="2"/>
+<text x="20" y="17" font-weight="bold" style="fill:var(--info)">R2</text><text x="360" y="25" text-anchor="end" font-weight="bold" style="fill:var(--mark)">S2</text>
+<text x="80" y="60" text-anchor="middle">(1, x)</text><text x="80" y="84" text-anchor="middle">(3, z)</text>
+<text x="190" y="72" text-anchor="middle" font-weight="bold">(2, y)</text>
+<text x="300" y="64" text-anchor="middle">(3, x)</text><text x="300" y="88" text-anchor="middle">(5, z)</text>
+<text x="80" y="127" text-anchor="middle">R2 − S2 = 2</text><text x="190" y="127" text-anchor="middle">∩ = 1</text><text x="384" y="72">∪ = 5 tuples</text>
+<text x="190" y="150" text-anchor="middle" style="fill:var(--muted)">(3, z) aur (3, x): A same, poora tuple alag</text>
+</svg>
+<figcaption>Beech me sirf wahi tuple hai jo dono me poora same hai: (2, y). (3, z) aur (3, x) alag tuples hain, isliye alag-alag side me.</figcaption>
+</figure>
 
 - $R2 \cap S2$ = {(2, y)} — sirf 1. (3, z) aur (3, x) ka A same hai par poora tuple nahi.
 - $R2 - S2$ = {(1, x), (3, z)} — 2.
@@ -216,6 +339,28 @@ $$R \div S = \pi_A(R) - \pi_A\big((\pi_A(R) \times S) - R\big)$$
 3. − Takes → missing: (s3, c1), (s4, c1).
 4. Fail = {s3, s4}. Result = {s1, s2, s5} → **3** tuples.
 
+<figure class="fig">
+<svg viewBox="0 0 440 150" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<text x="10" y="16" font-weight="bold">π sid (Takes) × Core = 10 jode</text>
+<rect x="58" y="82" width="48" height="40" style="fill:var(--bad);fill-opacity:0.2;stroke:none"/>
+<rect x="10" y="22" width="144" height="120" fill="none" stroke="currentColor"/>
+<path d="M10,42 H154 M10,62 H154 M10,82 H154 M10,102 H154 M10,122 H154 M58,22 V142 M106,22 V142" fill="none" stroke="currentColor"/>
+<text x="34" y="36" text-anchor="middle" font-weight="bold">sid</text><text x="82" y="36" text-anchor="middle" font-weight="bold">c1</text><text x="130" y="36" text-anchor="middle" font-weight="bold">c3</text>
+<text x="34" y="56" text-anchor="middle">s1</text><text x="82" y="56" text-anchor="middle" style="fill:var(--good)">✓</text><text x="130" y="56" text-anchor="middle" style="fill:var(--good)">✓</text>
+<text x="34" y="76" text-anchor="middle">s2</text><text x="82" y="76" text-anchor="middle" style="fill:var(--good)">✓</text><text x="130" y="76" text-anchor="middle" style="fill:var(--good)">✓</text>
+<text x="34" y="96" text-anchor="middle">s3</text><text x="82" y="96" text-anchor="middle" style="fill:var(--bad)">✗</text><text x="130" y="96" text-anchor="middle" style="fill:var(--good)">✓</text>
+<text x="34" y="116" text-anchor="middle">s4</text><text x="82" y="116" text-anchor="middle" style="fill:var(--bad)">✗</text><text x="130" y="116" text-anchor="middle" style="fill:var(--good)">✓</text>
+<text x="34" y="136" text-anchor="middle">s5</text><text x="82" y="136" text-anchor="middle" style="fill:var(--good)">✓</text><text x="130" y="136" text-anchor="middle" style="fill:var(--good)">✓</text>
+<text x="164" y="57" style="fill:var(--good)">pass</text>
+<text x="164" y="77" style="fill:var(--good)">pass</text>
+<text x="164" y="97" style="fill:var(--bad)">fail: c1 missing</text>
+<text x="164" y="117" style="fill:var(--bad)">fail: c1 missing</text>
+<text x="164" y="137" style="fill:var(--good)">pass</text>
+<text x="312" y="76" font-weight="bold">Takes ÷ Core</text><text x="312" y="96" font-weight="bold">= {s1, s2, s5}</text><text x="312" y="116" style="fill:var(--muted)">3 tuples</text>
+</svg>
+<figcaption>Har student ko har core course ke saath jodo; jahan ✗ hai wo joda Takes me missing hai. Jis row me ek bhi ✗, wo student fail: bache s1, s2, s5.</figcaption>
+</figure>
+
 **Empty divisor:** agar S = ∅, to step 1 ka product ∅, missing ∅, kuch nahi hatta → $R \div \emptyset = \pi_A(R)$ (yahan 5). Logic: "har element of empty set" wali condition hamesha true hoti hai (vacuous truth).
 
 Dhyan do: σ, ⋈, π se sirf "kam se kam ek" milta hai. "Every / all" ke liye ÷ (ya TRC me ∀) chahiye.
@@ -223,6 +368,22 @@ Dhyan do: σ, ⋈, π se sirf "kam se kam ek" milta hai. "Every / all" ke liye �
 ### 7. Expressions ko padhna
 
 Jab ek σ, join ke **baad** lagta hai, to uski saari conditions **ek hi joined tuple** pe check hoti hain. Example: Student ⋈ Enrolled ⋈ Course pe $\sigma_{credits > 3 \land grade = 'A'}$ ka matlab: "ek hi enrolment jisme course > 3 credits ka hai **aur** usi me grade A aaya". Ye nahi ki "kahin A aaya aur kahin aur 4-credit course liya".
+
+<figure class="fig">
+<svg viewBox="0 0 440 138" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<text x="10" y="16" font-weight="bold">Student ⋈ Enrolled ⋈ Course ki rows</text>
+<rect x="10" y="88" width="200" height="22" style="fill:var(--good);fill-opacity:0.2;stroke:none"/>
+<rect x="10" y="22" width="200" height="88" fill="none" stroke="currentColor"/>
+<path d="M10,44 H210 M10,66 H210 M10,88 H210 M50,22 V110 M90,22 V110 M146,22 V110" fill="none" stroke="currentColor"/>
+<text x="30" y="38" text-anchor="middle" font-weight="bold">sid</text><text x="70" y="38" text-anchor="middle" font-weight="bold">cid</text><text x="118" y="38" text-anchor="middle" font-weight="bold">grade</text><text x="178" y="38" text-anchor="middle" font-weight="bold">credits</text>
+<text x="30" y="60" text-anchor="middle">s1</text><text x="70" y="60" text-anchor="middle">c1</text><text x="118" y="60" text-anchor="middle">A</text><text x="178" y="60" text-anchor="middle" style="fill:var(--bad)">3</text>
+<text x="30" y="82" text-anchor="middle">s1</text><text x="70" y="82" text-anchor="middle">c2</text><text x="118" y="82" text-anchor="middle" style="fill:var(--bad)">B</text><text x="178" y="82" text-anchor="middle">4</text>
+<text x="30" y="104" text-anchor="middle">s2</text><text x="70" y="104" text-anchor="middle">c2</text><text x="118" y="104" text-anchor="middle">A</text><text x="178" y="104" text-anchor="middle">4</text>
+<text x="218" y="59" style="fill:var(--bad)">✗ A hai, par credits 3</text><text x="218" y="81" style="fill:var(--bad)">✗ credits 4, par grade B</text><text x="218" y="103" style="fill:var(--good)">✓ dono ek hi row me</text>
+<text x="10" y="130">σ: credits 3 se zyada ∧ grade A → sirf s2</text>
+</svg>
+<figcaption>Dono conditions ek hi joined row pe check hoti hain. s1 ke paas A bhi hai aur 4-credit course bhi, par alag rows me, isliye s1 nahi aata.</figcaption>
+</figure>
 
 "No / kabhi nahi" type sawal ke liye difference: "jo kisi course me enrolled nahi" = $\pi_{sid}(\text{Student}) - \pi_{sid}(\text{Enrolled})$.
 
@@ -240,6 +401,23 @@ TRC me hum likhte hain $\{\, t \mid P(t) \,\}$ = "wo saare tuples $t$ jinke liye
 
 **Kyun?** $\forall c\,(red(c) \land supplies(t,c))$ kehta hai "har part red hai **aur** t use supply karta hai" — agar ek bhi part blue hai to ye false, chahe t ne saare red parts diye hon. Sahi: $\forall c\,(red(c) \Rightarrow supplies(t,c))$ — blue part ke liye implication apne aap true (false ⇒ kuch bhi = true), sirf red parts check hote hain.
 
+<figure class="fig">
+<svg viewBox="0 0 480 124" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<rect x="10" y="74" width="328" height="22" style="fill:var(--muted);fill-opacity:0.2;stroke:none"/>
+<rect x="10" y="8" width="328" height="88" fill="none" stroke="currentColor"/>
+<path d="M10,30 H338 M10,52 H338 M10,74 H338 M50,8 V96 M98,8 V96 M154,8 V96 M246,8 V96" fill="none" stroke="currentColor"/>
+<text x="30" y="24" text-anchor="middle" font-weight="bold">part</text><text x="74" y="24" text-anchor="middle" font-weight="bold">rang</text><text x="126" y="24" text-anchor="middle" font-weight="bold">deta?</text><text x="200" y="24" text-anchor="middle" font-weight="bold">red ⇒ deta</text><text x="292" y="24" text-anchor="middle" font-weight="bold">red ∧ deta</text>
+<text x="30" y="46" text-anchor="middle">p1</text><text x="74" y="46" text-anchor="middle">red</text><text x="126" y="46" text-anchor="middle">haan</text><text x="200" y="46" text-anchor="middle">T</text><text x="292" y="46" text-anchor="middle">T</text>
+<text x="30" y="68" text-anchor="middle">p2</text><text x="74" y="68" text-anchor="middle">red</text><text x="126" y="68" text-anchor="middle">haan</text><text x="200" y="68" text-anchor="middle">T</text><text x="292" y="68" text-anchor="middle">T</text>
+<text x="30" y="90" text-anchor="middle">p3</text><text x="74" y="90" text-anchor="middle">blue</text><text x="126" y="90" text-anchor="middle">nahi</text><text x="200" y="90" text-anchor="middle" style="fill:var(--good)">T</text><text x="292" y="90" text-anchor="middle" style="fill:var(--bad)">F</text>
+<rect x="154" y="96" width="184" height="22" fill="none" stroke="currentColor"/><line x1="246" y1="96" x2="246" y2="118" stroke="currentColor"/>
+<text x="146" y="111" text-anchor="end" font-weight="bold">∀ sab parts:</text><text x="200" y="111" text-anchor="middle" font-weight="bold" style="fill:var(--good)">TRUE ✓</text><text x="292" y="111" text-anchor="middle" font-weight="bold" style="fill:var(--bad)">FALSE ✗</text>
+<text x="346" y="23" style="fill:var(--muted)">deta = t supply</text><text x="346" y="39" style="fill:var(--muted)">karta hai</text>
+<text x="346" y="76" style="fill:var(--good)">p3: F ⇒ F = T</text><text x="346" y="94" style="fill:var(--bad)">par F ∧ F = F</text>
+</svg>
+<figcaption>Blue part p3 pe ⇒ apne aap true ho jaata hai, isliye ∀ sirf red parts check karta hai. ∧ lagane par p3 pe false, aur poora ∀ false.</figcaption>
+</figure>
+
 **"Every" vs "only":**
 - Every red part: $\forall p\,(red(p) \Rightarrow supplies(t, p))$.
 - Only red parts: $\forall u \in \text{Supplies}\,(u.sid = t.sid \Rightarrow red(u.pid))$ — t ke har supply ka part red ho. Ye implication ulta hai.
@@ -256,6 +434,19 @@ Ek query **safe** hai agar uska har answer database me maujood values (ya query 
 - $\{t \mid t \in R \land \neg(t \in S)\}$ — safe (ye $R - S$ hai).
 - $\{t \mid t \in R \lor \neg(t \in S)\}$ — unsafe (∨ ka doosra hissa akele infinite).
 - $\{t \mid t \in R \lor t \in S\}$ — safe ($R \cup S$).
+
+<figure class="fig">
+<svg viewBox="0 0 490 120" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<rect x="6" y="6" width="324" height="108" fill="none" style="stroke:var(--muted)" stroke-dasharray="5 4"/><text x="14" y="23" style="fill:var(--muted)">duniya ke saare tuples (infinite)</text>
+<polygon points="30,36 150,36 150,44 110,44 110,100 30,100" style="fill:var(--good);fill-opacity:0.25;stroke:none"/>
+<rect x="30" y="36" width="120" height="64" fill="none" stroke="currentColor"/><rect x="110" y="44" width="120" height="64" fill="none" style="stroke:var(--info)"/>
+<text x="40" y="54" font-weight="bold">R</text><text x="212" y="62" font-weight="bold" style="fill:var(--info)">S</text><text x="70" y="84" text-anchor="middle" font-weight="bold" style="fill:var(--good)">R − S</text>
+<text x="244" y="66" style="fill:var(--bad)">¬R wale:</text><text x="244" y="84" style="fill:var(--bad)">infinite</text>
+<text x="342" y="30">t ∈ R ∧ ¬(t ∈ S)</text><text x="342" y="48" font-weight="bold" style="fill:var(--good)">safe: R − S</text>
+<text x="342" y="78">¬(t ∈ R)</text><text x="342" y="96" font-weight="bold" style="fill:var(--bad)">unsafe: infinite</text>
+</svg>
+<figcaption>R − S ek chhota, bandha hua hissa hai: safe. R ke bahar wala hissa kabhi khatam nahi hota: unsafe.</figcaption>
+</figure>
 
 **Expressive power:** safe TRC = safe DRC (domain calculus) = relational algebra. Is property ko **relational completeness** kehte hain. Aggregates (COUNT, AVG) aur recursion teeno me se kisi me nahi.
 

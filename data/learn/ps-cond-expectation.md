@@ -75,6 +75,25 @@ $E[X\mid Y]$ me $Y$ ki value abhi fix nahi hai. Ye $Y$ ka ek **function** hai, i
 
 **Example:** $P(Y=0)=0.4$, $P(Y=1)=0.6$; $E[X\mid Y=0]=2$, $E[X\mid Y=1]=5$. To $E[X\mid Y]$ ek random variable hai jo 0.4 probability se 2 aur 0.6 probability se 5 leta hai.
 
+<figure class="fig">
+<svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg">
+<circle cx="24" cy="52" r="5" fill="currentColor"/>
+<line x1="24" y1="52" x2="100" y2="26" stroke="currentColor"/>
+<line x1="24" y1="52" x2="100" y2="78" stroke="currentColor"/>
+<text x="52" y="30" font-size="13" style="fill:var(--info)">0.4</text>
+<text x="52" y="86" font-size="13" style="fill:var(--info)">0.6</text>
+<rect x="100" y="12" width="190" height="28" rx="4" fill="none" stroke="currentColor"/>
+<rect x="100" y="64" width="190" height="28" rx="4" fill="none" stroke="currentColor"/>
+<text x="195" y="31" text-anchor="middle" font-size="13" fill="currentColor">Y=0 → E[X | Y=0] = 2</text>
+<text x="195" y="83" text-anchor="middle" font-size="13" fill="currentColor">Y=1 → E[X | Y=1] = 5</text>
+<text x="300" y="31" font-size="13" style="fill:var(--muted)">ek number</text>
+<text x="300" y="83" font-size="13" style="fill:var(--muted)">ek number</text>
+<text x="200" y="110" text-anchor="middle" font-size="13" style="fill:var(--mark)">E[X | Y] = 2 (prob 0.4) ya 5 (prob 0.6)</text>
+<text x="200" y="126" text-anchor="middle" font-size="13" style="fill:var(--mark)">Y abhi fix nahi → random variable</text>
+</svg>
+<figcaption>Har branch ke end pe ek number hai (2 ya 5). Y abhi fix nahi, isliye E[X | Y] khud random hai: 0.4 prob se 2, 0.6 prob se 5.</figcaption>
+</figure>
+
 **Dhyan do:** Agar question bole "$E[X\mid Y]=2Y+1$, find $E[X]$", to answer "$2Y+1$" nahi ho sakta — $E[X]$ ek number hai.
 
 ### 2. Law of total expectation
@@ -84,6 +103,28 @@ $$E[X]=E\big[E[X\mid Y]\big]=\sum_y E[X\mid Y=y]\,P(Y=y).$$
 **Kyun:** $\sum_y\Big(\sum_x x\,p(x\mid y)\Big)p_Y(y)=\sum_y\sum_x x\,p(x,y)=E[X]$, kyunki $p(x\mid y)p_Y(y)=p(x,y)$.
 
 **Example (discrete):** Upar wale case me $E[X]=0.4\times2+0.6\times5=0.8+3=3.8$.
+
+<figure class="fig">
+<svg viewBox="0 0 420 116" xmlns="http://www.w3.org/2000/svg">
+<circle cx="20" cy="48" r="5" fill="currentColor"/>
+<line x1="20" y1="48" x2="84" y2="24" stroke="currentColor"/>
+<line x1="20" y1="48" x2="84" y2="72" stroke="currentColor"/>
+<text x="36" y="27" font-size="13" style="fill:var(--info)">0.4</text>
+<text x="36" y="80" font-size="13" style="fill:var(--info)">0.6</text>
+<rect x="84" y="10" width="136" height="28" rx="4" fill="none" stroke="currentColor"/>
+<rect x="84" y="58" width="136" height="28" rx="4" fill="none" stroke="currentColor"/>
+<text x="152" y="29" text-anchor="middle" font-size="13" fill="currentColor">E[X | Y=0] = 2</text>
+<text x="152" y="77" text-anchor="middle" font-size="13" fill="currentColor">E[X | Y=1] = 5</text>
+<line x1="226" y1="24" x2="245" y2="24" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="252,24 245,27.5 245,20.5" fill="currentColor"/>
+<line x1="226" y1="72" x2="245" y2="72" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="252,72 245,75.5 245,68.5" fill="currentColor"/>
+<text x="260" y="29" font-size="13" style="fill:var(--info)">0.4 × 2 = 0.8</text>
+<text x="260" y="77" font-size="13" style="fill:var(--info)">0.6 × 5 = 3.0</text>
+<text x="210" y="108" text-anchor="middle" font-size="13" style="fill:var(--mark)">E[X] = 0.8 + 3.0 = 3.8  (weights se average)</text>
+</svg>
+<figcaption>Har group ka mean × usi group ki probability, phir jod do: 0.8 + 3.0 = 3.8. Seedha average (2 + 5)/2 = 3.5 galat hota.</figcaption>
+</figure>
 
 **Example (joint table se, aur check):**
 
@@ -115,6 +156,32 @@ $$E\Big[\sum_{i=1}^N X_i\Big]=E[N]\,\mu.$$
 
 **Example:** $N$ uniform on $\{1,2,3,4\}$; phir $N$ fair dice roll karo. Expected total? Ek die ka mean 3.5, $E[N]=2.5$. Answer $2.5\times3.5=8.75$.
 
+<figure class="fig">
+<svg viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg">
+<text x="8" y="20" font-size="13" fill="currentColor">N = 1, prob ¼</text>
+<rect x="120" y="8" width="16" height="16" style="fill:var(--info);fill-opacity:0.25;stroke:var(--info)"/>
+<text x="214" y="20" font-size="13" style="fill:var(--info)">E[S | N=1] = 3.5</text>
+<text x="8" y="46" font-size="13" fill="currentColor">N = 2, prob ¼</text>
+<rect x="120" y="34" width="16" height="16" style="fill:var(--info);fill-opacity:0.25;stroke:var(--info)"/>
+<rect x="140" y="34" width="16" height="16" style="fill:var(--info);fill-opacity:0.25;stroke:var(--info)"/>
+<text x="214" y="46" font-size="13" style="fill:var(--info)">E[S | N=2] = 7</text>
+<text x="8" y="72" font-size="13" fill="currentColor">N = 3, prob ¼</text>
+<rect x="120" y="60" width="16" height="16" style="fill:var(--info);fill-opacity:0.25;stroke:var(--info)"/>
+<rect x="140" y="60" width="16" height="16" style="fill:var(--info);fill-opacity:0.25;stroke:var(--info)"/>
+<rect x="160" y="60" width="16" height="16" style="fill:var(--info);fill-opacity:0.25;stroke:var(--info)"/>
+<text x="214" y="72" font-size="13" style="fill:var(--info)">E[S | N=3] = 10.5</text>
+<text x="8" y="98" font-size="13" fill="currentColor">N = 4, prob ¼</text>
+<rect x="120" y="86" width="16" height="16" style="fill:var(--info);fill-opacity:0.25;stroke:var(--info)"/>
+<rect x="140" y="86" width="16" height="16" style="fill:var(--info);fill-opacity:0.25;stroke:var(--info)"/>
+<rect x="160" y="86" width="16" height="16" style="fill:var(--info);fill-opacity:0.25;stroke:var(--info)"/>
+<rect x="180" y="86" width="16" height="16" style="fill:var(--info);fill-opacity:0.25;stroke:var(--info)"/>
+<text x="214" y="98" font-size="13" style="fill:var(--info)">E[S | N=4] = 14</text>
+<text x="200" y="126" text-anchor="middle" font-size="13" fill="currentColor">E[S] = (3.5 + 7 + 10.5 + 14)/4 = 8.75</text>
+<text x="200" y="144" text-anchor="middle" font-size="13" style="fill:var(--mark)">= E[N] × 3.5 = 2.5 × 3.5</text>
+</svg>
+<figcaption>Har dabba ek die hai (mean 3.5). N dice ka expected total N × 3.5; phir N pe average lo: 2.5 × 3.5 = 8.75.</figcaption>
+</figure>
+
 **Dhyan do:** Inner expectation bhoolna common hai. "Die dikhaye $k$, phir $k$ coins toss" → heads ka expectation $E[k/2]$ hai, $E[k]$ nahi.
 
 ### 4. Conditional variance
@@ -124,6 +191,25 @@ $$\mathrm{Var}(X\mid Y=y)=E[X^2\mid Y=y]-\big(E[X\mid Y=y]\big)^2.$$
 Ye bhi $y$ pe depend karta hai, isliye $\mathrm{Var}(X\mid Y)$ ek random variable hai.
 
 **Example:** Given $Y=1$, $X$ ki values 4 aur 6, prob $\frac12$ each. $E[X\mid Y=1]=5$, $E[X^2\mid Y=1]=\frac{16+36}{2}=26$, $\mathrm{Var}(X\mid Y=1)=26-25=1$.
+
+<figure class="fig">
+<svg viewBox="0 0 380 120" xmlns="http://www.w3.org/2000/svg">
+<rect x="10" y="6" width="360" height="108" rx="6" fill="none" style="stroke:var(--muted)" stroke-dasharray="5 4"/>
+<text x="20" y="24" font-size="13" style="fill:var(--muted)">duniya: Y = 1</text>
+<line x1="50" y1="64" x2="330" y2="64" stroke="currentColor"/>
+<line x1="190" y1="44" x2="190" y2="70" style="stroke:var(--mark)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="190" y="38" text-anchor="middle" font-size="13" style="fill:var(--mark)">E[X | Y=1] = 5</text>
+<circle cx="130" cy="64" r="6" style="fill:var(--info)"/>
+<circle cx="250" cy="64" r="6" style="fill:var(--info)"/>
+<text x="160" y="58" text-anchor="middle" font-size="13" fill="currentColor">−1</text>
+<text x="220" y="58" text-anchor="middle" font-size="13" fill="currentColor">+1</text>
+<text x="130" y="84" text-anchor="middle" font-size="13" fill="currentColor">4 (prob ½)</text>
+<text x="190" y="84" text-anchor="middle" font-size="13" style="fill:var(--mark)">5</text>
+<text x="250" y="84" text-anchor="middle" font-size="13" fill="currentColor">6 (prob ½)</text>
+<text x="190" y="104" text-anchor="middle" font-size="13" fill="currentColor">Var(X | Y=1) = ½·1² + ½·1² = 1</text>
+</svg>
+<figcaption>Sirf "Y = 1" wali duniya dekho: X ya 4 ya 6, centre 5, dono 1 door. Wahi purana variance formula, bas is duniya ke andar.</figcaption>
+</figure>
 
 **Dhyan do:** Ye normal variance formula hi hai — bas har cheez "given $Y=y$" duniya me.
 
@@ -141,6 +227,21 @@ $\mathrm{Var}(X)=E[\mathrm{Var}(X\mid Y)]+\Big(E\big[(E[X\mid Y])^2\big]-\big(E[
 1. Within $=0.5(1)+0.5(1)=1$.
 2. Overall mean $=7$. Between $=0.5(4-7)^2+0.5(10-7)^2=9$.
 3. Total $=10$. Direct check: $E[X^2]=0.5(1+16)+0.5(1+100)=59$, $59-49=10$ ✓.
+
+<figure class="fig">
+<svg viewBox="0 0 400 106" xmlns="http://www.w3.org/2000/svg">
+<text x="200" y="16" text-anchor="middle" font-size="13" fill="currentColor">Do groups: means 4 aur 10, variance 1 each</text>
+<rect x="40" y="26" width="30" height="26" style="fill:var(--info);fill-opacity:0.35;stroke:var(--info)"/>
+<rect x="70" y="26" width="270" height="26" style="fill:var(--mark);fill-opacity:0.2;stroke:var(--mark)"/>
+<text x="205" y="43" text-anchor="middle" font-size="13" style="fill:var(--mark)">between = 0.5·3² + 0.5·3² = 9</text>
+<line x1="55" y1="52" x2="55" y2="59" style="stroke:var(--info)"/>
+<text x="40" y="71" font-size="13" style="fill:var(--info)">within = 0.5·1 + 0.5·1 = 1</text>
+<path d="M40 77V84H340V77" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="190" y="100" text-anchor="middle" font-size="13" fill="currentColor">Var(X) = 1 + 9 = 10</text>
+<text x="396" y="100" text-anchor="end" font-size="13" style="fill:var(--bad)">✗ 1 + 1 = 2</text>
+</svg>
+<figcaption>Total variance ki bar do tukdon se bani hai: chhota "within" (1) aur bada "between" (9). Group variances jodna (1 + 1 = 2) galat hai.</figcaption>
+</figure>
 
 **Dhyan do:** Group variances add karna ($1+1=2$) mixture variance nahi hai. Average karo (weights se) aur between jodo.
 
@@ -161,6 +262,33 @@ Groups $i$ with weights $w_i$ (sum 1), means $m_i$, variances $v_i$:
 3. Between $=0.3(2-9)^2+0.7(12-9)^2=14.7+6.3=21$.
 4. Total $=28.5$.
 
+<figure class="fig">
+<svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg">
+<text x="10" y="16" font-size="13" style="fill:var(--info)">G1: mean 2, var 4, w 0.3</text>
+<text x="410" y="16" text-anchor="end" font-size="13" style="fill:var(--good)">G2: mean 12, var 9, w 0.7</text>
+<line x1="30" y1="62" x2="390" y2="62" stroke="currentColor"/>
+<line x1="246" y1="28" x2="246" y2="70" style="stroke:var(--mark)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="78" cy="62" r="6" style="fill:var(--info)"/>
+<circle cx="318" cy="62" r="9" style="fill:var(--good)"/>
+<line x1="84" y1="46" x2="235" y2="46" style="stroke:var(--mark)" stroke-width="1.5"/>
+<polygon points="242,46 235,49.5 235,42.5" style="fill:var(--mark)"/>
+<line x1="312" y1="46" x2="257" y2="46" style="stroke:var(--mark)" stroke-width="1.5"/>
+<polygon points="250,46 257,42.5 257,49.5" style="fill:var(--mark)"/>
+<text x="162" y="40" text-anchor="middle" font-size="13" style="fill:var(--mark)">7 door</text>
+<text x="282" y="40" text-anchor="middle" font-size="13" style="fill:var(--mark)">3 door</text>
+<text x="78" y="84" text-anchor="middle" font-size="13" fill="currentColor">2</text>
+<text x="318" y="84" text-anchor="middle" font-size="13" fill="currentColor">12</text>
+<text x="246" y="84" text-anchor="middle" font-size="13" style="fill:var(--mark)">overall mean 9</text>
+<rect x="30" y="96" width="90" height="24" style="fill:var(--info);fill-opacity:0.3;stroke:var(--info)"/>
+<rect x="120" y="96" width="252" height="24" style="fill:var(--mark);fill-opacity:0.2;stroke:var(--mark)"/>
+<text x="75" y="112" text-anchor="middle" font-size="13" style="fill:var(--info)">within 7.5</text>
+<text x="246" y="112" text-anchor="middle" font-size="13" style="fill:var(--mark)">between = 0.3·7² + 0.7·3² = 21</text>
+<text x="30" y="140" font-size="13" style="fill:var(--info)">within = 0.3·4 + 0.7·9 = 7.5</text>
+<text x="390" y="140" text-anchor="end" font-size="13" fill="currentColor">total = 28.5</text>
+</svg>
+<figcaption>Between ke liye har group mean ki doori overall mean 9 se naapo (7 aur 3), doosre group se nahi. Total = within 7.5 + between 21 = 28.5.</figcaption>
+</figure>
+
 **Dhyan do:** Normal mixture me "$N(5,4)$" ka variance 4 hai (second parameter variance hai). Aur between me har group ka distance **overall mean** se lo, doosre group se nahi.
 
 ### 7. Special cases (MSQ favourites)
@@ -171,6 +299,29 @@ Groups $i$ with weights $w_i$ (sum 1), means $m_i$, variances $v_i$:
 
 **Example:** Do groups, means dono 5, variances 2 aur 6, weights 0.5 each. Between $=0$, total $=4$.
 
+<figure class="fig">
+<svg viewBox="0 0 440 122" xmlns="http://www.w3.org/2000/svg">
+<text x="110" y="16" text-anchor="middle" font-size="13" fill="currentColor">means same → between = 0</text>
+<line x1="20" y1="72" x2="200" y2="72" stroke="currentColor"/>
+<line x1="110" y1="34" x2="110" y2="78" style="stroke:var(--mark)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="84.5" y1="46" x2="135.5" y2="46" style="stroke:var(--info)" stroke-width="5"/>
+<line x1="65.9" y1="60" x2="154.1" y2="60" style="stroke:var(--good)" stroke-width="5"/>
+<text x="142" y="50" font-size="13" style="fill:var(--info)">var 2</text>
+<text x="160" y="64" font-size="13" style="fill:var(--good)">var 6</text>
+<text x="110" y="90" text-anchor="middle" font-size="13" style="fill:var(--mark)">5</text>
+<text x="110" y="112" text-anchor="middle" font-size="13" fill="currentColor">Var(X) = within = 4</text>
+<line x1="220" y1="8" x2="220" y2="116" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="330" y="16" text-anchor="middle" font-size="13" fill="currentColor">X = g(Y) → within = 0</text>
+<line x1="240" y1="72" x2="420" y2="72" stroke="currentColor"/>
+<circle cx="280" cy="72" r="6" style="fill:var(--info)"/>
+<circle cx="380" cy="72" r="6" style="fill:var(--good)"/>
+<text x="280" y="54" text-anchor="middle" font-size="13" style="fill:var(--info)">Y=1: X fix</text>
+<text x="380" y="54" text-anchor="middle" font-size="13" style="fill:var(--good)">Y=2: X fix</text>
+<text x="330" y="112" text-anchor="middle" font-size="13" fill="currentColor">Var(X) = between</text>
+</svg>
+<figcaption>Left: dono groups ka centre same (5), to between 0 aur total = within = 4. Right: Y pata hote hi X ek hi value, to within 0 aur total = between.</figcaption>
+</figure>
+
 **Dhyan do:** Formula **sum** hai, product nahi.
 
 ### 8. Poisson (ya binomial) given $N$
@@ -178,6 +329,30 @@ Groups $i$ with weights $w_i$ (sum 1), means $m_i$, variances $v_i$:
 Agar given $N$, $X\sim$ Poisson($N$): $E[X\mid N]=N$, $\mathrm{Var}(X\mid N)=N$. To
 $$E[X]=E[N],\qquad\mathrm{Var}(X)=E[N]+\mathrm{Var}(N).$$
 **Example:** $N=2$ ya $4$ (prob $\frac12$ each). $E[N]=3$, $\mathrm{Var}(N)=1$. $\mathrm{Var}(X)=3+1=4$.
+
+<figure class="fig">
+<svg viewBox="0 0 430 152" xmlns="http://www.w3.org/2000/svg">
+<circle cx="20" cy="40" r="5" fill="currentColor"/>
+<line x1="20" y1="40" x2="70" y2="20" stroke="currentColor"/>
+<line x1="20" y1="40" x2="70" y2="60" stroke="currentColor"/>
+<text x="34" y="22" font-size="13" style="fill:var(--info)">½</text>
+<text x="34" y="68" font-size="13" style="fill:var(--info)">½</text>
+<rect x="70" y="8" width="190" height="24" rx="4" fill="none" stroke="currentColor"/>
+<rect x="70" y="48" width="190" height="24" rx="4" fill="none" stroke="currentColor"/>
+<text x="165" y="25" text-anchor="middle" font-size="13" fill="currentColor">N = 2 : mean 2, var 2</text>
+<text x="165" y="65" text-anchor="middle" font-size="13" fill="currentColor">N = 4 : mean 4, var 4</text>
+<text x="270" y="25" font-size="13" style="fill:var(--muted)">Poisson(2)</text>
+<text x="270" y="65" font-size="13" style="fill:var(--muted)">Poisson(4)</text>
+<rect x="40" y="88" width="150" height="24" style="fill:var(--info);fill-opacity:0.3;stroke:var(--info)"/>
+<rect x="190" y="88" width="50" height="24" style="fill:var(--mark);fill-opacity:0.3;stroke:var(--mark)"/>
+<text x="115" y="104" text-anchor="middle" font-size="13" style="fill:var(--info)">within = E[N] = 3</text>
+<text x="215" y="104" text-anchor="middle" font-size="13" style="fill:var(--mark)">+ 1</text>
+<text x="250" y="104" font-size="13" fill="currentColor">→ Var(X) = 3 + 1 = 4</text>
+<text x="40" y="130" font-size="13" style="fill:var(--info)">within: vars 2, 4 ka average = 3</text>
+<text x="40" y="146" font-size="13" style="fill:var(--mark)">between: means 2, 4 ka variance = 1 = Var(N)</text>
+</svg>
+<figcaption>Andar ka spread (within) average me 3 = E[N]. Group means 2 aur 4 ka spread (between) 1 = Var(N). Dono jodo: Var(X) = 4.</figcaption>
+</figure>
 
 Binomial version: given $N$, $X\sim\text{Bin}(N,p)$: $E[X\mid N]=Np$, $\mathrm{Var}(X\mid N)=Np(1-p)$, so
 $$\mathrm{Var}(X)=p(1-p)E[N]+p^2\mathrm{Var}(N).$$

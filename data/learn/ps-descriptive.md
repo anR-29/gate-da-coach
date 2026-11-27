@@ -111,6 +111,27 @@ Mean $\bar x=\frac1n\sum x_i$, yaani **total / count**. Har update problem ka ma
 
 **Example 1:** 8 values ka mean 15 → total 120. Value 24 add: $\frac{144}{9}=16$.
 
+<figure class="fig">
+<svg viewBox="0 0 420 92" xmlns="http://www.w3.org/2000/svg">
+<text x="70" y="14" text-anchor="middle" font-size="13" style="fill:var(--muted)">purana total</text>
+<text x="215" y="14" text-anchor="middle" font-size="13" style="fill:var(--muted)">naya total</text>
+<text x="355" y="14" text-anchor="middle" font-size="13" style="fill:var(--muted)">naya mean</text>
+<rect x="10" y="22" width="120" height="28" rx="4" fill="none" stroke="currentColor"/>
+<rect x="155" y="22" width="120" height="28" rx="4" fill="none" stroke="currentColor"/>
+<rect x="300" y="22" width="110" height="28" rx="4" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/>
+<text x="70" y="41" text-anchor="middle" font-size="13" fill="currentColor">8 × 15 = 120</text>
+<text x="215" y="41" text-anchor="middle" font-size="13" fill="currentColor">120 + 24 = 144</text>
+<text x="355" y="41" text-anchor="middle" font-size="13" style="fill:var(--good)">144 ÷ 9 = 16</text>
+<line x1="133" y1="36" x2="146" y2="36" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="153,36 146,39.5 146,32.5" fill="currentColor"/>
+<line x1="278" y1="36" x2="291" y2="36" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="298,36 291,39.5 291,32.5" fill="currentColor"/>
+<text x="210" y="68" text-anchor="middle" font-size="13" style="fill:var(--muted)">8 values + naya point 24 → count 9</text>
+<text x="210" y="86" text-anchor="middle" font-size="13" style="fill:var(--bad)">✗ (15 + 24)/2 = 19.5 : mean 15 ka weight 8 hai</text>
+</svg>
+<figcaption>Pehle total (120), phir naya point jodo (144), phir nayi count 9 se divide: mean 16. Purane mean aur naye point ka seedha average galat hai.</figcaption>
+</figure>
+
 **Example 2:** 25 values ka mean 30 (total 750). Ek value 62 thi par 26 likhi gayi. Corrected total $=750-26+62=786$, mean $=\frac{786}{25}=31.44$.
 
 **Dhyan do:** Purane mean aur naye point ka seedha average ($\frac{15+24}{2}$) galat hai — purana mean $n$ points ka weight leke baitha hai.
@@ -124,6 +145,37 @@ Median = sorted data ka beech wala value.
 
 **Example:** 7, 3, 9, 1, 12, 5 → sorted 1, 3, 5, 7, 9, 12 ($n=6$). Middle two: 5 aur 7, median $=6$.
 
+<figure class="fig">
+<svg viewBox="0 0 420 106" xmlns="http://www.w3.org/2000/svg">
+<text x="8" y="26" font-size="13" fill="currentColor">data</text>
+<text x="6" y="78" font-size="13" fill="currentColor">sorted</text>
+<rect x="132" y="8" width="72" height="26" style="fill:var(--bad);fill-opacity:0.15;stroke:var(--bad)"/>
+<rect x="132" y="60" width="72" height="26" style="fill:var(--good);fill-opacity:0.25;stroke:var(--good)"/>
+<rect x="60" y="8" width="216" height="26" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
+<rect x="60" y="60" width="216" height="26" fill="none" stroke="currentColor" stroke-opacity="0.5"/>
+<path d="M96 8V34M96 60V86 M132 8V34M132 60V86 M168 8V34M168 60V86 M204 8V34M204 60V86 M240 8V34M240 60V86" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.5"/>
+<text x="78" y="26" text-anchor="middle" font-size="13" fill="currentColor">7</text>
+<text x="78" y="78" text-anchor="middle" font-size="13" fill="currentColor">1</text>
+<text x="114" y="26" text-anchor="middle" font-size="13" fill="currentColor">3</text>
+<text x="114" y="78" text-anchor="middle" font-size="13" fill="currentColor">3</text>
+<text x="150" y="26" text-anchor="middle" font-size="13" fill="currentColor">9</text>
+<text x="150" y="78" text-anchor="middle" font-size="13" fill="currentColor">5</text>
+<text x="186" y="26" text-anchor="middle" font-size="13" fill="currentColor">1</text>
+<text x="186" y="78" text-anchor="middle" font-size="13" fill="currentColor">7</text>
+<text x="222" y="26" text-anchor="middle" font-size="13" fill="currentColor">12</text>
+<text x="222" y="78" text-anchor="middle" font-size="13" fill="currentColor">9</text>
+<text x="258" y="26" text-anchor="middle" font-size="13" fill="currentColor">5</text>
+<text x="258" y="78" text-anchor="middle" font-size="13" fill="currentColor">12</text>
+<line x1="168" y1="37" x2="168" y2="50" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="168,57 164.5,50 171.5,50" fill="currentColor"/>
+<text x="176" y="51" font-size="13" style="fill:var(--muted)">pehle sort</text>
+<text x="286" y="26" font-size="13" style="fill:var(--bad)">✗ (9+1)/2 = 5</text>
+<text x="286" y="78" font-size="13" style="fill:var(--good)">✓ (5+7)/2 = 6</text>
+<text x="168" y="102" text-anchor="middle" font-size="13" fill="currentColor">n = 6 (even): beech ke do ka average</text>
+</svg>
+<figcaption>Upar bina sort kiye beech ke do (9, 1) galat answer dete hain. Neeche sort ke baad beech ke do 5 aur 7 hain, unka average 6 median hai.</figcaption>
+</figure>
+
 **Dhyan do:** Bina sort kiye beech wala number uthana sabse common galti hai.
 
 ### 3. Mode
@@ -131,6 +183,29 @@ Median = sorted data ka beech wala value.
 Mode = sabse zyada baar aane wali value. Ek se zyada ho sakte hain (bimodal), ya koi value repeat na ho to koi mode nahi.
 
 **Example:** 2, 4, 4, 5, 7, 7, 7 → mode 7.
+
+<figure class="fig">
+<svg viewBox="0 0 400 84" xmlns="http://www.w3.org/2000/svg">
+<line x1="40" y1="60" x2="276" y2="60" stroke="currentColor"/>
+<text x="60" y="76" text-anchor="middle" font-size="13" fill="currentColor">2</text>
+<circle cx="60" cy="51" r="7" style="fill:var(--info)"/>
+<text x="100" y="76" text-anchor="middle" font-size="13" fill="currentColor">3</text>
+<text x="140" y="76" text-anchor="middle" font-size="13" fill="currentColor">4</text>
+<circle cx="140" cy="51" r="7" style="fill:var(--info)"/>
+<circle cx="140" cy="35" r="7" style="fill:var(--info)"/>
+<text x="180" y="76" text-anchor="middle" font-size="13" fill="currentColor">5</text>
+<circle cx="180" cy="51" r="7" style="fill:var(--info)"/>
+<text x="220" y="76" text-anchor="middle" font-size="13" fill="currentColor">6</text>
+<text x="260" y="76" text-anchor="middle" font-size="13" style="fill:var(--mark)">7</text>
+<circle cx="260" cy="51" r="7" style="fill:var(--mark)"/>
+<circle cx="260" cy="35" r="7" style="fill:var(--mark)"/>
+<circle cx="260" cy="19" r="7" style="fill:var(--mark)"/>
+<text x="290" y="22" font-size="13" style="fill:var(--mark)">mode = 7</text>
+<text x="290" y="40" font-size="13" style="fill:var(--muted)">(3 baar aaya)</text>
+<text x="290" y="58" font-size="13" style="fill:var(--bad)">✗ mode 3 nahi</text>
+</svg>
+<figcaption>Har value ke upar utne dots jitni baar wo aayi. Sabse unchi dher 7 pe hai, isliye mode 7 hai; dher ki unchai 3 sirf frequency hai.</figcaption>
+</figure>
 
 **Dhyan do:** Mode ek value hai, uski frequency (3) nahi.
 
@@ -142,6 +217,41 @@ Mode = sabse zyada baar aane wali value. Ek se zyada ho sakte hain (bimodal), ya
 - Right-skewed data (lambi right tail, jaise income) me aam taur pe mean > median.
 
 **Example:** 2, 3, 5, 6, 9 me 9 → 34: total 25 se 50, mean 5 → 10; median 5 hi; range 7 → 32.
+
+<figure class="fig">
+<svg viewBox="0 0 340 156" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 33H308 M20 71H308 M20 109H308 M20 147H308" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.5"/>
+<text x="20" y="14" font-size="13" fill="currentColor">data: mean 5, median 5, range 7</text>
+<line x1="60" y1="19" x2="60" y2="38" style="stroke:var(--mark)" stroke-width="2.5"/>
+<circle cx="36" cy="28" r="4" style="fill:var(--info)"/>
+<circle cx="44" cy="28" r="4" style="fill:var(--info)"/>
+<circle cx="60" cy="28" r="4" style="fill:var(--good)"/>
+<circle cx="68" cy="28" r="4" style="fill:var(--info)"/>
+<circle cx="92" cy="28" r="4" style="fill:var(--info)"/>
+<text x="20" y="52" font-size="13" fill="currentColor">9 → 34: mean 10, median 5, range 32</text>
+<line x1="100" y1="57" x2="100" y2="76" style="stroke:var(--mark)" stroke-width="2.5"/>
+<circle cx="36" cy="66" r="4" style="fill:var(--info)"/>
+<circle cx="44" cy="66" r="4" style="fill:var(--info)"/>
+<circle cx="60" cy="66" r="4" style="fill:var(--good)"/>
+<circle cx="68" cy="66" r="4" style="fill:var(--info)"/>
+<circle cx="292" cy="66" r="4" style="fill:var(--bad)"/>
+<text x="20" y="90" font-size="13" fill="currentColor">sab +10: mean 15, median 15, range 7</text>
+<line x1="140" y1="95" x2="140" y2="114" style="stroke:var(--mark)" stroke-width="2.5"/>
+<circle cx="116" cy="104" r="4" style="fill:var(--info)"/>
+<circle cx="124" cy="104" r="4" style="fill:var(--info)"/>
+<circle cx="140" cy="104" r="4" style="fill:var(--good)"/>
+<circle cx="148" cy="104" r="4" style="fill:var(--info)"/>
+<circle cx="172" cy="104" r="4" style="fill:var(--info)"/>
+<text x="20" y="128" font-size="13" fill="currentColor">sab ×2: mean 10, median 10, range 14</text>
+<line x1="100" y1="133" x2="100" y2="152" style="stroke:var(--mark)" stroke-width="2.5"/>
+<circle cx="52" cy="142" r="4" style="fill:var(--info)"/>
+<circle cx="68" cy="142" r="4" style="fill:var(--info)"/>
+<circle cx="100" cy="142" r="4" style="fill:var(--good)"/>
+<circle cx="116" cy="142" r="4" style="fill:var(--info)"/>
+<circle cx="164" cy="142" r="4" style="fill:var(--info)"/>
+</svg>
+<figcaption>Moti khadi line mean hai, hara dot median. Outlier (34) sirf mean ko kheenchta hai. +10 se sab kuch khisakta hai, spread wahi; ×2 se spread bhi double.</figcaption>
+</figure>
 
 **Dhyan do:** Sabse bada value badalne se range zaroor badalti hai (max − min).
 
@@ -164,6 +274,33 @@ Properties: $\mathrm{Cov}(X,X)=\mathrm{Var}(X)$; $\mathrm{Cov}(X,Y)=\mathrm{Cov}
 2. $E[XY]$: sirf $(1,1)$ cell me $XY=1$, to $E[XY]=0.4$.
 3. $\mathrm{Cov}=0.4-0.6\times0.5=0.1$.
 
+<figure class="fig">
+<svg viewBox="0 0 440 140" xmlns="http://www.w3.org/2000/svg">
+<line x1="130" y1="16" x2="130" y2="124" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="40" y1="69" x2="200" y2="69" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="70" cy="104" r="12" style="fill:var(--good);fill-opacity:0.55"/>
+<circle cx="70" cy="34" r="7" style="fill:var(--bad);fill-opacity:0.55"/>
+<circle cx="170" cy="104" r="9.8" style="fill:var(--bad);fill-opacity:0.55"/>
+<circle cx="170" cy="34" r="13.9" style="fill:var(--good);fill-opacity:0.55"/>
+<text x="56" y="38" text-anchor="end" font-size="13" style="fill:var(--bad)">0.1</text>
+<text x="188" y="38" font-size="13" style="fill:var(--good)">0.4</text>
+<text x="54" y="108" text-anchor="end" font-size="13" style="fill:var(--good)">0.3</text>
+<text x="184" y="108" font-size="13" style="fill:var(--bad)">0.2</text>
+<text x="4" y="38" font-size="13" fill="currentColor">Y=1</text>
+<text x="4" y="108" font-size="13" fill="currentColor">Y=0</text>
+<text x="70" y="136" text-anchor="middle" font-size="13" fill="currentColor">X=0</text>
+<text x="170" y="136" text-anchor="middle" font-size="13" fill="currentColor">X=1</text>
+<text x="126" y="24" text-anchor="end" font-size="13" style="fill:var(--muted)">x̄=0.6</text>
+<text x="126" y="65" text-anchor="end" font-size="13" style="fill:var(--muted)">ȳ=0.5</text>
+<text x="226" y="30" font-size="13" fill="currentColor">E[XY] = 1·1·0.4 = 0.4</text>
+<text x="226" y="50" font-size="13" fill="currentColor">E[X]·E[Y] = 0.6·0.5 = 0.3</text>
+<text x="226" y="72" font-size="13" style="fill:var(--mark)">Cov = 0.4 − 0.3 = 0.1</text>
+<text x="226" y="104" font-size="13" style="fill:var(--good)">+ corners: 0.3 + 0.4 = 0.7</text>
+<text x="226" y="122" font-size="13" style="fill:var(--bad)">− corners: 0.1 + 0.2 = 0.3</text>
+</svg>
+<figcaption>Circle jitna bada, utni probability. Hare corners pe (x − x̄)(y − ȳ) plus hai, laal pe minus. Plus wale corners bhaari hain, isliye Cov = +0.1.</figcaption>
+</figure>
+
 **Dhyan do:** $E[XY]$ ko cell-by-cell nikaalo ($\sum xy\,p(x,y)$); $E[X]E[Y]$ se mat badlo — wo tabhi barabar hai jab Cov 0 ho.
 
 ### 6. Correlation $\rho$
@@ -175,6 +312,41 @@ $\rho=\pm1$ tabhi jab $Y=aX+b$ exactly (perfect line). Positive scaling se $\rho
 **Example:** $\mathrm{Var}(X)=25$, $\mathrm{Var}(Y)=36$, $\mathrm{Cov}=-12$. $\sigma_X=5$, $\sigma_Y=6$, $\rho=\frac{-12}{30}=-0.4$.
 
 Table wale example me: $\mathrm{Var}(X)=0.6-0.36=0.24$, $\mathrm{Var}(Y)=0.25$, $\rho=\frac{0.1}{\sqrt{0.24\times0.25}}\approx0.408$.
+
+<figure class="fig">
+<svg viewBox="0 0 420 144" xmlns="http://www.w3.org/2000/svg">
+<rect x="20" y="8" width="100" height="56" fill="none" stroke="currentColor" stroke-opacity="0.4"/>
+<rect x="160" y="8" width="100" height="56" fill="none" stroke="currentColor" stroke-opacity="0.4"/>
+<rect x="300" y="8" width="100" height="56" fill="none" stroke="currentColor" stroke-opacity="0.4"/>
+<circle cx="34" cy="18" r="3" style="fill:var(--bad)"/>
+<circle cx="314" cy="54" r="3" style="fill:var(--info)"/>
+<circle cx="58" cy="30" r="3" style="fill:var(--bad)"/>
+<circle cx="338" cy="42" r="3" style="fill:var(--info)"/>
+<circle cx="82" cy="42" r="3" style="fill:var(--bad)"/>
+<circle cx="362" cy="30" r="3" style="fill:var(--info)"/>
+<circle cx="106" cy="54" r="3" style="fill:var(--bad)"/>
+<circle cx="386" cy="18" r="3" style="fill:var(--info)"/>
+<circle cx="178" cy="20" r="3" style="fill:var(--muted)"/>
+<circle cx="242" cy="20" r="3" style="fill:var(--muted)"/>
+<circle cx="196" cy="36" r="3" style="fill:var(--muted)"/>
+<circle cx="224" cy="36" r="3" style="fill:var(--muted)"/>
+<circle cx="184" cy="54" r="3" style="fill:var(--muted)"/>
+<circle cx="236" cy="54" r="3" style="fill:var(--muted)"/>
+<text x="70" y="80" text-anchor="middle" font-size="13" style="fill:var(--bad)">perfect line</text>
+<text x="210" y="80" text-anchor="middle" font-size="13" style="fill:var(--muted)">koi linear rishta nahi</text>
+<text x="350" y="80" text-anchor="middle" font-size="13" style="fill:var(--info)">perfect line</text>
+<line x1="56" y1="100" x2="364" y2="100" stroke="currentColor"/>
+<path d="M70 94V106M210 94V106M350 94V106" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="70" y="120" text-anchor="middle" font-size="13" fill="currentColor">−1</text>
+<text x="210" y="120" text-anchor="middle" font-size="13" fill="currentColor">0</text>
+<text x="350" y="120" text-anchor="middle" font-size="13" fill="currentColor">+1</text>
+<circle cx="154" cy="100" r="5" style="fill:var(--mark)"/>
+<circle cx="267.1" cy="100" r="4" style="fill:var(--good)"/>
+<text x="154" y="138" text-anchor="middle" font-size="13" style="fill:var(--mark)">ρ = −12/(5×6) = −0.4</text>
+<text x="322" y="138" text-anchor="middle" font-size="13" style="fill:var(--good)">table wala: ρ ≈ 0.408</text>
+</svg>
+<figcaption>ρ hamesha −1 aur +1 ke beech: dono ends pe points ek seedhi line par, beech (0) me koi linear pattern nahi. Yahan ρ = −0.4: halka sa neeche jaata rishta.</figcaption>
+</figure>
 
 **Dhyan do:** **SDs** se divide karo, variances se nahi ($\frac{-12}{25\times36}$ galat).
 
@@ -190,6 +362,34 @@ Special: $\mathrm{Var}(X-Y)=\mathrm{Var}X+\mathrm{Var}Y-2\mathrm{Cov}$. Independ
 - $\mathrm{Var}(X-Y)=9+4-6=7$.
 - $\mathrm{Var}(3X-2Y)=81+16+2(3)(-2)(3)=97-36=61$.
 
+<figure class="fig">
+<svg viewBox="0 0 400 124" xmlns="http://www.w3.org/2000/svg">
+<text x="143" y="16" text-anchor="middle" font-size="13" style="fill:var(--info)">Var X</text>
+<text x="234" y="16" text-anchor="middle" font-size="13" style="fill:var(--good)">Var Y</text>
+<text x="304" y="16" text-anchor="middle" font-size="13" style="fill:var(--mark)">2·Cov</text>
+<rect x="80" y="24" width="126" height="24" style="fill:var(--info);fill-opacity:0.3;stroke:var(--info)"/>
+<rect x="206" y="24" width="56" height="24" style="fill:var(--good);fill-opacity:0.3;stroke:var(--good)"/>
+<text x="143" y="40" text-anchor="middle" font-size="13" style="fill:var(--info)">9</text>
+<text x="234" y="40" text-anchor="middle" font-size="13" style="fill:var(--good)">4</text>
+<rect x="80" y="74" width="126" height="24" style="fill:var(--info);fill-opacity:0.3;stroke:var(--info)"/>
+<rect x="206" y="74" width="56" height="24" style="fill:var(--good);fill-opacity:0.3;stroke:var(--good)"/>
+<text x="143" y="90" text-anchor="middle" font-size="13" style="fill:var(--info)">9</text>
+<text x="234" y="90" text-anchor="middle" font-size="13" style="fill:var(--good)">4</text>
+<rect x="262" y="24" width="84" height="24" style="fill:var(--mark);fill-opacity:0.3;stroke:var(--mark)"/>
+<text x="304" y="40" text-anchor="middle" font-size="13" style="fill:var(--mark)">+6</text>
+<text x="6" y="40" font-size="13" fill="currentColor">Var(X+Y)</text>
+<text x="6" y="90" font-size="13" fill="currentColor">Var(X−Y)</text>
+<text x="352" y="40" font-size="13" fill="currentColor">= 19</text>
+<text x="270" y="90" font-size="13" fill="currentColor">= 9 + 4 − 6 = 7</text>
+<line x1="178" y1="66" x2="178" y2="114" style="stroke:var(--mark)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="262" y1="108" x2="186" y2="108" style="stroke:var(--bad)" stroke-width="1.5"/>
+<polygon points="179,108 186,104.5 186,111.5" style="fill:var(--bad)"/>
+<text x="270" y="112" font-size="13" style="fill:var(--bad)">− 2·Cov = −6</text>
+<text x="172" y="116" text-anchor="end" font-size="13" style="fill:var(--mark)">7</text>
+</svg>
+<figcaption>Var X aur Var Y hamesha judte hain. Sirf 2·Cov wala tukda sign badalta hai: X + Y me +6 (19), X − Y me −6 (7).</figcaption>
+</figure>
+
 **Dhyan do:** Cross-term ka sign $a$, $b$ aur Cov teeno ke sign se banta hai. $a=2,b=-3,\mathrm{Cov}=-2$: $2ab\,\mathrm{Cov}=2(2)(-3)(-2)=+24$.
 
 ### 8. Zero covariance vs independence
@@ -200,6 +400,34 @@ Special: $\mathrm{Var}(X-Y)=\mathrm{Var}X+\mathrm{Var}Y-2\mathrm{Cov}$. Independ
 - Dependent ⇒ Cov $\ne0$? **Nahi.**
 
 **Counter-example:** $X$ uniform on $\{-2,-1,1,2\}$, $Y=X^2$. $E[X]=0$, $E[XY]=E[X^3]=\frac{-8-1+1+8}{4}=0$, to Cov $=0-0=0$. Lekin $Y$ poori tarah $X$ se tay hai — dependent. (Check: $P(X=1,Y=1)=\frac14$, par $P(X=1)P(Y=1)=\frac14\cdot\frac12=\frac18$.)
+
+<figure class="fig">
+<svg viewBox="0 0 440 132" xmlns="http://www.w3.org/2000/svg">
+<line x1="20" y1="112" x2="180" y2="112" stroke="currentColor"/>
+<line x1="100" y1="22" x2="100" y2="112" style="stroke:var(--muted)" stroke-width="1"/>
+<polyline points="23,15.2 30,32 37,47.2 44,60.8 51,72.8 58,83.2 65,92 72,99.2 79,104.8 86,108.8 93,111.2 100,112 107,111.2 114,108.8 121,104.8 128,99.2 135,92 142,83.2 149,72.8 156,60.8 163,47.2 170,32 177,15.2" fill="none" style="stroke:var(--good)" stroke-width="1.5" stroke-dasharray="3 3"/>
+<circle cx="30" cy="32" r="5" style="fill:var(--good)"/>
+<text x="30" y="127" text-anchor="middle" font-size="13" fill="currentColor">−2</text>
+<circle cx="65" cy="92" r="5" style="fill:var(--good)"/>
+<text x="65" y="127" text-anchor="middle" font-size="13" fill="currentColor">−1</text>
+<circle cx="135" cy="92" r="5" style="fill:var(--good)"/>
+<text x="135" y="127" text-anchor="middle" font-size="13" fill="currentColor">1</text>
+<circle cx="170" cy="32" r="5" style="fill:var(--good)"/>
+<text x="170" y="127" text-anchor="middle" font-size="13" fill="currentColor">2</text>
+<text x="100" y="12" text-anchor="middle" font-size="13" style="fill:var(--mark)">numbers = x·y</text>
+<text x="40" y="36" font-size="13" style="fill:var(--mark)">−8</text>
+<text x="160" y="36" text-anchor="end" font-size="13" style="fill:var(--mark)">+8</text>
+<text x="74" y="95" font-size="13" style="fill:var(--mark)">−1</text>
+<text x="126" y="95" text-anchor="end" font-size="13" style="fill:var(--mark)">+1</text>
+<text x="215" y="22" font-size="13" fill="currentColor">Y = X² : X se Y fix</text>
+<text x="215" y="40" font-size="13" style="fill:var(--good)">→ dependent</text>
+<text x="215" y="64" font-size="13" style="fill:var(--mark)">x·y: −8 −1 +1 +8 → sum 0</text>
+<text x="215" y="82" font-size="13" style="fill:var(--mark)">→ Cov = 0</text>
+<text x="215" y="108" font-size="13" style="fill:var(--good)">Independent ⇒ Cov 0  ✓</text>
+<text x="215" y="126" font-size="13" style="fill:var(--bad)">Cov 0 ⇒ independent  ✗</text>
+</svg>
+<figcaption>Chaaron points parabola Y = X² par hain: X pata to Y pata (dependent). Phir bhi x·y ke plus aur minus cancel ho jaate hain, to Cov = 0.</figcaption>
+</figure>
 
 Exception: agar $(X,Y)$ **jointly normal** ho, tab Cov $=0$ ⇔ independent.
 

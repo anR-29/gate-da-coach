@@ -109,6 +109,37 @@ $$p(x,y)\ge0,\qquad \sum_x\sum_y p(x,y)=1\ \text{(har listed cell pe)}.$$
 2. Total weight $=1+3+2+4=10$.
 3. $10c=1\Rightarrow c=0.1$.
 
+<figure class="fig">
+<svg viewBox="0 0 420 132" xmlns="http://www.w3.org/2000/svg">
+<rect x="60" y="40" width="100" height="60" style="fill:none;stroke:currentColor"/>
+<path d="M110,40v60M60,70h100" style="fill:none;stroke:currentColor"/>
+<text x="85" y="32" text-anchor="middle" font-size="11" fill="currentColor">y=0</text>
+<text x="135" y="32" text-anchor="middle" font-size="11" fill="currentColor">y=1</text>
+<text x="52" y="59" text-anchor="end" font-size="11" fill="currentColor">x=1</text>
+<text x="52" y="89" text-anchor="end" font-size="11" fill="currentColor">x=2</text>
+<text x="85" y="59" text-anchor="middle" font-size="12" fill="currentColor">1</text>
+<text x="135" y="59" text-anchor="middle" font-size="12" fill="currentColor">3</text>
+<text x="85" y="89" text-anchor="middle" font-size="12" fill="currentColor">2</text>
+<text x="135" y="89" text-anchor="middle" font-size="12" fill="currentColor">4</text>
+<text x="110" y="122" text-anchor="middle" font-size="12" fill="currentColor">weight x + 2y: total 10</text>
+<line x1="176" y1="70" x2="240" y2="70" style="stroke:var(--mark)" stroke-width="1.5"/>
+<path d="M240,70L233,73.5L233,66.5Z" style="fill:var(--mark);stroke:var(--mark)"/>
+<text x="208" y="62" text-anchor="middle" font-size="12" style="fill:var(--mark)">÷ 10</text>
+<rect x="296" y="40" width="100" height="60" style="fill:none;stroke:currentColor"/>
+<path d="M346,40v60M296,70h100" style="fill:none;stroke:currentColor"/>
+<text x="321" y="32" text-anchor="middle" font-size="11" fill="currentColor">y=0</text>
+<text x="371" y="32" text-anchor="middle" font-size="11" fill="currentColor">y=1</text>
+<text x="288" y="59" text-anchor="end" font-size="11" fill="currentColor">x=1</text>
+<text x="288" y="89" text-anchor="end" font-size="11" fill="currentColor">x=2</text>
+<text x="321" y="59" text-anchor="middle" font-size="12" style="fill:var(--mark)">0.1</text>
+<text x="371" y="59" text-anchor="middle" font-size="12" style="fill:var(--mark)">0.3</text>
+<text x="321" y="89" text-anchor="middle" font-size="12" style="fill:var(--mark)">0.2</text>
+<text x="371" y="89" text-anchor="middle" font-size="12" style="fill:var(--mark)">0.4</text>
+<text x="346" y="122" text-anchor="middle" font-size="12" style="fill:var(--mark)">p(x, y): total 1</text>
+</svg>
+<figcaption>Har cell ka weight likho, sab jodo (10), phir har weight ko total se divide karo. c cells ki ginti se nahi, weights ke total se aata hai.</figcaption>
+</figure>
+
 Kisi event ki probability = us event wale cells ka sum. $E[g(X,Y)]=\sum_x\sum_y g(x,y)p(x,y)$.
 
 **Dhyan do:** Cells **gino** mat (4 cells → $c=\frac14$ galat). Har cell ka **weight** add karo.
@@ -119,6 +150,36 @@ Sirf $X$ ka distribution chahiye? $Y$ ki saari values pe add kar do (total proba
 $$p_X(x)=\sum_y p(x,y)\ \text{(row sum)},\qquad p_Y(y)=\sum_x p(x,y)\ \text{(column sum)}.$$
 
 **Example (upar wali table):** $p_X(0)=0.10+0.20+0.10=0.40$, $p_X(1)=0.60$. $p_Y(0)=0.25$, $p_Y(1)=0.45$, $p_Y(2)=0.30$. Then $E[X]=0.6$, $E[Y]=0.45+0.60=1.05$.
+
+<figure class="fig">
+<svg viewBox="0 0 420 146" xmlns="http://www.w3.org/2000/svg">
+<rect x="70" y="36" width="168" height="56" style="fill:none;stroke:currentColor"/>
+<path d="M126,36v56M182,36v56M70,64h168" style="fill:none;stroke:currentColor"/>
+<text x="98" y="28" text-anchor="middle" font-size="11" fill="currentColor">Y=0</text>
+<text x="154" y="28" text-anchor="middle" font-size="11" fill="currentColor">Y=1</text>
+<text x="210" y="28" text-anchor="middle" font-size="11" fill="currentColor">Y=2</text>
+<text x="62" y="54" text-anchor="end" font-size="11" fill="currentColor">X=0</text>
+<text x="62" y="82" text-anchor="end" font-size="11" fill="currentColor">X=1</text>
+<text x="98" y="54" text-anchor="middle" font-size="12" fill="currentColor">0.10</text>
+<text x="154" y="54" text-anchor="middle" font-size="12" fill="currentColor">0.20</text>
+<text x="210" y="54" text-anchor="middle" font-size="12" fill="currentColor">0.10</text>
+<text x="98" y="82" text-anchor="middle" font-size="12" fill="currentColor">0.15</text>
+<text x="154" y="82" text-anchor="middle" font-size="12" fill="currentColor">0.25</text>
+<text x="210" y="82" text-anchor="middle" font-size="12" fill="currentColor">0.20</text>
+<path d="M244,50h22M244,78h22" style="fill:none;stroke:var(--info)" stroke-width="1.5"/>
+<path d="M268,50L262,53L262,47ZM268,78L262,81L262,75Z" style="fill:var(--info);stroke:var(--info)"/>
+<path d="M98,97v14M154,97v14M210,97v14" style="fill:none;stroke:var(--good)" stroke-width="1.5"/>
+<path d="M98,113L95,107L101,107ZM154,113L151,107L157,107ZM210,113L207,107L213,107Z" style="fill:var(--good);stroke:var(--good)"/>
+<text x="292" y="54" text-anchor="middle" font-size="12" style="fill:var(--info)">0.40</text>
+<text x="292" y="82" text-anchor="middle" font-size="12" style="fill:var(--info)">0.60</text>
+<text x="98" y="130" text-anchor="middle" font-size="12" style="fill:var(--good)">0.25</text>
+<text x="154" y="130" text-anchor="middle" font-size="12" style="fill:var(--good)">0.45</text>
+<text x="210" y="130" text-anchor="middle" font-size="12" style="fill:var(--good)">0.30</text>
+<text x="292" y="28" text-anchor="middle" font-size="11" style="fill:var(--info)">p_X (row sum)</text>
+<text x="252" y="130" font-size="11" style="fill:var(--good)">← p_Y (column sum)</text>
+</svg>
+<figcaption>Row ko poora jodo to p_X milta hai (right margin), column ko jodo to p_Y (neeche ka margin). Dono margins ka apna total 1 hai.</figcaption>
+</figure>
 
 **Dhyan do:** Marginals se joint wapas nahi ban sakta (jab tak independent na ho). Joint me zyada information hai.
 
@@ -133,6 +194,38 @@ Ye bas $P(A\mid B)=\frac{P(A\cap B)}{P(B)}$ hai, table pe.
 2. $P(X=0\mid Y=2)=\frac{0.10}{0.30}=\frac13$. (Dono ka sum 1 — check.)
 3. $E[X\mid Y=1]=0\cdot\frac{0.20}{0.45}+1\cdot\frac{0.25}{0.45}=\frac59\approx0.556$.
 
+<figure class="fig">
+<svg viewBox="0 0 420 142" xmlns="http://www.w3.org/2000/svg">
+<rect x="160" y="36" width="50" height="56" style="fill:var(--mark);fill-opacity:0.25;stroke:var(--mark)"/>
+<rect x="60" y="36" width="150" height="56" style="fill:none;stroke:currentColor"/>
+<path d="M110,36v56M160,36v56M60,64h150" style="fill:none;stroke:currentColor"/>
+<text x="85" y="28" text-anchor="middle" font-size="11" fill="currentColor">Y=0</text>
+<text x="135" y="28" text-anchor="middle" font-size="11" fill="currentColor">Y=1</text>
+<text x="185" y="28" text-anchor="middle" font-size="11" fill="currentColor">Y=2</text>
+<text x="52" y="54" text-anchor="end" font-size="11" fill="currentColor">X=0</text>
+<text x="52" y="82" text-anchor="end" font-size="11" fill="currentColor">X=1</text>
+<text x="85" y="54" text-anchor="middle" font-size="12" style="fill:var(--muted)">0.10</text>
+<text x="135" y="54" text-anchor="middle" font-size="12" style="fill:var(--muted)">0.20</text>
+<text x="185" y="54" text-anchor="middle" font-size="12" fill="currentColor">0.10</text>
+<text x="85" y="82" text-anchor="middle" font-size="12" style="fill:var(--muted)">0.15</text>
+<text x="135" y="82" text-anchor="middle" font-size="12" style="fill:var(--muted)">0.25</text>
+<text x="185" y="82" text-anchor="middle" font-size="12" fill="currentColor">0.20</text>
+<text x="185" y="108" text-anchor="middle" font-size="12" style="fill:var(--mark)">0.30</text>
+<text x="154" y="108" text-anchor="end" font-size="11" style="fill:var(--mark)">column total</text>
+<line x1="216" y1="64" x2="268" y2="64" style="stroke:var(--mark)" stroke-width="1.5"/>
+<path d="M268,64L261,67.5L261,60.5Z" style="fill:var(--mark);stroke:var(--mark)"/>
+<text x="242" y="56" text-anchor="middle" font-size="12" style="fill:var(--mark)">÷ 0.30</text>
+<rect x="276" y="36" width="130" height="56" style="fill:var(--mark);fill-opacity:0.12;stroke:var(--mark)"/>
+<line x1="276" y1="64" x2="406" y2="64" style="stroke:var(--mark)"/>
+<text x="341" y="28" text-anchor="middle" font-size="11" style="fill:var(--mark)">given Y = 2</text>
+<text x="341" y="54" text-anchor="middle" font-size="12" fill="currentColor">0.10/0.30 = 1/3</text>
+<text x="341" y="82" text-anchor="middle" font-size="12" fill="currentColor">0.20/0.30 = 2/3</text>
+<text x="341" y="108" text-anchor="middle" font-size="11" style="fill:var(--mark)">naya total 1</text>
+<text x="210" y="134" text-anchor="middle" font-size="12" fill="currentColor">column total se divide, row total se nahi</text>
+</svg>
+<figcaption>Given Y = 2: sirf wahi column bachta hai. Use column total 0.30 se divide karo to naya total 1 ho jaata hai: 1/3 aur 2/3.</figcaption>
+</figure>
+
 **Dhyan do:** $p(1,2)=0.20$ joint hai, conditional nahi. Aur "given $Y$" me $p_Y$ (column total) se divide karo, $p_X$ (row total) se nahi.
 
 ### 4. Independence
@@ -142,6 +235,37 @@ $$p(x,y)=p_X(x)\,p_Y(y).$$
 Matlab $Y$ jaanne se $X$ ki probabilities nahi badalti: $p(x\mid y)=p_X(x)$.
 
 **Example (humari table):** $p_X(0)p_Y(0)=0.40\times0.25=0.10=p(0,0)$ ✓. Lekin $p_X(0)p_Y(1)=0.40\times0.45=0.18\ne0.20$ ✗. Ek cell fail → **dependent**.
+
+<figure class="fig">
+<svg viewBox="0 0 440 146" xmlns="http://www.w3.org/2000/svg">
+<rect x="60" y="36" width="50" height="28" style="fill:var(--good);fill-opacity:0.25;stroke:var(--good)"/>
+<rect x="110" y="36" width="50" height="28" style="fill:var(--bad);fill-opacity:0.25;stroke:var(--bad)"/>
+<rect x="60" y="36" width="150" height="56" style="fill:none;stroke:currentColor"/>
+<path d="M110,36v56M160,36v56M60,64h150" style="fill:none;stroke:currentColor"/>
+<text x="85" y="28" text-anchor="middle" font-size="11" fill="currentColor">Y=0</text>
+<text x="135" y="28" text-anchor="middle" font-size="11" fill="currentColor">Y=1</text>
+<text x="185" y="28" text-anchor="middle" font-size="11" fill="currentColor">Y=2</text>
+<text x="52" y="54" text-anchor="end" font-size="11" fill="currentColor">X=0</text>
+<text x="52" y="82" text-anchor="end" font-size="11" fill="currentColor">X=1</text>
+<text x="85" y="54" text-anchor="middle" font-size="12" fill="currentColor">0.10</text>
+<text x="135" y="54" text-anchor="middle" font-size="12" fill="currentColor">0.20</text>
+<text x="185" y="54" text-anchor="middle" font-size="12" fill="currentColor">0.10</text>
+<text x="85" y="82" text-anchor="middle" font-size="12" fill="currentColor">0.15</text>
+<text x="135" y="82" text-anchor="middle" font-size="12" fill="currentColor">0.25</text>
+<text x="185" y="82" text-anchor="middle" font-size="12" fill="currentColor">0.20</text>
+<text x="234" y="54" text-anchor="middle" font-size="12" style="fill:var(--info)">0.40</text>
+<text x="234" y="82" text-anchor="middle" font-size="12" style="fill:var(--info)">0.60</text>
+<text x="85" y="108" text-anchor="middle" font-size="12" style="fill:var(--info)">0.25</text>
+<text x="135" y="108" text-anchor="middle" font-size="12" style="fill:var(--info)">0.45</text>
+<text x="185" y="108" text-anchor="middle" font-size="12" style="fill:var(--info)">0.30</text>
+<text x="268" y="44" font-size="12" style="fill:var(--good)">0.40 × 0.25 = 0.10 ✓</text>
+<text x="268" y="66" font-size="12" style="fill:var(--bad)">0.40 × 0.45 = 0.18 ✗</text>
+<text x="268" y="84" font-size="12" style="fill:var(--bad)">cell me 0.20 hai</text>
+<text x="268" y="108" font-size="12" font-weight="bold" fill="currentColor">→ dependent</text>
+<text x="220" y="138" text-anchor="middle" font-size="12" fill="currentColor">har cell = row sum × column sum hona chahiye</text>
+</svg>
+<figcaption>Independence ka test: har cell = uska row total × column total. Yahan (0,1) cell me 0.18 aana chahiye tha par 0.20 hai, isliye X aur Y dependent hain.</figcaption>
+</figure>
 
 Independent table kaisa dikhta hai: har row doosri row ka multiple hoti hai. Jaise rows $(0.08,0.20,0.12)$ aur $(0.12,0.30,0.18)$ — doosri = pehli $\times1.5$.
 
@@ -159,6 +283,28 @@ Conditional density $f(y\mid x)=\frac{f(x,y)}{f_X(x)}$; independence: $f(x,y)=f_
 
 **Example (triangle support):** $f(x,y)=2$ on $0\le y\le x\le1$. Fixed $x$ ke liye $y$ sirf $0$ se $x$ tak jaata hai, to $f_X(x)=\int_0^x2\,dy=2x$. Aur $f(y\mid x)=\frac{2}{2x}=\frac1x$ — given $X=x$, $Y$ uniform on $[0,x]$. Yahan support triangle hai, isliye $X,Y$ dependent hain ($X$ chhota → $Y$ bhi chhota).
 
+<figure class="fig">
+<svg viewBox="0 0 420 182" xmlns="http://www.w3.org/2000/svg">
+<path d="M50,160H190V20Z" style="fill:var(--mark);fill-opacity:0.25;stroke:var(--mark)"/>
+<rect x="50" y="20" width="140" height="140" style="fill:none;stroke:var(--muted)" stroke-dasharray="4 3"/>
+<line x1="50" y1="160" x2="190" y2="20" style="stroke:var(--info)" stroke-width="2"/>
+<line x1="134" y1="76" x2="134" y2="20" style="stroke:var(--bad)" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="134" y1="160" x2="134" y2="76" style="stroke:var(--good)" stroke-width="4"/>
+<text x="50" y="175" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<text x="134" y="175" text-anchor="middle" font-size="12" style="fill:var(--good)">x</text>
+<text x="190" y="175" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<text x="44" y="24" text-anchor="end" font-size="11" fill="currentColor">1</text>
+<text x="44" y="164" text-anchor="end" font-size="11" fill="currentColor">0</text>
+<text x="108" y="92" text-anchor="end" font-size="11" style="fill:var(--info)">y = x</text>
+<text x="206" y="40" font-size="12" style="fill:var(--mark)">f(x, y) = 2 (triangle par)</text>
+<text x="206" y="68" font-size="12" style="fill:var(--good)">y: 0 se x tak</text>
+<text x="206" y="86" font-size="12" style="fill:var(--good)">f_X(x) = 2 × x = 2x</text>
+<text x="206" y="116" font-size="12" style="fill:var(--bad)">0 se 1 tak integrate</text>
+<text x="206" y="132" font-size="12" style="fill:var(--bad)">karna galat hai</text>
+</svg>
+<figcaption>Support sirf diagonal ke neeche ka triangle hai. Fixed x par y sirf 0 se x tak jaata hai (hari line), poore 0 se 1 tak nahi.</figcaption>
+</figure>
+
 **Dhyan do:** Triangle support pe $y$ ko $0$ se $1$ tak integrate karna sabse common galti hai. Limits hamesha support ki picture se lo.
 
 ### 6. Independent uniforms → area ratio
@@ -169,6 +315,25 @@ $$f(x,y)=f_X(x)f_Y(y)=\frac1a\cdot\frac1b=\frac1{ab}$$
 $$P(R)=\frac{\text{area of region}}{\text{area of rectangle}}.$$
 
 **Example:** $X\sim U(0,2)$, $Y\sim U(0,3)$, $P(X>Y)$. Region $y<x$ rectangle ke andar = triangle $(0,0),(2,0),(2,2)$, area $\frac12\cdot2\cdot2=2$. Answer $\frac26=\frac13$ (teesri picture).
+
+<figure class="fig">
+<svg viewBox="0 0 400 170" xmlns="http://www.w3.org/2000/svg">
+<path d="M50,150H138V62Z" style="fill:var(--mark);fill-opacity:0.35;stroke:var(--mark)"/>
+<rect x="50" y="18" width="88" height="132" style="fill:none;stroke:currentColor"/>
+<line x1="50" y1="150" x2="138" y2="62" style="stroke:var(--info)" stroke-width="2"/>
+<text x="50" y="164" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<text x="138" y="164" text-anchor="middle" font-size="11" fill="currentColor">2</text>
+<text x="44" y="22" text-anchor="end" font-size="11" fill="currentColor">3</text>
+<text x="44" y="66" text-anchor="end" font-size="11" fill="currentColor">2</text>
+<text x="114" y="143" text-anchor="middle" font-size="11" style="fill:var(--mark)">X &gt; Y</text>
+<text x="86" y="96" text-anchor="end" font-size="11" style="fill:var(--info)">y = x</text>
+<text x="160" y="40" font-size="12" fill="currentColor">X ~ U(0, 2), Y ~ U(0, 3)</text>
+<text x="160" y="64" font-size="12" fill="currentColor">rectangle: 2 × 3 = 6</text>
+<text x="160" y="84" font-size="12" style="fill:var(--mark)">triangle: ½ × 2 × 2 = 2</text>
+<text x="160" y="112" font-size="12" font-weight="bold" style="fill:var(--mark)">P(X &gt; Y) = 2/6 = 1/3</text>
+</svg>
+<figcaption>Density poore 2 × 3 rectangle par constant hai, isliye probability = region ka area ÷ rectangle ka area = 2/6.</figcaption>
+</figure>
 
 **Dhyan do:** Triangle ka area $\frac12\times$base$\times$height — $\frac12$ mat bhoolo.
 
@@ -184,6 +349,37 @@ $$P(R)=\frac{\text{area of region}}{\text{area of rectangle}}.$$
 
 **Example:** $P(X+Y\le0.8)=\frac{0.64}{2}=0.32$. $P(\lvert X-Y\rvert\le0.4)=1-0.36=0.64$. $P(X\ge4Y)=\frac18$.
 
+<figure class="fig">
+<svg viewBox="0 0 500 140" xmlns="http://www.w3.org/2000/svg">
+<path d="M17,84L87,84L87,14Z" style="fill:var(--mark);fill-opacity:0.35;stroke:var(--mark)"/>
+<rect x="17" y="14" width="70" height="70" style="fill:none;stroke:currentColor"/>
+<text x="52" y="100" text-anchor="middle" font-size="12" fill="currentColor">X ≥ Y</text>
+<text x="52" y="116" text-anchor="middle" font-size="11" style="fill:var(--info)">aadha square</text>
+<text x="52" y="132" text-anchor="middle" font-size="12" style="fill:var(--mark)">= 1/2</text>
+<path d="M115,84L171,84L115,28Z" style="fill:var(--mark);fill-opacity:0.35;stroke:var(--mark)"/>
+<rect x="115" y="14" width="70" height="70" style="fill:none;stroke:currentColor"/>
+<text x="150" y="100" text-anchor="middle" font-size="12" fill="currentColor">X+Y ≤ 0.8</text>
+<text x="150" y="116" text-anchor="middle" font-size="11" style="fill:var(--info)">c²/2</text>
+<text x="150" y="132" text-anchor="middle" font-size="12" style="fill:var(--mark)">= 0.32</text>
+<path d="M213,84L283,84L283,42L255,14L213,14Z" style="fill:var(--mark);fill-opacity:0.35;stroke:var(--mark)"/>
+<rect x="213" y="14" width="70" height="70" style="fill:none;stroke:currentColor"/>
+<text x="248" y="100" text-anchor="middle" font-size="12" fill="currentColor">X+Y ≤ 1.6</text>
+<text x="248" y="116" text-anchor="middle" font-size="11" style="fill:var(--info)">1 − (2−c)²/2</text>
+<text x="248" y="132" text-anchor="middle" font-size="12" style="fill:var(--mark)">= 0.92</text>
+<path d="M311,84L339,84L381,42L381,14L353,14L311,56Z" style="fill:var(--mark);fill-opacity:0.35;stroke:var(--mark)"/>
+<rect x="311" y="14" width="70" height="70" style="fill:none;stroke:currentColor"/>
+<text x="346" y="100" text-anchor="middle" font-size="12" fill="currentColor">|X−Y| ≤ 0.4</text>
+<text x="346" y="116" text-anchor="middle" font-size="11" style="fill:var(--info)">1 − (1−d)²</text>
+<text x="346" y="132" text-anchor="middle" font-size="12" style="fill:var(--mark)">= 0.64</text>
+<path d="M409,84L479,84L479,66.5Z" style="fill:var(--mark);fill-opacity:0.35;stroke:var(--mark)"/>
+<rect x="409" y="14" width="70" height="70" style="fill:none;stroke:currentColor"/>
+<text x="444" y="100" text-anchor="middle" font-size="12" fill="currentColor">X ≥ 4Y</text>
+<text x="444" y="116" text-anchor="middle" font-size="11" style="fill:var(--info)">1/(2k)</text>
+<text x="444" y="132" text-anchor="middle" font-size="12" style="fill:var(--mark)">= 1/8</text>
+</svg>
+<figcaption>Paanchon standard regions: shaded area hi probability hai. c &gt; 1 par (teesra) triangle nahi banta — upar ka corner kaat ke ghatao.</figcaption>
+</figure>
+
 **Dhyan do:** $c>1$ wale case me $c^2/2$ 1 se zyada bhi aa sakta hai ($c=1.6$ → 1.28) — wahan complement corner use karo.
 
 ### 8. Region ki direction aur alag ranges
@@ -191,6 +387,32 @@ $$P(R)=\frac{\text{area of region}}{\text{area of rectangle}}.$$
 Integrate karne se pehle **shade** karo: $X\ge Y$ diagonal ke neeche (x-axis ki taraf), $X<Y$ upar. Alag ranges me pehle rectangle banao, phir line, phir dekho line rectangle ko kahan kaatti hai.
 
 **Example:** $X\sim U(0,1)$, $Y\sim U(0,4)$, $P(Y<X)$. Rectangle $1\times4$, area 4. Region $y<x$: triangle $(0,0),(1,0),(1,1)$, area $\frac12$. Answer $\frac{1/2}{4}=\frac18$.
+
+<figure class="fig">
+<svg viewBox="0 0 420 196" xmlns="http://www.w3.org/2000/svg">
+<text x="80" y="32" text-anchor="middle" font-size="12" fill="currentColor">same range: 1/2</text>
+<path d="M30,150H130V50Z" style="fill:var(--mark);fill-opacity:0.35;stroke:var(--mark)"/>
+<rect x="30" y="50" width="100" height="100" style="fill:none;stroke:currentColor"/>
+<line x1="30" y1="150" x2="130" y2="50" style="stroke:var(--info)" stroke-width="2"/>
+<text x="98" y="134" text-anchor="middle" font-size="11" style="fill:var(--mark)">X &gt; Y</text>
+<text x="62" y="78" text-anchor="middle" font-size="11" fill="currentColor">X &lt; Y</text>
+<text x="30" y="164" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<text x="130" y="164" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<path d="M200,176H238V138Z" style="fill:var(--mark);fill-opacity:0.35;stroke:var(--mark)"/>
+<rect x="200" y="24" width="38" height="152" style="fill:none;stroke:currentColor"/>
+<line x1="200" y1="176" x2="238" y2="138" style="stroke:var(--info)" stroke-width="2"/>
+<text x="200" y="190" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<text x="238" y="190" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<text x="194" y="142" text-anchor="end" font-size="11" fill="currentColor">1</text>
+<text x="194" y="28" text-anchor="end" font-size="11" fill="currentColor">4</text>
+<text x="252" y="32" font-size="12" fill="currentColor">U(0,1) aur U(0,4):</text>
+<text x="252" y="56" font-size="12" fill="currentColor">rectangle: 1 × 4 = 4</text>
+<text x="252" y="76" font-size="12" style="fill:var(--mark)">Y &lt; X triangle: 1/2</text>
+<text x="252" y="102" font-size="12" font-weight="bold" style="fill:var(--mark)">P(Y &lt; X) = 1/8</text>
+<text x="252" y="124" font-size="12" style="fill:var(--bad)">1/2 nahi!</text>
+</svg>
+<figcaption>Same range ho to diagonal square ko aadha-aadha kaat-ta hai. Range alag (1 × 4) ho to Y &lt; X wala triangle chhota sa kona hai: (1/2)/4 = 1/8.</figcaption>
+</figure>
 
 **Dhyan do:** "Do uniforms hain to $\frac12$" sirf tab sach hai jab dono same range ke iid hon.
 

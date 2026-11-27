@@ -72,6 +72,24 @@ Doosri picture articles ki hai. *a* ya *an* ka faisla **spelling** se nahi, **aw
 
 **Example:** "The proposal was ______ rejected: members voted it down without even discussing it." Clue = *without even discussing it*. Matlab rejection jaldi aur bina formality hua. Word chahiye "turant, bina process ke" = **summarily**.
 
+<figure class="fig">
+<svg viewBox="0 0 480 136" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<text x="12" y="30" fill="currentColor">The proposal was</text>
+<rect x="146" y="12" width="104" height="26" rx="5" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)" stroke-width="2"/>
+<text x="198" y="30" text-anchor="middle" style="fill:var(--good)">summarily</text>
+<text x="260" y="30" fill="currentColor">rejected: members voted</text>
+<text x="12" y="80" fill="currentColor">it down</text>
+<rect x="76" y="62" width="226" height="26" rx="5" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)" stroke-width="2"/>
+<text x="189" y="80" text-anchor="middle" fill="currentColor">without even discussing it</text>
+<text x="312" y="80" style="fill:var(--mark)">= clue</text>
+<line x1="189" y1="62" x2="195" y2="48" style="stroke:var(--mark)" stroke-width="2"/>
+<polygon points="198,40 200,51 191,47" style="fill:var(--mark)"/>
+<text x="12" y="108" style="fill:var(--muted)" font-size="12">clue ka matlab: turant, bina process ke</text>
+<text x="12" y="126" style="fill:var(--bad)" font-size="12">sumptuously ✘ sound-alike, matlab "shaan se"</text>
+</svg>
+<figcaption>Jawab blank ke paas wale clue me chhupa hai: bina discuss kiye reject = turant, bina formality. Pehle clue pakdo, phir options dekho.</figcaption>
+</figure>
+
 **Dhyan do:** *sumptuously* sunne me *summarily* jaisa hai, par matlab "shaan-o-shaukat se, mehenga" hai. Sound-alike word ka matlab apne words me bolo, tab match karo.
 
 ### 2. Articles: a / an sound se
@@ -84,6 +102,29 @@ Doosri picture articles ki hai. *a* ya *an* ka faisla **spelling** se nahi, **aw
 - Pehli awaaz "y" (u, eu) ya "w" (one) → *a*: a useful tool, a university, a European city, a one-day match.
 
 **Example:** "It took us ______ hour to reach ______ European city that offered ______ MBA programme." → *an* (silent h), *a* ("yoo-ropean"), *an* ("em-bee-ay"). Answer: **an; a; an**.
+
+<figure class="fig">
+<svg viewBox="0 0 440 124" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<path d="M108 8V118M214 8V118M320 8V118M8 36H432M8 64H432M8 92H432" fill="none" style="stroke:var(--muted)" stroke-dasharray="2 4"/>
+<text x="10" y="26" style="fill:var(--muted)" font-size="12">likha hai</text>
+<text x="161" y="27" text-anchor="middle" fill="currentColor" font-size="14">hour</text>
+<text x="267" y="27" text-anchor="middle" fill="currentColor" font-size="14">European</text>
+<text x="376" y="27" text-anchor="middle" fill="currentColor" font-size="14">MBA</text>
+<text x="10" y="54" style="fill:var(--muted)" font-size="12">bola jaata</text>
+<text x="161" y="55" text-anchor="middle" style="fill:var(--mark)">aur</text>
+<text x="267" y="55" text-anchor="middle" style="fill:var(--mark)">yoo-ropean</text>
+<text x="376" y="55" text-anchor="middle" style="fill:var(--mark)">em-bee-ay</text>
+<text x="10" y="82" style="fill:var(--muted)" font-size="12">pehli awaaz</text>
+<text x="161" y="83" text-anchor="middle" fill="currentColor">vowel</text>
+<text x="267" y="83" text-anchor="middle" fill="currentColor">y (consonant)</text>
+<text x="376" y="83" text-anchor="middle" fill="currentColor">vowel</text>
+<text x="10" y="111" style="fill:var(--muted)" font-size="12">article</text>
+<text x="161" y="112" text-anchor="middle" style="fill:var(--good)" font-size="16">an</text>
+<text x="267" y="112" text-anchor="middle" style="fill:var(--info)" font-size="16">a</text>
+<text x="376" y="112" text-anchor="middle" style="fill:var(--good)" font-size="16">an</text>
+</svg>
+<figcaption>Teeno jagah faisla pehli awaaz se hua, pehle letter se nahi: hour ka h silent hai, European yoo se aur MBA em se shuru hota hai.</figcaption>
+</figure>
 
 **Dhyan do:** *a* MBA galat hai kyunki M likha consonant hai par bola "em" jaata hai — vowel awaaz.
 
@@ -98,6 +139,23 @@ Doosri picture articles ki hai. *a* ya *an* ka faisla **spelling** se nahi, **aw
 - "By + future time" (by next March, by 2030) → **future perfect**: *will have + V3* (will have worked, will have finished). Kyunki us future point tak kaam **poora ho chuka hoga**.
 
 **Example:** "By next March, Priya ______ at the institute ______ six years." → *By next March* = future point, so *will have worked*. *six years* = duration, so *for*. Answer: **will have worked; for**.
+
+<figure class="fig">
+<svg viewBox="0 0 460 124" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<path d="M70 46V36H400V46" fill="none" style="stroke:var(--info)" stroke-width="2"/>
+<text x="235" y="26" text-anchor="middle" style="fill:var(--info)">for six years = kitni der (duration)</text>
+<line x1="30" y1="62" x2="438" y2="62" stroke="currentColor" stroke-width="2"/>
+<polygon points="438,57 448,62 438,67" fill="currentColor"/>
+<circle cx="70" cy="62" r="6" style="fill:var(--mark)"/>
+<line x1="290" y1="54" x2="290" y2="70" stroke="currentColor" stroke-width="2"/>
+<line x1="400" y1="50" x2="400" y2="74" style="stroke:var(--good)" stroke-width="4"/>
+<text x="34" y="90" style="fill:var(--mark)">since 2019 = kab se (point)</text>
+<text x="290" y="90" text-anchor="middle" style="fill:var(--muted)">abhi</text>
+<text x="400" y="90" text-anchor="middle" style="fill:var(--good)">by next March</text>
+<text x="452" y="114" text-anchor="end" style="fill:var(--good)">by + future point → will have worked</text>
+</svg>
+<figcaption>for ke saath lambai aati hai (six years), since ke saath shuruaat ka point (2019). By + future point tak kaam poora ho chuka hoga, isliye will have + V3.</figcaption>
+</figure>
 
 **Dhyan do:** "since six years" Indian English me bahut bola jaata hai, par GATE me ye galat hai.
 
@@ -116,6 +174,22 @@ Doosri picture articles ki hai. *a* ya *an* ka faisla **spelling** se nahi, **aw
 
 **Example:** "The judge's remarks had a strong ______ on the jury, but they did not ______ the sentence." Pehle blank ke aage *a strong* hai — adjective ke baad noun aata hai → *effect*. Doosre ke aage *did not* — iske baad verb aata hai → *affect*. Answer: **effect; affect**.
 
+<figure class="fig">
+<svg viewBox="0 0 480 116" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<rect x="8" y="8" width="228" height="100" rx="8" style="fill:none;stroke:var(--info)" stroke-width="2"/>
+<text x="122" y="31" text-anchor="middle" style="fill:var(--info)" font-size="15">Effect = noun</text>
+<text x="122" y="49" text-anchor="middle" style="fill:var(--muted)" font-size="12">End result (asar, nateeja)</text>
+<text x="122" y="75" text-anchor="middle" fill="currentColor">a strong ____ on the jury</text>
+<text x="122" y="96" text-anchor="middle" style="fill:var(--info)" font-size="12">"a strong" ke baad noun</text>
+<rect x="244" y="8" width="228" height="100" rx="8" style="fill:none;stroke:var(--mark)" stroke-width="2"/>
+<text x="358" y="31" text-anchor="middle" style="fill:var(--mark)" font-size="15">Affect = verb</text>
+<text x="358" y="49" text-anchor="middle" style="fill:var(--muted)" font-size="12">Action (asar daalna)</text>
+<text x="358" y="75" text-anchor="middle" fill="currentColor">did not ____ the sentence</text>
+<text x="358" y="96" text-anchor="middle" style="fill:var(--mark)" font-size="12">"did not" ke baad verb</text>
+</svg>
+<figcaption>Spelling me bas ek letter ka farak, kaam alag: Effect = End result (noun), Affect = Action (verb). Blank ke theek pehle wale words batate hain ki noun chahiye ya verb.</figcaption>
+</figure>
+
 **Dhyan do:** Trick: **A**ffect = **A**ction (verb), **E**ffect = **E**nd result (noun). (Rare case: *to effect a change* = change laana, verb — par GATE me usually basic rule hi chalta hai.)
 
 ### 5. Subject–verb agreement
@@ -130,6 +204,25 @@ Doosri picture articles ki hai. *a* ya *an* ka faisla **spelling** se nahi, **aw
 
 **Example:** "Each of the reports ______ (have/has) a summary." Asli subject = *Each* (ek-ek report) → **has**.
 
+<figure class="fig">
+<svg viewBox="0 0 440 104" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<text x="178" y="14" text-anchor="middle" style="fill:var(--good)" font-size="12">verb apne asli subject se match</text>
+<path d="M290 44Q178 2 70 40" fill="none" style="stroke:var(--good)" stroke-width="2"/>
+<polygon points="64,43 72.9,44.1 70.2,36.5" style="fill:var(--good)"/>
+<rect x="30" y="46" width="70" height="30" rx="5" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)" stroke-width="2"/>
+<text x="65" y="66" text-anchor="middle" fill="currentColor">Each</text>
+<rect x="110" y="46" width="140" height="30" rx="5" style="fill:none;stroke:var(--muted)" stroke-dasharray="4 3"/>
+<text x="180" y="66" text-anchor="middle" style="fill:var(--muted)">of the reports</text>
+<rect x="260" y="46" width="60" height="30" rx="5" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)" stroke-width="2"/>
+<text x="290" y="66" text-anchor="middle" fill="currentColor">has</text>
+<text x="332" y="66" fill="currentColor">a summary.</text>
+<text x="65" y="94" text-anchor="middle" style="fill:var(--good)" font-size="12">asli subject</text>
+<text x="180" y="94" text-anchor="middle" style="fill:var(--bad)" font-size="12">paas wala noun ✘</text>
+<text x="290" y="94" text-anchor="middle" style="fill:var(--good)" font-size="12">singular</text>
+</svg>
+<figcaption>Verb ko of ke pehle wale word (Each) se jodo, paas wale noun (reports) se nahi. Each singular hai, isliye has.</figcaption>
+</figure>
+
 **Dhyan do:** *reports* verb ke paas hai, isliye *have* sahi lagta hai. Pehle *of* ke pehle wala word dekho — wahi subject hai.
 
 ### 6. Analogies: relation ko sentence banao
@@ -139,6 +232,36 @@ Doosri picture articles ki hai. *a* ya *an* ka faisla **spelling** se nahi, **aw
 **Rule:** Ek chhota sentence banao jisme A pehle aaye: "A ____ B". Phir har option ko usi sentence me daalo.
 
 **Example:** Cartographer : Map. Sentence: "A cartographer **makes** a map." Options: Composer : Symphony → "A composer makes a symphony" ✔. Symphony : Composer → "A symphony makes a composer" ✘ (order ulta). Answer: **Composer : Symphony**.
+
+<figure class="fig">
+<svg viewBox="0 0 480 130" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<rect x="14" y="6" width="130" height="30" rx="6" style="fill:none;stroke:var(--info)" stroke-width="2"/>
+<text x="79" y="26" text-anchor="middle" fill="currentColor">Cartographer</text>
+<line x1="148" y1="26" x2="220" y2="26" style="stroke:var(--info)" stroke-width="2"/>
+<polygon points="230,26 220,21 220,31" style="fill:var(--info)"/>
+<text x="186" y="19" text-anchor="middle" style="fill:var(--info)" font-size="12">makes</text>
+<rect x="234" y="6" width="130" height="30" rx="6" style="fill:none;stroke:var(--info)" stroke-width="2"/>
+<text x="299" y="26" text-anchor="middle" fill="currentColor">Map</text>
+<text x="376" y="26" style="fill:var(--muted)">sawaal</text>
+<rect x="14" y="50" width="130" height="30" rx="6" style="fill:none;stroke:var(--good)" stroke-width="2"/>
+<text x="79" y="70" text-anchor="middle" fill="currentColor">Composer</text>
+<line x1="148" y1="70" x2="220" y2="70" style="stroke:var(--good)" stroke-width="2"/>
+<polygon points="230,70 220,65 220,75" style="fill:var(--good)"/>
+<text x="186" y="63" text-anchor="middle" style="fill:var(--good)" font-size="12">makes</text>
+<rect x="234" y="50" width="130" height="30" rx="6" style="fill:none;stroke:var(--good)" stroke-width="2"/>
+<text x="299" y="70" text-anchor="middle" fill="currentColor">Symphony</text>
+<text x="376" y="70" style="fill:var(--good)">✔ same order</text>
+<rect x="14" y="94" width="130" height="30" rx="6" style="fill:none;stroke:var(--bad)" stroke-width="2"/>
+<text x="79" y="114" text-anchor="middle" fill="currentColor">Symphony</text>
+<line x1="148" y1="114" x2="220" y2="114" style="stroke:var(--bad)" stroke-width="2"/>
+<polygon points="230,114 220,109 220,119" style="fill:var(--bad)"/>
+<text x="186" y="107" text-anchor="middle" style="fill:var(--bad)" font-size="12">makes</text>
+<rect x="234" y="94" width="130" height="30" rx="6" style="fill:none;stroke:var(--bad)" stroke-width="2"/>
+<text x="299" y="114" text-anchor="middle" fill="currentColor">Composer</text>
+<text x="376" y="114" style="fill:var(--bad)">✘ order ulta</text>
+</svg>
+<figcaption>Relation ko ek sentence banao (A makes B) aur usi order me har option par chalao. Neeche wale option me words wahi hain par order ulta: a symphony makes a composer galat hai.</figcaption>
+</figure>
 
 Doosra example: Drought : Famine → "Drought **causes** famine" (cause → effect). Negligence : Accident → "Negligence causes accident" ✔.
 
@@ -156,11 +279,58 @@ Doosra example: Drought : Famine → "Drought **causes** famine" (cause → effe
 
 **Example:** "Although the reviewer praised the novel's ______ prose, she found its plot so ______ that she gave up halfway." *praised* → blank 1 = +. *gave up halfway* → blank 2 = −. Pattern (+, −). *lucid* (saaf, samajhne layak) = +, *tedious* (boring) = −. Answer: **lucid; tedious**.
 
+<figure class="fig">
+<svg viewBox="0 0 460 134" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<text x="250" y="16" text-anchor="middle" style="fill:var(--muted)" font-size="12">Blank 1</text>
+<text x="380" y="16" text-anchor="middle" style="fill:var(--muted)" font-size="12">Blank 2</text>
+<text x="10" y="40" style="fill:var(--muted)" font-size="12">sentence ka hint</text>
+<text x="250" y="40" text-anchor="middle" fill="currentColor">"praised"</text>
+<text x="380" y="40" text-anchor="middle" fill="currentColor">"gave up halfway"</text>
+<text x="10" y="68" style="fill:var(--muted)" font-size="12">polarity (Although = ulta)</text>
+<text x="250" y="70" text-anchor="middle" style="fill:var(--good)" font-size="18">+</text>
+<line x1="268" y1="64" x2="352" y2="64" style="stroke:var(--mark)" stroke-width="2"/>
+<polygon points="362,64 352,59 352,69" style="fill:var(--mark)"/>
+<text x="380" y="70" text-anchor="middle" style="fill:var(--bad)" font-size="18">−</text>
+<line x1="8" y1="82" x2="452" y2="82" style="stroke:var(--muted)"/>
+<text x="10" y="103" style="fill:var(--good)" font-size="12">sahi pair</text>
+<text x="250" y="103" text-anchor="middle" fill="currentColor">lucid (+)</text>
+<text x="380" y="103" text-anchor="middle" style="fill:var(--good)">tedious (−) ✔</text>
+<text x="10" y="125" style="fill:var(--bad)" font-size="12">galat pair</text>
+<text x="250" y="125" text-anchor="middle" fill="currentColor">lucid (+)</text>
+<text x="380" y="125" text-anchor="middle" style="fill:var(--bad)">gripping (+) ✘</text>
+</svg>
+<figcaption>Pehle har blank ki polarity likho: praised = +, Although ne palta, gave up halfway = −. Sirf (+, −) wala pair bachta hai; lucid; gripping doosre blank par fail hota hai.</figcaption>
+</figure>
+
 **Dhyan do:** Agar option (+, +) hai jaise "lucid; gripping", toh woh *gave up halfway* ke saath fit hi nahi hota. Ek blank match karna kaafi nahi — dono check karo.
 
 ### 8. Phrasal verbs
 
 **Idea:** Verb + chhota word (up, for, out, off) milkar naya matlab banate hain. Particle badla, matlab badla.
+
+<figure class="fig">
+<svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<rect x="10" y="20" width="70" height="30" rx="6" style="fill:none;stroke:var(--info)" stroke-width="2"/>
+<text x="45" y="40" text-anchor="middle" fill="currentColor">cover</text>
+<path d="M80 35H98M98 21V49M98 21H112M98 49H112" fill="none" stroke="currentColor"/>
+<rect x="112" y="10" width="58" height="22" rx="5" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/>
+<text x="141" y="26" text-anchor="middle" fill="currentColor">+ up</text>
+<text x="180" y="26" style="fill:var(--good)">chhupana (galti, scandal)</text>
+<rect x="112" y="38" width="58" height="22" rx="5" style="fill:none;stroke:var(--muted)"/>
+<text x="141" y="54" text-anchor="middle" fill="currentColor">+ for</text>
+<text x="180" y="54" fill="currentColor">kisi ki jagah kaam karna</text>
+<rect x="10" y="82" width="70" height="30" rx="6" style="fill:none;stroke:var(--info)" stroke-width="2"/>
+<text x="45" y="102" text-anchor="middle" fill="currentColor">play</text>
+<path d="M80 97H98M98 83V111M98 83H112M98 111H112" fill="none" stroke="currentColor"/>
+<rect x="112" y="72" width="58" height="22" rx="5" style="fill:none;stroke:var(--muted)"/>
+<text x="141" y="88" text-anchor="middle" fill="currentColor">+ up</text>
+<text x="180" y="88" fill="currentColor">↑ badha-chadha kar dikhana</text>
+<rect x="112" y="100" width="58" height="22" rx="5" style="fill:none;stroke:var(--muted)"/>
+<text x="141" y="116" text-anchor="middle" fill="currentColor">+ down</text>
+<text x="180" y="116" fill="currentColor">↓ kam karke dikhana</text>
+</svg>
+<figcaption>Verb wahi, peeche ka chhota word badla toh matlab badal gaya. Cover up = chhupana, cover for = kisi ki jagah kaam; play up aur play down ek doosre ke ulte hain.</figcaption>
+</figure>
 
 **Rule:**
 | Phrasal verb | Matlab |
@@ -187,6 +357,29 @@ Doosra example: Drought : Famine → "Drought **causes** famine" (cause → effe
 - Common pairs: *ephemeral* (kam samay tak rehne wala) vs *ethereal* (bahut naazuk, doosri duniya jaisa); *summarily* (turant, bina formality) vs *sumptuously* (shaan se, mehenga).
 
 **Example:** Opposite of *ephemeral*? Ephemeral = short-lived. Opposite = long-lasting = **enduring**. Option *transient* bhi ho sakta hai — woh synonym hai, trap.
+
+<figure class="fig">
+<svg viewBox="0 0 460 132" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<text x="70" y="16" text-anchor="middle" style="fill:var(--muted)" font-size="12">stem ka word</text>
+<text x="190" y="16" text-anchor="middle" style="fill:var(--bad)" font-size="12">synonym = trap ✘</text>
+<text x="390" y="16" text-anchor="middle" style="fill:var(--good)" font-size="12">OPPOSITE = jawab</text>
+<text x="70" y="36" text-anchor="middle" style="fill:var(--mark)">ephemeral</text>
+<text x="190" y="36" text-anchor="middle" style="fill:var(--bad)">transient</text>
+<text x="390" y="36" text-anchor="middle" style="fill:var(--good)">enduring ✔</text>
+<line x1="40" y1="54" x2="420" y2="54" stroke="currentColor" stroke-width="2"/>
+<polygon points="30,54 40,49 40,59" fill="currentColor"/>
+<polygon points="430,54 420,49 420,59" fill="currentColor"/>
+<circle cx="70" cy="54" r="6" style="fill:var(--mark)"/>
+<circle cx="190" cy="54" r="6" style="fill:var(--bad)"/>
+<circle cx="390" cy="54" r="6" style="fill:var(--good)"/>
+<text x="40" y="76" style="fill:var(--muted)" font-size="12">kam samay tak</text>
+<text x="420" y="76" text-anchor="end" style="fill:var(--muted)" font-size="12">lambe samay tak</text>
+<rect x="40" y="88" width="380" height="38" rx="6" style="fill:none;stroke:var(--muted)" stroke-dasharray="4 3"/>
+<text x="230" y="104" text-anchor="middle" fill="currentColor" font-size="12">ethereal = naazuk, heavenly (sound-alike)</text>
+<text x="230" y="120" text-anchor="middle" style="fill:var(--bad)" font-size="12">time ki is line par hai hi nahi ✘</text>
+</svg>
+<figcaption>Ephemeral aur transient dono kam samay wali taraf hain (synonym). OPPOSITE maanga hai, isliye doosre sire ka word enduring. Ethereal ka time se koi lena-dena nahi, bas sound milta hai.</figcaption>
+</figure>
 
 **Dhyan do:** *ethereal* sunne me *ephemeral* jaisa hai, par uska matlab "delicate, heavenly" hai — time se koi lena-dena nahi.
 

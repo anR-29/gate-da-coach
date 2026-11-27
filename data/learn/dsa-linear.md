@@ -127,6 +127,38 @@ Yahan A index 4, B index 5 par gaye, phir rear = (5+1) % 6 = 0, to C index 0 par
 | pop | [2] | 6 |
 | push 9 | [2, 9] | |
 
+<figure class="fig">
+<svg viewBox="0 0 480 90" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="dsa-linear-s1-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:currentColor"/></marker></defs>
+<text x="50" y="18" text-anchor="middle" style="fill:currentColor">push 2</text>
+<rect x="14" y="28" width="36" height="32" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<text x="32" y="49" text-anchor="middle" style="fill:currentColor">2</text>
+<text x="50" y="80" text-anchor="middle" style="fill:var(--muted)">size 1</text>
+<line x1="94" y1="44" x2="130" y2="44" style="stroke:currentColor" marker-end="url(#dsa-linear-s1-arrow)"/>
+<text x="174" y="18" text-anchor="middle" style="fill:currentColor">push 6</text>
+<rect x="138" y="28" width="36" height="32" style="fill:none;stroke:currentColor"/>
+<text x="156" y="49" text-anchor="middle" style="fill:currentColor">2</text>
+<rect x="174" y="28" width="36" height="32" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<text x="192" y="49" text-anchor="middle" style="fill:currentColor">6</text>
+<text x="174" y="80" text-anchor="middle" style="fill:var(--muted)">size 2</text>
+<line x1="218" y1="44" x2="254" y2="44" style="stroke:currentColor" marker-end="url(#dsa-linear-s1-arrow)"/>
+<text x="298" y="18" text-anchor="middle" style="fill:var(--bad)">pop → 6</text>
+<rect x="262" y="28" width="36" height="32" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<text x="280" y="49" text-anchor="middle" style="fill:currentColor">2</text>
+<rect x="298" y="28" width="36" height="32" style="fill:none;stroke:var(--bad);stroke-dasharray:4 3"/>
+<text x="316" y="49" text-anchor="middle" style="fill:var(--bad)">6</text>
+<text x="298" y="80" text-anchor="middle" style="fill:var(--muted)">size 1</text>
+<line x1="342" y1="44" x2="378" y2="44" style="stroke:currentColor" marker-end="url(#dsa-linear-s1-arrow)"/>
+<text x="422" y="18" text-anchor="middle" style="fill:currentColor">push 9</text>
+<rect x="386" y="28" width="36" height="32" style="fill:none;stroke:currentColor"/>
+<text x="404" y="49" text-anchor="middle" style="fill:currentColor">2</text>
+<rect x="422" y="28" width="36" height="32" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<text x="440" y="49" text-anchor="middle" style="fill:currentColor">9</text>
+<text x="422" y="80" text-anchor="middle" style="fill:var(--muted)">size 2</text>
+</svg>
+<figcaption>Stack bottom → top likha hai; highlighted box top hai. Pop ne top wala 6 nikala (2 nahi). Peak size 2, final size bhi 2.</figcaption>
+</figure>
+
 **Maximum size (depth):** har step ke baad size likho, phir sabse bada number lo. Final size aur peak size alag cheezein hain.
 
 Dhyan do: pop "sabse purana" element nahi, "sabse naya bacha hua" element nikalta hai.
@@ -146,6 +178,41 @@ Dhyan do: pop "sabse purana" element nahi, "sabse naya bacha hua" element nikalt
 - `*`: b = 3, a = 2 → push 6 → [7, 6]
 - `-`: b = 6, a = 7 → push 1 → [1]. Answer 1.
 
+<figure class="fig">
+<svg viewBox="0 0 500 106" xmlns="http://www.w3.org/2000/svg">
+<text x="54" y="18" text-anchor="middle" style="fill:var(--info)">token 7</text>
+<rect x="12" y="28" width="28" height="30" style="fill:none;stroke:currentColor"/>
+<text x="26" y="48" text-anchor="middle" style="fill:currentColor">7</text>
+<text x="54" y="76" text-anchor="middle" style="fill:var(--muted)">push</text>
+<text x="152" y="18" text-anchor="middle" style="fill:var(--info)">token 2</text>
+<rect x="110" y="28" width="28" height="30" style="fill:none;stroke:currentColor"/>
+<text x="124" y="48" text-anchor="middle" style="fill:currentColor">7</text>
+<rect x="138" y="28" width="28" height="30" style="fill:none;stroke:currentColor"/>
+<text x="152" y="48" text-anchor="middle" style="fill:currentColor">2</text>
+<text x="152" y="76" text-anchor="middle" style="fill:var(--muted)">push</text>
+<text x="250" y="18" text-anchor="middle" style="fill:var(--info)">token 3</text>
+<rect x="208" y="28" width="28" height="30" style="fill:none;stroke:currentColor"/>
+<text x="222" y="48" text-anchor="middle" style="fill:currentColor">7</text>
+<rect x="236" y="28" width="28" height="30" style="fill:none;stroke:currentColor"/>
+<text x="250" y="48" text-anchor="middle" style="fill:currentColor">2</text>
+<rect x="264" y="28" width="28" height="30" style="fill:none;stroke:currentColor"/>
+<text x="278" y="48" text-anchor="middle" style="fill:currentColor">3</text>
+<text x="250" y="76" text-anchor="middle" style="fill:var(--muted)">push</text>
+<text x="348" y="18" text-anchor="middle" style="fill:var(--info)">token *</text>
+<rect x="306" y="28" width="28" height="30" style="fill:none;stroke:currentColor"/>
+<text x="320" y="48" text-anchor="middle" style="fill:currentColor">7</text>
+<rect x="334" y="28" width="28" height="30" style="fill:var(--good);fill-opacity:0.25;stroke:currentColor"/>
+<text x="348" y="48" text-anchor="middle" style="fill:currentColor">6</text>
+<text x="348" y="76" text-anchor="middle" style="fill:var(--good)">2 * 3 = 6</text>
+<text x="446" y="18" text-anchor="middle" style="fill:var(--info)">token -</text>
+<rect x="404" y="28" width="28" height="30" style="fill:var(--good);fill-opacity:0.25;stroke:currentColor"/>
+<text x="418" y="48" text-anchor="middle" style="fill:currentColor">1</text>
+<text x="446" y="76" text-anchor="middle" style="fill:var(--good)">7 - 6 = 1</text>
+<text x="250" y="98" text-anchor="middle" style="fill:currentColor">operator aaya: pehle b = top pop, phir a; push a op b</text>
+</svg>
+<figcaption>7 2 3 * - ka trace (stack bottom → top, upar token). Operator par top wala b right operand hai: 7 − 6 = 1, na ki 6 − 7.</figcaption>
+</figure>
+
 Dhyan do: `-` aur `/` me order ulta kiya to answer galat; `+` aur `*` me farak nahi padta, isliye ye trap sirf minus/divide par pakadta hai.
 
 ### 3. Valid pop orders (stack permutations)
@@ -158,6 +225,31 @@ Dhyan do: `-` aur `/` me order ulta kiya to answer galat; `+` aur `*` me farak n
 *Kyun?* c pop hone ke time c push ho chuka hai, to a aur b (dono c se chhote) bhi push ho chuke hain, aur abhi tak pop nahi hue (wo baad me print ho rahe hain). Unme a neeche hai, b upar. To b pehle niklega, a baad me — par sequence a ko pehle maang rahi hai. Contradiction.
 
 **Example (n = 3):** 6 permutations me se sirf `3 1 2` invalid hai (c=3, a=1, b=2). Baaki 5 valid: 123, 132, 213, 231, 321.
+
+<figure class="fig">
+<svg viewBox="0 0 480 116" xmlns="http://www.w3.org/2000/svg">
+<text x="14" y="22" style="fill:currentColor">print chahiye:</text>
+<rect x="20" y="32" width="36" height="32" style="fill:var(--good);fill-opacity:0.25;stroke:currentColor"/>
+<text x="38" y="53" text-anchor="middle" style="fill:currentColor">3</text>
+<text x="38" y="82" text-anchor="middle" style="fill:var(--muted)">c</text>
+<rect x="56" y="32" width="36" height="32" style="fill:var(--bad);fill-opacity:0.25;stroke:currentColor"/>
+<text x="74" y="53" text-anchor="middle" style="fill:currentColor">1</text>
+<text x="74" y="82" text-anchor="middle" style="fill:var(--muted)">a</text>
+<rect x="92" y="32" width="36" height="32" style="fill:none;stroke:currentColor"/>
+<text x="110" y="53" text-anchor="middle" style="fill:currentColor">2</text>
+<text x="110" y="82" text-anchor="middle" style="fill:var(--muted)">b</text>
+<text x="210" y="22" style="fill:currentColor">3 pop hone ke baad stack:</text>
+<rect x="240" y="32" width="36" height="32" style="fill:var(--bad);fill-opacity:0.25;stroke:currentColor"/>
+<text x="258" y="53" text-anchor="middle" style="fill:currentColor">1</text>
+<text x="258" y="82" text-anchor="middle" style="fill:var(--muted)">a</text>
+<rect x="276" y="32" width="36" height="32" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<text x="294" y="53" text-anchor="middle" style="fill:currentColor">2</text>
+<text x="294" y="82" text-anchor="middle" style="fill:var(--muted)">b</text>
+<text x="318" y="53" style="fill:var(--info)">← top</text>
+<text x="240" y="108" text-anchor="middle" style="fill:var(--bad)">top par 2 hai, 1 daba hai → 3 1 2 impossible</text>
+</svg>
+<figcaption>1, 2, 3 push karke 3 pop kiya. Ab 1 chahiye, par uske upar 2 baitha hai aur pop sirf top se hota hai. Isliye bada, sabse chhota, beech wala (c … a … b) pattern impossible hai.</figcaption>
+</figure>
 
 **Kitne valid orders?** Catalan number:
 $$C_n = \frac{1}{n+1}\binom{2n}{n}: \quad C_1=1,\ C_2=2,\ C_3=5,\ C_4=14,\ C_5=42.$$
@@ -173,6 +265,44 @@ Dhyan do: Catalan count tabhi lagta hai jab saare n elements eventually pop hon 
 
 **Deque** (double-ended queue) me dono ends par dono kaam: `append` (right me jodo), `appendleft` (left me jodo), `pop` (right se nikaalo), `popleft` (left se nikaalo) — sab O(1).
 
+<figure class="fig">
+<svg viewBox="0 0 480 132" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="dsa-linear-s4-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:currentColor"/></marker></defs>
+<text x="50" y="16" text-anchor="middle" style="fill:currentColor">enqueue 4</text>
+<rect x="14" y="24" width="36" height="30" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<text x="32" y="44" text-anchor="middle" style="fill:currentColor">4</text>
+<line x1="94" y1="39" x2="130" y2="39" style="stroke:currentColor" marker-end="url(#dsa-linear-s4-arrow)"/>
+<text x="174" y="16" text-anchor="middle" style="fill:currentColor">enqueue 9</text>
+<rect x="138" y="24" width="36" height="30" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<text x="156" y="44" text-anchor="middle" style="fill:currentColor">4</text>
+<rect x="174" y="24" width="36" height="30" style="fill:none;stroke:currentColor"/>
+<text x="192" y="44" text-anchor="middle" style="fill:currentColor">9</text>
+<line x1="218" y1="39" x2="254" y2="39" style="stroke:currentColor" marker-end="url(#dsa-linear-s4-arrow)"/>
+<text x="298" y="16" text-anchor="middle" style="fill:var(--bad)">dequeue → 4</text>
+<rect x="262" y="24" width="36" height="30" style="fill:none;stroke:var(--bad);stroke-dasharray:4 3"/>
+<text x="280" y="44" text-anchor="middle" style="fill:var(--bad)">4</text>
+<rect x="298" y="24" width="36" height="30" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<text x="316" y="44" text-anchor="middle" style="fill:currentColor">9</text>
+<line x1="342" y1="39" x2="378" y2="39" style="stroke:currentColor" marker-end="url(#dsa-linear-s4-arrow)"/>
+<text x="422" y="16" text-anchor="middle" style="fill:currentColor">enqueue 1</text>
+<rect x="386" y="24" width="36" height="30" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<text x="404" y="44" text-anchor="middle" style="fill:currentColor">9</text>
+<rect x="422" y="24" width="36" height="30" style="fill:none;stroke:currentColor"/>
+<text x="440" y="44" text-anchor="middle" style="fill:currentColor">1</text>
+<rect x="180" y="84" width="120" height="40" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<text x="240" y="109" text-anchor="middle" style="fill:currentColor">deque</text>
+<line x1="140" y1="96" x2="178" y2="96" style="stroke:var(--good)" marker-end="url(#dsa-linear-s4-arrow)"/>
+<text x="134" y="101" text-anchor="end" style="fill:var(--good)">appendleft</text>
+<line x1="178" y1="114" x2="140" y2="114" style="stroke:var(--bad)" marker-end="url(#dsa-linear-s4-arrow)"/>
+<text x="134" y="119" text-anchor="end" style="fill:var(--bad)">popleft</text>
+<line x1="340" y1="96" x2="302" y2="96" style="stroke:var(--good)" marker-end="url(#dsa-linear-s4-arrow)"/>
+<text x="346" y="101" style="fill:var(--good)">append</text>
+<line x1="302" y1="114" x2="340" y2="114" style="stroke:var(--bad)" marker-end="url(#dsa-linear-s4-arrow)"/>
+<text x="346" y="119" style="fill:var(--bad)">pop</text>
+</svg>
+<figcaption>Upar: queue front → rear likhi hai (highlighted = front); dequeue sabse left wala 4 nikalta hai. Neeche: deque me dono ends par jodna aur nikaalna, sab O(1).</figcaption>
+</figure>
+
 Dhyan do: Python list ka `pop(0)` O(n) hai (baaki sab ek jagah shift hote hain); isliye queue ke liye `deque` use hota hai.
 
 ### 5. Circular queue
@@ -185,6 +315,34 @@ Dhyan do: Python list ka `pop(0)` O(n) hai (baaki sab ek jagah shift hote hain);
 
 **Example:** m = 7, front = rear = 4. 4 enqueues → rear 5, 6, 0, 1. Final rear = (4 + 4) % 7 = 1. Shortcut: k enqueues ke baad rear = (start + k) % m.
 
+<figure class="fig">
+<svg viewBox="0 0 480 174" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="dsa-linear-s5-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:currentColor"/></marker></defs>
+<path d="M 408 58 C 408 10, 72 10, 72 58" style="fill:none;stroke:var(--info)" marker-end="url(#dsa-linear-s5-arrow)"/>
+<text x="240" y="46" text-anchor="middle" style="fill:var(--info)">(6 + 1) % 7 = 0</text>
+<rect x="44" y="60" width="56" height="40" style="fill:var(--mark);fill-opacity:0.25;stroke:var(--mark)"/>
+<rect x="268" y="60" width="168" height="40" style="fill:var(--mark);fill-opacity:0.25;stroke:var(--mark)"/>
+<rect x="44" y="60" width="392" height="40" style="fill:none;stroke:currentColor"/>
+<path d="M100 60 V100 M156 60 V100 M212 60 V100 M268 60 V100 M324 60 V100 M380 60 V100" style="fill:none;stroke:currentColor"/>
+<text x="72" y="85" text-anchor="middle" style="fill:currentColor">4th</text>
+<text x="296" y="85" text-anchor="middle" style="fill:currentColor">1st</text>
+<text x="352" y="85" text-anchor="middle" style="fill:currentColor">2nd</text>
+<text x="408" y="85" text-anchor="middle" style="fill:currentColor">3rd</text>
+<text x="72" y="116" text-anchor="middle" style="fill:var(--muted)">0</text>
+<text x="128" y="116" text-anchor="middle" style="fill:var(--muted)">1</text>
+<text x="184" y="116" text-anchor="middle" style="fill:var(--muted)">2</text>
+<text x="240" y="116" text-anchor="middle" style="fill:var(--muted)">3</text>
+<text x="296" y="116" text-anchor="middle" style="fill:var(--muted)">4</text>
+<text x="352" y="116" text-anchor="middle" style="fill:var(--muted)">5</text>
+<text x="408" y="116" text-anchor="middle" style="fill:var(--muted)">6</text>
+<line x1="296" y1="148" x2="296" y2="124" style="stroke:var(--good)" marker-end="url(#dsa-linear-s5-arrow)"/>
+<text x="296" y="166" text-anchor="middle" style="fill:var(--good)">front = 4</text>
+<line x1="128" y1="148" x2="128" y2="124" style="stroke:var(--bad)" marker-end="url(#dsa-linear-s5-arrow)"/>
+<text x="128" y="166" text-anchor="middle" style="fill:var(--bad)">rear = 1</text>
+</svg>
+<figcaption>m = 7, front = rear = 4 se 4 enqueues: elements index 4, 5, 6 aur phir wrap hokar 0 me gaye. Rear 5, 6, 0, 1 chala; final rear = (4 + 4) % 7 = 1.</figcaption>
+</figure>
+
 Dhyan do: `% m` bhoolne par index 8, 9… aa jaata hai jo array me exist hi nahi karta.
 
 ### 6. Do stacks se queue
@@ -194,6 +352,36 @@ Dhyan do: `% m` bhoolne par index 8, 9… aa jaata hai jo array me exist hi nahi
 **Rule:**
 - `enqueue(x)`: x ko stack IN par push.
 - `dequeue()`: agar OUT **khaali** hai to IN ke saare elements ek-ek pop karke OUT par push karo. Phir OUT se pop.
+
+<figure class="fig">
+<svg viewBox="0 0 480 120" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="dsa-linear-s6-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:currentColor"/></marker></defs>
+<text x="34" y="26" style="fill:currentColor">IN (pehle)</text>
+<rect x="34" y="36" width="36" height="32" style="fill:none;stroke:currentColor"/>
+<text x="52" y="57" text-anchor="middle" style="fill:currentColor">1</text>
+<rect x="70" y="36" width="36" height="32" style="fill:none;stroke:currentColor"/>
+<text x="88" y="57" text-anchor="middle" style="fill:currentColor">2</text>
+<rect x="106" y="36" width="36" height="32" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<text x="124" y="57" text-anchor="middle" style="fill:currentColor">3</text>
+<text x="52" y="86" text-anchor="middle" style="fill:var(--muted)">bottom</text>
+<text x="124" y="86" text-anchor="middle" style="fill:var(--info)">top</text>
+<line x1="152" y1="52" x2="246" y2="52" style="stroke:currentColor" marker-end="url(#dsa-linear-s6-arrow)"/>
+<text x="199" y="44" text-anchor="middle" style="fill:var(--muted)">ek-ek shift</text>
+<text x="256" y="26" style="fill:currentColor">OUT (shift ke baad)</text>
+<rect x="256" y="36" width="36" height="32" style="fill:none;stroke:currentColor"/>
+<text x="274" y="57" text-anchor="middle" style="fill:currentColor">3</text>
+<rect x="292" y="36" width="36" height="32" style="fill:none;stroke:currentColor"/>
+<text x="310" y="57" text-anchor="middle" style="fill:currentColor">2</text>
+<rect x="328" y="36" width="36" height="32" style="fill:var(--good);fill-opacity:0.25;stroke:currentColor"/>
+<text x="346" y="57" text-anchor="middle" style="fill:currentColor">1</text>
+<text x="274" y="86" text-anchor="middle" style="fill:var(--muted)">bottom</text>
+<text x="346" y="86" text-anchor="middle" style="fill:var(--info)">top</text>
+<line x1="366" y1="52" x2="402" y2="52" style="stroke:var(--bad)" marker-end="url(#dsa-linear-s6-arrow)"/>
+<text x="408" y="57" style="fill:var(--bad)">1 nikla</text>
+<text x="240" y="110" text-anchor="middle" style="fill:currentColor">andar 1, 2, 3 gaye → bahar bhi 1, 2, 3 (FIFO)</text>
+</svg>
+<figcaption>IN se pop karne par 3, 2, 1 nikalte hain aur OUT me ulte baith jaate hain (IN khaali ho jaata hai). Ab OUT ka top 1 hai — wahi jo sabse pehle aaya tha.</figcaption>
+</figure>
 
 **Cost kyun amortized O(1)?** Har element apni life me max 4 kaam karta hai: IN par push, IN se pop, OUT par push, OUT se pop. To n operations ka total ≤ 4n = O(n), yaani average O(1) per operation. Lekin ek akela dequeue jo IN ke n elements shift kare, Θ(n) leta hai — **worst case per operation Θ(n)**.
 
@@ -210,6 +398,32 @@ Node = (`val`, `next`). Sirf `head` pointer hai, tail nahi.
 | Search value / k-th node | Θ(n) | head se chalna padta hai |
 | Last node delete | Θ(n) | second-last node chahiye (uska next None karna hai), jo sirf chal kar milta hai |
 | Binary search | O(log n) **nahi** | middle tak pahunchna hi Θ(n) hai |
+
+<figure class="fig">
+<svg viewBox="0 0 480 126" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="dsa-linear-s7-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:currentColor"/></marker></defs>
+<text x="10" y="24" style="fill:var(--good)">front par insert / delete: O(1)</text>
+<line x1="88" y1="30" x2="88" y2="46" style="stroke:var(--good)" marker-end="url(#dsa-linear-s7-arrow)"/>
+<text x="10" y="69" style="fill:var(--info)">head</text>
+<line x1="46" y1="64" x2="62" y2="64" style="stroke:var(--info)" marker-end="url(#dsa-linear-s7-arrow)"/>
+<rect x="64" y="48" width="48" height="32" style="fill:var(--good);fill-opacity:0.25;stroke:currentColor"/>
+<text x="88" y="69" text-anchor="middle" style="fill:currentColor">7</text>
+<line x1="112" y1="64" x2="162" y2="64" style="stroke:currentColor" marker-end="url(#dsa-linear-s7-arrow)"/>
+<rect x="164" y="48" width="48" height="32" style="fill:none;stroke:currentColor"/>
+<text x="188" y="69" text-anchor="middle" style="fill:currentColor">3</text>
+<line x1="212" y1="64" x2="262" y2="64" style="stroke:currentColor" marker-end="url(#dsa-linear-s7-arrow)"/>
+<rect x="264" y="48" width="48" height="32" style="fill:none;stroke:currentColor"/>
+<text x="288" y="69" text-anchor="middle" style="fill:currentColor">5</text>
+<line x1="312" y1="64" x2="362" y2="64" style="stroke:currentColor" marker-end="url(#dsa-linear-s7-arrow)"/>
+<rect x="364" y="48" width="48" height="32" style="fill:var(--bad);fill-opacity:0.25;stroke:currentColor"/>
+<text x="388" y="69" text-anchor="middle" style="fill:currentColor">9</text>
+<line x1="412" y1="64" x2="432" y2="64" style="stroke:var(--muted)" marker-end="url(#dsa-linear-s7-arrow)"/>
+<text x="436" y="69" style="fill:var(--muted)">None</text>
+<line x1="88" y1="96" x2="388" y2="96" style="stroke:var(--bad)" marker-end="url(#dsa-linear-s7-arrow)"/>
+<text x="238" y="116" text-anchor="middle" style="fill:var(--bad)">last ya k-th node tak chalna: Θ(n)</text>
+</svg>
+<figcaption>Sirf head ka address hai. Front ka kaam ek pointer badalna hai, isliye O(1). Last ya k-th node ke liye head se arrows follow karne padte hain, isliye Θ(n).</figcaption>
+</figure>
 
 **Trick — sirf p diya hai (head nahi), p last nahi:** p ko "delete" karne ke liye agle node ki value p me copy karo aur agla node hata do: `p.val = p.next.val; p.next = p.next.next`. O(1). Last node par ye kaam nahi karta (p.next None hai).
 
@@ -236,6 +450,31 @@ Trace on 1 → 2 → 3 → 4:
 | 2 | 2 → 1 | 3 |
 | 3 | 3 → 2 → 1 | 4 |
 | 4 | 4 → 3 → 2 → 1 | None (loop khatam) |
+
+<figure class="fig">
+<svg viewBox="0 0 480 116" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="dsa-linear-s8-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:currentColor"/></marker></defs>
+<text x="14" y="55" style="fill:var(--muted)">None</text>
+<rect x="80" y="34" width="44" height="32" style="fill:var(--good);fill-opacity:0.25;stroke:currentColor"/>
+<text x="102" y="55" text-anchor="middle" style="fill:currentColor">1</text>
+<rect x="180" y="34" width="44" height="32" style="fill:var(--good);fill-opacity:0.25;stroke:currentColor"/>
+<text x="202" y="55" text-anchor="middle" style="fill:currentColor">2</text>
+<rect x="280" y="34" width="44" height="32" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<text x="302" y="55" text-anchor="middle" style="fill:currentColor">3</text>
+<rect x="380" y="34" width="44" height="32" style="fill:none;stroke:currentColor"/>
+<text x="402" y="55" text-anchor="middle" style="fill:currentColor">4</text>
+<line x1="78" y1="50" x2="58" y2="50" style="stroke:var(--good)" marker-end="url(#dsa-linear-s8-arrow)"/>
+<line x1="178" y1="50" x2="126" y2="50" style="stroke:var(--good)" marker-end="url(#dsa-linear-s8-arrow)"/>
+<line x1="226" y1="50" x2="278" y2="50" style="stroke:var(--muted);stroke-dasharray:4 3"/>
+<line x1="324" y1="50" x2="378" y2="50" style="stroke:currentColor" marker-end="url(#dsa-linear-s8-arrow)"/>
+<text x="152" y="22" text-anchor="middle" style="fill:var(--good)">reversed part</text>
+<text x="352" y="22" text-anchor="middle" style="fill:var(--muted)">baaki: 3 → 4</text>
+<text x="202" y="86" text-anchor="middle" style="fill:var(--info)">prev</text>
+<text x="302" y="86" text-anchor="middle" style="fill:var(--info)">cur</text>
+<text x="240" y="108" text-anchor="middle" style="fill:currentColor">agla iteration: nxt = 4 save, phir 3 ka arrow 2 par</text>
+</svg>
+<figcaption>1 → 2 → 3 → 4 par iteration 2 ke baad: 2 → 1 ulta ho chuka (prev = 2), cur = 3. Har iteration ek arrow ulta karta hai, isliye loop last node 4 par bhi chalna chahiye.</figcaption>
+</figure>
 
 **Loop condition ka trap:** agar `while cur and cur.next:` likha ho, to jab cur = 4 (last node) hai tab `cur.next` None hai aur loop wahin ruk jaata hai — 4 kabhi jodta hi nahi. Return hota hai `3 → 2 → 1`. Isliye hamesha check karo ki **last node par loop chalta hai ya nahi**.
 

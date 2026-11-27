@@ -68,6 +68,20 @@ $$J = \sum_{k}\sum_{x \in C_k} \lVert x - \mu_k\rVert^2$$
 
 Tiny example: cluster $\{1, 3\}$ centre 2, cluster $\{10\}$ centre 10. $J = 1 + 1 + 0 = 2$.
 
+<figure class="fig">
+<svg viewBox="0 0 460 122" xmlns="http://www.w3.org/2000/svg">
+<line x1="20" y1="90" x2="440" y2="90" stroke="currentColor"/>
+<rect x="66" y="54" width="36" height="36" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/><rect x="102" y="54" width="36" height="36" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/>
+<line x1="66" y1="90" x2="138" y2="90" style="stroke:var(--info)" stroke-width="3"/>
+<text x="84" y="77" text-anchor="middle" style="fill:currentColor" font-size="12">1²</text><text x="120" y="77" text-anchor="middle" style="fill:currentColor" font-size="12">1²</text><text x="390" y="76" text-anchor="middle" style="fill:currentColor" font-size="12">0²</text>
+<circle cx="66" cy="90" r="6" style="fill:var(--info)"/><circle cx="138" cy="90" r="6" style="fill:var(--info)"/><circle cx="390" cy="90" r="6" style="fill:var(--good)"/>
+<path d="M97 85 L107 95 M107 85 L97 95" style="fill:none;stroke:var(--mark)" stroke-width="2.5"/><path d="M385 85 L395 95 M395 85 L385 95" style="fill:none;stroke:var(--mark)" stroke-width="2.5"/>
+<text x="66" y="112" text-anchor="middle" style="fill:currentColor" font-size="12">1</text><text x="102" y="112" text-anchor="middle" style="fill:var(--mark)" font-size="12">μ = 2</text><text x="138" y="112" text-anchor="middle" style="fill:currentColor" font-size="12">3</text><text x="390" y="112" text-anchor="middle" style="fill:currentColor" font-size="12">10 = μ</text>
+<text x="190" y="30" style="fill:currentColor" font-size="12">side = centroid (×) tak distance</text><text x="190" y="50" style="fill:currentColor" font-size="12" font-weight="bold">J = 1² + 1² + 0² = 2</text>
+</svg>
+<figcaption>Har point se uske centroid (×) tak ki distance ka square banao; saare squares ka area jodo = SSE. Yahan 1 + 1 + 0 = 2.</figcaption>
+</figure>
+
 Dhyan do: SSE me **squared** distance hai, aur centroid wahi lo jo us waqt ke cluster ka mean hai (purana centroid nahi, agar "updated centroids" poocha ho).
 
 ### 2. Lloyd's algorithm
@@ -83,6 +97,21 @@ Dhyan do: SSE me **squared** distance hai, aur centroid wahi lo jo us waqt ke cl
 - Start $(1, 2)$ → final $\{1,2\}, \{6,7,8,20\}$, SSE $= 129.25$.
 Dono "converged" hain, par SSE alag. Isliye multiple restarts ya k-means++.
 
+<figure class="fig">
+<svg viewBox="0 0 500 166" xmlns="http://www.w3.org/2000/svg">
+<line x1="14" y1="26" x2="486" y2="26" style="stroke:var(--muted)"/><circle cx="46" cy="26" r="5" style="fill:var(--info)"/><circle cx="68" cy="26" r="5" style="fill:var(--good)"/><circle cx="156" cy="26" r="5" style="fill:var(--good)"/><circle cx="178" cy="26" r="5" style="fill:var(--good)"/><circle cx="200" cy="26" r="5" style="fill:var(--good)"/><circle cx="464" cy="26" r="5" style="fill:var(--good)"/>
+<path d="M42 10 L50 18 M50 10 L42 18" style="fill:none;stroke:var(--mark)" stroke-width="2"/><path d="M64 10 L72 18 M72 10 L64 18" style="fill:none;stroke:var(--mark)" stroke-width="2"/><text x="46" y="42" text-anchor="middle" style="fill:currentColor" font-size="11">1</text><text x="68" y="42" text-anchor="middle" style="fill:currentColor" font-size="11">2</text><text x="156" y="42" text-anchor="middle" style="fill:currentColor" font-size="11">6</text><text x="178" y="42" text-anchor="middle" style="fill:currentColor" font-size="11">7</text><text x="200" y="42" text-anchor="middle" style="fill:currentColor" font-size="11">8</text><text x="464" y="42" text-anchor="middle" style="fill:currentColor" font-size="11">20</text><text x="216" y="42" style="fill:currentColor" font-size="12">start × = (1, 2)</text>
+<line x1="14" y1="64" x2="486" y2="64" style="stroke:var(--muted)"/><circle cx="46" cy="64" r="5" style="fill:var(--info)"/><circle cx="68" cy="64" r="5" style="fill:var(--info)"/><circle cx="156" cy="64" r="5" style="fill:var(--good)"/><circle cx="178" cy="64" r="5" style="fill:var(--good)"/><circle cx="200" cy="64" r="5" style="fill:var(--good)"/><circle cx="464" cy="64" r="5" style="fill:var(--good)"/>
+<path d="M42 48 L50 56 M50 48 L42 56" style="fill:none;stroke:var(--mark)" stroke-width="2"/><path d="M209.2 48 L217.2 56 M217.2 48 L209.2 56" style="fill:none;stroke:var(--mark)" stroke-width="2"/><text x="46" y="80" text-anchor="middle" style="fill:currentColor" font-size="11">1</text><text x="68" y="80" text-anchor="middle" style="fill:currentColor" font-size="11">2</text><text x="156" y="80" text-anchor="middle" style="fill:currentColor" font-size="11">6</text><text x="178" y="80" text-anchor="middle" style="fill:currentColor" font-size="11">7</text><text x="200" y="80" text-anchor="middle" style="fill:currentColor" font-size="11">8</text><text x="464" y="80" text-anchor="middle" style="fill:currentColor" font-size="11">20</text><text x="216" y="80" style="fill:currentColor" font-size="12">update: × = (1, 8.6)</text>
+<line x1="14" y1="102" x2="486" y2="102" style="stroke:var(--muted)"/><circle cx="46" cy="102" r="5" style="fill:var(--info)"/><circle cx="68" cy="102" r="5" style="fill:var(--info)"/><circle cx="156" cy="102" r="5" style="fill:var(--good)"/><circle cx="178" cy="102" r="5" style="fill:var(--good)"/><circle cx="200" cy="102" r="5" style="fill:var(--good)"/><circle cx="464" cy="102" r="5" style="fill:var(--good)"/>
+<path d="M53 86 L61 94 M61 86 L53 94" style="fill:none;stroke:var(--mark)" stroke-width="2"/><path d="M245.5 86 L253.5 94 M253.5 86 L245.5 94" style="fill:none;stroke:var(--mark)" stroke-width="2"/><text x="46" y="118" text-anchor="middle" style="fill:currentColor" font-size="11">1</text><text x="68" y="118" text-anchor="middle" style="fill:currentColor" font-size="11">2</text><text x="156" y="118" text-anchor="middle" style="fill:currentColor" font-size="11">6</text><text x="178" y="118" text-anchor="middle" style="fill:currentColor" font-size="11">7</text><text x="200" y="118" text-anchor="middle" style="fill:currentColor" font-size="11">8</text><text x="464" y="118" text-anchor="middle" style="fill:currentColor" font-size="11">20</text><text x="216" y="118" style="fill:var(--bad)" font-size="12">× (1.5, 10.25): ruka, SSE 129.25</text>
+<line x1="14" y1="146" x2="486" y2="146" style="stroke:var(--muted)"/><circle cx="46" cy="146" r="5" style="fill:var(--info)"/><circle cx="68" cy="146" r="5" style="fill:var(--info)"/><circle cx="156" cy="146" r="5" style="fill:var(--info)"/><circle cx="178" cy="146" r="5" style="fill:var(--info)"/><circle cx="200" cy="146" r="5" style="fill:var(--info)"/><circle cx="464" cy="146" r="5" style="fill:var(--good)"/>
+<path d="M125.6 130 L133.6 138 M133.6 130 L125.6 138" style="fill:none;stroke:var(--mark)" stroke-width="2"/><path d="M460 130 L468 138 M468 130 L460 138" style="fill:none;stroke:var(--mark)" stroke-width="2"/><text x="46" y="162" text-anchor="middle" style="fill:currentColor" font-size="11">1</text><text x="68" y="162" text-anchor="middle" style="fill:currentColor" font-size="11">2</text><text x="156" y="162" text-anchor="middle" style="fill:currentColor" font-size="11">6</text><text x="178" y="162" text-anchor="middle" style="fill:currentColor" font-size="11">7</text><text x="200" y="162" text-anchor="middle" style="fill:currentColor" font-size="11">8</text><text x="464" y="162" text-anchor="middle" style="fill:currentColor" font-size="11">20</text><text x="216" y="162" style="fill:var(--good)" font-size="12">start (1, 20) → ruka, SSE 38.8</text>
+<line x1="14" y1="124" x2="486" y2="124" style="stroke:var(--muted)" stroke-dasharray="2 4"/>
+</svg>
+<figcaption>Har row: point apne nearest × ka rang leta hai (assign), phir × apne points ke mean par jaata hai (update). Start (1, 2) SSE 129.25 par atak gaya, start (1, 20) ne 38.8 paaya: dono converged, par pehla sirf local minimum.</figcaption>
+</figure>
+
 Tiny trace: data $0, 2, 10, 12$, start $c = (0, 2)$.
 - Iter 1: $0 \to c_1$; $2, 10, 12 \to c_2$. Update: $c_1 = 0$, $c_2 = 24/3 = 8$.
 - Iter 2: $0, 2 \to c_1$ ($|2 - 0| = 2 < 6$); $10, 12 \to c_2$. Update: $c_1 = 1$, $c_2 = 11$.
@@ -96,6 +125,19 @@ Pehla seed random. Har agla seed point $x$ ko probability $\propto D(x)^2$ se ch
 
 Tiny example: points $0, 1, 5, 10$, pehla seed 0. $D^2 = 0, 1, 25, 100$, total 126. $P(10) = 100/126 \approx 0.79$.
 
+<figure class="fig">
+<svg viewBox="0 0 460 150" xmlns="http://www.w3.org/2000/svg">
+<line x1="24" y1="104" x2="420" y2="104" stroke="currentColor"/>
+<rect x="69" y="102" width="18" height="2" style="fill:var(--mark);fill-opacity:0.3;stroke:var(--mark)"/><rect x="205" y="86.5" width="18" height="17.5" style="fill:var(--mark);fill-opacity:0.3;stroke:var(--mark)"/><rect x="375" y="34" width="18" height="70" style="fill:var(--mark);fill-opacity:0.3;stroke:var(--mark)"/>
+<circle cx="44" cy="104" r="6" style="fill:var(--good)"/><circle cx="78" cy="104" r="5" style="fill:var(--info)"/><circle cx="214" cy="104" r="5" style="fill:var(--info)"/><circle cx="384" cy="104" r="5" style="fill:var(--info)"/>
+<text x="44" y="92" text-anchor="middle" style="fill:var(--good)" font-size="12">seed</text><text x="78" y="92" text-anchor="middle" style="fill:currentColor" font-size="12">1</text><text x="214" y="80" text-anchor="middle" style="fill:currentColor" font-size="12">25</text><text x="384" y="28" text-anchor="middle" style="fill:currentColor" font-size="12">100</text>
+<text x="44" y="122" text-anchor="middle" style="fill:currentColor" font-size="12">0</text><text x="78" y="122" text-anchor="middle" style="fill:currentColor" font-size="12">1</text><text x="214" y="122" text-anchor="middle" style="fill:currentColor" font-size="12">5</text><text x="384" y="122" text-anchor="middle" style="fill:currentColor" font-size="12">10</text>
+<text x="44" y="142" text-anchor="middle" style="fill:currentColor" font-size="11">P = 0</text><text x="94" y="142" text-anchor="middle" style="fill:currentColor" font-size="11">1/126</text><text x="214" y="142" text-anchor="middle" style="fill:currentColor" font-size="11">25/126 ≈ 0.20</text><text x="384" y="142" text-anchor="middle" style="fill:var(--mark)" font-size="11" font-weight="bold">100/126 ≈ 0.79</text>
+<text x="100" y="22" style="fill:currentColor" font-size="12">bar = D² (nearest seed tak distance²)</text><text x="100" y="40" style="fill:currentColor" font-size="12">total = 0 + 1 + 25 + 100 = 126</text>
+</svg>
+<figcaption>Bar ki height = D². Agla seed banne ki probability = D² / 126, to sabse door wala point 10 sabse zyada chance (0.79) paata hai.</figcaption>
+</figure>
+
 Dhyan do: $D(x)$ nahi, $D(x)^2$ ke proportional.
 
 ### 4. k-means ki kamzoriyan
@@ -104,6 +146,20 @@ Dhyan do: $D(x)$ nahi, $D(x)^2$ ke proportional.
 - Compact, convex, lagbhag same size ke clusters pasand karta hai; rings, chaand-shaped clusters me fail.
 - **Outliers mean ko kheench lete hain** (squared distance bade gap ko aur bada kar deti hai).
 - Ek given run me $k+1$ clusters ka SSE $k$ wale se kam ho, ye guarantee nahi (local minima). Sirf **optimal** SSE $k$ badhne par kabhi nahi badhta.
+
+<figure class="fig">
+<svg viewBox="0 0 460 150" xmlns="http://www.w3.org/2000/svg">
+<circle cx="140" cy="68" r="4" style="fill:var(--good)"/><circle cx="132" cy="54.1" r="4" style="fill:var(--good)"/><circle cx="116" cy="54.1" r="4" style="fill:var(--info)"/><circle cx="108" cy="68" r="4" style="fill:var(--info)"/><circle cx="116" cy="81.9" r="4" style="fill:var(--info)"/><circle cx="132" cy="81.9" r="4" style="fill:var(--good)"/>
+<circle cx="170.4" cy="55.6" r="4" style="fill:var(--good)"/><circle cx="157.9" cy="34.1" r="4" style="fill:var(--good)"/><circle cx="136.4" cy="21.6" r="4" style="fill:var(--good)"/><circle cx="111.6" cy="21.6" r="4" style="fill:var(--info)"/><circle cx="90.1" cy="34.1" r="4" style="fill:var(--info)"/><circle cx="77.6" cy="55.6" r="4" style="fill:var(--info)"/><circle cx="77.6" cy="80.4" r="4" style="fill:var(--info)"/><circle cx="90.1" cy="101.9" r="4" style="fill:var(--info)"/><circle cx="111.6" cy="114.4" r="4" style="fill:var(--info)"/><circle cx="136.4" cy="114.4" r="4" style="fill:var(--good)"/><circle cx="157.9" cy="101.9" r="4" style="fill:var(--good)"/><circle cx="170.4" cy="80.4" r="4" style="fill:var(--good)"/>
+<line x1="124" y1="8" x2="124" y2="126" style="stroke:var(--bad)" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="124" y="142" text-anchor="middle" style="fill:currentColor" font-size="11">rings: seedhi line se kat gaye</text>
+<line x1="246" y1="74" x2="452" y2="74" stroke="currentColor"/><circle cx="262" cy="74" r="5" style="fill:var(--info)"/><circle cx="276" cy="74" r="5" style="fill:var(--info)"/><circle cx="290" cy="74" r="5" style="fill:var(--info)"/><circle cx="304" cy="74" r="5" style="fill:var(--info)"/><circle cx="440" cy="74" r="5" style="fill:var(--bad)"/>
+<path d="M309.4 53 L319.4 63 M319.4 53 L309.4 63" style="fill:none;stroke:var(--mark)" stroke-width="2.5"/><line x1="286" y1="58" x2="298.4" y2="58" style="stroke:var(--mark)" stroke-width="1.5"/><path d="M305.4 58 L298.4 61.1 L298.4 54.9 Z" style="fill:var(--mark)"/>
+<text x="324.4" y="62" style="fill:var(--mark)" font-size="12">mean</text><text x="440" y="96" text-anchor="end" style="fill:var(--bad)" font-size="12">outlier</text>
+<text x="340" y="142" text-anchor="middle" style="fill:currentColor" font-size="11">outlier ne mean kheench liya</text>
+</svg>
+<figcaption>Left: k-means ki boundary seedhi line hoti hai, to do rings aadhe-aadhe kat jaate hain. Right: ek outlier mean (×) ko group se bahar kheench leta hai.</figcaption>
+</figure>
 
 Dhyan do: unscaled data par bhi k-means converge karta hai; bas result bigad jaata hai.
 
@@ -116,6 +172,20 @@ k-medoids me har cluster ka centre ek **actual data point** (medoid) hota hai. C
 Tiny example: cluster $\{2, 3, 6, 7, 30\}$, $|x - m|$:
 - $m = 2$: $0+1+4+5+28 = 38$; $m = 3$: 35; $m = 6$: $4+3+0+1+24 = 32$; $m = 7$: 33; $m = 30$: 102.
 - Medoid = 6 (median). Mean = 9.6 — outlier 30 ne mean ko kheench liya, medoid par asar kam.
+
+<figure class="fig">
+<svg viewBox="0 0 480 126" xmlns="http://www.w3.org/2000/svg">
+<line x1="14" y1="58" x2="466" y2="58" stroke="currentColor"/>
+<circle cx="52" cy="58" r="4.5" style="fill:var(--info)"/><circle cx="66" cy="58" r="4.5" style="fill:var(--info)"/><circle cx="108" cy="58" r="4.5" style="fill:var(--good)"/><circle cx="122" cy="58" r="4.5" style="fill:var(--info)"/><circle cx="444" cy="58" r="4.5" style="fill:var(--bad)"/><circle cx="108" cy="58" r="9" style="fill:none;stroke:var(--good)" stroke-width="2"/>
+<path d="M153.4 53 L163.4 63 M163.4 53 L153.4 63" style="fill:none;stroke:var(--mark)" stroke-width="2.5"/>
+<text x="48" y="20" style="fill:var(--good)" font-size="12" font-weight="bold">medoid = 6: 4 + 3 + 0 + 1 + 24 = 32</text><line x1="108" y1="26" x2="108" y2="47" style="stroke:var(--good)"/>
+<text x="158.4" y="46" style="fill:var(--mark)" font-size="11">mean 9.6</text><text x="444" y="46" text-anchor="middle" style="fill:var(--bad)" font-size="11">outlier</text>
+<text x="52" y="78" text-anchor="middle" style="fill:currentColor" font-size="11">2</text><text x="66" y="78" text-anchor="middle" style="fill:currentColor" font-size="11">3</text><text x="108" y="78" text-anchor="middle" style="fill:currentColor" font-size="11">6</text><text x="122" y="78" text-anchor="middle" style="fill:currentColor" font-size="11">7</text><text x="444" y="78" text-anchor="middle" style="fill:currentColor" font-size="11">30</text>
+<text x="24" y="100" style="fill:currentColor" font-size="11">ye point medoid ho to total distance:</text>
+<text x="57" y="118" text-anchor="end" style="fill:currentColor" font-size="12">38</text><text x="62" y="118" style="fill:currentColor" font-size="12">35</text><text x="113" y="118" text-anchor="end" style="fill:var(--good)" font-size="12" font-weight="bold">32</text><text x="118" y="118" style="fill:currentColor" font-size="12">33</text><text x="444" y="118" text-anchor="middle" style="fill:currentColor" font-size="12">102</text>
+</svg>
+<figcaption>Har point ke neeche uska total distance likha hai, agar wahi centre bane: sabse kam 32 → medoid = 6. Outlier 30 mean (×) ko 9.6 tak kheench leta hai, medoid ko nahi.</figcaption>
+</figure>
 
 1D me absolute distance ke saath medoid = median wala data point (median sum of absolute deviations minimise karta hai).
 
@@ -133,6 +203,16 @@ Dhyan do: medoid mean ke sabse paas wala point hona zaroori nahi; definition tot
 4. Ek cluster bachne tak repeat. Total merges $= n - 1$ (har merge clusters 1 kam karta hai).
 
 Divisive clustering ulta hai: ek bade cluster se shuru karke todte jaate hain (top-down). Dono greedy hain: ek baar merge hua to wapas nahi tootega.
+
+<figure class="fig">
+<svg viewBox="0 0 440 142" xmlns="http://www.w3.org/2000/svg">
+<rect x="28" y="9" width="24" height="22" rx="11" style="fill:none;stroke:var(--muted)"/><rect x="58" y="9" width="24" height="22" rx="11" style="fill:none;stroke:var(--muted)"/><rect x="138" y="9" width="24" height="22" rx="11" style="fill:none;stroke:var(--muted)"/><rect x="198" y="9" width="24" height="22" rx="11" style="fill:none;stroke:var(--muted)"/><circle cx="40" cy="20" r="5" style="fill:var(--info)"/><circle cx="70" cy="20" r="5" style="fill:var(--info)"/><circle cx="150" cy="20" r="5" style="fill:var(--info)"/><circle cx="210" cy="20" r="5" style="fill:var(--info)"/><text x="262" y="24" style="fill:currentColor" font-size="12">shuru: 4 clusters</text>
+<rect x="28" y="43" width="54" height="22" rx="11" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)"/><rect x="138" y="43" width="24" height="22" rx="11" style="fill:none;stroke:var(--muted)"/><rect x="198" y="43" width="24" height="22" rx="11" style="fill:none;stroke:var(--muted)"/><circle cx="40" cy="54" r="5" style="fill:var(--info)"/><circle cx="70" cy="54" r="5" style="fill:var(--info)"/><circle cx="150" cy="54" r="5" style="fill:var(--info)"/><circle cx="210" cy="54" r="5" style="fill:var(--info)"/><text x="262" y="58" style="fill:var(--mark)" font-size="12">merge 1 → 3 clusters</text>
+<rect x="28" y="77" width="54" height="22" rx="11" style="fill:none;stroke:var(--muted)"/><rect x="138" y="77" width="84" height="22" rx="11" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)"/><circle cx="40" cy="88" r="5" style="fill:var(--info)"/><circle cx="70" cy="88" r="5" style="fill:var(--info)"/><circle cx="150" cy="88" r="5" style="fill:var(--info)"/><circle cx="210" cy="88" r="5" style="fill:var(--info)"/><text x="262" y="92" style="fill:var(--mark)" font-size="12">merge 2 → 2 clusters</text>
+<rect x="28" y="111" width="194" height="22" rx="11" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)"/><circle cx="40" cy="122" r="5" style="fill:var(--info)"/><circle cx="70" cy="122" r="5" style="fill:var(--info)"/><circle cx="150" cy="122" r="5" style="fill:var(--info)"/><circle cx="210" cy="122" r="5" style="fill:var(--info)"/><text x="262" y="126" style="fill:var(--mark)" font-size="12">merge 3 → 1 cluster</text>
+</svg>
+<figcaption>Har row me sabse paas wale do clusters jud jaate hain (orange). 4 points → 3 merges, yaani n − 1; jo jud gaya wo wapas nahi toot-ta.</figcaption>
+</figure>
 
 Dhyan do: 10 points → 9 merges, 10 nahi.
 
@@ -176,6 +256,22 @@ Height $h$ par cut: clusters $= n - \#\{\text{merges with height} \le h\}$. Isli
 
 Tiny example: 1D points $1, 3, 4, 9, 10, 16$, single linkage. Merges: $\{3,4\}$@1, $\{9,10\}$@1, $\{1,3,4\}$@2, $\{1,3,4\}+\{9,10\}$@5, $+16$@6. Cut 2.5: merges $\le 2.5$ = 3 → $6 - 3 = 3$ clusters: $\{1,3,4\}, \{9,10\}, \{16\}$.
 
+<figure class="fig">
+<svg viewBox="0 0 440 192" xmlns="http://www.w3.org/2000/svg">
+<line x1="34" y1="148" x2="34" y2="14" stroke="currentColor"/><text x="22" y="131" text-anchor="middle" style="fill:currentColor" font-size="11">1</text><text x="22" y="110" text-anchor="middle" style="fill:currentColor" font-size="11">2</text><text x="22" y="89" text-anchor="middle" style="fill:currentColor" font-size="11">3</text><text x="22" y="68" text-anchor="middle" style="fill:currentColor" font-size="11">4</text><text x="22" y="47" text-anchor="middle" style="fill:currentColor" font-size="11">5</text><text x="22" y="26" text-anchor="middle" style="fill:currentColor" font-size="11">6</text><text x="40" y="16" style="fill:currentColor" font-size="11">height</text>
+<polyline points="117,148 117,127 172,127 172,148" fill="none" stroke="currentColor" stroke-width="2"/>
+<polyline points="227,148 227,127 282,127 282,148" fill="none" stroke="currentColor" stroke-width="2"/>
+<polyline points="62,148 62,106 144.5,106 144.5,127" fill="none" stroke="currentColor" stroke-width="2"/>
+<polyline points="254.5,127 254.5,43 103.2,43 103.2,106" fill="none" stroke="currentColor" stroke-width="2"/>
+<polyline points="337,148 337,22 178.9,22 178.9,43" fill="none" stroke="currentColor" stroke-width="2"/>
+<line x1="34" y1="95.5" x2="366" y2="95.5" style="stroke:var(--bad)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="372" y="99.5" style="fill:var(--bad)" font-size="12">cut 2.5</text>
+<circle cx="254.5" cy="95.5" r="4" style="fill:var(--mark)"/><circle cx="103.2" cy="95.5" r="4" style="fill:var(--mark)"/><circle cx="337" cy="95.5" r="4" style="fill:var(--mark)"/>
+<text x="62" y="164" text-anchor="middle" style="fill:currentColor" font-size="12">1</text><text x="117" y="164" text-anchor="middle" style="fill:currentColor" font-size="12">3</text><text x="172" y="164" text-anchor="middle" style="fill:currentColor" font-size="12">4</text><text x="227" y="164" text-anchor="middle" style="fill:currentColor" font-size="12">9</text><text x="282" y="164" text-anchor="middle" style="fill:currentColor" font-size="12">10</text><text x="337" y="164" text-anchor="middle" style="fill:currentColor" font-size="12">16</text>
+<line x1="50" y1="170" x2="184" y2="170" style="stroke:var(--info)" stroke-width="3"/><text x="117" y="186" text-anchor="middle" style="fill:var(--info)" font-size="12">{1, 3, 4}</text><line x1="215" y1="170" x2="294" y2="170" style="stroke:var(--good)" stroke-width="3"/><text x="254.5" y="186" text-anchor="middle" style="fill:var(--good)" font-size="12">{9, 10}</text><line x1="325" y1="170" x2="349" y2="170" style="stroke:var(--mark)" stroke-width="3"/><text x="337" y="186" text-anchor="middle" style="fill:var(--mark)" font-size="12">{16}</text>
+</svg>
+<figcaption>Merges height 1, 1, 2, 5, 6 par. Cut 2.5 teen vertical lines kaat-ti hai (orange dots) → 3 clusters; neeche 3 merges hain, to 6 − 3 = 3.</figcaption>
+</figure>
+
 Dhyan do: merges ki ginti ko clusters mat bolo; $n$ se ghatao.
 
 ### 9. Single linkage = MST, chaining
@@ -185,6 +281,18 @@ Single linkage har baar sabse chhoti "cross" edge jodta hai jo do alag component
 - $k$ clusters chahiye to MST ki $k - 1$ **sabse bhaari** edges hata do.
 
 Isi wajah se single linkage **chaining** karta hai: do groups ke beech points ki ek patli line ho to wo step-by-step jod deta hai. Complete linkage compact clusters deta hai par outliers se sensitive hai (max distance outlier se banti hai). Average beech me; Ward k-means jaisa gol clusters.
+
+<figure class="fig">
+<svg viewBox="0 0 440 124" xmlns="http://www.w3.org/2000/svg">
+<line x1="50" y1="58" x2="64" y2="48" style="stroke:var(--info)" stroke-width="2"/><line x1="218" y1="68" x2="232" y2="78" style="stroke:var(--info)" stroke-width="2"/><line x1="236" y1="58" x2="250" y2="68" style="stroke:var(--info)" stroke-width="2"/><line x1="32" y1="68" x2="48" y2="76" style="stroke:var(--info)" stroke-width="2"/><line x1="236" y1="58" x2="252" y2="50" style="stroke:var(--info)" stroke-width="2"/><line x1="50" y1="58" x2="48" y2="76" style="stroke:var(--info)" stroke-width="2"/><line x1="216" y1="50" x2="218" y2="68" style="stroke:var(--info)" stroke-width="2"/><line x1="234" y1="40" x2="236" y2="58" style="stroke:var(--info)" stroke-width="2"/><line x1="28" y1="50" x2="32" y2="68" style="stroke:var(--info)" stroke-width="2"/><line x1="28" y1="50" x2="44" y2="40" style="stroke:var(--info)" stroke-width="2"/><line x1="50" y1="58" x2="66" y2="68" style="stroke:var(--info)" stroke-width="2"/><line x1="236" y1="58" x2="232" y2="78" style="stroke:var(--info)" stroke-width="2"/><line x1="96" y1="60" x2="126" y2="58" style="stroke:var(--info)" stroke-width="2"/><line x1="126" y1="58" x2="156" y2="60" style="stroke:var(--info)" stroke-width="2"/><line x1="156" y1="60" x2="186" y2="58" style="stroke:var(--info)" stroke-width="2"/><line x1="66" y1="68" x2="96" y2="60" style="stroke:var(--info)" stroke-width="2"/><line x1="186" y1="58" x2="216" y2="50" style="stroke:var(--info)" stroke-width="2"/>
+<line x1="252" y1="50" x2="384" y2="58" style="stroke:var(--bad)" stroke-width="2" stroke-dasharray="6 4"/><path d="M312 48 L324 60 M324 48 L312 60" style="fill:none;stroke:var(--bad)" stroke-width="2.5"/>
+<circle cx="28" cy="50" r="5" style="fill:var(--info)"/><circle cx="44" cy="40" r="5" style="fill:var(--info)"/><circle cx="50" cy="58" r="5" style="fill:var(--info)"/><circle cx="32" cy="68" r="5" style="fill:var(--info)"/><circle cx="48" cy="76" r="5" style="fill:var(--info)"/><circle cx="64" cy="48" r="5" style="fill:var(--info)"/><circle cx="66" cy="68" r="5" style="fill:var(--info)"/><circle cx="96" cy="60" r="5" style="fill:var(--info)"/><circle cx="126" cy="58" r="5" style="fill:var(--info)"/><circle cx="156" cy="60" r="5" style="fill:var(--info)"/><circle cx="186" cy="58" r="5" style="fill:var(--info)"/><circle cx="216" cy="50" r="5" style="fill:var(--info)"/><circle cx="218" cy="68" r="5" style="fill:var(--info)"/><circle cx="234" cy="40" r="5" style="fill:var(--info)"/><circle cx="236" cy="58" r="5" style="fill:var(--info)"/><circle cx="232" cy="78" r="5" style="fill:var(--info)"/><circle cx="252" cy="50" r="5" style="fill:var(--info)"/><circle cx="250" cy="68" r="5" style="fill:var(--info)"/><circle cx="384" cy="58" r="5" style="fill:var(--good)"/>
+<text x="46" y="100" text-anchor="middle" style="fill:currentColor" font-size="11">blob</text><text x="140" y="84" text-anchor="middle" style="fill:currentColor" font-size="11">patla trail</text><text x="238" y="104" text-anchor="middle" style="fill:currentColor" font-size="11">blob</text>
+<text x="318" y="40" text-anchor="middle" style="fill:var(--bad)" font-size="11">sabse bhaari edge</text><text x="318" y="78" text-anchor="middle" style="fill:var(--bad)" font-size="11">k = 2: yahi hatao</text>
+<text x="176" y="20" text-anchor="middle" style="fill:var(--info)" font-size="11">chhoti edges: sab ek hi cluster (chaining)</text>
+</svg>
+<figcaption>Lines = MST ki edges = single-linkage ke merges. Trail ki chhoti edges dono blobs ko ek lambe cluster me jod deti hain (chaining); 2 clusters ke liye sirf sabse bhaari edge hat-ti hai.</figcaption>
+</figure>
 
 Dhyan do: "single linkage chaining kam karta hai" — ulta hai.
 

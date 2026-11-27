@@ -75,6 +75,31 @@ $$P(A\mid B)=\frac{|A\cap B|}{|B|}.$$
 
 **Example:** Ek die. Given ki number even hai, number $>3$ hone ka chance? Naya space $\{2,4,6\}$ (3 outcomes). Usme $>3$: $\{4,6\}$. Answer $2/3$. (Bina condition ke $P(>3)=1/2$ tha.)
 
+<figure class="fig">
+<svg viewBox="0 0 400 94" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="18" font-size="13" fill="currentColor">given even: 1, 3, 5 kat gaye</text>
+<rect x="20" y="28" width="34" height="34" fill="none" stroke-dasharray="4 3" style="stroke:var(--muted)"/>
+<line x1="24" y1="58" x2="50" y2="32" style="stroke:var(--muted)"/>
+<text x="37" y="50" text-anchor="middle" font-size="13" style="fill:var(--muted)">1</text>
+<rect x="60" y="28" width="34" height="34" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/>
+<text x="77" y="50" text-anchor="middle" font-size="13" fill="currentColor">2</text>
+<rect x="100" y="28" width="34" height="34" fill="none" stroke-dasharray="4 3" style="stroke:var(--muted)"/>
+<line x1="104" y1="58" x2="130" y2="32" style="stroke:var(--muted)"/>
+<text x="117" y="50" text-anchor="middle" font-size="13" style="fill:var(--muted)">3</text>
+<rect x="140" y="28" width="34" height="34" style="fill:var(--mark);fill-opacity:0.45;stroke:var(--mark)"/>
+<text x="157" y="50" text-anchor="middle" font-size="13" fill="currentColor">4</text>
+<rect x="180" y="28" width="34" height="34" fill="none" stroke-dasharray="4 3" style="stroke:var(--muted)"/>
+<line x1="184" y1="58" x2="210" y2="32" style="stroke:var(--muted)"/>
+<text x="197" y="50" text-anchor="middle" font-size="13" style="fill:var(--muted)">5</text>
+<rect x="220" y="28" width="34" height="34" style="fill:var(--mark);fill-opacity:0.45;stroke:var(--mark)"/>
+<text x="237" y="50" text-anchor="middle" font-size="13" fill="currentColor">6</text>
+<text x="272" y="42" font-size="13" fill="currentColor">naya space: 3</text>
+<text x="272" y="60" font-size="13" fill="currentColor">3 se bade: 2</text>
+<text x="137" y="84" text-anchor="middle" font-size="13" fill="currentColor">P(3 se bada | even) = 2/3</text>
+</svg>
+<figcaption>Given even ke baad sirf 2, 4, 6 bache: yahi naya space hai. Usme 4 aur 6 favourable hain, isliye 3 se divide karo, 6 se nahi.</figcaption>
+</figure>
+
 **Example (formula se):** $P(A)=0.6$, $P(B)=0.25$, $P(A\cap B)=0.1$. $P(A\mid B)=0.1/0.25=0.4$, aur $P(B\mid A)=0.1/0.6\approx0.167$. Dono alag hain!
 
 Dhyan do: "given" ke baad jo event likha hai wahi denominator me jaata hai. Dice ke sawaal me "given" ke baad 36 se divide karna sabse common galti hai.
@@ -88,6 +113,25 @@ $$P(A\cap B)=P(B)\,P(A\mid B)=P(A)\,P(B\mid A).$$
 Ye "pehle ek hua, phir uske hone ke baad doosra" wali soch hai. Teen events ke liye chain: $P(A\cap B\cap C)=P(A)P(B\mid A)P(C\mid A\cap B)$.
 
 **Example:** 10 bulbs me 3 kharab. Bina replacement 2 bulbs nikale. Dono kharab: $P(\text{1st kharab})=3/10$, phir $P(\text{2nd kharab}\mid\text{1st kharab})=2/9$. Multiply: $\frac3{10}\cdot\frac29=\frac{6}{90}=\frac1{15}$.
+
+<figure class="fig">
+<svg viewBox="0 0 440 124" xmlns="http://www.w3.org/2000/svg">
+<circle cx="20" cy="75" r="4" fill="currentColor"/>
+<line x1="24" y1="73" x2="136" y2="41" style="stroke:var(--mark)" stroke-width="3"/>
+<line x1="24" y1="77" x2="136" y2="109" stroke="currentColor"/>
+<circle cx="140" cy="40" r="4" fill="currentColor"/>
+<circle cx="140" cy="110" r="4" fill="currentColor"/>
+<line x1="144" y1="39" x2="266" y2="21" style="stroke:var(--mark)" stroke-width="3"/>
+<line x1="144" y1="42" x2="266" y2="59" stroke="currentColor"/>
+<text x="64" y="38" text-anchor="middle" font-size="13" fill="currentColor">kharab 3/10</text>
+<text x="64" y="118" text-anchor="middle" font-size="13" fill="currentColor">theek 7/10</text>
+<text x="200" y="16" text-anchor="middle" font-size="13" fill="currentColor">kharab 2/9</text>
+<text x="200" y="70" text-anchor="middle" font-size="13" fill="currentColor">theek 7/9</text>
+<text x="276" y="25" font-size="13" fill="currentColor">= 3/10 × 2/9 = 1/15</text>
+<text x="276" y="44" font-size="13" fill="currentColor">(9 bache, 2 kharab)</text>
+</svg>
+<figcaption>Moti raah = pehla kharab, phir doosra kharab. Doosri fraction 2/9 ek conditional probability hai (pehla kharab nikal chuka). Raah ki fractions guna karo: 1/15.</figcaption>
+</figure>
 
 Dhyan do: without replacement wale sequential fractions (pichhla lesson) asal me yahi multiplication rule hai — doosri fraction ek conditional probability hai.
 
@@ -106,6 +150,38 @@ Data aksar table me milta hai. Example: 150 customers.
 - $P(\text{mobile}\cap\text{bought})=30/150=0.2$ (ye joint hai, conditional nahi).
 
 Teeno alag numbers hain! Rule: jo "given" hai, uska row/column total denominator.
+
+<figure class="fig">
+<svg viewBox="0 0 460 132" xmlns="http://www.w3.org/2000/svg">
+<rect x="75" y="30" width="120" height="28" style="fill:var(--info);fill-opacity:0.2"/>
+<rect x="75" y="30" width="60" height="28" style="fill:var(--mark);fill-opacity:0.55"/>
+<path d="M75 30H195V86H75ZM135 30V86M75 58H195" fill="none" stroke="currentColor"/>
+<text x="105" y="24" text-anchor="middle" font-size="11" fill="currentColor">Bought</text>
+<text x="165" y="24" text-anchor="middle" font-size="11" fill="currentColor">Not</text>
+<text x="67" y="49" text-anchor="end" font-size="11" fill="currentColor">Mobile</text>
+<text x="67" y="77" text-anchor="end" font-size="11" fill="currentColor">Desktop</text>
+<text x="105" y="49" text-anchor="middle" font-size="13" fill="currentColor">30</text>
+<text x="165" y="49" text-anchor="middle" font-size="13" fill="currentColor">70</text>
+<text x="105" y="77" text-anchor="middle" font-size="13" fill="currentColor">20</text>
+<text x="165" y="77" text-anchor="middle" font-size="13" fill="currentColor">30</text>
+<text x="135" y="106" text-anchor="middle" font-size="13" fill="currentColor">given mobile: ÷ row 100</text>
+<text x="135" y="124" text-anchor="middle" font-size="13" fill="currentColor">P = 30/100 = 0.3</text>
+<rect x="305" y="30" width="60" height="56" style="fill:var(--good);fill-opacity:0.2"/>
+<rect x="305" y="30" width="60" height="28" style="fill:var(--mark);fill-opacity:0.55"/>
+<path d="M305 30H425V86H305ZM365 30V86M305 58H425" fill="none" stroke="currentColor"/>
+<text x="335" y="24" text-anchor="middle" font-size="11" fill="currentColor">Bought</text>
+<text x="395" y="24" text-anchor="middle" font-size="11" fill="currentColor">Not</text>
+<text x="297" y="49" text-anchor="end" font-size="11" fill="currentColor">Mobile</text>
+<text x="297" y="77" text-anchor="end" font-size="11" fill="currentColor">Desktop</text>
+<text x="335" y="49" text-anchor="middle" font-size="13" fill="currentColor">30</text>
+<text x="395" y="49" text-anchor="middle" font-size="13" fill="currentColor">70</text>
+<text x="335" y="77" text-anchor="middle" font-size="13" fill="currentColor">20</text>
+<text x="395" y="77" text-anchor="middle" font-size="13" fill="currentColor">30</text>
+<text x="365" y="106" text-anchor="middle" font-size="13" fill="currentColor">given bought: ÷ col 50</text>
+<text x="365" y="124" text-anchor="middle" font-size="13" fill="currentColor">P = 30/50 = 0.6</text>
+</svg>
+<figcaption>Upar wala number dono me 30 hai, par neeche alag: given mobile to poori Mobile row (100), given bought to poora Bought column (50). Isliye 0.3 aur 0.6.</figcaption>
+</figure>
 
 Dhyan do: $P(A\mid B)\ne P(B\mid A)$ aam taur par. "Kharidne walon me se mobile wale" aur "mobile walon me se kharidne wale" alag sawaal hain.
 
@@ -127,6 +203,37 @@ Ye wala form symmetric hai (A aur B ki jagah badlo, kuch nahi badalta) aur $P(B)
 
 Dekho, $A$ aur $B$ overlap karte hain phir bhi independent hain.
 
+<figure class="fig">
+<svg viewBox="0 0 470 120" xmlns="http://www.w3.org/2000/svg">
+<text x="103" y="14" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<text x="133" y="14" text-anchor="middle" font-size="11" fill="currentColor">2</text>
+<text x="163" y="14" text-anchor="middle" font-size="11" fill="currentColor">3</text>
+<text x="193" y="14" text-anchor="middle" font-size="11" fill="currentColor">4</text>
+<text x="223" y="14" text-anchor="middle" font-size="11" fill="currentColor">5</text>
+<text x="253" y="14" text-anchor="middle" font-size="11" fill="currentColor">6</text>
+<rect x="90" y="20" width="26" height="24" fill="none" stroke="currentColor"/>
+<rect x="120" y="20" width="26" height="24" style="fill:var(--info);fill-opacity:0.45;stroke:var(--info)"/>
+<rect x="150" y="20" width="26" height="24" fill="none" stroke="currentColor"/>
+<rect x="180" y="20" width="26" height="24" style="fill:var(--info);fill-opacity:0.45;stroke:var(--info)"/>
+<rect x="210" y="20" width="26" height="24" fill="none" stroke="currentColor"/>
+<rect x="240" y="20" width="26" height="24" style="fill:var(--info);fill-opacity:0.45;stroke:var(--info)"/>
+<rect x="90" y="54" width="26" height="24" fill="none" stroke="currentColor"/>
+<rect x="120" y="54" width="26" height="24" style="fill:var(--info);fill-opacity:0.45;stroke:var(--info)"/>
+<path d="M150 54h26v24h-26zM180 54h26v24h-26zM210 54h26v24h-26zM240 54h26v24h-26z" fill="none" stroke-dasharray="3 3" style="stroke:var(--muted)"/>
+<rect x="120" y="88" width="26" height="24" style="fill:var(--info);fill-opacity:0.45;stroke:var(--info)"/>
+<rect x="150" y="88" width="26" height="24" fill="none" stroke="currentColor"/>
+<rect x="180" y="88" width="26" height="24" style="fill:var(--info);fill-opacity:0.45;stroke:var(--info)"/>
+<path d="M90 88h26v24h-26zM210 88h26v24h-26zM240 88h26v24h-26z" fill="none" stroke-dasharray="3 3" style="stroke:var(--muted)"/>
+<text x="10" y="37" font-size="13" fill="currentColor">poora S</text>
+<text x="10" y="71" font-size="13" fill="currentColor">given B</text>
+<text x="10" y="105" font-size="13" fill="currentColor">given C</text>
+<text x="280" y="37" font-size="13" fill="currentColor">even hissa 3/6 = 1/2</text>
+<text x="280" y="71" font-size="13" fill="currentColor">1/2: same → independent</text>
+<text x="280" y="105" font-size="13" fill="currentColor">2/3: badla → dependent</text>
+</svg>
+<figcaption>Rangeen khaane A (even) hain. Poore die me A aadha hai; B = {1,2} ke andar bhi aadha hi, to independent. C = {2,3,4} ke andar A do-tihai ho gaya, to dependent.</figcaption>
+</figure>
+
 Dhyan do: Sawaal me independence na diya ho to $P(A)P(B)$ seedha mat lagao. Pehle check karo ya diye hue data se overlap nikaalo.
 
 ### 5. Mutually exclusive ≠ independent
@@ -138,6 +245,23 @@ Agar $P(A)>0$ aur $P(B)>0$, to $P(A)P(B)>0$, jabki $P(A\cap B)=0$. Dono barabar 
 Ulta bhi: independent events (dono positive probability) me $P(A\cap B)=P(A)P(B)>0$, to unhe **overlap karna hi padega**.
 
 **Example:** Disjoint, $P(A)=0.2$, $P(B)=0.5$: $P(A\cup B)=0.7$ (overlap 0), $P(A\mid B)=0$, aur ye dependent hain (kyunki $P(A)P(B)=0.1\ne0$).
+
+<figure class="fig">
+<svg viewBox="0 0 440 120" xmlns="http://www.w3.org/2000/svg">
+<rect x="10" y="8" width="220" height="104" fill="none" stroke="currentColor"/>
+<circle cx="62" cy="60" r="28" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<circle cx="160" cy="60" r="45" style="fill:var(--good);fill-opacity:0.2;stroke:var(--good)"/>
+<text x="62" y="57" text-anchor="middle" font-size="13" fill="currentColor">A</text>
+<text x="62" y="73" text-anchor="middle" font-size="13" fill="currentColor">0.2</text>
+<text x="160" y="57" text-anchor="middle" font-size="13" fill="currentColor">B</text>
+<text x="160" y="73" text-anchor="middle" font-size="13" fill="currentColor">0.5</text>
+<text x="242" y="28" font-size="13" fill="currentColor">overlap = 0</text>
+<text x="242" y="52" font-size="13" fill="currentColor">P(A)·P(B) = 0.1</text>
+<text x="242" y="76" font-size="13" fill="currentColor">0 ≠ 0.1 → dependent</text>
+<text x="242" y="100" font-size="13" fill="currentColor">P(A | B) = 0, 0.2 nahi</text>
+</svg>
+<figcaption>Ghere alag hain, to overlap 0. Independent hone ke liye overlap 0.1 chahiye tha. B hua to A ka chance 0.2 se seedha 0 ho gaya: ye dependence hai.</figcaption>
+</figure>
 
 Dhyan do: "Exclusive" ek picture ki baat hai (ghere alag). "Independent" ek number ki baat hai (overlap exactly $P(A)P(B)$). Dono ko mix mat karo.
 
@@ -155,6 +279,27 @@ $$P(A\cup B)=1-P(A^c\cap B^c)=1-P(A^c)P(B^c).$$
 
 **Example:** $P(A)=0.2$, $P(B)=0.5$, independent. $1-0.8\times0.5=0.6$. Check: $0.2+0.5-0.2\cdot0.5=0.6$. ✓
 
+<figure class="fig">
+<svg viewBox="0 0 460 132" xmlns="http://www.w3.org/2000/svg">
+<path d="M60 24H360V74H120V124H60Z" style="fill:var(--mark);fill-opacity:0.3"/>
+<rect x="120" y="74" width="240" height="50" style="fill:var(--muted);fill-opacity:0.25"/>
+<path d="M60 24H360V124H60ZM120 24V124M60 74H360" fill="none" stroke="currentColor"/>
+<text x="90" y="16" text-anchor="middle" font-size="13" fill="currentColor">A 0.2</text>
+<text x="240" y="16" text-anchor="middle" font-size="13" fill="currentColor">Aᶜ 0.8</text>
+<text x="4" y="54" font-size="13" fill="currentColor">B 0.5</text>
+<text x="4" y="104" font-size="13" fill="currentColor">Bᶜ 0.5</text>
+<text x="90" y="54" text-anchor="middle" font-size="13" fill="currentColor">0.1</text>
+<text x="90" y="104" text-anchor="middle" font-size="13" fill="currentColor">0.1</text>
+<text x="240" y="54" text-anchor="middle" font-size="13" fill="currentColor">0.4</text>
+<text x="240" y="98" text-anchor="middle" font-size="13" fill="currentColor">0.8 × 0.5 = 0.4</text>
+<text x="240" y="115" text-anchor="middle" font-size="12" fill="currentColor">dono nahi</text>
+<text x="372" y="50" font-size="13" fill="currentColor">union</text>
+<text x="372" y="70" font-size="13" fill="currentColor">= 1 − 0.4</text>
+<text x="372" y="90" font-size="13" fill="currentColor">= 0.6</text>
+</svg>
+<figcaption>Independent ho to charon khaane patti × patti se bante hain. "Dono nahi" wala khaana 0.8 × 0.5 = 0.4 hai; baaki teen rangeen khaane milkar union = 0.6.</figcaption>
+</figure>
+
 Dhyan do: ye shortcut sirf independent events ke liye hai.
 
 ### 7. Positive aur negative association
@@ -165,11 +310,54 @@ $$P(A\mid B)>P(A)\iff P(A\cap B)>P(A)P(B)\iff P(B\mid A)>P(B).$$
 
 **Example:** Upar wale table me $P(\text{bought})=50/150\approx0.333$, $P(\text{bought}\mid\text{mobile})=0.3<0.333$. To $P(\text{mobile}\mid\text{bought})=0.6$ bhi $P(\text{mobile})=100/150\approx0.667$ se kam hona chahiye. ✓
 
+<figure class="fig">
+<svg viewBox="0 0 440 102" xmlns="http://www.w3.org/2000/svg">
+<text x="6" y="22" font-size="13" fill="currentColor">P(bought)</text>
+<rect x="160" y="10" width="80" height="14" style="fill:var(--muted);fill-opacity:0.5;stroke:var(--muted)"/>
+<text x="246" y="22" font-size="13" fill="currentColor">0.333</text>
+<text x="6" y="42" font-size="13" fill="currentColor">P(bought | mobile)</text>
+<rect x="160" y="30" width="72" height="14" style="fill:var(--info);fill-opacity:0.5;stroke:var(--info)"/>
+<text x="238" y="42" font-size="13" fill="currentColor">0.30 (kam)</text>
+<text x="6" y="72" font-size="13" fill="currentColor">P(mobile)</text>
+<rect x="160" y="60" width="160" height="14" style="fill:var(--muted);fill-opacity:0.5;stroke:var(--muted)"/>
+<text x="326" y="72" font-size="13" fill="currentColor">0.667</text>
+<text x="6" y="92" font-size="13" fill="currentColor">P(mobile | bought)</text>
+<rect x="160" y="80" width="144" height="14" style="fill:var(--info);fill-opacity:0.5;stroke:var(--info)"/>
+<text x="310" y="92" font-size="13" fill="currentColor">0.60 (kam)</text>
+</svg>
+<figcaption>Mobile jaanne se bought ka chance ghata (0.333 → 0.30). To bought jaanne se mobile ka chance bhi ghatta hai (0.667 → 0.60). Dono hamesha ek hi disha me chalte hain.</figcaption>
+</figure>
+
 Dhyan do: ek taraf badhe aur doosri taraf ghate — ye kabhi nahi hota.
 
 ### 8. "Given" ke baad enumeration karo, shortcut mat socho
 
 "3 coins, given at least one head, teeno heads ki probability?" — log sochte hain "ek head ho gaya, do toss bache, to $\frac12\cdot\frac12=\frac14$". Galat, kyunki ye nahi bataya ki **kaunsa** toss head tha. Restricted space likho: TTT ko chhod kar baaki sab — $\{HTT, THT, TTH, HHT, HTH, THH, HHH\}$ (7 outcomes). Teeno heads: 1. Answer $1/7$.
+
+<figure class="fig">
+<svg viewBox="0 0 440 84" xmlns="http://www.w3.org/2000/svg">
+<text x="14" y="16" font-size="13" fill="currentColor">given: kam se kam ek head → TTT hata, 7 bache</text>
+<rect x="14" y="24" width="46" height="28" style="fill:var(--mark);fill-opacity:0.45;stroke:var(--mark)"/>
+<text x="37" y="43" text-anchor="middle" font-size="13" fill="currentColor">HHH</text>
+<rect x="66" y="24" width="46" height="28" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)"/>
+<text x="89" y="43" text-anchor="middle" font-size="13" fill="currentColor">HHT</text>
+<rect x="118" y="24" width="46" height="28" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)"/>
+<text x="141" y="43" text-anchor="middle" font-size="13" fill="currentColor">HTH</text>
+<rect x="170" y="24" width="46" height="28" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)"/>
+<text x="193" y="43" text-anchor="middle" font-size="13" fill="currentColor">THH</text>
+<rect x="222" y="24" width="46" height="28" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)"/>
+<text x="245" y="43" text-anchor="middle" font-size="13" fill="currentColor">HTT</text>
+<rect x="274" y="24" width="46" height="28" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)"/>
+<text x="297" y="43" text-anchor="middle" font-size="13" fill="currentColor">THT</text>
+<rect x="326" y="24" width="46" height="28" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)"/>
+<text x="349" y="43" text-anchor="middle" font-size="13" fill="currentColor">TTH</text>
+<rect x="378" y="24" width="46" height="28" fill="none" stroke-dasharray="4 3" style="stroke:var(--muted)"/>
+<line x1="382" y1="48" x2="420" y2="28" style="stroke:var(--bad)" stroke-width="2"/>
+<text x="401" y="43" text-anchor="middle" font-size="13" style="fill:var(--muted)">TTT</text>
+<text x="220" y="74" text-anchor="middle" font-size="13" fill="currentColor">P(HHH | kam se kam ek H) = 1/7, 1/4 nahi</text>
+</svg>
+<figcaption>Naya space = 7 outcomes (TTT kat gaya), sab barabar chance wale. Unme HHH sirf 1 hai, isliye 1/7.</figcaption>
+</figure>
 
 Dhyan do: condition "kam se kam" wali ho to restricted space ko poora list karo.
 

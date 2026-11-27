@@ -57,6 +57,39 @@ Ab socho tree ko ek line me likhna hai. Kis order me nodes padhein? Teen natural
 
 **Idea:** har node par teen kaam hain — N (node khud likho), L (left subtree poora ghumo), R (right subtree poora ghumo). Order badlo to traversal badal jaata hai.
 
+<figure class="fig">
+<svg viewBox="0 0 520 180" xmlns="http://www.w3.org/2000/svg">
+<path d="M110 30 L70 60 M53 79 L35 103 M68 78 L88 104 M90 125 L76 149 M102 125 L116 149 M130 30 L170 60 M187 79 L205 103 M206 126 L194 148" style="fill:none;stroke:currentColor"/>
+<circle cx="120" cy="22" r="13" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<text x="120" y="27" text-anchor="middle" style="fill:currentColor">8</text>
+<circle cx="60" cy="68" r="13" style="fill:none;stroke:currentColor"/>
+<text x="60" y="73" text-anchor="middle" style="fill:currentColor">3</text>
+<circle cx="180" cy="68" r="13" style="fill:none;stroke:currentColor"/>
+<text x="180" y="73" text-anchor="middle" style="fill:currentColor">10</text>
+<circle cx="28" cy="114" r="13" style="fill:none;stroke:currentColor"/>
+<text x="28" y="119" text-anchor="middle" style="fill:currentColor">1</text>
+<circle cx="96" cy="114" r="13" style="fill:none;stroke:currentColor"/>
+<text x="96" y="119" text-anchor="middle" style="fill:currentColor">6</text>
+<circle cx="212" cy="114" r="13" style="fill:none;stroke:currentColor"/>
+<text x="212" y="119" text-anchor="middle" style="fill:currentColor">14</text>
+<circle cx="70" cy="160" r="13" style="fill:none;stroke:currentColor"/>
+<text x="70" y="165" text-anchor="middle" style="fill:currentColor">4</text>
+<circle cx="122" cy="160" r="13" style="fill:none;stroke:currentColor"/>
+<text x="122" y="165" text-anchor="middle" style="fill:currentColor">7</text>
+<circle cx="188" cy="160" r="13" style="fill:none;stroke:currentColor"/>
+<text x="188" y="165" text-anchor="middle" style="fill:currentColor">13</text>
+<text x="248" y="22" style="fill:var(--info)">Preorder (N L R)</text>
+<text x="248" y="40" style="fill:currentColor">8 3 1 6 4 7 10 14 13</text>
+<text x="248" y="66" style="fill:var(--info)">Inorder (L N R)</text>
+<text x="248" y="84" style="fill:currentColor">1 3 4 6 7 8 10 13 14</text>
+<text x="248" y="110" style="fill:var(--info)">Postorder (L R N)</text>
+<text x="248" y="128" style="fill:currentColor">1 4 7 6 3 13 14 10 8</text>
+<text x="248" y="154" style="fill:var(--info)">Level order (upar se neeche)</text>
+<text x="248" y="172" style="fill:currentColor">8 3 10 1 6 14 4 7 13</text>
+</svg>
+<figcaption>Yahi tree poore lesson me use hota hai. Traversals me farak sirf itna hai ki node (N) ko left (L) aur right (R) subtree se pehle, beech me ya baad me likhte ho.</figcaption>
+</figure>
+
 | Traversal | Order | Figure wale tree par |
 |---|---|---|
 | Preorder | N L R | 8 3 1 6 4 7 10 14 13 |
@@ -138,6 +171,39 @@ Example: h = 3 → 15; h = 5 → 63.
 
 **Min nodes, height h:** ek seedhi chain: $h + 1$ nodes.
 
+<figure class="fig">
+<svg viewBox="0 0 480 156" xmlns="http://www.w3.org/2000/svg">
+<path d="M121 24 L79 50 M135 24 L177 50 M67 60 L49 82 M77 60 L95 82 M179 60 L161 82 M189 60 L207 82 M41 95 L33 115 M47 95 L55 115 M97 95 L89 115 M103 95 L111 115 M153 95 L145 115 M159 95 L167 115 M209 95 L201 115 M215 95 L223 115" style="fill:none;stroke:currentColor"/>
+<circle cx="128" cy="20" r="8" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<circle cx="72" cy="54" r="8" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<circle cx="184" cy="54" r="8" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<circle cx="44" cy="88" r="8" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<circle cx="100" cy="88" r="8" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<circle cx="156" cy="88" r="8" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<circle cx="212" cy="88" r="8" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<circle cx="30" cy="122" r="8" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<circle cx="58" cy="122" r="8" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<circle cx="86" cy="122" r="8" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<circle cx="114" cy="122" r="8" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<circle cx="142" cy="122" r="8" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<circle cx="170" cy="122" r="8" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<circle cx="198" cy="122" r="8" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<circle cx="226" cy="122" r="8" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<text x="244" y="25" style="fill:var(--info)">depth 0: 1</text>
+<text x="244" y="59" style="fill:var(--info)">depth 1: 2</text>
+<text x="244" y="93" style="fill:var(--info)">depth 2: 4</text>
+<text x="244" y="127" style="fill:var(--info)">depth 3: 8</text>
+<path d="M352 27 L366 47 M374 61 L388 81 M396 95 L410 115" style="fill:none;stroke:currentColor"/>
+<circle cx="348" cy="20" r="8" style="fill:var(--good);fill-opacity:0.25;stroke:currentColor"/>
+<circle cx="370" cy="54" r="8" style="fill:var(--good);fill-opacity:0.25;stroke:currentColor"/>
+<circle cx="392" cy="88" r="8" style="fill:var(--good);fill-opacity:0.25;stroke:currentColor"/>
+<circle cx="414" cy="122" r="8" style="fill:var(--good);fill-opacity:0.25;stroke:currentColor"/>
+<text x="128" y="148" text-anchor="middle" style="fill:currentColor">max: 1+2+4+8 = 15 nodes</text>
+<text x="381" y="148" text-anchor="middle" style="fill:currentColor">min: h + 1 = 4 nodes</text>
+</svg>
+<figcaption>Dono trees ki height 3 hai (3 edges). Sabse bhara tree: har depth par nodes double, total 2⁴ − 1 = 15. Sabse patla: ek seedhi chain, sirf 4 nodes.</figcaption>
+</figure>
+
 **Min height, n nodes:** $n \le 2^{h+1} - 1$ ⇒ $h \ge \log_2(n+1) - 1$ ⇒ $h_{min} = \lceil \log_2(n+1) \rceil - 1 = \lfloor \log_2 n \rfloor$.
 Example: n = 100: $\log_2 100 \approx 6.64$ → $h_{min} = 6$ (height 6 me 127 tak aa sakte hain, height 5 me sirf 63).
 
@@ -158,6 +224,38 @@ Dono barabar: $n_0 + n_1 + n_2 - 1 = n_1 + 2n_2$ ⇒ $n_0 = n_2 + 1$. $n_1$ canc
 
 Figure wale tree me: do children wale = 8, 3, 6 → $n_2 = 3$; leaves = 4 ✓.
 
+<figure class="fig">
+<svg viewBox="0 0 510 180" xmlns="http://www.w3.org/2000/svg">
+<path d="M110 30 L70 60 M53 79 L35 103 M68 78 L88 104 M90 125 L76 149 M102 125 L116 149 M130 30 L170 60 M187 79 L205 103 M206 126 L194 148" style="fill:none;stroke:currentColor"/>
+<circle cx="120" cy="22" r="13" style="fill:var(--mark);fill-opacity:0.3;stroke:currentColor"/>
+<text x="120" y="27" text-anchor="middle" style="fill:currentColor">8</text>
+<circle cx="60" cy="68" r="13" style="fill:var(--mark);fill-opacity:0.3;stroke:currentColor"/>
+<text x="60" y="73" text-anchor="middle" style="fill:currentColor">3</text>
+<circle cx="180" cy="68" r="13" style="fill:none;stroke:var(--muted);stroke-dasharray:3 3"/>
+<text x="180" y="73" text-anchor="middle" style="fill:currentColor">10</text>
+<circle cx="28" cy="114" r="13" style="fill:var(--good);fill-opacity:0.3;stroke:var(--good)"/>
+<text x="28" y="119" text-anchor="middle" style="fill:currentColor">1</text>
+<circle cx="96" cy="114" r="13" style="fill:var(--mark);fill-opacity:0.3;stroke:currentColor"/>
+<text x="96" y="119" text-anchor="middle" style="fill:currentColor">6</text>
+<circle cx="212" cy="114" r="13" style="fill:none;stroke:var(--muted);stroke-dasharray:3 3"/>
+<text x="212" y="119" text-anchor="middle" style="fill:currentColor">14</text>
+<circle cx="70" cy="160" r="13" style="fill:var(--good);fill-opacity:0.3;stroke:var(--good)"/>
+<text x="70" y="165" text-anchor="middle" style="fill:currentColor">4</text>
+<circle cx="122" cy="160" r="13" style="fill:var(--good);fill-opacity:0.3;stroke:var(--good)"/>
+<text x="122" y="165" text-anchor="middle" style="fill:currentColor">7</text>
+<circle cx="188" cy="160" r="13" style="fill:var(--good);fill-opacity:0.3;stroke:var(--good)"/>
+<text x="188" y="165" text-anchor="middle" style="fill:currentColor">13</text>
+<circle cx="256" cy="35" r="6" style="fill:var(--mark);fill-opacity:0.3;stroke:currentColor"/>
+<text x="270" y="40" style="fill:currentColor">do children (n₂ = 3): 8, 3, 6</text>
+<circle cx="256" cy="67" r="6" style="fill:var(--good);fill-opacity:0.3;stroke:var(--good)"/>
+<text x="270" y="72" style="fill:currentColor">leaves (n₀ = 4): 1, 4, 7, 13</text>
+<circle cx="256" cy="99" r="6" style="fill:none;stroke:var(--muted);stroke-dasharray:3 3"/>
+<text x="270" y="104" style="fill:currentColor">ek child (n₁ = 2): 10, 14</text>
+<text x="270" y="144" style="fill:var(--good)">n₀ = n₂ + 1 → 4 = 3 + 1</text>
+</svg>
+<figcaption>Is tree me do children wale nodes 3 hain aur leaves 4 = 3 + 1. Ek child wale nodes (10, 14) is ginti me aate hi nahi.</figcaption>
+</figure>
+
 **Full tree** (har node ke 0 ya 2 children), L leaves: $n_2 = L - 1$, to nodes $= L + (L-1) = 2L - 1$. Example: 20 leaves → 39 nodes.
 
 Dhyan do: $n_1$ ko leaves me mat jodo; wo sirf total nodes badhata hai.
@@ -170,6 +268,46 @@ Dhyan do: $n_1$ ko leaves me mat jodo; wo sirf total nodes badhata hai.
 
 **Shape order par depend karti hai:** 1, 2, 3, 4, 5 sorted order me daalo to har key right me jaata hai — ek chain, height 4 = n − 1.
 
+<figure class="fig">
+<svg viewBox="0 0 480 172" xmlns="http://www.w3.org/2000/svg">
+<text x="10" y="18" style="fill:currentColor">insert 4:</text>
+<path d="M161 29 L209 59 M71 76 L49 100 M229 76 L251 100" style="fill:none;stroke:currentColor"/>
+<path d="M139 29 L91 59 M89 76 L111 100" style="fill:none;stroke:var(--info);stroke-width:2"/>
+<path d="M113 121 L97 143" style="fill:none;stroke:var(--good);stroke-dasharray:4 3;stroke-width:2"/>
+<circle cx="150" cy="22" r="13" style="fill:var(--info);fill-opacity:0.15;stroke:currentColor"/>
+<text x="150" y="27" text-anchor="middle" style="fill:currentColor">8</text>
+<circle cx="80" cy="66" r="13" style="fill:var(--info);fill-opacity:0.15;stroke:currentColor"/>
+<text x="80" y="71" text-anchor="middle" style="fill:currentColor">3</text>
+<circle cx="220" cy="66" r="13" style="fill:none;stroke:currentColor"/>
+<text x="220" y="71" text-anchor="middle" style="fill:currentColor">10</text>
+<circle cx="40" cy="110" r="13" style="fill:none;stroke:currentColor"/>
+<text x="40" y="115" text-anchor="middle" style="fill:currentColor">1</text>
+<circle cx="120" cy="110" r="13" style="fill:var(--info);fill-opacity:0.15;stroke:currentColor"/>
+<text x="120" y="115" text-anchor="middle" style="fill:currentColor">6</text>
+<circle cx="260" cy="110" r="13" style="fill:none;stroke:currentColor"/>
+<text x="260" y="115" text-anchor="middle" style="fill:currentColor">14</text>
+<circle cx="90" cy="154" r="13" style="fill:var(--good);fill-opacity:0.25;stroke:var(--good);stroke-dasharray:4 3"/>
+<text x="90" y="159" text-anchor="middle" style="fill:currentColor">4</text>
+<text x="100" y="40" text-anchor="end" style="fill:var(--info)">4 &lt; 8</text>
+<text x="112" y="84" style="fill:var(--info)">4 &gt; 3</text>
+<text x="122" y="138" style="fill:var(--info)">4 &lt; 6</text>
+<path d="M348 32 L357 45 M373 65 L382 78 M398 98 L407 111 M423 131 L432 144" style="fill:none;stroke:currentColor"/>
+<circle cx="340" cy="22" r="13" style="fill:none;stroke:currentColor"/>
+<text x="340" y="27" text-anchor="middle" style="fill:currentColor">1</text>
+<circle cx="365" cy="55" r="13" style="fill:none;stroke:currentColor"/>
+<text x="365" y="60" text-anchor="middle" style="fill:currentColor">2</text>
+<circle cx="390" cy="88" r="13" style="fill:none;stroke:currentColor"/>
+<text x="390" y="93" text-anchor="middle" style="fill:currentColor">3</text>
+<circle cx="415" cy="121" r="13" style="fill:none;stroke:currentColor"/>
+<text x="415" y="126" text-anchor="middle" style="fill:currentColor">4</text>
+<circle cx="440" cy="154" r="13" style="fill:none;stroke:currentColor"/>
+<text x="440" y="159" text-anchor="middle" style="fill:currentColor">5</text>
+<text x="290" y="124" style="fill:var(--muted)">sorted order:</text>
+<text x="290" y="144" style="fill:var(--muted)">height 4</text>
+</svg>
+<figcaption>Left: 4 ka raasta — 8 se chhota → left, 3 se bada → right, 6 se chhota → 6 ka left child. Right: 1, 2, 3, 4, 5 sorted order me daalo to har key right me jaata hai, chain banti hai (height 4).</figcaption>
+</figure>
+
 Dhyan do: insertion order ≠ preorder ≠ level order. Tree bana kar hi traversal nikaalo.
 
 ### 6. BST search path aur interval check
@@ -181,6 +319,35 @@ Search key k: root se compare karo, chhota → left, bada → right. Har compare
 **Example:** kya 70, 30, 60, 40, 80, 50 ek path ho sakta hai (search 50)?
 - 70: 50 < 70 → (−∞, 70). 30 andar ✓, 50 > 30 → (30, 70). 60 ✓ → (30, 60). 40 ✓ → (40, 60). 80 ∉ (40, 60) ✗.
 Impossible — 80 ko 70 ke left subtree me nahi ho sakta.
+
+<figure class="fig">
+<svg viewBox="0 0 500 124" xmlns="http://www.w3.org/2000/svg">
+<rect x="40" y="14" width="320" height="12" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/>
+<text x="8" y="25" style="fill:currentColor">70:</text>
+<text x="368" y="25" style="fill:var(--muted)">(−∞, 70)</text>
+<rect x="120" y="32" width="240" height="12" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/>
+<text x="8" y="43" style="fill:currentColor">30:</text>
+<text x="368" y="43" style="fill:var(--muted)">(30, 70)</text>
+<rect x="120" y="50" width="180" height="12" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/>
+<text x="8" y="61" style="fill:currentColor">60:</text>
+<text x="308" y="61" style="fill:var(--muted)">(30, 60)</text>
+<rect x="180" y="68" width="120" height="12" style="fill:var(--mark);fill-opacity:0.35;stroke:currentColor"/>
+<text x="8" y="79" style="fill:currentColor">40:</text>
+<text x="308" y="79" style="fill:var(--muted)">(40, 60)</text>
+<text x="420" y="79" text-anchor="middle" style="fill:var(--bad)">80 bahar</text>
+<line x1="40" y1="96" x2="470" y2="96" style="stroke:currentColor"/>
+<path d="M120 92 V100 M180 92 V100 M240 92 V100 M300 92 V100 M360 92 V100 M420 92 V100" style="fill:none;stroke:currentColor"/>
+<text x="120" y="116" text-anchor="middle" style="fill:var(--muted)">30</text>
+<text x="180" y="116" text-anchor="middle" style="fill:var(--muted)">40</text>
+<text x="240" y="116" text-anchor="middle" style="fill:var(--good)">50</text>
+<text x="300" y="116" text-anchor="middle" style="fill:var(--muted)">60</text>
+<text x="360" y="116" text-anchor="middle" style="fill:var(--muted)">70</text>
+<text x="420" y="116" text-anchor="middle" style="fill:var(--bad)">80</text>
+<circle cx="240" cy="96" r="4" style="fill:var(--good);fill-opacity:1;stroke:var(--good)"/>
+<circle cx="420" cy="96" r="4" style="fill:var(--bad);fill-opacity:1;stroke:var(--bad)"/>
+</svg>
+<figcaption>Search 50, path 70, 30, 60, 40, 80. Har row: us key se compare karne ke baad 50 ka allowed range. 40 ke baad range (40, 60) hai; agla key 80 iske bahar hai, isliye path impossible.</figcaption>
+</figure>
 
 Dhyan do: sirf parent se compare karna kaafi nahi — **saare** pichle keys ki boundary check karo.
 

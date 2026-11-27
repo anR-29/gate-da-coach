@@ -128,6 +128,39 @@ Output:
 ```
 `a[1:4] = ["x"]` teen elements (index 1, 2, 3) ki jagah ek daal deta hai — length badal gayi. `del a[::2]` index 0, 2, 4, … hata deta hai.
 
+<figure class="fig">
+<svg viewBox="0 0 460 148" xmlns="http://www.w3.org/2000/svg">
+<text x="8" y="28" font-size="12" fill="currentColor">a (6 items)</text>
+<rect x="186" y="10" width="108" height="26" style="fill:var(--mark);fill-opacity:0.2;stroke:var(--mark)"/>
+<path d="M150,10h216v26h-216z M186,10v26 M222,10v26 M258,10v26 M294,10v26 M330,10v26" fill="none" stroke="currentColor"/>
+<text x="168" y="28" font-size="12" text-anchor="middle" fill="currentColor">0</text>
+<text x="204" y="28" font-size="12" text-anchor="middle" fill="currentColor">1</text>
+<text x="240" y="28" font-size="12" text-anchor="middle" fill="currentColor">2</text>
+<text x="276" y="28" font-size="12" text-anchor="middle" fill="currentColor">3</text>
+<text x="312" y="28" font-size="12" text-anchor="middle" fill="currentColor">4</text>
+<text x="348" y="28" font-size="12" text-anchor="middle" fill="currentColor">5</text>
+<path d="M186,36 L194,52 M294,36 L214,52" fill="none" style="stroke:var(--mark)"/>
+<text x="8" y="86" font-size="12" fill="currentColor">a[1:4] = ["x"]</text>
+<path d="M150,68h36v26h-36z M222,68h36v26h-36z" style="fill:var(--bad);fill-opacity:0.15;stroke:var(--bad)"/>
+<path d="M150,68h144v26h-144z M186,68v26 M222,68v26 M258,68v26" fill="none" stroke="currentColor"/>
+<text x="168" y="86" font-size="12" text-anchor="middle" fill="currentColor">0</text>
+<text x="168" y="64" font-size="12" text-anchor="middle" style="fill:var(--info)">0</text>
+<text x="204" y="86" font-size="12" text-anchor="middle" font-weight="bold" style="fill:var(--mark)">x</text>
+<text x="204" y="64" font-size="12" text-anchor="middle" style="fill:var(--info)">1</text>
+<text x="240" y="86" font-size="12" text-anchor="middle" fill="currentColor">4</text>
+<text x="240" y="64" font-size="12" text-anchor="middle" style="fill:var(--info)">2</text>
+<text x="276" y="86" font-size="12" text-anchor="middle" fill="currentColor">5</text>
+<text x="276" y="64" font-size="12" text-anchor="middle" style="fill:var(--info)">3</text>
+<text x="302" y="86" font-size="12" style="fill:var(--bad)">index 0, 2 hatao</text>
+<path d="M204,94 V116 M276,94 L240,116" fill="none" stroke="currentColor"/>
+<text x="8" y="134" font-size="12" fill="currentColor">del a[::2]</text>
+<path d="M186,116h72v26h-72z M222,116v26" fill="none" stroke="currentColor"/>
+<text x="204" y="134" font-size="12" text-anchor="middle" font-weight="bold" style="fill:var(--mark)">x</text>
+<text x="240" y="134" font-size="12" text-anchor="middle" fill="currentColor">5</text>
+</svg>
+<figcaption>a[1:4] = ["x"] index 1, 2, 3 ke teen cells ki jagah ek x rakh deta hai, length 6 se 4. Phir del a[::2] index 0 aur 2 hata deta hai: bacha ['x', 5].</figcaption>
+</figure>
+
 Dhyan do: `append([3, 4])` ek element (poori list) jodta hai; `extend([3, 4])` do elements.
 
 ### 2. Alias: `b = a` copy nahi hai
@@ -145,6 +178,34 @@ Output:
 ```
 [1, 2, 3, 4] [1, 2, 3, 5] True False
 ```
+
+<figure class="fig">
+<svg viewBox="0 0 440 130" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="py-collections-s2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<path d="M14,20h30v22h-30z M14,52h30v22h-30z M14,98h30v22h-30z" fill="none" style="stroke:var(--info)"/>
+<text x="29" y="36" font-size="12" text-anchor="middle" fill="currentColor">a</text>
+<text x="29" y="68" font-size="12" text-anchor="middle" fill="currentColor">b</text>
+<text x="29" y="114" font-size="12" text-anchor="middle" fill="currentColor">c</text>
+<text x="130" y="24" font-size="12" style="fill:var(--mark)">b.append(4): a me bhi dikha</text>
+<path d="M130,32h136v28h-136z M164,32v28 M198,32v28 M232,32v28" fill="none" stroke="currentColor"/>
+<text x="130" y="86" font-size="12" style="fill:var(--good)">c = a[:] → alag list (copy)</text>
+<path d="M130,94h136v28h-136z M164,94v28 M198,94v28 M232,94v28" fill="none" style="stroke:var(--good)"/>
+<text x="147" y="51" font-size="12" text-anchor="middle" fill="currentColor">1</text>
+<text x="181" y="51" font-size="12" text-anchor="middle" fill="currentColor">2</text>
+<text x="215" y="51" font-size="12" text-anchor="middle" fill="currentColor">3</text>
+<text x="249" y="51" font-size="12" text-anchor="middle" font-weight="bold" style="fill:var(--mark)">4</text>
+<text x="147" y="113" font-size="12" text-anchor="middle" fill="currentColor">1</text>
+<text x="181" y="113" font-size="12" text-anchor="middle" fill="currentColor">2</text>
+<text x="215" y="113" font-size="12" text-anchor="middle" fill="currentColor">3</text>
+<text x="249" y="113" font-size="12" text-anchor="middle" font-weight="bold" style="fill:var(--mark)">5</text>
+<line x1="46" y1="31" x2="126" y2="42" marker-end="url(#py-collections-s2-arrow)" stroke="currentColor"/>
+<line x1="46" y1="63" x2="126" y2="50" marker-end="url(#py-collections-s2-arrow)" stroke="currentColor"/>
+<line x1="46" y1="109" x2="126" y2="108" marker-end="url(#py-collections-s2-arrow)" stroke="currentColor"/>
+<text x="280" y="51" font-size="12" style="fill:var(--good)">a is b → True</text>
+<text x="280" y="113" font-size="12" style="fill:var(--bad)">a is c → False</text>
+</svg>
+<figcaption>a aur b ek hi list ke do naam hain, isliye b.append(4) a me bhi dikhta hai. c = a[:] alag list hai; uska 5 kisi aur ko nahi dikhta.</figcaption>
+</figure>
 
 Dhyan do: function ko list pass karna bhi alias hai — function andar `append` kare to bahar wali list badal jaati hai.
 
@@ -164,6 +225,33 @@ Output:
 ```
 [1, 2] [1, 2] [1, 2, 3]
 ```
+
+<figure class="fig">
+<svg viewBox="0 0 440 132" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="py-collections-s3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<path d="M14,20h30v22h-30z M14,50h30v22h-30z M14,98h30v22h-30z" fill="none" style="stroke:var(--info)"/>
+<text x="29" y="36" font-size="12" text-anchor="middle" fill="currentColor">y</text>
+<text x="29" y="66" font-size="12" text-anchor="middle" fill="currentColor">z</text>
+<text x="29" y="114" font-size="12" text-anchor="middle" fill="currentColor">x</text>
+<path d="M130,30h68v28h-68z M164,30v28" fill="none" stroke="currentColor"/>
+<text x="147" y="49" font-size="12" text-anchor="middle" fill="currentColor">1</text>
+<text x="181" y="49" font-size="12" text-anchor="middle" font-weight="bold" style="fill:var(--mark)">2</text>
+<path d="M130,94h102v28h-102z M164,94v28 M198,94v28" fill="none" style="stroke:var(--good)"/>
+<text x="147" y="113" font-size="12" text-anchor="middle" fill="currentColor">1</text>
+<text x="181" y="113" font-size="12" text-anchor="middle" fill="currentColor">2</text>
+<text x="215" y="113" font-size="12" text-anchor="middle" font-weight="bold" style="fill:var(--mark)">3</text>
+<line x1="46" y1="31" x2="126" y2="40" marker-end="url(#py-collections-s3-arrow)" stroke="currentColor"/>
+<line x1="46" y1="61" x2="126" y2="49" marker-end="url(#py-collections-s3-arrow)" stroke="currentColor"/>
+<line x1="46" y1="109" x2="126" y2="108" marker-end="url(#py-collections-s3-arrow)" stroke="currentColor"/>
+<line x1="46" y1="103" x2="126" y2="58" stroke-dasharray="4 3" marker-end="url(#py-collections-s3-arrow)" style="stroke:var(--muted)"/>
+<text x="92" y="90" font-size="12" fill="currentColor">pehle</text>
+<text x="212" y="42" font-size="12" fill="currentColor">x += [2]: wahi list badi hui</text>
+<text x="212" y="58" font-size="12" fill="currentColor">y, z ko bhi 2 dikha</text>
+<text x="246" y="106" font-size="12" fill="currentColor">x = x + [3]: NAYI list</text>
+<text x="246" y="122" font-size="12" fill="currentColor">sirf x idhar aaya</text>
+</svg>
+<figcaption>x += [2] ne purani list ko hi badla, isliye usi list ke naam y aur z ko bhi [1, 2] dikhta hai. x = x + [3] ne nayi list banayi aur sirf naam x us par gaya.</figcaption>
+</figure>
 
 Dhyan do: numbers/strings/tuples immutable hain, unpar `+=` hamesha naya object banata hai.
 
@@ -204,6 +292,41 @@ Output:
 ```
 Comprehension har baar `[0] * 3` naya banata hai, isliye rows independent.
 
+<figure class="fig">
+<svg viewBox="0 0 460 150" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="py-collections-s4-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="8" y="14" font-size="12" fill="currentColor">copy.copy: andar ki list share</text>
+<text x="240" y="14" font-size="12" fill="currentColor">[[0]*3]*2: ek hi row</text>
+<line x1="230" y1="6" x2="230" y2="146" style="stroke:var(--muted)"/>
+<path d="M10,24h44v20h-44z M10,52h44v20h-44z M10,106h44v20h-44z M240,24h60v20h-60z M240,52h60v20h-60z M240,98h60v20h-60z M240,126h60v20h-60z" fill="none" style="stroke:var(--info)"/>
+<path d="M120,36h94v24h-94z M360,36h92v24h-92z" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)"/>
+<path d="M120,104h94v24h-94z M360,96h92v24h-92z M360,124h92v24h-92z" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/>
+<text x="32" y="38" font-size="12" text-anchor="middle" fill="currentColor">a[0]</text>
+<text x="32" y="66" font-size="12" text-anchor="middle" fill="currentColor">s[0]</text>
+<text x="32" y="120" font-size="12" text-anchor="middle" fill="currentColor">d[0]</text>
+<text x="270" y="38" font-size="12" text-anchor="middle" fill="currentColor">grid[0]</text>
+<text x="270" y="66" font-size="12" text-anchor="middle" fill="currentColor">grid[1]</text>
+<text x="270" y="112" font-size="12" text-anchor="middle" fill="currentColor">safe[0]</text>
+<text x="270" y="140" font-size="12" text-anchor="middle" fill="currentColor">safe[1]</text>
+<text x="167" y="53" font-size="12" text-anchor="middle" fill="currentColor">[1, 2, 9]</text>
+<text x="406" y="53" font-size="12" text-anchor="middle" fill="currentColor">[0, 7, 0]</text>
+<text x="167" y="121" font-size="12" text-anchor="middle" fill="currentColor">[1, 2]</text>
+<text x="406" y="113" font-size="12" text-anchor="middle" fill="currentColor">[0, 7, 0]</text>
+<text x="406" y="141" font-size="12" text-anchor="middle" fill="currentColor">[0, 0, 0]</text>
+<line x1="56" y1="34" x2="116" y2="44" marker-end="url(#py-collections-s4-arrow)" stroke="currentColor"/>
+<line x1="56" y1="62" x2="116" y2="52" marker-end="url(#py-collections-s4-arrow)" stroke="currentColor"/>
+<line x1="56" y1="116" x2="116" y2="116" marker-end="url(#py-collections-s4-arrow)" stroke="currentColor"/>
+<line x1="302" y1="34" x2="356" y2="44" marker-end="url(#py-collections-s4-arrow)" stroke="currentColor"/>
+<line x1="302" y1="62" x2="356" y2="52" marker-end="url(#py-collections-s4-arrow)" stroke="currentColor"/>
+<line x1="302" y1="108" x2="356" y2="108" marker-end="url(#py-collections-s4-arrow)" stroke="currentColor"/>
+<line x1="302" y1="136" x2="356" y2="136" marker-end="url(#py-collections-s4-arrow)" stroke="currentColor"/>
+<text x="10" y="86" font-size="12" fill="currentColor">s[0].append(9) → a[0] me bhi</text>
+<text x="10" y="100" font-size="12" style="fill:var(--good)">deepcopy: alag list</text>
+<text x="240" y="86" font-size="12" fill="currentColor">grid[0][1] = 7 → dono me</text>
+</svg>
+<figcaption>Shallow copy me a[0] aur s[0] ek hi andar wali list hain, isliye 9 dono me dikhta hai; deepcopy ki list alag hai. [[0]*3]*2 me dono rows ek hi list hain, comprehension (safe) me do alag rows.</figcaption>
+</figure>
+
 Dhyan do: `[0] * 3` theek hai (numbers immutable hain), problem tab hai jab repeat hone wali cheez khud list ho.
 
 ### 5. Tuple immutable hai — par andar ki list nahi
@@ -223,6 +346,29 @@ Output:
 TypeError
 ([1, 3, 4], 2)
 ```
+
+<figure class="fig">
+<svg viewBox="0 0 440 130" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="py-collections-s5-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="8" y="24" font-size="12" fill="currentColor">tuple: slots lock</text>
+<text x="8" y="53" font-size="12" fill="currentColor">t[0]</text>
+<text x="8" y="79" font-size="12" fill="currentColor">t[1]</text>
+<rect x="50" y="36" width="70" height="52" stroke-width="2.5" fill="none" stroke="currentColor"/>
+<line x1="50" y1="62" x2="120" y2="62" stroke="currentColor"/>
+<circle cx="85" cy="49" r="3.5" fill="currentColor" stroke="currentColor"/>
+<text x="85" y="81" font-size="14" text-anchor="middle" fill="currentColor">2</text>
+<line x1="85" y1="49" x2="214" y2="49" marker-end="url(#py-collections-s5-arrow)" stroke="currentColor"/>
+<text x="218" y="24" font-size="12" style="fill:var(--mark)">list: badal sakti hai</text>
+<path d="M218,35h102v28h-102z M252,35v28 M286,35v28" fill="none" style="stroke:var(--mark)"/>
+<text x="235" y="54" font-size="12" text-anchor="middle" fill="currentColor">1</text>
+<text x="269" y="54" font-size="12" text-anchor="middle" font-weight="bold" style="fill:var(--mark)">3</text>
+<text x="303" y="54" font-size="12" text-anchor="middle" font-weight="bold" style="fill:var(--mark)">4</text>
+<text x="140" y="86" font-size="12" style="fill:var(--good)">3: t[0].append(3) → theek</text>
+<text x="140" y="104" font-size="12" style="fill:var(--mark)">4: t[0] += [4] ka extend ho gaya</text>
+<text x="140" y="122" font-size="12" style="fill:var(--bad)">phir t[0] = … par TypeError</text>
+</svg>
+<figcaption>Tuple ke slots lock hain: unka arrow kisi aur cheez par nahi ghoom sakta. Par slot 0 jis list ko dikhata hai wo khuli hai, isliye 3 aur 4 dono jud gaye, 4 ke baad TypeError aaya.</figcaption>
+</figure>
 
 Dhyan do: error aaya phir bhi 4 jud chuka hai — kyunki extend pehle hua, assignment baad me fail hua.
 
@@ -250,6 +396,36 @@ Output:
 [1, 2, 3, 10, 20, 30, 100, 200]
 ```
 Pehle loop me: index 1 par pehla 2 hata, doosra 2 index 1 par aa gaya aur skip hua (loop index 2 par 3 dekhta hai). Index 3 par pehla 4 hata, doosra 4 skip. Isliye ek 2 aur ek 4 bach gaye.
+
+<figure class="fig">
+<svg viewBox="0 0 440 110" xmlns="http://www.w3.org/2000/svg">
+<text x="10" y="14" font-size="12" fill="currentColor">for x in nums: even ho to nums.remove(x)</text>
+<path d="M84,36h54v28h-54z M246,36h54v28h-54z" style="fill:var(--bad);fill-opacity:0.15;stroke:var(--bad)"/>
+<path d="M138,36h54v28h-54z M300,36h54v28h-54z" style="fill:var(--mark);fill-opacity:0.2;stroke:var(--mark)"/>
+<path d="M30,36h378v28h-378z M84,36v28 M138,36v28 M192,36v28 M246,36v28 M300,36v28 M354,36v28" fill="none" stroke="currentColor"/>
+<text x="57" y="55" font-size="14" text-anchor="middle" fill="currentColor">1</text>
+<text x="57" y="80" font-size="12" text-anchor="middle" fill="currentColor">dekha</text>
+<text x="57" y="30" font-size="12" text-anchor="middle" style="fill:var(--info)">i=0</text>
+<text x="111" y="55" font-size="14" text-anchor="middle" fill="currentColor">2</text>
+<text x="111" y="80" font-size="12" text-anchor="middle" style="fill:var(--bad)">hataya</text>
+<text x="111" y="30" font-size="12" text-anchor="middle" style="fill:var(--info)">i=1</text>
+<text x="165" y="55" font-size="14" text-anchor="middle" fill="currentColor">2</text>
+<text x="165" y="80" font-size="12" text-anchor="middle" font-weight="bold" style="fill:var(--mark)">SKIP</text>
+<text x="219" y="55" font-size="14" text-anchor="middle" fill="currentColor">3</text>
+<text x="219" y="80" font-size="12" text-anchor="middle" fill="currentColor">dekha</text>
+<text x="219" y="30" font-size="12" text-anchor="middle" style="fill:var(--info)">i=2</text>
+<text x="273" y="55" font-size="14" text-anchor="middle" fill="currentColor">4</text>
+<text x="273" y="80" font-size="12" text-anchor="middle" style="fill:var(--bad)">hataya</text>
+<text x="273" y="30" font-size="12" text-anchor="middle" style="fill:var(--info)">i=3</text>
+<text x="327" y="55" font-size="14" text-anchor="middle" fill="currentColor">4</text>
+<text x="327" y="80" font-size="12" text-anchor="middle" font-weight="bold" style="fill:var(--mark)">SKIP</text>
+<text x="381" y="55" font-size="14" text-anchor="middle" fill="currentColor">5</text>
+<text x="381" y="80" font-size="12" text-anchor="middle" fill="currentColor">dekha</text>
+<text x="381" y="30" font-size="12" text-anchor="middle" style="fill:var(--info)">i=4</text>
+<text x="10" y="102" font-size="12" fill="currentColor">bacha: [1, 2, 3, 4, 5] (skip wale 2 aur 4 bach gaye)</text>
+</svg>
+<figcaption>Loop ka index i = 0, 1, 2, 3, 4 chalta hai. 2 hatate hi agla 2 uski jagah khisak aaya aur index aage badh gaya, isliye wo kabhi dekha hi nahi gaya; yahi 4 ke saath hua.</figcaption>
+</figure>
 
 Doosre loop ka trace (har naya element bhi visit hota hai):
 
@@ -309,6 +485,37 @@ False True True
 {'to': 2, 'be': 2, 'or': 1, 'not': 1} to
 ```
 
+<figure class="fig">
+<svg viewBox="0 0 460 150" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="py-collections-s7-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<circle cx="90" cy="72" r="54" style="fill:var(--info);fill-opacity:0.08;stroke:var(--info)"/>
+<circle cx="156" cy="72" r="54" style="fill:var(--mark);fill-opacity:0.08;stroke:var(--mark)"/>
+<text x="40" y="20" font-size="14" font-weight="bold" style="fill:var(--info)">A</text>
+<text x="198" y="20" font-size="14" font-weight="bold" style="fill:var(--mark)">B</text>
+<text x="62" y="64" font-size="14" text-anchor="middle" fill="currentColor">1</text>
+<text x="62" y="92" font-size="14" text-anchor="middle" fill="currentColor">2</text>
+<text x="123" y="64" font-size="14" text-anchor="middle" fill="currentColor">3</text>
+<text x="123" y="92" font-size="14" text-anchor="middle" fill="currentColor">4</text>
+<text x="186" y="78" font-size="14" text-anchor="middle" fill="currentColor">5</text>
+<text x="58" y="144" font-size="12" text-anchor="middle" fill="currentColor">A - B</text>
+<text x="123" y="144" font-size="12" text-anchor="middle" fill="currentColor">A &amp; B</text>
+<text x="190" y="144" font-size="12" text-anchor="middle" fill="currentColor">B - A</text>
+<text x="262" y="16" font-size="12" fill="currentColor">barabar keys = ek slot</text>
+<path d="M262,28h76v20h-76z M262,56h76v20h-76z M262,84h76v20h-76z" fill="none" style="stroke:var(--info)"/>
+<text x="300" y="42" font-size="12" text-anchor="middle" fill="currentColor">1: 'a'</text>
+<text x="300" y="70" font-size="12" text-anchor="middle" fill="currentColor">True: 'b'</text>
+<text x="300" y="98" font-size="12" text-anchor="middle" fill="currentColor">1.0: 'c'</text>
+<rect x="384" y="54" width="68" height="24" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/>
+<text x="418" y="71" font-size="12" text-anchor="middle" fill="currentColor">1: 'c'</text>
+<line x1="340" y1="38" x2="380" y2="60" marker-end="url(#py-collections-s7-arrow)" stroke="currentColor"/>
+<line x1="340" y1="66" x2="380" y2="66" marker-end="url(#py-collections-s7-arrow)" stroke="currentColor"/>
+<line x1="340" y1="94" x2="380" y2="72" marker-end="url(#py-collections-s7-arrow)" stroke="currentColor"/>
+<text x="262" y="126" font-size="12" fill="currentColor">key: pehli wali (1)</text>
+<text x="262" y="144" font-size="12" fill="currentColor">value: aakhri wali ('c')</text>
+</svg>
+<figcaption>Venn: A - B = {1, 2}, A &amp; B = {3, 4}, A ^ B = dono kinare {1, 2, 5}, A | B = sab. Dict me 1, True aur 1.0 barabar hain, isliye ek hi slot: key pehli (1), value aakhri ('c').</figcaption>
+</figure>
+
 Dhyan do: `{}` khaali **dict** hai, khaali set `set()` se banta hai.
 
 ### 8. Comprehensions aur generators
@@ -339,6 +546,34 @@ Output:
 14 0
 ```
 
+<figure class="fig">
+<svg viewBox="0 0 460 130" xmlns="http://www.w3.org/2000/svg">
+<text x="8" y="14" font-size="12" fill="currentColor">pehla for = bahar wala loop</text>
+<line x1="248" y1="6" x2="248" y2="126" style="stroke:var(--muted)"/>
+<path d="M10,24h60v22h-60z M90,24h60v22h-60z M170,24h60v22h-60z" fill="none" style="stroke:var(--info)"/>
+<path d="M40,46V58 M120,46V58 M200,46V58" fill="none" stroke="currentColor"/>
+<text x="40" y="40" font-size="12" text-anchor="middle" fill="currentColor">x=1</text>
+<text x="120" y="40" font-size="12" text-anchor="middle" fill="currentColor">x=2</text>
+<text x="200" y="40" font-size="12" text-anchor="middle" fill="currentColor">x=3</text>
+<text x="40" y="72" font-size="12" text-anchor="middle" fill="currentColor">y=1 → 1</text>
+<text x="40" y="90" font-size="12" text-anchor="middle" fill="currentColor">y=2 → 2</text>
+<text x="120" y="72" font-size="12" text-anchor="middle" fill="currentColor">y=2 → 4</text>
+<text x="200" y="72" font-size="12" text-anchor="middle" style="fill:var(--muted)">y: khaali</text>
+<text x="10" y="120" font-size="12" style="fill:var(--good)">result: [1, 2, 4]</text>
+<text x="262" y="14" font-size="12" fill="currentColor">generator: sirf ek baar</text>
+<path d="M262,24h160v22h-160z M302,24v22 M342,24v22 M382,24v22" fill="none" stroke="currentColor"/>
+<text x="282" y="40" font-size="12" text-anchor="middle" fill="currentColor">0</text>
+<text x="322" y="40" font-size="12" text-anchor="middle" fill="currentColor">1</text>
+<text x="362" y="40" font-size="12" text-anchor="middle" fill="currentColor">4</text>
+<text x="402" y="40" font-size="12" text-anchor="middle" fill="currentColor">9</text>
+<text x="262" y="66" font-size="12" style="fill:var(--good)">pehla sum(g) = 14</text>
+<rect x="262" y="76" width="160" height="22" stroke-dasharray="4 3" fill="none" style="stroke:var(--muted)"/>
+<text x="342" y="92" font-size="12" text-anchor="middle" fill="currentColor">ab khaali</text>
+<text x="262" y="120" font-size="12" style="fill:var(--bad)">doosra sum(g) = 0</text>
+</svg>
+<figcaption>Do for wali comprehension nested loop hai: bahar x, andar y; x = 3 par range(3, 3) khaali hai. Generator ek baar chal kar khaali ho jaata hai, isliye doosra sum(g) 0 hai.</figcaption>
+</figure>
+
 Dhyan do: doosra `sum(g)` 0 hai kyunki generator khatam ho chuka. List chahiye to `list(g)` pehle hi bana lo.
 
 ### 9. Sorting
@@ -362,6 +597,30 @@ None [3, 2, 1]
 ```
 Doosri line me ria aur zoe dono 82: stable, isliye original order (ria pehle).
 
+<figure class="fig">
+<svg viewBox="0 0 440 152" xmlns="http://www.w3.org/2000/svg">
+<text x="10" y="14" font-size="12" fill="currentColor">data (original order)</text>
+<text x="322" y="70" font-size="12" text-anchor="middle" fill="currentColor">sorted</text>
+<path d="M10,22h92v24h-92z M116,22h92v24h-92z M222,22h92v24h-92z M328,22h92v24h-92z M10,88h92v24h-92z M328,88h92v24h-92z" fill="none" stroke="currentColor"/>
+<path d="M116,88h92v24h-92z M222,88h92v24h-92z" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)"/>
+<path d="M56,46L162,88 M162,46L56,88 M268,46L268,88 M374,46L374,88" fill="none" style="stroke:var(--info)"/>
+<text x="56" y="39" font-size="12" text-anchor="middle" fill="currentColor">ria 82</text>
+<text x="56" y="105" font-size="12" text-anchor="middle" fill="currentColor">aman 91</text>
+<text x="56" y="126" font-size="12" text-anchor="middle" fill="currentColor">(-91, aman)</text>
+<text x="162" y="39" font-size="12" text-anchor="middle" fill="currentColor">aman 91</text>
+<text x="162" y="105" font-size="12" text-anchor="middle" fill="currentColor">ria 82</text>
+<text x="162" y="126" font-size="12" text-anchor="middle" style="fill:var(--mark)">(-82, ria)</text>
+<text x="268" y="39" font-size="12" text-anchor="middle" fill="currentColor">zoe 82</text>
+<text x="268" y="105" font-size="12" text-anchor="middle" fill="currentColor">zoe 82</text>
+<text x="268" y="126" font-size="12" text-anchor="middle" style="fill:var(--mark)">(-82, zoe)</text>
+<text x="374" y="39" font-size="12" text-anchor="middle" fill="currentColor">dev 75</text>
+<text x="374" y="105" font-size="12" text-anchor="middle" fill="currentColor">dev 75</text>
+<text x="374" y="126" font-size="12" text-anchor="middle" fill="currentColor">(-75, dev)</text>
+<text x="10" y="146" font-size="12" fill="currentColor">key = (-marks, naam): bade marks pehle, tie me naam</text>
+</svg>
+<figcaption>Key tuple left se right compare hota hai: -91 sabse chhota, isliye aman pehle. ria aur zoe dono -82 par tie hain, to naam se faisla: ria pehle.</figcaption>
+</figure>
+
 Dhyan do: strings ka sort dictionary order (character by character) hai, aur `sorted("bca")` ek **list** `['a', 'b', 'c']` deta hai, string nahi.
 
 ### 10. `enumerate`, `deque` aur program tracing
@@ -382,6 +641,30 @@ Output:
 0 a
 1 b
 ```
+
+<figure class="fig">
+<svg viewBox="0 0 460 120" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="py-collections-s10-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="8" y="16" font-size="12" fill="currentColor">deque: dono taraf se khula</text>
+<path d="M150,36h44v30h-44z M282,36h44v30h-44z" stroke-dasharray="4 3" fill="none" style="stroke:var(--muted)"/>
+<path d="M194,36h88v30h-88z M238,36v30" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/>
+<text x="172" y="57" font-size="14" text-anchor="middle" fill="currentColor">1</text>
+<text x="216" y="57" font-size="14" text-anchor="middle" fill="currentColor">2</text>
+<text x="260" y="57" font-size="14" text-anchor="middle" fill="currentColor">3</text>
+<text x="304" y="57" font-size="14" text-anchor="middle" fill="currentColor">4</text>
+<line x1="146" y1="51" x2="100" y2="51" stroke-width="1.5" marker-end="url(#py-collections-s10-arrow)" style="stroke:var(--info)"/>
+<text x="8" y="48" font-size="12" style="fill:var(--info)">popleft()</text>
+<text x="8" y="64" font-size="12" style="fill:var(--info)">→ 1</text>
+<line x1="378" y1="44" x2="330" y2="44" stroke-width="1.5" marker-end="url(#py-collections-s10-arrow)" stroke="currentColor"/>
+<text x="384" y="48" font-size="12" fill="currentColor">append(4)</text>
+<line x1="330" y1="60" x2="378" y2="60" stroke-width="1.5" marker-end="url(#py-collections-s10-arrow)" style="stroke:var(--mark)"/>
+<text x="384" y="66" font-size="12" style="fill:var(--mark)">pop() → 4</text>
+<text x="8" y="92" font-size="12" style="fill:var(--info)">popleft = queue (FIFO)</text>
+<text x="452" y="92" font-size="12" text-anchor="end" style="fill:var(--mark)">pop = stack (LIFO)</text>
+<text x="238" y="112" font-size="12" text-anchor="middle" style="fill:var(--good)">bacha: [2, 3]</text>
+</svg>
+<figcaption>append right se daalta hai. popleft() left se sabse purana (1) nikalta hai = queue; pop() right se sabse naya (4) nikalta hai = stack. Beech me 2, 3 bache.</figcaption>
+</figure>
 
 **Tracing recipe** (lambe programs ke liye):
 1. Har variable ka ek column banao.

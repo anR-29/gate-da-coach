@@ -78,6 +78,40 @@ $$SSE = \sum_i (y_i - \hat y_i)^2.$$
 
 Example: upar wale data par line $\hat y = 1.3 + 0.9x$ ke residuals: $x=1$ par $\hat y = 2.2$, $e = 2 - 2.2 = -0.2$. Saare: $-0.2, -0.1, 1.0, -0.9, 0.2$. $SSE = 0.04 + 0.01 + 1 + 0.81 + 0.04 = 1.9$.
 
+<figure class="fig">
+<svg viewBox="0 0 440 196" xmlns="http://www.w3.org/2000/svg">
+<line x1="20" y1="178" x2="196" y2="178" stroke="currentColor"/>
+<line x1="20" y1="178" x2="20" y2="12" stroke="currentColor"/>
+<text x="50" y="192" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<text x="80" y="192" text-anchor="middle" font-size="11" fill="currentColor">2</text>
+<text x="110" y="192" text-anchor="middle" font-size="11" fill="currentColor">3</text>
+<text x="140" y="192" text-anchor="middle" font-size="11" fill="currentColor">4</text>
+<text x="170" y="192" text-anchor="middle" font-size="11" fill="currentColor">5</text>
+<rect x="50" y="142" width="6" height="6" style="fill:var(--bad);fill-opacity:0.2;stroke:var(--bad)"/>
+<rect x="80" y="115" width="3" height="3" style="fill:var(--bad);fill-opacity:0.2;stroke:var(--bad)"/>
+<rect x="80" y="58" width="30" height="30" style="fill:var(--bad);fill-opacity:0.2;stroke:var(--bad)"/>
+<rect x="140" y="61" width="27" height="27" style="fill:var(--bad);fill-opacity:0.2;stroke:var(--bad)"/>
+<rect x="164" y="28" width="6" height="6" style="fill:var(--bad);fill-opacity:0.2;stroke:var(--bad)"/>
+<line x1="20" y1="169" x2="188" y2="17.8" style="stroke:var(--info)" stroke-width="2"/>
+<path d="M50,148 V142 M80,118 V115 M110,58 V88 M140,88 V61 M170,28 V34" fill="none" style="stroke:var(--bad)" stroke-width="2.5"/>
+<circle cx="50" cy="148" r="4.5" style="fill:var(--mark)"/>
+<circle cx="80" cy="118" r="4.5" style="fill:var(--mark)"/>
+<circle cx="110" cy="58" r="4.5" style="fill:var(--mark)"/>
+<circle cx="140" cy="88" r="4.5" style="fill:var(--mark)"/>
+<circle cx="170" cy="28" r="4.5" style="fill:var(--mark)"/>
+<text x="95" y="77" text-anchor="middle" font-size="12" style="fill:var(--bad)">+1</text>
+<text x="172" y="78.5" font-size="12" style="fill:var(--bad)">−0.9</text>
+<text x="226" y="30" font-size="12" style="fill:var(--info)">ŷ = 1.3 + 0.9x</text>
+<text x="226" y="62" font-size="12" style="fill:var(--bad)">laal danda: e = y − ŷ</text>
+<text x="226" y="82" font-size="12" fill="currentColor">upar e &gt; 0, neeche e &lt; 0</text>
+<text x="226" y="114" font-size="12" style="fill:var(--bad)">laal square ka area = e²</text>
+<text x="226" y="134" font-size="12" fill="currentColor">SSE = saare squares</text>
+<text x="226" y="152" font-size="12" fill="currentColor">= 0.04+0.01+1+0.81+0.04</text>
+<text x="226" y="170" font-size="12" fill="currentColor">= 1.9</text>
+</svg>
+<figcaption>Har laal danda ek residual hai aur us par bana square e² hai. SSE = paanchon squares ka total area = 1.9; least squares isi area ko sabse chhota karta hai.</figcaption>
+</figure>
+
 **Dhyan do:** residual ka sign $y - \hat y$ hai. Point line ke upar hai to residual positive. $\hat y - y$ likhoge to sign ulta aa jaayega aur NAT galat.
 
 ### 2. Line through the origin: $\hat y = wx$
@@ -88,6 +122,35 @@ Derivative: $\dfrac{d}{dw}SSE = \sum 2(y_i - wx_i)(-x_i) = -2\sum x_i(y_i - wx_i
 $$\sum x_iy_i - w\sum x_i^2 = 0 \;\Rightarrow\; w = \frac{\sum x_iy_i}{\sum x_i^2}.$$
 
 Tiny example: $x = 1, 2, 3$, $y = 2, 3, 5$. $\sum xy = 2 + 6 + 15 = 23$, $\sum x^2 = 1 + 4 + 9 = 14$, to $w = 23/14 \approx 1.643$.
+
+<figure class="fig">
+<svg viewBox="0 0 440 196" xmlns="http://www.w3.org/2000/svg">
+<line x1="36" y1="176" x2="262" y2="176" stroke="currentColor"/>
+<line x1="36" y1="176" x2="36" y2="12" stroke="currentColor"/>
+<text x="98" y="190" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<text x="160" y="190" text-anchor="middle" font-size="11" fill="currentColor">2</text>
+<text x="222" y="190" text-anchor="middle" font-size="11" fill="currentColor">3</text>
+<line x1="36" y1="176" x2="256.1" y2="83.7" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="36" y1="176" x2="193.6" y2="17.4" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="36" y1="176" x2="256.1" y2="24.4" style="stroke:var(--info)" stroke-width="2.5"/>
+<line x1="98" y1="124" x2="98" y2="133.3" style="stroke:var(--bad)" stroke-width="2.5"/>
+<line x1="160" y1="98" x2="160" y2="90.6" style="stroke:var(--bad)" stroke-width="2.5"/>
+<line x1="222" y1="46" x2="222" y2="47.9" style="stroke:var(--bad)" stroke-width="2.5"/>
+<circle cx="98" cy="124" r="4.5" style="fill:var(--mark)"/>
+<circle cx="160" cy="98" r="4.5" style="fill:var(--mark)"/>
+<circle cx="222" cy="46" r="4.5" style="fill:var(--mark)"/>
+<circle cx="36" cy="176" r="7" fill="none" style="stroke:var(--good)" stroke-width="2"/>
+<text x="107.3" y="170" font-size="11" style="fill:var(--good)">(0, 0) fixed</text>
+<text x="274" y="30" font-size="12" style="fill:var(--info)">ŷ = wx</text>
+<text x="274" y="50" font-size="12" style="fill:var(--info)">w = Σxy / Σx²</text>
+<text x="274" y="70" font-size="12" style="fill:var(--info)">= 23/14 ≈ 1.64</text>
+<text x="274" y="104" font-size="12" style="fill:var(--muted)">- - doosre w:</text>
+<text x="274" y="122" font-size="12" style="fill:var(--muted)">SSE zyada</text>
+<text x="274" y="156" font-size="12" fill="currentColor">line (0, 0) par tiki</text>
+<text x="274" y="174" font-size="12" fill="currentColor">sirf slope ghoomta</text>
+</svg>
+<figcaption>Line ka ek sira (0, 0) par bandha hai, to bas slope w chunna hai. w = 23/14 par laal residuals ka SSE sabse chhota hota hai.</figcaption>
+</figure>
 
 Zero-derivative condition khud ek property hai: $\sum x_i e_i = 0$ **hamesha**. Par $\sum e_i = 0$ **zaroori nahi**. Check: data $(1,1), (2,4)$: $w = (1 + 8)/(1 + 4) = 1.8$; residuals $1 - 1.8 = -0.8$ aur $4 - 3.6 = 0.4$. $\sum e = -0.4 \ne 0$, par $\sum xe = -0.8 + 0.8 = 0$. ✓
 
@@ -120,6 +183,35 @@ Deviations $x - \bar x$: $-2, -1, 0, 1, 2$; $y - \bar y$: $-2, -1, 1, 0, 2$.
 $S_{xy} = 4 + 1 + 0 + 0 + 4 = 9$, $S_{xx} = 4 + 1 + 0 + 1 + 4 = 10$. To $b = 0.9$, $a = 4 - 0.9 \times 3 = 1.3$.
 Raw sums se check: $\sum xy = 2 + 6 + 15 + 16 + 30 = 69$, $n\bar x\bar y = 60$, $S_{xy} = 9$. ✓
 
+<figure class="fig">
+<svg viewBox="0 0 420 206" xmlns="http://www.w3.org/2000/svg">
+<line x1="56" y1="184" x2="404" y2="184" stroke="currentColor"/>
+<line x1="56" y1="184" x2="56" y2="10" stroke="currentColor"/>
+<text x="118" y="198" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<text x="180" y="198" text-anchor="middle" font-size="11" fill="currentColor">2</text>
+<text x="304" y="198" text-anchor="middle" font-size="11" fill="currentColor">4</text>
+<text x="366" y="198" text-anchor="middle" font-size="11" fill="currentColor">5</text>
+<text x="242" y="199" text-anchor="middle" font-size="12" style="fill:var(--good)">x̄ = 3</text>
+<line x1="56" y1="80" x2="242" y2="80" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="242" y1="184" x2="242" y2="80" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="56" y1="150.2" x2="397" y2="21.5" style="stroke:var(--info)" stroke-width="2.5"/>
+<line x1="58" y1="150.2" x2="58" y2="80" style="stroke:var(--mark)" stroke-width="3"/>
+<circle cx="118" cy="132" r="4.5" style="fill:var(--mark)"/>
+<circle cx="180" cy="106" r="4.5" style="fill:var(--mark)"/>
+<circle cx="242" cy="54" r="4.5" style="fill:var(--mark)"/>
+<circle cx="304" cy="80" r="4.5" style="fill:var(--mark)"/>
+<circle cx="366" cy="28" r="4.5" style="fill:var(--mark)"/>
+<circle cx="242" cy="80" r="7" fill="none" style="stroke:var(--good)" stroke-width="2"/>
+<circle cx="56" cy="150.2" r="4" style="fill:var(--info)"/>
+<text x="10" y="84" font-size="12" style="fill:var(--good)">ȳ = 4</text>
+<text x="64" y="99.5" font-size="12" style="fill:var(--mark)">b·x̄ = 2.7</text>
+<text x="64" y="167.2" font-size="12" style="fill:var(--info)">a = 4 − 2.7 = 1.3</text>
+<text x="254" y="100" font-size="12" style="fill:var(--good)">(x̄, ȳ) = (3, 4)</text>
+<text x="70" y="24" font-size="12" style="fill:var(--info)">ŷ = 1.3 + 0.9x</text>
+</svg>
+<figcaption>Line hamesha mean point (3, 4) se guzarti hai. Wahan se x = 0 tak aate-aate line 0.9 × 3 = 2.7 girti hai, isliye a = 4 − 2.7 = 1.3.</figcaption>
+</figure>
+
 Residuals: $-0.2, -0.1, 1.0, -0.9, 0.2$; inka sum $= 0$. Intercept wale model me **$\sum e_i = 0$** (ye $a$ ki normal equation hai) aur $\sum x_ie_i = 0$ (ye $b$ ki).
 
 **Dhyan do:** $a = \bar y - b\bar x$ me **minus** hai. Aur model padho pehle: intercept hai to $S_{xy}/S_{xx}$; nahi hai to $\sum xy/\sum x^2$. Inko mix karna sabse common galti hai.
@@ -133,6 +225,42 @@ Example: $\hat y = a + bx$ ke liye
 $$X^\top X = \begin{pmatrix} n & \sum x \\ \sum x & \sum x^2 \end{pmatrix}, \quad X^\top y = \begin{pmatrix} \sum y \\ \sum xy \end{pmatrix}$$
 — ye bilkul step 3 ki do normal equations hain. Picture wale data par: $\begin{pmatrix} 5 & 15 \\ 15 & 55 \end{pmatrix}\begin{pmatrix} a \\ b\end{pmatrix} = \begin{pmatrix} 20 \\ 69\end{pmatrix}$. Check: $5(1.3) + 15(0.9) = 6.5 + 13.5 = 20$ ✓, $15(1.3) + 55(0.9) = 19.5 + 49.5 = 69$ ✓.
 
+<figure class="fig">
+<svg viewBox="0 0 440 142" xmlns="http://www.w3.org/2000/svg">
+<text x="48" y="16" text-anchor="middle" font-size="13" fill="currentColor">X</text>
+<rect x="20" y="24" width="56" height="92" fill="none" stroke="currentColor"/>
+<text x="48" y="43" text-anchor="middle" font-size="12" fill="currentColor">1    1</text>
+<text x="48" y="65" text-anchor="middle" font-size="12" fill="currentColor">1    2</text>
+<text x="48" y="87" text-anchor="middle" font-size="12" fill="currentColor">⋮    ⋮</text>
+<text x="48" y="109" text-anchor="middle" font-size="12" fill="currentColor">1    5</text>
+<text x="48" y="134" text-anchor="middle" font-size="11" style="fill:var(--muted)">1s | x</text>
+<text x="104" y="16" text-anchor="middle" font-size="13" fill="currentColor">y</text>
+<rect x="90" y="24" width="28" height="92" fill="none" stroke="currentColor"/>
+<text x="104" y="43" text-anchor="middle" font-size="12" fill="currentColor">2</text>
+<text x="104" y="65" text-anchor="middle" font-size="12" fill="currentColor">3</text>
+<text x="104" y="87" text-anchor="middle" font-size="12" fill="currentColor">⋮</text>
+<text x="104" y="109" text-anchor="middle" font-size="12" fill="currentColor">6</text>
+<line x1="126" y1="70" x2="149.6" y2="70" style="stroke:var(--mark)" stroke-width="2"/>
+<path d="M156,70 L148,74 L148,66 Z" style="fill:var(--mark)"/>
+<text x="238" y="34" text-anchor="middle" font-size="13" style="fill:var(--info)">XᵀX</text>
+<rect x="164" y="44" width="148" height="52" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)"/>
+<text x="201" y="61" text-anchor="middle" font-size="12" fill="currentColor">n = 5</text>
+<text x="275" y="61" text-anchor="middle" font-size="12" fill="currentColor">Σx = 15</text>
+<text x="201" y="87" text-anchor="middle" font-size="12" fill="currentColor">Σx = 15</text>
+<text x="275" y="87" text-anchor="middle" font-size="12" fill="currentColor">Σx² = 55</text>
+<rect x="318" y="44" width="24" height="52" fill="none" stroke="currentColor"/>
+<text x="330" y="61" text-anchor="middle" font-size="12" fill="currentColor">a</text>
+<text x="330" y="87" text-anchor="middle" font-size="12" fill="currentColor">b</text>
+<text x="352" y="74" text-anchor="middle" font-size="13" fill="currentColor">=</text>
+<text x="399" y="34" text-anchor="middle" font-size="13" style="fill:var(--mark)">Xᵀy</text>
+<rect x="362" y="44" width="74" height="52" style="fill:var(--mark);fill-opacity:0.12;stroke:var(--mark)"/>
+<text x="399" y="61" text-anchor="middle" font-size="12" fill="currentColor">Σy = 20</text>
+<text x="399" y="87" text-anchor="middle" font-size="12" fill="currentColor">Σxy = 69</text>
+<text x="164" y="124" font-size="12" style="fill:var(--good)">→ a = 1.3, b = 0.9</text>
+</svg>
+<figcaption>X ka pehla column saare 1 (intercept ke liye), doosra x. XᵀX me bas n, Σx, Σx² aur Xᵀy me Σy, Σxy aate hain — wahi do normal equations.</figcaption>
+</figure>
+
 **Dhyan do:** $X^\top X$ singular ho sakta hai (jaise features $d > n$ ho, ya do columns same hon). Tab OLS ka unique solution nahi milta — yahi ridge ka ek bada fayda hai (step 6).
 
 ### 5. $R^2$: fit kitna achha hai
@@ -144,6 +272,33 @@ $$R^2 = \frac{S_{xy}^2}{S_{xx}S_{yy}} = r^2,$$
 jahan $r$ correlation coefficient hai.
 
 Example: $S_{yy} = 4 + 1 + 1 + 0 + 4 = 10$. $SSE = 10 - 81/10 = 1.9$ (step 1 se match ✓). $R^2 = 1 - 1.9/10 = 0.81$. Aur $r = 9/\sqrt{10 \cdot 10} = 0.9$, $r^2 = 0.81$ ✓.
+
+<figure class="fig">
+<svg viewBox="0 0 460 166" xmlns="http://www.w3.org/2000/svg">
+<text x="112" y="14" text-anchor="middle" font-size="12" style="fill:var(--mark)">ȳ = 4 se doori: SST = 10</text>
+<line x1="27" y1="60" x2="197" y2="60" style="stroke:var(--info)" stroke-width="2"/>
+<path d="M44,92 V60 M78,76 V60 M112,44 V60 M180,28 V60" fill="none" style="stroke:var(--mark)" stroke-width="2.5"/>
+<circle cx="44" cy="92" r="4" fill="currentColor"/>
+<circle cx="78" cy="76" r="4" fill="currentColor"/>
+<circle cx="112" cy="44" r="4" fill="currentColor"/>
+<circle cx="146" cy="60" r="4" fill="currentColor"/>
+<circle cx="180" cy="28" r="4" fill="currentColor"/>
+<text x="342" y="14" text-anchor="middle" font-size="12" style="fill:var(--bad)">line se doori: SSE = 1.9</text>
+<line x1="257" y1="96" x2="427" y2="24" style="stroke:var(--info)" stroke-width="2"/>
+<path d="M274,92 V88.8 M308,76 V74.4 M342,44 V60 M376,60 V45.6 M410,28 V31.2" fill="none" style="stroke:var(--bad)" stroke-width="2.5"/>
+<circle cx="274" cy="92" r="4" fill="currentColor"/>
+<circle cx="308" cy="76" r="4" fill="currentColor"/>
+<circle cx="342" cy="44" r="4" fill="currentColor"/>
+<circle cx="376" cy="60" r="4" fill="currentColor"/>
+<circle cx="410" cy="28" r="4" fill="currentColor"/>
+<rect x="30" y="112" width="324" height="24" style="fill:var(--good);fill-opacity:0.25;stroke:var(--good)"/>
+<rect x="354" y="112" width="76" height="24" style="fill:var(--bad);fill-opacity:0.25;stroke:var(--bad)"/>
+<text x="192" y="129" text-anchor="middle" font-size="12" style="fill:var(--good)">line ne samjhaya: 8.1 (81%)</text>
+<text x="392" y="129" text-anchor="middle" font-size="12" style="fill:var(--bad)">SSE 1.9</text>
+<text x="230" y="158" text-anchor="middle" font-size="13" fill="currentColor">R² = 1 − 1.9/10 = 0.81</text>
+</svg>
+<figcaption>Baayen: sirf ȳ bolne par galti, SST = 10. Daayen: line ke baad bachi galti, SSE = 1.9. Patti ka hara hissa hi R² = 0.81 hai.</figcaption>
+</figure>
 
 Kyun $R^2 \in [0,1]$ (training data par, intercept ke saath)? OLS kam se kam "$\hat y = \bar y$" (yaani $b = 0$) jitna achha to kar hi sakta hai, to $SSE \le SST$.
 
@@ -157,6 +312,28 @@ $$\min_w \sum (y_i - wx_i)^2 + \lambda w^2, \quad \lambda \ge 0.$$
 1-D derivation: derivative $= -2\sum x_i(y_i - wx_i) + 2\lambda w = 0$. Dono taraf ka $2$ cancel:
 $$\sum xy = w\left(\sum x^2 + \lambda\right) \;\Rightarrow\; w = \frac{\sum xy}{\sum x^2 + \lambda}.$$
 Example: $x = 1,2,3$, $y = 2,3,5$, $\lambda = 6$: $w = 23/(14 + 6) = 1.15$ (OLS 1.643 se chhota).
+
+<figure class="fig">
+<svg viewBox="0 0 440 190" xmlns="http://www.w3.org/2000/svg">
+<line x1="36" y1="172" x2="300" y2="172" stroke="currentColor"/>
+<line x1="36" y1="172" x2="36" y2="12" stroke="currentColor"/>
+<text x="108" y="186" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<text x="180" y="186" text-anchor="middle" font-size="11" fill="currentColor">2</text>
+<text x="252" y="186" text-anchor="middle" font-size="11" fill="currentColor">3</text>
+<line x1="36" y1="172" x2="288" y2="22.5" style="stroke:var(--info)" stroke-width="2.5"/>
+<text x="296" y="26.5" font-size="12" style="fill:var(--info)">λ = 0: w = 1.64</text>
+<line x1="36" y1="172" x2="288" y2="67.4" style="stroke:var(--mark)" stroke-width="2.5"/>
+<text x="296" y="71.4" font-size="12" style="fill:var(--mark)">λ = 6: w = 1.15</text>
+<line x1="36" y1="172" x2="288" y2="97.2" style="stroke:var(--bad)" stroke-width="2.5"/>
+<text x="296" y="101.2" font-size="12" style="fill:var(--bad)">λ = 14: w = 0.82</text>
+<circle cx="108" cy="120" r="4.5" fill="currentColor"/>
+<circle cx="180" cy="94" r="4.5" fill="currentColor"/>
+<circle cx="252" cy="42" r="4.5" fill="currentColor"/>
+<text x="48" y="28" font-size="12" style="fill:var(--bad)">λ badha → slope chhota</text>
+<text x="196" y="160" font-size="12" fill="currentColor">w = 23/(14 + λ)</text>
+</svg>
+<figcaption>Points (1,2), (2,3), (3,5), teen alag λ. Penalty badhne par line x-axis ki taraf jhukti hai: w = 1.64 → 1.15 → 0.82 (λ = 14 = Σx² par bilkul aadha).</figcaption>
+</figure>
 
 Matrix form: gradient $-2X^\top(y - Xw) + 2\lambda w = 0$ se
 $$w = (X^\top X + \lambda I)^{-1}X^\top y.$$

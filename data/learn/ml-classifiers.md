@@ -107,6 +107,29 @@ Dhyan do: $k = 1$ par answer A, $k = 3$ par B. Isliye k-NN sawaalon me sabse peh
 
 Example: $\sigma(1) = 1/(1 + e^{-1}) = 1/(1 + 0.3679) = 0.731$; isliye $\sigma(-1) = 1 - 0.731 = 0.269$.
 
+<figure class="fig">
+<svg viewBox="0 0 420 176" xmlns="http://www.w3.org/2000/svg">
+<line x1="26" y1="150" x2="396" y2="150" stroke="currentColor"/>
+<line x1="210" y1="156" x2="210" y2="22" stroke="currentColor"/>
+<line x1="30" y1="35" x2="392" y2="35" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="30,149.2 39,149 48,148.7 57,148.4 66,147.9 75,147.4 84,146.6 93,145.7 102,144.5 111,143.1 120,141.3 129,139 138,136.3 147,133 156,129 165,124.4 174,119.1 183,113.1 192,106.6 201,99.7 210,92.5 219,85.3 228,78.4 237,71.9 246,65.9 255,60.6 264,56 273,52 282,48.7 291,46 300,43.7 309,41.9 318,40.5 327,39.3 336,38.4 345,37.6 354,37.1 363,36.6 372,36.3 381,36 390,35.8" fill="none" style="stroke:var(--info)" stroke-width="2.5"/>
+<line x1="174" y1="119.1" x2="174" y2="150" style="stroke:var(--bad)" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="174" cy="119.1" r="4.5" style="fill:var(--bad)"/>
+<text x="174" y="166" text-anchor="middle" font-size="11" fill="currentColor">−1</text>
+<line x1="246" y1="65.9" x2="246" y2="150" style="stroke:var(--good)" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="246" cy="65.9" r="4.5" style="fill:var(--good)"/>
+<text x="246" y="166" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<circle cx="210" cy="92.5" r="4.5" style="fill:var(--mark)"/>
+<text x="256" y="69.9" font-size="12" style="fill:var(--good)">σ(1) = 0.731</text>
+<text x="164" y="121.1" text-anchor="end" font-size="12" style="fill:var(--bad)">σ(−1) = 0.269</text>
+<text x="202" y="86.5" text-anchor="end" font-size="12" style="fill:var(--mark)">σ(0) = 0.5</text>
+<text x="34" y="29" font-size="11" style="fill:var(--muted)">p = 1</text>
+<text x="400" y="166" text-anchor="middle" font-size="12" fill="currentColor">z</text>
+<text x="260" y="132" font-size="12" fill="currentColor">0.731 + 0.269 = 1</text>
+</svg>
+<figcaption>Sigmoid har score z ko 0 aur 1 ke beech daba deta hai, z = 0 par theek 0.5. Symmetry: σ(−1) aur σ(1) ka sum 1 hai.</figcaption>
+</figure>
+
 **Dhyan do:** exponent me **minus** $z$ hai. $1/(1 + e^{z})$ likh diya to answer $1 - p$ aa jaayega (0.731 ki jagah 0.269).
 
 ### 2. Logistic model aur log-odds
@@ -121,6 +144,40 @@ Yaani **log-odds linear hai**, $p$ khud linear nahi. Isliye ise "logistic regres
 
 Table yaad rakho: $p = 0.5 \to z = 0$; $p = 0.8 \to z = \ln 4 \approx 1.386$; $p = 0.9 \to z = \ln 9 \approx 2.197$; $p = 0.2 \to z = -\ln 4$.
 
+<figure class="fig">
+<svg viewBox="0 0 440 156" xmlns="http://www.w3.org/2000/svg">
+<line x1="40" y1="40" x2="400" y2="40" stroke="currentColor"/>
+<line x1="40" y1="112" x2="400" y2="112" stroke="currentColor"/>
+<text x="14" y="44" font-size="13" style="fill:var(--info)">p</text>
+<text x="14" y="116" font-size="13" style="fill:var(--mark)">z</text>
+<path d="M112,40 L136.8,112 M220,40 L220,112 M328,40 L303.2,112 M364,40 L351.8,112" fill="none" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="112" cy="40" r="4" style="fill:var(--info)"/>
+<circle cx="136.8" cy="112" r="4" style="fill:var(--mark)"/>
+<text x="112" y="26" text-anchor="middle" font-size="12" style="fill:var(--info)">0.2</text>
+<text x="136.8" y="130" text-anchor="middle" font-size="12" style="fill:var(--mark)">−1.39</text>
+<text x="118.4" y="80" text-anchor="end" font-size="11" fill="currentColor">odds 0.25</text>
+<circle cx="220" cy="40" r="4" style="fill:var(--info)"/>
+<circle cx="220" cy="112" r="4" style="fill:var(--mark)"/>
+<text x="220" y="26" text-anchor="middle" font-size="12" style="fill:var(--info)">0.5</text>
+<text x="220" y="130" text-anchor="middle" font-size="12" style="fill:var(--mark)">0</text>
+<text x="214" y="80" text-anchor="end" font-size="11" fill="currentColor">odds 1</text>
+<circle cx="328" cy="40" r="4" style="fill:var(--info)"/>
+<circle cx="303.2" cy="112" r="4" style="fill:var(--mark)"/>
+<text x="328" y="26" text-anchor="middle" font-size="12" style="fill:var(--info)">0.8</text>
+<text x="303.2" y="130" text-anchor="middle" font-size="12" style="fill:var(--mark)">1.39</text>
+<text x="309.6" y="80" text-anchor="end" font-size="11" fill="currentColor">odds 4</text>
+<circle cx="364" cy="40" r="4" style="fill:var(--info)"/>
+<circle cx="351.8" cy="112" r="4" style="fill:var(--mark)"/>
+<text x="364" y="26" text-anchor="middle" font-size="12" style="fill:var(--info)">0.9</text>
+<text x="351.8" y="130" text-anchor="middle" font-size="12" style="fill:var(--mark)">2.20</text>
+<text x="363.9" y="80" text-anchor="start" font-size="11" fill="currentColor">odds 9</text>
+<text x="40" y="26" text-anchor="middle" font-size="11" style="fill:var(--muted)">0</text>
+<text x="400" y="26" text-anchor="middle" font-size="11" style="fill:var(--muted)">1</text>
+<text x="220" y="150" text-anchor="middle" font-size="12" fill="currentColor">z = ln(odds) = ln(p / (1 − p))</text>
+</svg>
+<figcaption>Upar probability p, neeche score z = log-odds. p = 0.8 par odds 4 hai aur score ln 4 = 1.39 (4 nahi); p = 0.5 par score 0.</figcaption>
+</figure>
+
 **Dhyan do:** score = **log** of odds. $p = 0.8$ par score $4$ nahi, $\ln 4$ hai. Aur $\ln 0.8$ (probability ka log) bhi galat hai.
 
 ### 3. Decision boundary aur threshold
@@ -134,6 +191,37 @@ $\sigma$ hamesha badhta hua (increasing) function hai, to $\sigma(z) \ge t \iff 
 
 Example: $p = \sigma(x_1 + x_2 - 3)$, $t = 0.8$. Class 1 jab $x_1 + x_2 - 3 \ge \ln 4$, yaani $x_1 + x_2 \ge 4.386$.
 
+<figure class="fig">
+<svg viewBox="0 0 440 172" xmlns="http://www.w3.org/2000/svg">
+<rect x="134.5" y="38" width="57.5" height="100" style="fill:var(--good);fill-opacity:0.15"/>
+<line x1="14" y1="138" x2="196" y2="138" stroke="currentColor"/>
+<polyline points="16,136.2 21.5,135.7 27,135.1 32.5,134.3 38,133.3 43.5,132 49,130.4 54.5,128.5 60,126.1 65.5,123.2 71,119.8 76.5,115.7 82,111.1 87.5,105.9 93,100.2 98.5,94.2 104,88 109.5,81.8 115,75.8 120.5,70.1 126,64.9 131.5,60.3 137,56.2 142.5,52.8 148,49.9 153.5,47.5 159,45.6 164.5,44 170,42.7 175.5,41.7 181,40.9 186.5,40.3 192,39.8" fill="none" stroke="currentColor" stroke-width="2"/>
+<line x1="16" y1="88" x2="104" y2="88" style="stroke:var(--info)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="104" y1="88" x2="104" y2="138" style="stroke:var(--info)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="16" y1="58" x2="134.5" y2="58" style="stroke:var(--mark)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="134.5" y1="58" x2="134.5" y2="138" style="stroke:var(--mark)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="16" y="83" font-size="12" style="fill:var(--info)">t = 0.5</text>
+<text x="16" y="53" font-size="12" style="fill:var(--mark)">t = 0.8</text>
+<text x="102" y="153" text-anchor="middle" font-size="12" style="fill:var(--info)">0</text>
+<text x="142.5" y="153" text-anchor="middle" font-size="12" style="fill:var(--mark)">1.39</text>
+<text x="16" y="168" font-size="12" fill="currentColor">z = x₁ + x₂ − 3</text>
+<text x="164" y="116" text-anchor="middle" font-size="11" style="fill:var(--good)">class 1</text>
+<path d="M250,42.7 L355.3,148 L418,148 L418,13.6 L250,13.6 Z" style="fill:var(--good);fill-opacity:0.15"/>
+<line x1="250" y1="148" x2="422.8" y2="148" stroke="currentColor"/>
+<line x1="250" y1="148" x2="250" y2="8.8" stroke="currentColor"/>
+<line x1="250" y1="76" x2="322" y2="148" style="stroke:var(--info)" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="250" y1="42.7" x2="355.3" y2="148" style="stroke:var(--mark)" stroke-width="2.5"/>
+<text x="322" y="163" text-anchor="middle" font-size="12" style="fill:var(--info)">3</text>
+<text x="355.3" y="163" text-anchor="middle" font-size="12" style="fill:var(--mark)">4.39</text>
+<text x="422.8" y="163" text-anchor="middle" font-size="12" fill="currentColor">x₁</text>
+<text x="238" y="18.4" text-anchor="middle" font-size="12" fill="currentColor">x₂</text>
+<text x="360.4" y="54.4" text-anchor="middle" font-size="12" style="fill:var(--good)">x₁ + x₂ ≥ 4.39</text>
+<text x="360.4" y="73.6" text-anchor="middle" font-size="12" style="fill:var(--good)">class 1</text>
+<text x="256" y="136" font-size="11" fill="currentColor">class 0</text>
+</svg>
+<figcaption>Baayen: p ≥ 0.8 tabhi jab score z ≥ ln 4 = 1.39. Daayen: plane me yahi shart line x₁ + x₂ = 4.39 hai — t = 0.5 wali line (x₁ + x₂ = 3) ka bas parallel shift.</figcaption>
+</figure>
+
 **Dhyan do:** threshold $t$ par $z = t$ mat rakho. $z = \ln\frac{t}{1-t}$ rakho.
 
 ### 4. Sigmoid ka derivative
@@ -144,6 +232,25 @@ $\sigma(1-\sigma)$ maximum tab hai jab $\sigma = 0.5$ (yaani $z = 0$): $0.5 \tim
 
 Example: $\sigma = 0.3$ → $\sigma' = 0.3 \times 0.7 = 0.21$.
 
+<figure class="fig">
+<svg viewBox="0 0 420 172" xmlns="http://www.w3.org/2000/svg">
+<line x1="26" y1="146" x2="396" y2="146" stroke="currentColor"/>
+<polyline points="30,143.3 39,142.6 48,141.7 57,140.5 66,138.9 75,137 84,134.6 93,131.6 102,127.9 111,123.4 120,118 129,111.5 138,104 147,95.5 156,86.3 165,76.8 174,67.4 183,58.8 192,52 201,47.5 210,46 219,47.5 228,52 237,58.8 246,67.4 255,76.8 264,86.3 273,95.5 282,104 291,111.5 300,118 309,123.4 318,127.9 327,131.6 336,134.6 345,137 354,138.9 363,140.5 372,141.7 381,142.6 390,143.3" fill="none" style="stroke:var(--info)" stroke-width="2.5"/>
+<line x1="210" y1="46" x2="210" y2="146" style="stroke:var(--mark)" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="179.5" y1="62" x2="179.5" y2="146" style="stroke:var(--good)" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="210" cy="46" r="4.5" style="fill:var(--mark)"/>
+<circle cx="179.5" cy="62" r="4.5" style="fill:var(--good)"/>
+<text x="210" y="34" text-anchor="middle" font-size="12" style="fill:var(--mark)">max 0.25 (σ = 0.5)</text>
+<text x="167.5" y="58" text-anchor="end" font-size="12" style="fill:var(--good)">0.3 × 0.7 = 0.21</text>
+<text x="173.5" y="162" text-anchor="end" font-size="12" style="fill:var(--good)">σ = 0.3</text>
+<text x="216" y="162" font-size="12" style="fill:var(--mark)">z = 0</text>
+<text x="280" y="74" font-size="12" fill="currentColor">door jao → σ′ → 0</text>
+<text x="30" y="28" font-size="12" style="fill:var(--info)">σ′(z) = σ(1 − σ)</text>
+<text x="400" y="162" text-anchor="middle" font-size="12" fill="currentColor">z</text>
+</svg>
+<figcaption>Sigmoid ka slope σ(1 − σ) ek pahaad jaisa hai: beech me (σ = 0.5) sabse ooncha 0.25, dono kinaron par lagbhag 0.</figcaption>
+</figure>
+
 **Dhyan do:** $\sigma' \ne \sigma$ (wo $e^z$ ki property hai) aur $\sigma' \ne \sigma^2$.
 
 ### 5. Cross-entropy loss aur gradient
@@ -153,6 +260,29 @@ $$L = -[\,y\ln p + (1-y)\ln(1-p)\,].$$
 $y = 1$ ho to sirf $-\ln p$ bachta hai (p bada to loss chhota). $y = 0$ ho to sirf $-\ln(1-p)$.
 
 Example: $y = 1, p = 0.9$: $L = -\ln 0.9 = 0.105$. $y = 0, p = 0.9$: $L = -\ln 0.1 = 2.303$ (confident aur galat → bada loss).
+
+<figure class="fig">
+<svg viewBox="0 0 440 186" xmlns="http://www.w3.org/2000/svg">
+<line x1="50" y1="158" x2="372" y2="158" stroke="currentColor"/>
+<line x1="50" y1="158" x2="50" y2="14" stroke="currentColor"/>
+<polyline points="63.5,21.6 70.7,40.3 77.8,53.4 85,63.5 92.2,71.6 99.3,78.6 106.5,84.5 113.6,89.8 120.8,94.5 128,98.7 135.1,102.6 142.3,106.1 149.4,109.4 156.6,112.5 163.8,115.3 170.9,118 178.1,120.6 185.3,123 192.4,125.2 199.6,127.4 206.8,129.4 213.9,131.4 221.1,133.3 228.2,135.1 235.4,136.8 242.6,138.5 249.7,140.1 256.9,141.6 264.1,143.1 271.2,144.6 278.4,146 285.5,147.4 292.7,148.7 299.9,150 307,151.2 314.2,152.4 321.3,153.6 328.5,154.7 335.7,155.8 342.8,156.9 350,158" fill="none" style="stroke:var(--good)" stroke-width="2.5"/>
+<polyline points="50,158 57.2,156.9 64.3,155.8 71.5,154.7 78.7,153.6 85.8,152.4 93,151.2 100.1,150 107.3,148.7 114.5,147.4 121.6,146 128.8,144.6 135.9,143.1 143.1,141.6 150.3,140.1 157.4,138.5 164.6,136.8 171.8,135.1 178.9,133.3 186.1,131.4 193.2,129.4 200.4,127.4 207.6,125.2 214.7,123 221.9,120.6 229.1,118 236.2,115.3 243.4,112.5 250.6,109.4 257.7,106.1 264.9,102.6 272,98.7 279.2,94.5 286.4,89.8 293.5,84.5 300.7,78.6 307.8,71.6 315,63.5 322.2,53.4 329.3,40.3 336.5,21.6" fill="none" style="stroke:var(--bad)" stroke-width="2.5"/>
+<line x1="320" y1="158" x2="320" y2="56.7" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="320" cy="153.4" r="4.5" style="fill:var(--good)"/>
+<circle cx="320" cy="56.7" r="4.5" style="fill:var(--bad)"/>
+<text x="329" y="60.7" font-size="12" style="fill:var(--bad)">y = 0: 2.303</text>
+<text x="329" y="147.4" font-size="12" style="fill:var(--good)">y = 1: 0.105</text>
+<text x="96" y="44" font-size="12" style="fill:var(--good)">y = 1: −ln p</text>
+<text x="286" y="76" text-anchor="end" font-size="12" style="fill:var(--bad)">y = 0: −ln(1 − p)</text>
+<text x="50" y="173" text-anchor="middle" font-size="11" fill="currentColor">0</text>
+<text x="200" y="173" text-anchor="middle" font-size="11" fill="currentColor">0.5</text>
+<text x="320" y="173" text-anchor="middle" font-size="11" fill="currentColor">0.9</text>
+<text x="350" y="173" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<text x="384" y="162" font-size="12" fill="currentColor">p</text>
+<text x="10" y="24" font-size="12" fill="currentColor">loss</text>
+</svg>
+<figcaption>p = 0.9 bola: sach y = 1 ho to loss bas 0.105, par sach y = 0 ho to 2.303. Jitna confident aur galat, loss utna tez badhta hai.</figcaption>
+</figure>
 
 **Gradient:** $\dfrac{\partial L}{\partial p} = -\dfrac{y}{p} + \dfrac{1-y}{1-p} = \dfrac{p - y}{p(1-p)}$. Phir $\dfrac{\partial p}{\partial z} = p(1-p)$, aur $\dfrac{\partial z}{\partial w} = x$. Multiply karo: $p(1-p)$ cancel ho jaata hai:
 $$\frac{\partial L}{\partial w} = (p - y)\,x, \qquad \frac{\partial L}{\partial b} = p - y.$$
@@ -172,6 +302,41 @@ k-NN me "training" kuch nahi — bas data store karo. Naye point $x_0$ ke liye:
 
 Example (figure wala): query $(2,2)$. Distances: P1 1 (A), P2 1.414 (B), P3 2 (B), P4 2.236 (A), P5 2.828 (A), P6 4.243 (B). $k = 3$: A, B, B → **B**.
 
+<figure class="fig">
+<svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg">
+<circle cx="104" cy="96" r="31.2" fill="none" style="stroke:var(--good)" stroke-width="1.5"/>
+<circle cx="104" cy="96" r="55.1" fill="none" style="stroke:var(--mark)" stroke-width="1.5"/>
+<circle cx="104" cy="96" r="78" fill="none" style="stroke:var(--muted)" stroke-width="1.5" stroke-dasharray="5 3"/>
+<circle cx="130" cy="96" r="5" style="fill:var(--mark)"/>
+<text x="144" y="100" font-size="11" fill="currentColor">P1</text>
+<rect x="73" y="117" width="10" height="10" style="fill:var(--info)"/>
+<text x="70" y="114" text-anchor="end" font-size="11" fill="currentColor">P2</text>
+<rect x="99" y="39" width="10" height="10" style="fill:var(--info)"/>
+<text x="96" y="58" text-anchor="end" font-size="11" fill="currentColor">P3</text>
+<circle cx="156" cy="70" r="5" style="fill:var(--mark)"/>
+<text x="163" y="81" font-size="11" fill="currentColor">P4</text>
+<circle cx="52" cy="148" r="5" style="fill:var(--mark)"/>
+<text x="61" y="152" font-size="11" fill="currentColor">P5</text>
+<rect x="177" y="13" width="10" height="10" style="fill:var(--info)"/>
+<text x="173" y="22" text-anchor="end" font-size="11" fill="currentColor">P6</text>
+<path d="M104,90 L110,96 L104,102 L98,96 Z" fill="currentColor"/>
+<text x="104" y="139.2" text-anchor="middle" font-size="11" style="fill:var(--good)">k=1</text>
+<text x="104" y="163.1" text-anchor="middle" font-size="11" style="fill:var(--mark)">k=3</text>
+<text x="104" y="186" text-anchor="middle" font-size="11" style="fill:var(--muted)">k=5</text>
+<path d="M227,18 L233,24 L227,30 L221,24 Z" fill="currentColor"/>
+<text x="238" y="28" font-size="12" fill="currentColor">query (2, 2)</text>
+<circle cx="227" cy="46" r="5" style="fill:var(--mark)"/>
+<text x="238" y="50" font-size="12" fill="currentColor">class A</text>
+<rect x="322" y="41" width="10" height="10" style="fill:var(--info)"/>
+<text x="338" y="50" font-size="12" fill="currentColor">class B</text>
+<text x="222" y="88" font-size="12" style="fill:var(--good)">k = 1: A → A</text>
+<text x="222" y="112" font-size="12" style="fill:var(--mark)">k = 3: A, B, B → B</text>
+<text x="222" y="136" font-size="12" fill="currentColor">k = 5: A, B, B, A, A → A</text>
+<text x="222" y="166" font-size="12" fill="currentColor">paas se door ginti karo</text>
+</svg>
+<figcaption>Query ke charon taraf gola bada karte jao; jo pehle k points andar aayein, unka majority vote answer hai. Yahan k = 1 → A, k = 3 → B, k = 5 → A.</figcaption>
+</figure>
+
 Cost: training $O(1)$ (sirf store), har prediction $O(nd)$ ($n$ points, $d$ features ki distance).
 
 **Dhyan do:** agar query khud training set me hai aur sawaal "naya point" ki baat kare, to query ko uska apna neighbour mat gino. Regression me $x$ ka mean nahi, $y$ ka mean.
@@ -181,6 +346,41 @@ Cost: training $O(1)$ (sirf store), har prediction $O(nd)$ ($n$ points, $d$ feat
 - $k = 1$: har training point ka sabse paas wala padosi wo khud hai, to **training error 0**. Boundary bahut tedhi-medhi → **low bias, high variance** (overfit).
 - $k$ badhao: zyada padosiyon ka average → boundary smooth, **bias badhta, variance ghatta**.
 - $k = n$: har query par saare points vote karte hain → hamesha poore data ki majority class. Training error maximum.
+
+<figure class="fig">
+<svg viewBox="0 0 440 150" xmlns="http://www.w3.org/2000/svg">
+<circle cx="84" cy="16" r="5" style="fill:var(--mark)"/>
+<circle cx="124" cy="16" r="5" style="fill:var(--mark)"/>
+<rect x="159" y="11" width="10" height="10" style="fill:var(--info)"/>
+<circle cx="204" cy="16" r="5" style="fill:var(--mark)"/>
+<circle cx="244" cy="16" r="5" style="fill:var(--mark)"/>
+<rect x="279" y="11" width="10" height="10" style="fill:var(--info)"/>
+<rect x="319" y="11" width="10" height="10" style="fill:var(--info)"/>
+<rect x="359" y="11" width="10" height="10" style="fill:var(--info)"/>
+<rect x="399" y="11" width="10" height="10" style="fill:var(--info)"/>
+<text x="8" y="45" font-size="12" fill="currentColor">k = 1</text>
+<rect x="64" y="32" width="80" height="18" style="fill:var(--mark);fill-opacity:0.3;stroke:var(--mark)"/>
+<text x="104" y="45" text-anchor="middle" font-size="12" fill="currentColor">A</text>
+<rect x="144" y="32" width="40" height="18" style="fill:var(--info);fill-opacity:0.3;stroke:var(--info)"/>
+<text x="164" y="45" text-anchor="middle" font-size="12" fill="currentColor">B</text>
+<rect x="184" y="32" width="80" height="18" style="fill:var(--mark);fill-opacity:0.3;stroke:var(--mark)"/>
+<text x="224" y="45" text-anchor="middle" font-size="12" fill="currentColor">A</text>
+<rect x="264" y="32" width="160" height="18" style="fill:var(--info);fill-opacity:0.3;stroke:var(--info)"/>
+<text x="344" y="45" text-anchor="middle" font-size="12" fill="currentColor">B</text>
+<text x="64" y="63" font-size="11" style="fill:var(--muted)">0 galti, par beech me B ka tapu (overfit)</text>
+<text x="8" y="85" font-size="12" fill="currentColor">k = 3</text>
+<rect x="64" y="72" width="200" height="18" style="fill:var(--mark);fill-opacity:0.3;stroke:var(--mark)"/>
+<text x="164" y="85" text-anchor="middle" font-size="12" fill="currentColor">A</text>
+<rect x="264" y="72" width="160" height="18" style="fill:var(--info);fill-opacity:0.3;stroke:var(--info)"/>
+<text x="344" y="85" text-anchor="middle" font-size="12" fill="currentColor">B</text>
+<text x="64" y="103" font-size="11" style="fill:var(--muted)">akela B ignore, 1 galti: smooth boundary</text>
+<text x="8" y="125" font-size="12" fill="currentColor">k = 9</text>
+<rect x="64" y="112" width="360" height="18" style="fill:var(--info);fill-opacity:0.3;stroke:var(--info)"/>
+<text x="244" y="125" text-anchor="middle" font-size="12" fill="currentColor">B</text>
+<text x="64" y="143" font-size="11" style="fill:var(--muted)">k = n: har jagah majority B, 4 galti</text>
+</svg>
+<figcaption>Upar 9 training points (gol = A, chaukor = B), neeche har k ki prediction. Chhota k har point ke peeche bhaagta hai (high variance); bada k sab ek rang kar deta hai (high bias).</figcaption>
+</figure>
 
 Two-class problem me odd $k$ lene se tie nahi hota.
 
@@ -193,6 +393,40 @@ Distance me har feature ka difference square hokar judta hai. Agar ek feature (s
 - **z-score:** $x' = \dfrac{x - \mu}{\sigma}$.
 
 Example: rooms (range 1–5) aur area (500–2500 sq ft). Raw distance me rooms ka 3 ka farak area ke 100 ke farak ke saamne kuch nahi. Scale karne ke baad rooms ka farak $3/4 = 0.75$ aur area ka $100/2000 = 0.05$ — ab rooms dominate karta hai. (Pura hisaab Example 6 me.)
+
+<figure class="fig">
+<svg viewBox="0 0 440 168" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="20" font-size="12" fill="currentColor">rooms (1 se 5): farak 3 → 3/4 = 0.75</text>
+<line x1="60" y1="56" x2="320" y2="56" stroke="currentColor"/>
+<path d="M60,52 V60 M125,52 V60 M190,52 V60 M255,52 V60 M320,52 V60" fill="none" stroke="currentColor"/>
+<text x="60" y="79" text-anchor="middle" font-size="11" fill="currentColor">1</text>
+<text x="125" y="79" text-anchor="middle" font-size="11" fill="currentColor">2</text>
+<text x="190" y="79" text-anchor="middle" font-size="11" fill="currentColor">3</text>
+<text x="255" y="79" text-anchor="middle" font-size="11" fill="currentColor">4</text>
+<text x="320" y="79" text-anchor="middle" font-size="11" fill="currentColor">5</text>
+<line x1="125" y1="56" x2="320" y2="56" style="stroke:var(--bad)" stroke-width="5"/>
+<circle cx="125" cy="56" r="4.5" style="fill:var(--mark)"/>
+<rect x="315.5" y="51.5" width="9" height="9" style="fill:var(--info)"/>
+<circle cx="320" cy="56" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="125" y="42" text-anchor="middle" font-size="12" fill="currentColor">P</text>
+<text x="334" y="60" font-size="12" fill="currentColor">Q + query</text>
+<text x="20" y="102" font-size="12" fill="currentColor">area (500 se 2500): farak 100 → 100/2000 = 0.05</text>
+<line x1="60" y1="138" x2="320" y2="138" stroke="currentColor"/>
+<path d="M60,134 V142 M125,134 V142 M190,134 V142 M255,134 V142 M320,134 V142" fill="none" stroke="currentColor"/>
+<text x="60" y="161" text-anchor="middle" font-size="11" fill="currentColor">500</text>
+<text x="125" y="161" text-anchor="middle" font-size="11" fill="currentColor">1000</text>
+<text x="190" y="161" text-anchor="middle" font-size="11" fill="currentColor">1500</text>
+<text x="255" y="161" text-anchor="middle" font-size="11" fill="currentColor">2000</text>
+<text x="320" y="161" text-anchor="middle" font-size="11" fill="currentColor">2500</text>
+<line x1="138" y1="138" x2="125" y2="138" style="stroke:var(--bad)" stroke-width="5"/>
+<circle cx="125" cy="138" r="4.5" style="fill:var(--mark)"/>
+<rect x="133.5" y="133.5" width="9" height="9" style="fill:var(--info)"/>
+<circle cx="125" cy="138" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="113" y="124" text-anchor="end" font-size="12" fill="currentColor">P + query</text>
+<text x="142" y="124" font-size="12" fill="currentColor">Q</text>
+</svg>
+<figcaption>Gola = query. Min–max scaling dono rulers ko barabar lamba kar deti hai. Raw me P paas lagta tha (farak 3, Q ka 100); scaled me Q paas hai (0.05, P ka 0.75).</figcaption>
+</figure>
 
 **Dhyan do:** scaling se nearest neighbour badal sakta hai, aur isliye prediction bhi.
 

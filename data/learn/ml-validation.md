@@ -68,6 +68,18 @@ Data ke teen role hote hain:
 - **Validation set:** hyperparameters choose karne ke liye (jaise k-NN ka $k$, regularisation strength $\lambda$). Hyperparameter matlab wo setting jo training khud nahi seekhti, hum bahar se chunte hain.
 - **Test set:** bilkul alag rakha hua; sirf ek baar, aakhir me, final number report karne ke liye.
 
+<figure class="fig">
+<svg viewBox="0 0 480 114" xmlns="http://www.w3.org/2000/svg">
+<text x="414" y="18" text-anchor="middle" style="fill:var(--bad)" font-size="12">chhupa ke rakho</text>
+<rect x="20" y="26" width="240" height="30" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/><rect x="264" y="26" width="100" height="30" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/><rect x="368" y="26" width="92" height="30" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--bad)" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="140" y="46" text-anchor="middle" style="fill:currentColor" font-size="13">Training</text><text x="314" y="46" text-anchor="middle" style="fill:currentColor" font-size="13">Validation</text><text x="414" y="46" text-anchor="middle" style="fill:currentColor" font-size="13">Test</text>
+<text x="140" y="74" text-anchor="middle" style="fill:var(--good)" font-size="12">weights seekho</text><text x="314" y="74" text-anchor="middle" style="fill:var(--info)" font-size="12">k, λ chuno</text><text x="414" y="74" text-anchor="middle" style="fill:var(--mark)" font-size="12">final report</text>
+<polyline points="20,82 20,88 364,88 364,82" fill="none" style="stroke:var(--muted)"/><polyline points="368,82 368,88 460,88 460,82" fill="none" style="stroke:var(--bad)"/>
+<text x="192" y="106" text-anchor="middle" style="fill:var(--muted)" font-size="12">baar-baar use karo, model sudhaaro</text><text x="414" y="106" text-anchor="middle" style="fill:var(--bad)" font-size="12">sirf 1 baar</text>
+</svg>
+<figcaption>Ek hi data ke teen hisse, teen kaam. Training aur validation baar-baar use hote hain; test set aakhir tak band rehta hai aur sirf ek baar khulta hai.</figcaption>
+</figure>
+
 Agar test set ko baar-baar dekh kar model badloge, to wo bhi dheere-dheere "validation" ban jaata hai aur reported number optimistic ho jaata hai.
 
 Dhyan do: test set "untouched until the single final report" — ye rule GATE me option ke roop me aata hai aur ye **sahi** procedure hai, leak nahi.
@@ -82,6 +94,20 @@ Har fit ka training size $= \frac{k-1}{k}\,n$.
 
 Tiny example: $n = 100$, $k = 5$. Har fit 80 points par train, 20 par test. Agar fold errors $0.10, 0.12, 0.08, 0.10, 0.10$ hain to CV error $= 0.50/5 = 0.10$.
 
+<figure class="fig">
+<svg viewBox="0 0 460 184" xmlns="http://www.w3.org/2000/svg">
+<text x="56" y="14" style="fill:currentColor" font-size="12">n = 100, k = 5: har fold me 20 points</text>
+<text x="8" y="36" style="fill:currentColor" font-size="12">Fit 1</text><rect x="56" y="22" width="60" height="18" stroke="currentColor" style="fill:var(--mark)"/><rect x="120" y="22" width="60" height="18" fill="none" stroke="currentColor"/><rect x="184" y="22" width="60" height="18" fill="none" stroke="currentColor"/><rect x="248" y="22" width="60" height="18" fill="none" stroke="currentColor"/><rect x="312" y="22" width="60" height="18" fill="none" stroke="currentColor"/><text x="384" y="36" style="fill:currentColor" font-size="12">e = 0.10</text>
+<text x="8" y="60" style="fill:currentColor" font-size="12">Fit 2</text><rect x="56" y="46" width="60" height="18" fill="none" stroke="currentColor"/><rect x="120" y="46" width="60" height="18" stroke="currentColor" style="fill:var(--mark)"/><rect x="184" y="46" width="60" height="18" fill="none" stroke="currentColor"/><rect x="248" y="46" width="60" height="18" fill="none" stroke="currentColor"/><rect x="312" y="46" width="60" height="18" fill="none" stroke="currentColor"/><text x="384" y="60" style="fill:currentColor" font-size="12">e = 0.12</text>
+<text x="8" y="84" style="fill:currentColor" font-size="12">Fit 3</text><rect x="56" y="70" width="60" height="18" fill="none" stroke="currentColor"/><rect x="120" y="70" width="60" height="18" fill="none" stroke="currentColor"/><rect x="184" y="70" width="60" height="18" stroke="currentColor" style="fill:var(--mark)"/><rect x="248" y="70" width="60" height="18" fill="none" stroke="currentColor"/><rect x="312" y="70" width="60" height="18" fill="none" stroke="currentColor"/><text x="384" y="84" style="fill:currentColor" font-size="12">e = 0.08</text>
+<text x="8" y="108" style="fill:currentColor" font-size="12">Fit 4</text><rect x="56" y="94" width="60" height="18" fill="none" stroke="currentColor"/><rect x="120" y="94" width="60" height="18" fill="none" stroke="currentColor"/><rect x="184" y="94" width="60" height="18" fill="none" stroke="currentColor"/><rect x="248" y="94" width="60" height="18" stroke="currentColor" style="fill:var(--mark)"/><rect x="312" y="94" width="60" height="18" fill="none" stroke="currentColor"/><text x="384" y="108" style="fill:currentColor" font-size="12">e = 0.10</text>
+<text x="8" y="132" style="fill:currentColor" font-size="12">Fit 5</text><rect x="56" y="118" width="60" height="18" fill="none" stroke="currentColor"/><rect x="120" y="118" width="60" height="18" fill="none" stroke="currentColor"/><rect x="184" y="118" width="60" height="18" fill="none" stroke="currentColor"/><rect x="248" y="118" width="60" height="18" fill="none" stroke="currentColor"/><rect x="312" y="118" width="60" height="18" stroke="currentColor" style="fill:var(--mark)"/><text x="384" y="132" style="fill:currentColor" font-size="12">e = 0.10</text>
+<rect x="56" y="144" width="14" height="12" stroke="currentColor" style="fill:var(--mark)"/><text x="76" y="155" style="fill:currentColor" font-size="12">test: 20 points</text><rect x="216" y="144" width="14" height="12" fill="none" stroke="currentColor"/><text x="236" y="155" style="fill:currentColor" font-size="12">train: 80 points</text>
+<text x="56" y="176" style="fill:var(--mark)" font-size="13">CV error = 0.50 / 5 = 0.10 (fits = 5)</text>
+</svg>
+<figcaption>Har row ek fit: 80 points par train, rangeen fold (20 points) par test. 5 fits ke errors ka average = CV error 0.10.</figcaption>
+</figure>
+
 Dhyan do: 5-fold me fits 5 hain, $n/5$ nahi. $n/5 = 20$ to ek fold ka size hai.
 
 ### 3. Fits ginna (GATE ka favourite NAT)
@@ -94,6 +120,20 @@ Kyun? Har candidate ka apna CV error chahiye, aur ek CV error ke liye $k$ fits l
 
 Tiny example: 4 candidates, 5-fold, phir refit: $5 \times 4 + 1 = 21$.
 
+<figure class="fig">
+<svg viewBox="0 0 440 150" xmlns="http://www.w3.org/2000/svg">
+<text x="50" y="14" style="fill:currentColor" font-size="12">har candidate ka poora 5-fold</text>
+<text x="14" y="36" style="fill:currentColor" font-size="13">λ₁</text><rect x="50" y="22" width="40" height="18" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/><text x="70" y="36" text-anchor="middle" style="fill:currentColor" font-size="12">1</text><rect x="94" y="22" width="40" height="18" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/><text x="114" y="36" text-anchor="middle" style="fill:currentColor" font-size="12">2</text><rect x="138" y="22" width="40" height="18" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/><text x="158" y="36" text-anchor="middle" style="fill:currentColor" font-size="12">3</text><rect x="182" y="22" width="40" height="18" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/><text x="202" y="36" text-anchor="middle" style="fill:currentColor" font-size="12">4</text><rect x="226" y="22" width="40" height="18" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/><text x="246" y="36" text-anchor="middle" style="fill:currentColor" font-size="12">5</text><text x="280" y="36" style="fill:var(--info)" font-size="12">5 fits</text>
+<text x="14" y="60" style="fill:currentColor" font-size="13">λ₂</text><rect x="50" y="46" width="40" height="18" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/><text x="70" y="60" text-anchor="middle" style="fill:currentColor" font-size="12">6</text><rect x="94" y="46" width="40" height="18" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/><text x="114" y="60" text-anchor="middle" style="fill:currentColor" font-size="12">7</text><rect x="138" y="46" width="40" height="18" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/><text x="158" y="60" text-anchor="middle" style="fill:currentColor" font-size="12">8</text><rect x="182" y="46" width="40" height="18" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/><text x="202" y="60" text-anchor="middle" style="fill:currentColor" font-size="12">9</text><rect x="226" y="46" width="40" height="18" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/><text x="246" y="60" text-anchor="middle" style="fill:currentColor" font-size="12">10</text><text x="280" y="60" style="fill:var(--info)" font-size="12">5 fits</text>
+<text x="14" y="84" style="fill:currentColor" font-size="13">λ₃</text><rect x="50" y="70" width="40" height="18" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/><text x="70" y="84" text-anchor="middle" style="fill:currentColor" font-size="12">11</text><rect x="94" y="70" width="40" height="18" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/><text x="114" y="84" text-anchor="middle" style="fill:currentColor" font-size="12">12</text><rect x="138" y="70" width="40" height="18" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/><text x="158" y="84" text-anchor="middle" style="fill:currentColor" font-size="12">13</text><rect x="182" y="70" width="40" height="18" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/><text x="202" y="84" text-anchor="middle" style="fill:currentColor" font-size="12">14</text><rect x="226" y="70" width="40" height="18" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/><text x="246" y="84" text-anchor="middle" style="fill:currentColor" font-size="12">15</text><text x="280" y="84" style="fill:var(--info)" font-size="12">5 fits</text>
+<text x="14" y="108" style="fill:currentColor" font-size="13">λ₄</text><rect x="50" y="94" width="40" height="18" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/><text x="70" y="108" text-anchor="middle" style="fill:currentColor" font-size="12">16</text><rect x="94" y="94" width="40" height="18" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/><text x="114" y="108" text-anchor="middle" style="fill:currentColor" font-size="12">17</text><rect x="138" y="94" width="40" height="18" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/><text x="158" y="108" text-anchor="middle" style="fill:currentColor" font-size="12">18</text><rect x="182" y="94" width="40" height="18" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/><text x="202" y="108" text-anchor="middle" style="fill:currentColor" font-size="12">19</text><rect x="226" y="94" width="40" height="18" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/><text x="246" y="108" text-anchor="middle" style="fill:currentColor" font-size="12">20</text><text x="280" y="108" style="fill:var(--info)" font-size="12">5 fits</text>
+<rect x="50" y="124" width="40" height="18" style="fill:var(--mark);fill-opacity:0.3;stroke:var(--mark)"/><text x="70" y="138" text-anchor="middle" style="fill:currentColor" font-size="12">21</text><text x="100" y="138" style="fill:var(--mark)" font-size="12">refit: best λ, poora data</text>
+<polyline points="334,24 340,24 340,110 334,110" fill="none" style="stroke:var(--info)"/><text x="350" y="72" style="fill:var(--info)" font-size="12">4 × 5 = 20</text>
+<text x="318" y="138" style="fill:var(--mark)" font-size="13">20 + 1 = 21</text>
+</svg>
+<figcaption>Har dabba ek model training hai. 4 candidates × 5 folds = 20 fits; jeetne wali setting ka refit ek aur, total 21.</figcaption>
+</figure>
+
 Grid search me candidates = grid ke combinations. $C \in \{3 \text{ values}\}$ aur $\gamma \in \{4 \text{ values}\}$ ho to $m = 3 \times 4 = 12$.
 
 Dhyan do: question padho — "not counting the final refit" likha ho to +1 mat karo; "then refits once" likha ho to zaroor karo.
@@ -101,6 +141,22 @@ Dhyan do: question padho — "not counting the final refit" likha ho to +1 mat k
 ### 4. LOOCV (leave-one-out)
 
 LOOCV matlab $k = n$: har fold me sirf ek point. To $n$ fits, har fit $n-1$ points par.
+
+<figure class="fig">
+<svg viewBox="0 0 460 126" xmlns="http://www.w3.org/2000/svg">
+<text x="8" y="22" style="fill:currentColor" font-size="12">Fit 1</text><circle cx="74" cy="18" r="6.5" style="fill:var(--mark)"/><circle cx="98" cy="18" r="6.5" fill="none" stroke="currentColor"/><circle cx="122" cy="18" r="6.5" fill="none" stroke="currentColor"/><circle cx="146" cy="18" r="6.5" fill="none" stroke="currentColor"/><circle cx="170" cy="18" r="6.5" fill="none" stroke="currentColor"/><circle cx="194" cy="18" r="6.5" fill="none" stroke="currentColor"/>
+<text x="8" y="41" style="fill:currentColor" font-size="12">Fit 2</text><circle cx="74" cy="37" r="6.5" fill="none" stroke="currentColor"/><circle cx="98" cy="37" r="6.5" style="fill:var(--mark)"/><circle cx="122" cy="37" r="6.5" fill="none" stroke="currentColor"/><circle cx="146" cy="37" r="6.5" fill="none" stroke="currentColor"/><circle cx="170" cy="37" r="6.5" fill="none" stroke="currentColor"/><circle cx="194" cy="37" r="6.5" fill="none" stroke="currentColor"/>
+<text x="8" y="60" style="fill:currentColor" font-size="12">Fit 3</text><circle cx="74" cy="56" r="6.5" fill="none" stroke="currentColor"/><circle cx="98" cy="56" r="6.5" fill="none" stroke="currentColor"/><circle cx="122" cy="56" r="6.5" style="fill:var(--mark)"/><circle cx="146" cy="56" r="6.5" fill="none" stroke="currentColor"/><circle cx="170" cy="56" r="6.5" fill="none" stroke="currentColor"/><circle cx="194" cy="56" r="6.5" fill="none" stroke="currentColor"/>
+<text x="8" y="79" style="fill:currentColor" font-size="12">Fit 4</text><circle cx="74" cy="75" r="6.5" fill="none" stroke="currentColor"/><circle cx="98" cy="75" r="6.5" fill="none" stroke="currentColor"/><circle cx="122" cy="75" r="6.5" fill="none" stroke="currentColor"/><circle cx="146" cy="75" r="6.5" style="fill:var(--mark)"/><circle cx="170" cy="75" r="6.5" fill="none" stroke="currentColor"/><circle cx="194" cy="75" r="6.5" fill="none" stroke="currentColor"/>
+<text x="8" y="98" style="fill:currentColor" font-size="12">Fit 5</text><circle cx="74" cy="94" r="6.5" fill="none" stroke="currentColor"/><circle cx="98" cy="94" r="6.5" fill="none" stroke="currentColor"/><circle cx="122" cy="94" r="6.5" fill="none" stroke="currentColor"/><circle cx="146" cy="94" r="6.5" fill="none" stroke="currentColor"/><circle cx="170" cy="94" r="6.5" style="fill:var(--mark)"/><circle cx="194" cy="94" r="6.5" fill="none" stroke="currentColor"/>
+<text x="8" y="117" style="fill:currentColor" font-size="12">Fit 6</text><circle cx="74" cy="113" r="6.5" fill="none" stroke="currentColor"/><circle cx="98" cy="113" r="6.5" fill="none" stroke="currentColor"/><circle cx="122" cy="113" r="6.5" fill="none" stroke="currentColor"/><circle cx="146" cy="113" r="6.5" fill="none" stroke="currentColor"/><circle cx="170" cy="113" r="6.5" fill="none" stroke="currentColor"/><circle cx="194" cy="113" r="6.5" style="fill:var(--mark)"/>
+<text x="236" y="24" style="fill:var(--mark)" font-size="13">n = 6 points → 6 fits</text>
+<text x="236" y="50" style="fill:currentColor" font-size="12">train size = n − 1 = 5</text>
+<text x="236" y="76" style="fill:currentColor" font-size="12">test = 1 chhoda hua point</text>
+<text x="236" y="102" style="fill:currentColor" font-size="12">shuffle nahi → har run same</text>
+</svg>
+<figcaption>LOOCV: har fit me ek hi point bahar (rangeen), baaki n − 1 par train. Fits = n (yahan 6), n − 1 nahi.</figcaption>
+</figure>
 
 - **Fits:** $n$ per candidate, to $m$ candidates ke liye $nm$. (Trap: $n-1$ fits nahi — $n-1$ training size hai.)
 - **Deterministic:** ek point ko chhodne ka ek hi tarika hai, to har run me same answer. k-fold me shuffle random hota hai, LOOCV me nahi.
@@ -116,6 +172,17 @@ Dhyan do: "LOOCV randomised hai" wala option hamesha galat hai.
 
 Training size $\frac{k-1}{k}n$: $k=5 \Rightarrow 0.8n$, $k=10 \Rightarrow 0.9n$, $k=n \Rightarrow n-1$. To $k$ badhao to training sets **bade** hote hain, isliye estimate kam pessimistic (kam bias), lekin fits zyada (zyada computation).
 
+<figure class="fig">
+<svg viewBox="0 0 480 128" xmlns="http://www.w3.org/2000/svg">
+<text x="64" y="14" style="fill:var(--muted)" font-size="12">poora data (n points)</text>
+<text x="8" y="37" style="fill:currentColor" font-size="12">k = 5</text><rect x="64" y="22" width="224" height="20" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/><rect x="288" y="22" width="56" height="20" stroke="currentColor" style="fill:var(--mark)"/><text x="176" y="37" text-anchor="middle" style="fill:currentColor" font-size="12">train 0.8n</text><text x="356" y="37" style="fill:var(--info)" font-size="12">5 fits</text>
+<text x="8" y="65" style="fill:currentColor" font-size="12">k = 10</text><rect x="64" y="50" width="252" height="20" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/><rect x="316" y="50" width="28" height="20" stroke="currentColor" style="fill:var(--mark)"/><text x="190" y="65" text-anchor="middle" style="fill:currentColor" font-size="12">train 0.9n</text><text x="356" y="65" style="fill:var(--info)" font-size="12">10 fits</text>
+<text x="8" y="93" style="fill:currentColor" font-size="12">k = n</text><rect x="64" y="78" width="274.4" height="20" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/><rect x="338.4" y="78" width="5.6" height="20" stroke="currentColor" style="fill:var(--mark)"/><text x="201.2" y="93" text-anchor="middle" style="fill:currentColor" font-size="12">train n − 1</text><text x="356" y="93" style="fill:var(--info)" font-size="12">n fits</text>
+<text x="64" y="120" style="fill:var(--mark)" font-size="12">k bada → training set bada (kam bias), fits zyada</text>
+</svg>
+<figcaption>k badhao to hara (training) hissa poore data ke kareeb pahunchta hai — estimate kam pessimistic. Keemat: utne hi zyada fits.</figcaption>
+</figure>
+
 Kyun pessimistic? Final model poore data par train hoga; CV me model thode kam data par train hua, to thoda kharab perform karta hai. Ye gap $k$ badhne par ghatta hai.
 
 Dhyan do: "fewer folds" se CV thoda pessimistic hota hai, wildly optimistic nahi. Wildly optimistic ka matlab leakage hai.
@@ -127,6 +194,23 @@ k-NN (k nearest neighbours) ek naye point ko uske sabse paas ke training points 
 Isliye 1-NN ka **training error hamesha 0** hota hai (har point ka sabse paas wala point wo khud hai, distance 0), lekin LOOCV error 0 nahi hota.
 
 Tiny example: points $x = 1(A), 2(A), 5(B)$. LOOCV: $x=1$ ka nearest (khud ko chhod ke) $2$ → A ✓. $x=2$ ka nearest $1$ → A ✓. $x=5$ ka nearest $2$ → A, par asli B ✗. Error rate $= 1/3 \approx 0.33$.
+
+<figure class="fig">
+<svg viewBox="0 0 460 168" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ml-validation-s6-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--good)"/></marker></defs><defs><marker id="ml-validation-s6-no" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--bad)"/></marker></defs>
+<line x1="40" y1="92" x2="420" y2="92" style="stroke:var(--muted)"/>
+<circle cx="80" cy="92" r="12" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/><circle cx="150" cy="92" r="12" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/><circle cx="360" cy="92" r="12" style="fill:var(--mark);fill-opacity:0.2;stroke:var(--mark)"/>
+<text x="80" y="97" text-anchor="middle" style="fill:currentColor" font-size="13">A</text><text x="150" y="97" text-anchor="middle" style="fill:currentColor" font-size="13">A</text><text x="360" y="97" text-anchor="middle" style="fill:currentColor" font-size="13">B</text>
+<text x="62" y="114" text-anchor="end" style="fill:currentColor" font-size="12">x = 1</text><text x="168" y="114" style="fill:currentColor" font-size="12">x = 2</text><text x="360" y="122" text-anchor="middle" style="fill:currentColor" font-size="12">x = 5</text>
+<path d="M 84,78 Q 115,50 145,77" fill="none" style="stroke:var(--good)" stroke-width="2" marker-end="url(#ml-validation-s6-ok)"/>
+<path d="M 146,106 Q 115,134 85,107" fill="none" style="stroke:var(--good)" stroke-width="2" marker-end="url(#ml-validation-s6-ok)"/>
+<path d="M 356,78 Q 255,10 157,76" fill="none" style="stroke:var(--bad)" stroke-width="2" marker-end="url(#ml-validation-s6-no)"/>
+<text x="115" y="54" text-anchor="middle" style="fill:var(--good)" font-size="12">A ✓</text><text x="115" y="138" text-anchor="middle" style="fill:var(--good)" font-size="12">A ✓</text>
+<text x="268" y="28" text-anchor="middle" style="fill:var(--bad)" font-size="12">5 ka nearest 2 → A, asli B ✗</text>
+<text x="40" y="160" style="fill:var(--mark)" font-size="13">LOOCV error = 1/3 ≈ 0.33</text><text x="250" y="160" style="fill:var(--muted)" font-size="12">1-NN training error = 0</text>
+</svg>
+<figcaption>Teer = khud ko chhod kar sabse paas wala point. 1 aur 2 ek doosre se sahi label paate hain; 5 ka nearest 2 hai (A), par 5 asal me B hai — 3 me se 1 galti.</figcaption>
+</figure>
 
 Dhyan do: answer "error rate" maanga ho to galat points / total do, accuracy ya count nahi.
 
@@ -147,6 +231,19 @@ $$\text{LOOCV MSE} = \left(\frac{n}{n-1}\right)^2 \times \text{training MSE}, \q
 Tiny example: $y = 3, 5, 10$, $\bar y = 6$. Training MSE $= (9 + 1 + 16)/3 = 26/3 \approx 8.667$. LOOCV MSE $= (3/2)^2 \times 26/3 = 19.5$.
 Direct check: 3 chhodo → mean 7.5, residual $-4.5$, square 20.25. 5 chhodo → mean 6.5, residual $-1.5$, square 2.25. 10 chhodo → mean 4, residual 6, square 36. Average $= 58.5/3 = 19.5$ ✓.
 
+<figure class="fig">
+<svg viewBox="0 0 470 162" xmlns="http://www.w3.org/2000/svg">
+<text x="8" y="34" style="fill:currentColor" font-size="12">training</text><line x1="120" y1="30" x2="312" y2="30" style="stroke:var(--muted)"/><circle cx="132" cy="30" r="4" fill="currentColor"/><circle cx="180" cy="30" r="4" fill="currentColor"/><circle cx="300" cy="30" r="4" fill="currentColor"/><line x1="204" y1="22" x2="204" y2="38" style="stroke:var(--info)" stroke-width="2.5"/>
+<text x="132" y="18" text-anchor="middle" style="fill:currentColor" font-size="12">3</text><text x="180" y="18" text-anchor="middle" style="fill:currentColor" font-size="12">5</text><text x="300" y="18" text-anchor="middle" style="fill:currentColor" font-size="12">10</text><text x="209" y="18" style="fill:var(--info)" font-size="12">ȳ = 6</text>
+<text x="322" y="34" style="fill:currentColor" font-size="12">resid: −3, −1, 4</text>
+<text x="8" y="68" style="fill:currentColor" font-size="12">3 chhodo</text><line x1="120" y1="64" x2="312" y2="64" style="stroke:var(--muted)"/><line x1="132" y1="64" x2="240" y2="64" style="stroke:var(--bad)" stroke-width="3"/><circle cx="180" cy="64" r="3" style="fill:var(--muted)"/><circle cx="300" cy="64" r="3" style="fill:var(--muted)"/><circle cx="132" cy="64" r="5" style="fill:var(--mark)"/><line x1="240" y1="56" x2="240" y2="72" style="stroke:var(--info)" stroke-width="2.5"/><text x="240" y="53" text-anchor="middle" style="fill:var(--info)" font-size="11">7.5</text><text x="322" y="68" style="fill:var(--bad)" font-size="12">−4.5 = 1.5 × (−3)</text>
+<text x="8" y="98" style="fill:currentColor" font-size="12">5 chhodo</text><line x1="120" y1="94" x2="312" y2="94" style="stroke:var(--muted)"/><line x1="180" y1="94" x2="216" y2="94" style="stroke:var(--bad)" stroke-width="3"/><circle cx="132" cy="94" r="3" style="fill:var(--muted)"/><circle cx="300" cy="94" r="3" style="fill:var(--muted)"/><circle cx="180" cy="94" r="5" style="fill:var(--mark)"/><line x1="216" y1="86" x2="216" y2="102" style="stroke:var(--info)" stroke-width="2.5"/><text x="216" y="83" text-anchor="middle" style="fill:var(--info)" font-size="11">6.5</text><text x="322" y="98" style="fill:var(--bad)" font-size="12">−1.5 = 1.5 × (−1)</text>
+<text x="8" y="128" style="fill:currentColor" font-size="12">10 chhodo</text><line x1="120" y1="124" x2="312" y2="124" style="stroke:var(--muted)"/><line x1="300" y1="124" x2="156" y2="124" style="stroke:var(--bad)" stroke-width="3"/><circle cx="132" cy="124" r="3" style="fill:var(--muted)"/><circle cx="180" cy="124" r="3" style="fill:var(--muted)"/><circle cx="300" cy="124" r="5" style="fill:var(--mark)"/><line x1="156" y1="116" x2="156" y2="132" style="stroke:var(--info)" stroke-width="2.5"/><text x="156" y="113" text-anchor="middle" style="fill:var(--info)" font-size="11">4</text><text x="322" y="128" style="fill:var(--bad)" font-size="12">6 = 1.5 × 4</text>
+<text x="120" y="154" style="fill:var(--mark)" font-size="13">LOOCV MSE = (3/2)² × 26/3 = 19.5</text>
+</svg>
+<figcaption>Jis point ko chhoda, baaki ka mean (neeli tick) usse aur door khisak jaata hai. Isliye har LOOCV residual (laal) training residual ka n/(n − 1) = 1.5 guna hai.</figcaption>
+</figure>
+
 Dhyan do: training MSE me divide by $n$ hai (sample variance wala $n-1$ nahi). LOOCV error hamesha training error se bada hai.
 
 ### 8. Data leakage kya hai?
@@ -157,6 +254,24 @@ Teen main roop:
 1. **Preprocessing leak:** scaler (mean/SD), imputer (missing value ka mean), feature selection (label se correlated features chunna), oversampling (SMOTE), hyperparameter tuning — inme se kuch bhi poore data par fit kiya, phir CV chalaya. Held-out fold ki values ne preprocessing ko influence kar diya.
 2. **Target/future leak:** aisa feature jo outcome ke **baad** record hota hai (jaise "refund issued" complaint predict karne ke liye). Deployment ke time ye feature hoga hi nahi.
 3. **Related rows leak:** ek patient ke 5 scans; kuch train me, kuch test me. Model patient ko "pehchaan" leta hai, bimari ko nahi.
+
+<figure class="fig">
+<svg viewBox="0 0 480 182" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ml-validation-s8-leak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--bad)"/></marker></defs><defs><marker id="ml-validation-s8-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--good)"/></marker></defs>
+<rect x="90" y="34" width="240" height="24" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/><rect x="334" y="34" width="90" height="24" style="fill:var(--mark);fill-opacity:0.3;stroke:var(--mark)"/>
+<text x="210" y="51" text-anchor="middle" style="fill:currentColor" font-size="12">training folds</text><text x="379" y="51" text-anchor="middle" style="fill:currentColor" font-size="12">held-out</text>
+<rect x="90" y="124" width="240" height="24" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/><rect x="334" y="124" width="90" height="24" style="fill:var(--mark);fill-opacity:0.3;stroke:var(--mark)"/>
+<text x="210" y="141" text-anchor="middle" style="fill:currentColor" font-size="12">training folds</text><text x="379" y="141" text-anchor="middle" style="fill:currentColor" font-size="12">held-out</text>
+<text x="8" y="51" style="fill:var(--bad)" font-size="13">Galat ✗</text><text x="8" y="141" style="fill:var(--good)" font-size="13">Sahi ✓</text>
+<path d="M 379,32 Q 305,6 233,31" fill="none" style="stroke:var(--bad)" stroke-width="2" marker-end="url(#ml-validation-s8-leak)"/><text x="394" y="22" style="fill:var(--bad)" font-size="12">leak ✗</text>
+<polyline points="90,62 90,68 424,68 424,62" fill="none" style="stroke:var(--bad)"/>
+<text x="257" y="84" text-anchor="middle" style="fill:var(--bad)" font-size="12">scaler fit: poora data (held-out bhi)</text>
+<path d="M 232,122 Q 305,106 377,121" fill="none" style="stroke:var(--good)" stroke-width="2" marker-end="url(#ml-validation-s8-ok)"/><text x="305" y="106" text-anchor="middle" style="fill:var(--good)" font-size="12">sirf apply</text>
+<polyline points="90,152 90,158 330,158 330,152" fill="none" style="stroke:var(--good)"/>
+<text x="210" y="174" text-anchor="middle" style="fill:var(--good)" font-size="12">scaler fit: sirf training folds</text>
+</svg>
+<figcaption>Leak = held-out fold ki information ulta training me pahunch gayi. Sahi tarika: jo bhi data se seekha jaaye wo sirf training folds par fit ho, held-out par sirf apply.</figcaption>
+</figure>
 
 **Fix:** har cheez jo data se seekhi jaati hai, **sirf training folds par fit** karo, aur wahi fitted transform held-out fold par **apply** karo (held-out par alag se fit mat karo). Ye sab ek pipeline ke andar, har fold me dobara.
 
@@ -170,6 +285,23 @@ Dhyan do: "held-out fold par alag scaler fit karo" bhi galat hai — test time p
 
 Tiny example: $t = 60, \dots, 99$ → $99 - 60 + 1 = 40$ models.
 
+<figure class="fig">
+<svg viewBox="0 0 470 202" xmlns="http://www.w3.org/2000/svg">
+<text x="8" y="14" style="fill:currentColor" font-size="12">Group k-fold (P = patient):</text>
+<rect x="8" y="22" width="40" height="22" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/><rect x="50" y="22" width="40" height="22" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/><rect x="92" y="22" width="40" height="22" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/><rect x="134" y="22" width="40" height="22" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)"/><rect x="176" y="22" width="40" height="22" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)"/><rect x="218" y="22" width="40" height="22" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/><rect x="260" y="22" width="40" height="22" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/><rect x="302" y="22" width="40" height="22" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/>
+<text x="28" y="38" text-anchor="middle" style="fill:currentColor" font-size="12">P1</text><text x="70" y="38" text-anchor="middle" style="fill:currentColor" font-size="12">P1</text><text x="112" y="38" text-anchor="middle" style="fill:currentColor" font-size="12">P1</text><text x="154" y="38" text-anchor="middle" style="fill:currentColor" font-size="12">P2</text><text x="196" y="38" text-anchor="middle" style="fill:currentColor" font-size="12">P2</text><text x="238" y="38" text-anchor="middle" style="fill:currentColor" font-size="12">P3</text><text x="280" y="38" text-anchor="middle" style="fill:currentColor" font-size="12">P3</text><text x="322" y="38" text-anchor="middle" style="fill:currentColor" font-size="12">P3</text>
+<polyline points="8,48 8,53 132,53 132,48" fill="none" style="stroke:var(--info)"/><polyline points="134,48 134,53 216,53 216,48" fill="none" style="stroke:var(--mark)"/><polyline points="218,48 218,53 342,53 342,48" fill="none" style="stroke:var(--good)"/>
+<text x="70" y="69" text-anchor="middle" style="fill:currentColor" font-size="12">fold 1</text><text x="175" y="69" text-anchor="middle" style="fill:currentColor" font-size="12">fold 2</text><text x="280" y="69" text-anchor="middle" style="fill:currentColor" font-size="12">fold 3</text>
+<text x="352" y="34" style="fill:var(--mark)" font-size="12">ek patient =</text><text x="352" y="51" style="fill:var(--mark)" font-size="12">ek hi fold</text>
+<text x="8" y="98" style="fill:currentColor" font-size="12">Forward chaining:</text>
+<text x="8" y="120" style="fill:currentColor" font-size="12">t = 60</text><rect x="64" y="106" width="180" height="19" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/><rect x="247" y="106" width="34" height="19" style="fill:var(--mark);fill-opacity:0.3;stroke:var(--mark)"/><text x="154" y="120" text-anchor="middle" style="fill:currentColor" font-size="12">train: din 1–60</text><text x="264" y="120" text-anchor="middle" style="fill:currentColor" font-size="12">61</text>
+<text x="8" y="144" style="fill:currentColor" font-size="12">t = 61</text><rect x="64" y="130" width="190" height="19" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/><rect x="257" y="130" width="34" height="19" style="fill:var(--mark);fill-opacity:0.3;stroke:var(--mark)"/><text x="159" y="144" text-anchor="middle" style="fill:currentColor" font-size="12">train: din 1–61</text><text x="274" y="144" text-anchor="middle" style="fill:currentColor" font-size="12">62</text>
+<text x="8" y="190" style="fill:currentColor" font-size="12">t = 99</text><rect x="64" y="176" width="300" height="19" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/><rect x="367" y="176" width="34" height="19" style="fill:var(--mark);fill-opacity:0.3;stroke:var(--mark)"/><text x="214" y="190" text-anchor="middle" style="fill:currentColor" font-size="12">train: din 1–99</text><text x="384" y="190" text-anchor="middle" style="fill:currentColor" font-size="12">100</text>
+<text x="26" y="166" text-anchor="middle" style="fill:currentColor" font-size="13">⋮</text><text x="64" y="167" style="fill:var(--mark)" font-size="13">models = 99 − 60 + 1 = 40</text>
+</svg>
+<figcaption>Upar: ek patient ki saari rows ek hi fold me, to test patient hamesha naya. Neeche: hamesha past par train, agle din par test; t = 60 se 99 tak har t ek model, kul 40.</figcaption>
+</figure>
+
 Dhyan do: $99 - 60 = 39$ likhna classic off-by-one galti hai; dono ends count hote hain.
 
 ### 10. Symptom se diagnosis
@@ -179,6 +311,18 @@ Dhyan do: $99 - 60 = 39$ likhna classic off-by-one galti hai; dono ends count ho
 | CV score bahut high, deployment me bahut low, data distribution same | leakage |
 | CV me bhi low, train me bhi low | high bias (underfit) |
 | Train high, CV low | overfit (high variance) |
+
+<figure class="fig">
+<svg viewBox="0 0 480 164" xmlns="http://www.w3.org/2000/svg">
+<line x1="18" y1="104" x2="142" y2="104" stroke="currentColor"/><rect x="30" y="24.8" width="44" height="79.2" style="fill:var(--mark);fill-opacity:0.3;stroke:var(--mark)"/><text x="52" y="19.8" text-anchor="middle" style="fill:currentColor" font-size="12">99%</text><text x="52" y="119" text-anchor="middle" style="fill:var(--muted)" font-size="12">CV</text><rect x="86" y="55.2" width="44" height="48.8" style="fill:var(--bad);fill-opacity:0.3;stroke:var(--bad)"/><text x="108" y="50.2" text-anchor="middle" style="fill:currentColor" font-size="12">61%</text><text x="108" y="119" text-anchor="middle" style="fill:var(--muted)" font-size="12">deploy</text>
+<text x="80" y="139" text-anchor="middle" style="fill:var(--bad)" font-size="13">leakage</text><text x="80" y="156" text-anchor="middle" style="fill:var(--muted)" font-size="12">CV ≫ deployment</text>
+<line x1="178" y1="104" x2="302" y2="104" stroke="currentColor"/><rect x="190" y="70" width="44" height="34" style="fill:var(--info);fill-opacity:0.3;stroke:var(--info)"/><text x="212" y="65" text-anchor="middle" style="fill:currentColor" font-size="12">low</text><text x="212" y="119" text-anchor="middle" style="fill:var(--muted)" font-size="12">train</text><rect x="246" y="74" width="44" height="30" style="fill:var(--mark);fill-opacity:0.3;stroke:var(--mark)"/><text x="268" y="69" text-anchor="middle" style="fill:currentColor" font-size="12">low</text><text x="268" y="119" text-anchor="middle" style="fill:var(--muted)" font-size="12">CV</text>
+<text x="240" y="139" text-anchor="middle" style="fill:currentColor" font-size="13">underfit</text><text x="240" y="156" text-anchor="middle" style="fill:var(--muted)" font-size="12">dono low</text>
+<line x1="338" y1="104" x2="462" y2="104" stroke="currentColor"/><rect x="350" y="28" width="44" height="76" style="fill:var(--info);fill-opacity:0.3;stroke:var(--info)"/><text x="372" y="23" text-anchor="middle" style="fill:currentColor" font-size="12">high</text><text x="372" y="119" text-anchor="middle" style="fill:var(--muted)" font-size="12">train</text><rect x="406" y="68" width="44" height="36" style="fill:var(--mark);fill-opacity:0.3;stroke:var(--mark)"/><text x="428" y="63" text-anchor="middle" style="fill:currentColor" font-size="12">low</text><text x="428" y="119" text-anchor="middle" style="fill:var(--muted)" font-size="12">CV</text>
+<text x="400" y="139" text-anchor="middle" style="fill:currentColor" font-size="13">overfit</text><text x="400" y="156" text-anchor="middle" style="fill:var(--muted)" font-size="12">train ≫ CV</text>
+</svg>
+<figcaption>Bars = score (ooncha = accha). CV bahut high par deployment me dhadaam = leakage. Train aur CV dono low = underfit. Train high, CV low = overfit.</figcaption>
+</figure>
 
 Dhyan do: high bias CV me bhi kharab dikhta hai, isliye "CV 99%, deployment 61%" kabhi high bias nahi hai.
 

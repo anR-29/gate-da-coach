@@ -42,6 +42,35 @@ $v$ = eigenvector, $\lambda$ = eigenvalue (koi bhi number, $0$ ya negative bhi).
 
 **Example:** $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, $v=(1,1)$: $Av=(2+1,\,1+2)=(3,3)=3v$. To $\lambda=3$.
 
+<figure class="fig">
+<svg viewBox="0 0 400 152" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="la-eigen-s1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--good)"/></marker>
+<marker id="la-eigen-s1-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--bad)"/></marker>
+</defs>
+<line x1="14" y1="130" x2="200" y2="130" style="stroke:var(--muted)" stroke-width="1"/>
+<line x1="24" y1="140" x2="24" y2="14" style="stroke:var(--muted)" stroke-width="1"/>
+<line x1="24" y1="130" x2="130" y2="24" style="stroke:var(--muted)" stroke-dasharray="4 4" stroke-width="1"/>
+<line x1="24" y1="130" x2="114" y2="40" style="stroke:var(--good)" stroke-width="2.5" marker-end="url(#la-eigen-s1-g)"/>
+<line x1="24" y1="130" x2="54" y2="100" style="stroke:var(--info)" stroke-width="5"/>
+<text x="30" y="34" font-size="12" fill="currentColor">Av = (3,3)</text>
+<text x="30" y="50" font-size="12" fill="currentColor">= 3 × v</text>
+<text x="62" y="114" font-size="12" fill="currentColor">v = (1,1)</text>
+<text x="112" y="76" font-size="12" style="fill:var(--good)">line wahi ✓</text>
+<text x="112" y="94" font-size="12" style="fill:var(--good)">λ = 3</text>
+<line x1="220" y1="130" x2="390" y2="130" style="stroke:var(--muted)" stroke-width="1"/>
+<line x1="230" y1="140" x2="230" y2="14" style="stroke:var(--muted)" stroke-width="1"/>
+<line x1="230" y1="130" x2="290" y2="100" style="stroke:var(--bad)" stroke-width="2.5" marker-end="url(#la-eigen-s1-b)"/>
+<line x1="230" y1="130" x2="260" y2="130" style="stroke:var(--info)" stroke-width="5"/>
+<path d="M274 130 A44 44 0 0 0 269.4 110.3" style="fill:none;stroke:var(--bad)" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text x="232" y="146" font-size="12" fill="currentColor">x = (1,0)</text>
+<text x="298" y="100" font-size="12" fill="currentColor">Ax = (2,1)</text>
+<text x="310" y="40" font-size="12" text-anchor="middle" style="fill:var(--bad)">(1,0) ghoom gaya ✗</text>
+<text x="310" y="58" font-size="12" text-anchor="middle" style="fill:var(--bad)">eigenvector nahi</text>
+</svg>
+<figcaption>Baayein: v = (1,1) par A lagao to arrow usi line par rehta hai, bas 3 guna lamba (λ = 3). Daayein: (1,0) ghoom jaata hai, isliye eigenvector nahi.</figcaption>
+</figure>
+
 **Dhyan do:** $v=0$ ko kabhi eigenvector nahi maante (warna har $\lambda$ chal jaata). Lekin $\lambda=0$ bilkul allowed hai.
 
 ### 2. Eigenvalues kaise nikalte hain
@@ -54,6 +83,32 @@ Ye $\lambda$ me degree-$n$ polynomial hai (characteristic polynomial). Uske root
 2. Eigenvalues $2,5$.
 3. $\lambda=5$: $A-5I=\begin{pmatrix}-1&1\\2&-2\end{pmatrix}$, equation $-x+y=0$, to $v=(1,1)$.
 4. $\lambda=2$: $A-2I=\begin{pmatrix}2&1\\2&1\end{pmatrix}$, equation $2x+y=0$, to $v=(1,-2)$. Check: $A(1,-2)=(4-2,\,2-6)=(2,-4)=2(1,-2)$. ✓
+
+<figure class="fig">
+<svg viewBox="0 0 420 140" xmlns="http://www.w3.org/2000/svg">
+<text x="14" y="22" font-size="12" fill="currentColor">A − λI =</text>
+<rect x="20" y="32" width="60" height="28" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)" stroke-width="1.5"/>
+<rect x="84" y="32" width="60" height="28" style="fill:none;stroke:var(--muted)" stroke-width="1"/>
+<rect x="20" y="64" width="60" height="28" style="fill:none;stroke:var(--muted)" stroke-width="1"/>
+<rect x="84" y="64" width="60" height="28" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)" stroke-width="1.5"/>
+<text x="50" y="51" font-size="13" text-anchor="middle" fill="currentColor">4 − λ</text>
+<text x="114" y="51" font-size="13" text-anchor="middle" fill="currentColor">1</text>
+<text x="50" y="83" font-size="13" text-anchor="middle" fill="currentColor">2</text>
+<text x="114" y="83" font-size="13" text-anchor="middle" fill="currentColor">3 − λ</text>
+<text x="14" y="114" font-size="12" fill="currentColor">det = λ² − 7λ + 10</text>
+<text x="14" y="132" font-size="12" fill="currentColor">= (λ − 2)(λ − 5)</text>
+<text x="328" y="24" font-size="12" text-anchor="middle" fill="currentColor">det(A − λI) ka graph</text>
+<line x1="236" y1="90" x2="414" y2="90" style="stroke:var(--muted)" stroke-width="1"/>
+<path d="M258 58 Q328 158 398 58" style="fill:none;stroke:var(--info)" stroke-width="2"/>
+<circle cx="286" cy="90" r="4.5" style="fill:var(--mark);stroke:var(--mark)"/>
+<circle cx="370" cy="90" r="4.5" style="fill:var(--mark);stroke:var(--mark)"/>
+<text x="282" y="106" font-size="12" text-anchor="end" style="fill:var(--mark)">λ = 2</text>
+<text x="374" y="106" font-size="12" style="fill:var(--mark)">λ = 5</text>
+<text x="300" y="126" font-size="12" text-anchor="end" fill="currentColor">v = (1,−2)</text>
+<text x="342" y="126" font-size="12" fill="currentColor">v = (1,1)</text>
+</svg>
+<figcaption>λ sirf diagonal ke khanon se ghatta hai. det(A − λI) jahan zero hota hai (λ = 2 aur 5), wahi eigenvalues hain; har ek ka apna eigenvector.</figcaption>
+</figure>
 
 **Dhyan do:** $A-\lambda I$ me $\lambda$ sirf diagonal se ghatta hai, har entry se nahi.
 
@@ -68,12 +123,53 @@ $2\times2$ ke liye seedha: $\lambda^2-(\operatorname{tr}A)\lambda+\det A=0$.
 
 **Example:** $3\times3$, $\operatorname{tr}A=7$, $\det A=8$, ek eigenvalue $1$. Baaki do: sum $7-1=6$, product $8/1=8$. To $t^2-6t+8=(t-2)(t-4)$, eigenvalues $1,2,4$. Check: $1+2+4=7$ ✓, $1\cdot2\cdot4=8$ ✓.
 
+<figure class="fig">
+<svg viewBox="0 0 380 118" xmlns="http://www.w3.org/2000/svg">
+<rect x="10" y="10" width="170" height="74" rx="8" style="fill:none;stroke:var(--info)" stroke-width="2"/>
+<text x="95" y="30" font-size="12" text-anchor="middle" style="fill:var(--info)">tr A = 7 (sum)</text>
+<text x="95" y="52" font-size="13" text-anchor="middle" fill="currentColor">1 + ? + ? = 7</text>
+<text x="95" y="72" font-size="13" text-anchor="middle" fill="currentColor">? + ? = 6</text>
+<rect x="200" y="10" width="170" height="74" rx="8" style="fill:none;stroke:var(--mark)" stroke-width="2"/>
+<text x="285" y="30" font-size="12" text-anchor="middle" style="fill:var(--mark)">det A = 8 (product)</text>
+<text x="285" y="52" font-size="13" text-anchor="middle" fill="currentColor">1 × ? × ? = 8</text>
+<text x="285" y="72" font-size="13" text-anchor="middle" fill="currentColor">? × ? = 8</text>
+<text x="190" y="108" font-size="12" text-anchor="middle" style="fill:var(--good)">sum 6, product 8 → 2 aur 4, yani λ = 1, 2, 4</text>
+</svg>
+<figcaption>Do dabbe, do check: trace eigenvalues ka sum hai, det unka product. Ek eigenvalue (1) pata ho to baaki do ka sum 6 aur product 8, yani 2 aur 4.</figcaption>
+</figure>
+
 **Dhyan do:** har answer ko is test se cross-check karo — sum trace ke barabar aur product det ke barabar hona hi chahiye. Ye 10 second ka check bahut galtiyan pakadta hai.
 
 ### 4. Triangular matrix: diagonal hi eigenvalues
 **Kyun:** triangular $A$ ke liye $A-\lambda I$ bhi triangular hai, aur triangular ka det = diagonal product $=(a_{11}-\lambda)\cdots(a_{nn}-\lambda)$. Roots: $a_{11},\ldots,a_{nn}$.
 
 **Example:** $\begin{pmatrix}2&0&0\\5&3&0\\-1&4&3\end{pmatrix}$ ke eigenvalues $2,3,3$.
+
+<figure class="fig">
+<svg viewBox="0 0 400 136" xmlns="http://www.w3.org/2000/svg">
+<text x="100" y="16" font-size="12" text-anchor="middle" fill="currentColor">triangular</text>
+<path d="M42 26 h-6 v88 h6" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<path d="M158 26 h6 v88 h-6" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<circle cx="60" cy="42" r="12" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)" stroke-width="1.5"/>
+<circle cx="100" cy="70" r="12" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)" stroke-width="1.5"/>
+<circle cx="140" cy="98" r="12" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)" stroke-width="1.5"/>
+<text y="47" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="60">2</tspan><tspan x="100">0</tspan><tspan x="140">0</tspan></text>
+<text y="75" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="60">5</tspan><tspan x="100">3</tspan><tspan x="140">0</tspan></text>
+<text y="103" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="60">−1</tspan><tspan x="100">4</tspan><tspan x="140">3</tspan></text>
+<text x="100" y="131" font-size="12" text-anchor="middle" style="fill:var(--good)">λ = 2, 3, 3 ✓</text>
+<line x1="205" y1="10" x2="205" y2="128" style="stroke:var(--muted)" stroke-width="1"/>
+<text x="305" y="16" font-size="12" text-anchor="middle" fill="currentColor">triangular nahi</text>
+<path d="M267 34 h-6 v60 h6" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<path d="M343 34 h6 v60 h-6" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<circle cx="285" cy="50" r="12" style="fill:none;stroke:var(--bad)" stroke-width="1.5" stroke-dasharray="3 3"/>
+<circle cx="325" cy="78" r="12" style="fill:none;stroke:var(--bad)" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text y="55" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="285">1</tspan><tspan x="325">2</tspan></text>
+<text y="83" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="285">3</tspan><tspan x="325">2</tspan></text>
+<text x="305" y="112" font-size="12" text-anchor="middle" fill="currentColor">λ = 4, −1</text>
+<text x="305" y="130" font-size="12" text-anchor="middle" style="fill:var(--bad)">diagonal 1, 2 nahi ✗</text>
+</svg>
+<figcaption>Triangular matrix me diagonal ke gole hi eigenvalues hain: 2, 3, 3. Jo matrix triangular nahi, uska diagonal (1, 2) eigenvalues (4, −1) nahi deta.</figcaption>
+</figure>
 
 **Dhyan do:** non-triangular matrix me diagonal ≠ eigenvalues. $\begin{pmatrix}1&2\\3&2\end{pmatrix}$: trace $3$, det $2-6=-4$, $\lambda^2-3\lambda-4=(\lambda-4)(\lambda+1)$, eigenvalues $4,-1$ — $1,2$ nahi.
 
@@ -88,6 +184,21 @@ Isse trace aur det bhi turant: $\operatorname{tr}(A^k)=\sum\lambda_i^k$, $\det(A
 
 **Example:** eigenvalues $1,2,3$. $(A-4I)^2$ ke eigenvalues: $(1-4)^2=9$, $(2-4)^2=4$, $(3-4)^2=1$. Largest $=9$ — jo sabse *chhote* $\lambda$ se aaya.
 
+<figure class="fig">
+<svg viewBox="0 0 420 146" xmlns="http://www.w3.org/2000/svg">
+<rect x="14" y="8" width="72" height="114" rx="6" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)" stroke-width="1"/>
+<rect x="348" y="56" width="44" height="20" rx="4" style="fill:var(--mark);fill-opacity:0.2;stroke:var(--mark)" stroke-width="1.5"/>
+<text y="24" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor"><tspan x="50">A</tspan><tspan x="130">A²</tspan><tspan x="210">A⁻¹</tspan><tspan x="290">A + cI</tspan><tspan x="370">(A − 4I)²</tspan></text>
+<text y="42" font-size="12" text-anchor="middle" style="fill:var(--muted)"><tspan x="50">λ</tspan><tspan x="130">λ²</tspan><tspan x="210">1/λ</tspan><tspan x="290">λ + c</tspan><tspan x="370">(λ − 4)²</tspan></text>
+<line x1="14" y1="50" x2="406" y2="50" style="stroke:var(--muted)" stroke-width="1"/>
+<text y="71" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="50">1</tspan><tspan x="130">1</tspan><tspan x="210">1</tspan><tspan x="290">1 + c</tspan><tspan x="370">9</tspan></text>
+<text y="93" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="50">2</tspan><tspan x="130">4</tspan><tspan x="210">1/2</tspan><tspan x="290">2 + c</tspan><tspan x="370">4</tspan></text>
+<text y="115" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="50">3</tspan><tspan x="130">9</tspan><tspan x="210">1/3</tspan><tspan x="290">3 + c</tspan><tspan x="370">1</tspan></text>
+<text x="210" y="140" font-size="12" text-anchor="middle" style="fill:var(--mark)">largest 9 sabse chhote λ = 1 se aaya</text>
+</svg>
+<figcaption>Matrix par jo formula laga, wahi har eigenvalue par lagao (λ = 1, 2, 3 ki teeno rows); eigenvector v wahi rehta hai. (A − 4I)² ka largest 9 sabse chhote λ se aata hai.</figcaption>
+</figure>
+
 **Dhyan do:** sirf largest $\lambda$ ko transform karke answer mat do. Har eigenvalue transform karo, phir max/min/sum/product lo.
 
 ### 6. Eigenvector check karna, aur row-sum trick
@@ -96,6 +207,27 @@ Isse trace aur det bhi turant: $\operatorname{tr}(A^k)=\sum\lambda_i^k$, $\det(A
 **Row sums:** agar har row ka sum $s$ hai, to $A\mathbf 1$ (jahan $\mathbf 1=(1,\ldots,1)$) ka har entry = us row ka sum $=s$. To $A\mathbf1=s\mathbf1$: $s$ eigenvalue, $\mathbf 1$ eigenvector. Agar har *column* ka sum $s$ hai, to $A^T$ ki rows ka sum $s$ hai, to $s$ eigenvalue of $A^T$, aur $A^T$, $A$ ke eigenvalues same hote hain (same characteristic polynomial, kyunki $\det(A^T-\lambda I)=\det(A-\lambda I)$).
 
 **Example:** $A=\begin{pmatrix}1&2&3\\3&2&1\\2&2&2\end{pmatrix}$: har row sum $6$, to $6$ eigenvalue. Trace $5$, det $=1(4-2)-2(6-2)+3(6-4)=2-8+6=0$, to $0$ bhi eigenvalue. Teesra: $5-6-0=-1$.
+
+<figure class="fig">
+<svg viewBox="0 0 400 118" xmlns="http://www.w3.org/2000/svg">
+<path d="M22 22 h-6 v72 h6" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<path d="M106 22 h6 v72 h-6" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<text y="42" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="36">1</tspan><tspan x="64">2</tspan><tspan x="92">3</tspan><tspan x="150">1</tspan></text>
+<text y="64" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="36">3</tspan><tspan x="64">2</tspan><tspan x="92">1</tspan><tspan x="124">×</tspan><tspan x="150">1</tspan><tspan x="180">=</tspan></text>
+<text y="86" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="36">2</tspan><tspan x="64">2</tspan><tspan x="92">2</tspan><tspan x="150">1</tspan></text>
+<path d="M141 22 h-5 v72 h5" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<path d="M159 22 h5 v72 h-5" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<rect x="194" y="22" width="28" height="72" rx="4" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)" stroke-width="1.5"/>
+<text y="42" font-size="13" text-anchor="middle" style="fill:var(--good)"><tspan x="208">6</tspan></text>
+<text y="64" font-size="13" text-anchor="middle" style="fill:var(--good)"><tspan x="208">6</tspan></text>
+<text y="86" font-size="13" text-anchor="middle" style="fill:var(--good)"><tspan x="208">6</tspan></text>
+<text x="234" y="42" font-size="12" style="fill:var(--muted)">← 1 + 2 + 3</text>
+<text x="234" y="64" font-size="12" style="fill:var(--muted)">← 3 + 2 + 1</text>
+<text x="234" y="86" font-size="12" style="fill:var(--muted)">← 2 + 2 + 2</text>
+<text x="200" y="112" font-size="12" text-anchor="middle" fill="currentColor">= 6 × (1,1,1) → λ = 6, v = (1,1,1)</text>
+</svg>
+<figcaption>A × (1,1,1) ka har entry us row ka sum hai. Teeno row sums 6 hain, isliye answer 6 × (1,1,1): 6 eigenvalue, (1,1,1) eigenvector.</figcaption>
+</figure>
 
 **Dhyan do:** column-sum wali case me eigenvector $\mathbf1$ $A^T$ ka hai, $A$ ka nahi (zaroori nahi). Sirf eigenvalue share hota hai.
 
@@ -112,6 +244,29 @@ Special cases:
 - All-ones $J_n=\mathbf1\mathbf1^T$: eigenvalues $n,0,\ldots,0$. To $J_n+cI$ ke $n+c$ aur $c$ ($n-1$ baar).
 
 **Example:** $u=(1,2,2)$, $v=(2,-1,1)$: $v^Tu=2-2+2=2$. Eigenvalues $2,0,0$. $\operatorname{tr}(A^{3})=2^3=8$.
+
+<figure class="fig">
+<svg viewBox="0 0 440 130" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="18" font-size="12" text-anchor="middle" style="fill:var(--info)">u</text>
+<rect x="16" y="27" width="28" height="74" rx="4" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="1.5"/>
+<text x="120" y="44" font-size="12" text-anchor="middle" style="fill:var(--mark)">vᵀ</text>
+<rect x="76" y="52" width="88" height="24" rx="4" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)" stroke-width="1.5"/>
+<text x="254" y="18" font-size="12" text-anchor="middle" fill="currentColor">A = uvᵀ</text>
+<path d="M200 27 h-6 v74 h6" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<path d="M308 27 h6 v74 h-6" style="fill:none;stroke:currentColor" stroke-width="1.5"/>
+<circle cx="218" cy="39.5" r="11" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)" stroke-width="1.5"/>
+<circle cx="254" cy="63.5" r="11" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)" stroke-width="1.5"/>
+<circle cx="290" cy="87.5" r="11" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)" stroke-width="1.5"/>
+<text y="44" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="30">1</tspan><tspan x="218">2</tspan><tspan x="254">−1</tspan><tspan x="290">1</tspan></text>
+<text y="68" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="30">2</tspan><tspan x="60">×</tspan><tspan x="92">2</tspan><tspan x="120">−1</tspan><tspan x="148">1</tspan><tspan x="180">=</tspan><tspan x="218">4</tspan><tspan x="254">−2</tspan><tspan x="290">2</tspan></text>
+<text y="92" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="30">2</tspan><tspan x="218">4</tspan><tspan x="254">−2</tspan><tspan x="290">2</tspan></text>
+<text x="326" y="42" font-size="12" fill="currentColor">trace = 2−2+2</text>
+<text x="326" y="60" font-size="12" fill="currentColor">= 2 = vᵀu</text>
+<text x="326" y="88" font-size="13" font-weight="bold" style="fill:var(--good)">λ = 2, 0, 0</text>
+<text x="220" y="122" font-size="12" text-anchor="middle" fill="currentColor">har column u ka multiple → rank 1</text>
+</svg>
+<figcaption>Column u × row vᵀ se bana matrix rank 1 ka hai, isliye sirf ek non-zero eigenvalue: vᵀu = 2 (diagonal ke golon ka sum). Baaki dono eigenvalues 0.</figcaption>
+</figure>
 
 **Dhyan do:** non-zero eigenvalue $v^Tu$ hai, $\|u\|\|v\|$ nahi ($\|u\|\|v\|$ singular value hai, woh SVD wala topic). Yahan $\|u\|\|v\|=3\sqrt6\approx7.35$, eigenvalue sirf $2$.
 

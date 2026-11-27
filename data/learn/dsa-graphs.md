@@ -60,6 +60,39 @@ Notice karo: har column ek BFS **level** hai = A se kam se kam kitne edges door.
 - **Adjacency list:** har vertex ke padosiyon ki list. Figure: A: [B, C, D], C: [A, E, F], …
 - **Weighted:** edges par number (doori, cost).
 
+<figure class="fig">
+<svg viewBox="0 0 470 104" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="dsa-graphs-s1-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:currentColor"/></marker></defs>
+<path d="M41.8,46.6 L88.2,25.4 M43,52 L87,52 M41.8,57.4 L88.2,78.6" style="fill:none;stroke:currentColor"/>
+<circle cx="30" cy="52" r="13" style="fill:none;stroke:currentColor"/>
+<text x="30" y="57" text-anchor="middle" style="fill:currentColor">A</text>
+<circle cx="100" cy="20" r="13" style="fill:none;stroke:currentColor"/>
+<text x="100" y="25" text-anchor="middle" style="fill:currentColor">B</text>
+<circle cx="100" cy="52" r="13" style="fill:none;stroke:currentColor"/>
+<text x="100" y="57" text-anchor="middle" style="fill:currentColor">C</text>
+<circle cx="100" cy="84" r="13" style="fill:none;stroke:currentColor"/>
+<text x="100" y="89" text-anchor="middle" style="fill:currentColor">D</text>
+<text x="124" y="46" style="fill:currentColor">undirected</text>
+<text x="124" y="66" style="fill:var(--info)">A: [B, C, D]</text>
+<line x1="285" y1="28" x2="334" y2="28" style="stroke:currentColor" marker-end="url(#dsa-graphs-s1-arrow)"/>
+<circle cx="272" cy="28" r="13" style="fill:none;stroke:currentColor"/>
+<text x="272" y="33" text-anchor="middle" style="fill:currentColor">u</text>
+<circle cx="348" cy="28" r="13" style="fill:none;stroke:currentColor"/>
+<text x="348" y="33" text-anchor="middle" style="fill:currentColor">v</text>
+<text x="370" y="24" style="fill:currentColor">directed</text>
+<text x="370" y="40" style="fill:var(--muted)">sirf u → v</text>
+<line x1="285" y1="78" x2="335" y2="78" style="stroke:currentColor"/>
+<text x="310" y="72" text-anchor="middle" style="fill:var(--info)">5</text>
+<circle cx="272" cy="78" r="13" style="fill:none;stroke:currentColor"/>
+<text x="272" y="83" text-anchor="middle" style="fill:currentColor">u</text>
+<circle cx="348" cy="78" r="13" style="fill:none;stroke:currentColor"/>
+<text x="348" y="83" text-anchor="middle" style="fill:currentColor">v</text>
+<text x="370" y="74" style="fill:currentColor">weighted</text>
+<text x="370" y="90" style="fill:var(--muted)">cost 5</text>
+</svg>
+<figcaption>Left: undirected edges aur A ki adjacency list (A ke padosi). Right: directed edge sirf arrow ki disha me chalta hai; weighted edge par cost likha hota hai.</figcaption>
+</figure>
+
 Dhyan do: question jis order me adjacency list deta hai, wahi order use karo — khud sort mat karo (jab tak "alphabetical" na bola ho).
 
 ### 2. BFS (Breadth-First Search)
@@ -94,6 +127,39 @@ def bfs(s):
 
 BFS order: **A B C D E F G**. Levels: A 0; B, C, D 1; E, F 2; G 3. Queue me ek time par max 3 vertices.
 
+<figure class="fig">
+<svg viewBox="0 0 480 184" xmlns="http://www.w3.org/2000/svg">
+<path d="M73.8,74 L166.2,34 M75,80 L165,80 M73.8,86 L166.2,126 M194.7,31.2 L285.3,50.8 M194.7,83.2 L285.3,102.8 M314.7,57.2 L405.3,76.8" style="fill:none;stroke:currentColor;stroke-width:2.5"/>
+<path d="M194.7,76.8 L285.3,57.2 M194.7,128.8 L285.3,109.2 M314.7,102.8 L405.3,83.2" style="fill:none;stroke:var(--muted);stroke-dasharray:4 3"/>
+<circle cx="60" cy="80" r="15" style="fill:var(--mark);fill-opacity:0.3;stroke:currentColor"/>
+<text x="60" y="85" text-anchor="middle" style="fill:currentColor">A</text>
+<circle cx="180" cy="28" r="15" style="fill:none;stroke:currentColor"/>
+<text x="180" y="33" text-anchor="middle" style="fill:currentColor">B</text>
+<circle cx="180" cy="80" r="15" style="fill:none;stroke:currentColor"/>
+<text x="180" y="85" text-anchor="middle" style="fill:currentColor">C</text>
+<circle cx="180" cy="132" r="15" style="fill:none;stroke:currentColor"/>
+<text x="180" y="137" text-anchor="middle" style="fill:currentColor">D</text>
+<circle cx="300" cy="54" r="15" style="fill:none;stroke:currentColor"/>
+<text x="300" y="59" text-anchor="middle" style="fill:currentColor">E</text>
+<circle cx="300" cy="106" r="15" style="fill:none;stroke:currentColor"/>
+<text x="300" y="111" text-anchor="middle" style="fill:currentColor">F</text>
+<circle cx="420" cy="80" r="15" style="fill:none;stroke:currentColor"/>
+<text x="420" y="85" text-anchor="middle" style="fill:currentColor">G</text>
+<text x="60" y="58" text-anchor="middle" style="fill:var(--info)">1</text>
+<text x="162" y="16" text-anchor="end" style="fill:var(--info)">2</text>
+<text x="162" y="68" text-anchor="end" style="fill:var(--info)">3</text>
+<text x="162" y="156" text-anchor="end" style="fill:var(--info)">4</text>
+<text x="300" y="32" text-anchor="middle" style="fill:var(--info)">5</text>
+<text x="300" y="138" text-anchor="middle" style="fill:var(--info)">6</text>
+<text x="420" y="58" text-anchor="middle" style="fill:var(--info)">7</text>
+<text x="60" y="178" text-anchor="middle" style="fill:var(--muted)">level 0</text>
+<text x="180" y="178" text-anchor="middle" style="fill:var(--muted)">level 1</text>
+<text x="300" y="178" text-anchor="middle" style="fill:var(--muted)">level 2</text>
+<text x="420" y="178" text-anchor="middle" style="fill:var(--muted)">level 3</text>
+</svg>
+<figcaption>Blue number = BFS (dequeue) order: A B C D E F G, level by level. Moti line = jisne us vertex ko queue me daala; dashed edge par padosi pehle se marked tha.</figcaption>
+</figure>
+
 **Kyun mark-on-enqueue?** Agar dequeue par mark karte, to E do baar queue me chala jaata (B se bhi, C se bhi).
 
 **Facts:**
@@ -108,6 +174,43 @@ Dhyan do: directed graph me BFS sirf arrow ki disha me chalta hai.
 **Rule:** paths(s) = 1. Har vertex v ke liye: paths(v) = un sab padosiyon u ke paths(u) ka sum jo **ek level upar** hain.
 
 **Figure:** B, C, D = 1 each. E ke upar wale padosi B, C → 1 + 1 = 2. F: C, D → 2. G: E, F → 2 + 2 = **4**.
+
+<figure class="fig">
+<svg viewBox="0 0 480 164" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="dsa-graphs-s3-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:currentColor"/></marker></defs>
+<line x1="73.8" y1="74" x2="165.3" y2="34.4" style="stroke:currentColor" marker-end="url(#dsa-graphs-s3-arrow)"/>
+<line x1="75" y1="80" x2="164" y2="80" style="stroke:currentColor" marker-end="url(#dsa-graphs-s3-arrow)"/>
+<line x1="73.8" y1="86" x2="165.3" y2="125.6" style="stroke:currentColor" marker-end="url(#dsa-graphs-s3-arrow)"/>
+<line x1="194.7" y1="31.2" x2="284.4" y2="50.6" style="stroke:currentColor" marker-end="url(#dsa-graphs-s3-arrow)"/>
+<line x1="194.7" y1="76.8" x2="284.4" y2="57.4" style="stroke:currentColor" marker-end="url(#dsa-graphs-s3-arrow)"/>
+<line x1="194.7" y1="83.2" x2="284.4" y2="102.6" style="stroke:currentColor" marker-end="url(#dsa-graphs-s3-arrow)"/>
+<line x1="194.7" y1="128.8" x2="284.4" y2="109.4" style="stroke:currentColor" marker-end="url(#dsa-graphs-s3-arrow)"/>
+<line x1="314.7" y1="57.2" x2="404.4" y2="76.6" style="stroke:currentColor" marker-end="url(#dsa-graphs-s3-arrow)"/>
+<line x1="314.7" y1="102.8" x2="404.4" y2="83.4" style="stroke:currentColor" marker-end="url(#dsa-graphs-s3-arrow)"/>
+<circle cx="60" cy="80" r="15" style="fill:var(--mark);fill-opacity:0.3;stroke:currentColor"/>
+<text x="60" y="85" text-anchor="middle" style="fill:currentColor">A</text>
+<circle cx="180" cy="28" r="15" style="fill:none;stroke:currentColor"/>
+<text x="180" y="33" text-anchor="middle" style="fill:currentColor">B</text>
+<circle cx="180" cy="80" r="15" style="fill:none;stroke:currentColor"/>
+<text x="180" y="85" text-anchor="middle" style="fill:currentColor">C</text>
+<circle cx="180" cy="132" r="15" style="fill:none;stroke:currentColor"/>
+<text x="180" y="137" text-anchor="middle" style="fill:currentColor">D</text>
+<circle cx="300" cy="54" r="15" style="fill:none;stroke:currentColor"/>
+<text x="300" y="59" text-anchor="middle" style="fill:currentColor">E</text>
+<circle cx="300" cy="106" r="15" style="fill:none;stroke:currentColor"/>
+<text x="300" y="111" text-anchor="middle" style="fill:currentColor">F</text>
+<circle cx="420" cy="80" r="15" style="fill:none;stroke:currentColor"/>
+<text x="420" y="85" text-anchor="middle" style="fill:currentColor">G</text>
+<text x="60" y="58" text-anchor="middle" style="fill:var(--good)">1</text>
+<text x="162" y="16" text-anchor="end" style="fill:var(--good)">1</text>
+<text x="162" y="68" text-anchor="end" style="fill:var(--good)">1</text>
+<text x="162" y="156" text-anchor="end" style="fill:var(--good)">1</text>
+<text x="300" y="32" text-anchor="middle" style="fill:var(--good)">1 + 1 = 2</text>
+<text x="300" y="138" text-anchor="middle" style="fill:var(--good)">1 + 1 = 2</text>
+<text x="420" y="58" text-anchor="middle" style="fill:var(--good)">2 + 2 = 4</text>
+</svg>
+<figcaption>Green = A se shortest paths ki ginti. Har vertex apne pichhle level ke padosiyon (aane wale arrows) ke numbers jodta hai: E = 1 + 1, F = 1 + 1, G = 2 + 2 = 4.</figcaption>
+</figure>
 
 Kyun? Har shortest path G tak aakhri kadam me ya to E se aata hai ya F se, aur E tak pahunchne ke 2 shortest tareeke hain, F tak bhi 2.
 
@@ -128,6 +231,35 @@ def dfs(u):
 
 DFS order: **A B E C F D G**.
 
+<figure class="fig">
+<svg viewBox="0 0 480 164" xmlns="http://www.w3.org/2000/svg">
+<path d="M73.8,74 L166.2,34 M194.7,31.2 L285.3,50.8 M285.3,57.2 L194.7,76.8 M194.7,83.2 L285.3,102.8 M285.3,109.2 L194.7,128.8 M314.7,102.8 L405.3,83.2" style="fill:none;stroke:currentColor;stroke-width:2.5"/>
+<path d="M75,80 L165,80 M73.8,86 L166.2,126 M314.7,57.2 L405.3,76.8" style="fill:none;stroke:var(--muted);stroke-dasharray:4 3"/>
+<circle cx="60" cy="80" r="15" style="fill:var(--mark);fill-opacity:0.3;stroke:currentColor"/>
+<text x="60" y="85" text-anchor="middle" style="fill:currentColor">A</text>
+<circle cx="180" cy="28" r="15" style="fill:none;stroke:currentColor"/>
+<text x="180" y="33" text-anchor="middle" style="fill:currentColor">B</text>
+<circle cx="180" cy="80" r="15" style="fill:none;stroke:currentColor"/>
+<text x="180" y="85" text-anchor="middle" style="fill:currentColor">C</text>
+<circle cx="180" cy="132" r="15" style="fill:none;stroke:currentColor"/>
+<text x="180" y="137" text-anchor="middle" style="fill:currentColor">D</text>
+<circle cx="300" cy="54" r="15" style="fill:none;stroke:currentColor"/>
+<text x="300" y="59" text-anchor="middle" style="fill:currentColor">E</text>
+<circle cx="300" cy="106" r="15" style="fill:none;stroke:currentColor"/>
+<text x="300" y="111" text-anchor="middle" style="fill:currentColor">F</text>
+<circle cx="420" cy="80" r="15" style="fill:none;stroke:currentColor"/>
+<text x="420" y="85" text-anchor="middle" style="fill:currentColor">G</text>
+<text x="60" y="58" text-anchor="middle" style="fill:var(--info)">1</text>
+<text x="162" y="16" text-anchor="end" style="fill:var(--info)">2</text>
+<text x="300" y="32" text-anchor="middle" style="fill:var(--info)">3</text>
+<text x="162" y="68" text-anchor="end" style="fill:var(--info)">4</text>
+<text x="300" y="138" text-anchor="middle" style="fill:var(--info)">5</text>
+<text x="162" y="156" text-anchor="end" style="fill:var(--info)">6</text>
+<text x="420" y="58" text-anchor="middle" style="fill:var(--info)">7</text>
+</svg>
+<figcaption>Blue number = DFS visit order: A B E C F D G. Moti line DFS ka raasta hai: gehra jaata hai (A-B-E-C-F-D), phir F par backtrack karke G. G is raaste se 5 edges door, jabki shortest 3.</figcaption>
+</figure>
+
 **Depth ≠ distance:** DFS tree me G tak raasta A-B-E-C-F-G (5 edges), par asli shortest distance 3 hai. DFS depth kabhi distance mat samjho.
 
 **Stack wala DFS:** agar explicit stack me neighbours list order me push karo aur pop karo, to aakhri push wala pehle niklega — neighbours **ulte order** me visit hote hain. Figure par: A, D, F, G, E, C, B.
@@ -143,6 +275,34 @@ Dhyan do: "DFS order" poocha ho to backtrack karte waqt vertices dobara mat likh
 **Component** = vertices ka aisa group jisme sab ek-doosre tak pahunch sakte hain. Gin-ne ka tareeka: har unvisited vertex se nayi BFS/DFS shuru karo; kitni baar shuru kiya = k. **Akela (isolated) vertex bhi ek component hai.**
 
 **Edges ka bound:** har component (n_i vertices) ko jude rehne ke liye kam se kam $n_i - 1$ edges chahiye. Sab jodo: $m \ge n - k$. Barabar tabhi jab har component ek tree ho (koi cycle nahi) — yaani graph **forest** hai.
+
+<figure class="fig">
+<svg viewBox="0 0 480 146" xmlns="http://www.w3.org/2000/svg">
+<path d="M60.9,47 L77.1,73 M107.1,47 L90.9,73 M233,36 L267,36 M273.1,47 L256.9,73 M226.9,47 L243.1,73" style="fill:none;stroke:currentColor"/>
+<circle cx="54" cy="36" r="13" style="fill:none;stroke:currentColor"/>
+<text x="54" y="41" text-anchor="middle" style="fill:currentColor">1</text>
+<circle cx="114" cy="36" r="13" style="fill:none;stroke:currentColor"/>
+<text x="114" y="41" text-anchor="middle" style="fill:currentColor">2</text>
+<circle cx="84" cy="84" r="13" style="fill:none;stroke:currentColor"/>
+<text x="84" y="89" text-anchor="middle" style="fill:currentColor">3</text>
+<circle cx="220" cy="36" r="13" style="fill:none;stroke:currentColor"/>
+<text x="220" y="41" text-anchor="middle" style="fill:currentColor">4</text>
+<circle cx="280" cy="36" r="13" style="fill:none;stroke:currentColor"/>
+<text x="280" y="41" text-anchor="middle" style="fill:currentColor">5</text>
+<circle cx="250" cy="84" r="13" style="fill:none;stroke:currentColor"/>
+<text x="250" y="89" text-anchor="middle" style="fill:currentColor">6</text>
+<circle cx="400" cy="60" r="13" style="fill:none;stroke:currentColor"/>
+<text x="400" y="65" text-anchor="middle" style="fill:currentColor">7</text>
+<text x="84" y="14" text-anchor="middle" style="fill:var(--muted)">tree</text>
+<text x="250" y="14" text-anchor="middle" style="fill:var(--muted)">cycle</text>
+<text x="400" y="14" text-anchor="middle" style="fill:var(--muted)">akela vertex</text>
+<text x="84" y="116" text-anchor="middle" style="fill:var(--info)">3 vertices, 2 edges</text>
+<text x="250" y="116" text-anchor="middle" style="fill:var(--info)">3 vertices, 3 edges</text>
+<text x="400" y="116" text-anchor="middle" style="fill:var(--info)">1 vertex, 0 edges</text>
+<text x="20" y="139" style="fill:currentColor">n = 7, m = 5, k = 3: m ≥ n − k = 4 ✓ (n − m = 2 galat)</text>
+</svg>
+<figcaption>3 components (akela vertex bhi ek component hai). Tree wale tukde me vertices − 1 edges; cycle wale me ek zyada, isliye k = n − m sirf forest me sahi hai.</figcaption>
+</figure>
 
 Dhyan do: $k = n - m$ sirf forest me sahi hai; cycle ho to galat.
 
@@ -203,6 +363,39 @@ Dhyan do: a→d tree edge **nahi** hai, kyunki d pehle hi b ke through mil chuka
 **DAG** (Directed Acyclic Graph — directed, bina cycle) me aisa order chahiye jisme har edge u → v ke liye u pehle aaye. Jaise "kapde: banian pehle, shirt baad me".
 
 **Example DAG:** a→c, b→c, b→d, c→e, d→e, e→f.
+
+<figure class="fig">
+<svg viewBox="0 0 480 168" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="dsa-graphs-s7-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:currentColor"/></marker></defs>
+<line x1="65" y1="42" x2="154" y2="42" style="stroke:currentColor" marker-end="url(#dsa-graphs-s7-arrow)"/>
+<line x1="63.1" y1="100.8" x2="156" y2="49.7" style="stroke:currentColor" marker-end="url(#dsa-graphs-s7-arrow)"/>
+<line x1="65" y1="108" x2="154" y2="108" style="stroke:currentColor" marker-end="url(#dsa-graphs-s7-arrow)"/>
+<line x1="184.5" y1="46" x2="274.6" y2="70.8" style="stroke:currentColor" marker-end="url(#dsa-graphs-s7-arrow)"/>
+<line x1="184.5" y1="104" x2="274.6" y2="79.2" style="stroke:currentColor" marker-end="url(#dsa-graphs-s7-arrow)"/>
+<line x1="305" y1="75" x2="394" y2="75" style="stroke:currentColor" marker-end="url(#dsa-graphs-s7-arrow)"/>
+<circle cx="50" cy="42" r="15" style="fill:none;stroke:currentColor"/>
+<text x="50" y="47" text-anchor="middle" style="fill:currentColor">a</text>
+<circle cx="50" cy="108" r="15" style="fill:none;stroke:currentColor"/>
+<text x="50" y="113" text-anchor="middle" style="fill:currentColor">b</text>
+<circle cx="170" cy="42" r="15" style="fill:none;stroke:currentColor"/>
+<text x="170" y="47" text-anchor="middle" style="fill:currentColor">c</text>
+<circle cx="170" cy="108" r="15" style="fill:none;stroke:currentColor"/>
+<text x="170" y="113" text-anchor="middle" style="fill:currentColor">d</text>
+<circle cx="290" cy="75" r="15" style="fill:none;stroke:currentColor"/>
+<text x="290" y="80" text-anchor="middle" style="fill:currentColor">e</text>
+<circle cx="410" cy="75" r="15" style="fill:none;stroke:currentColor"/>
+<text x="410" y="80" text-anchor="middle" style="fill:currentColor">f</text>
+<text x="50" y="20" text-anchor="middle" style="fill:var(--info)">in 0</text>
+<text x="170" y="20" text-anchor="middle" style="fill:var(--info)">in 2</text>
+<text x="50" y="138" text-anchor="middle" style="fill:var(--info)">in 0</text>
+<text x="170" y="138" text-anchor="middle" style="fill:var(--info)">in 1</text>
+<text x="290" y="52" text-anchor="middle" style="fill:var(--info)">in 2</text>
+<text x="410" y="52" text-anchor="middle" style="fill:var(--info)">in 1</text>
+<text x="20" y="162" style="fill:currentColor">valid order: a b c d e f</text>
+<text x="250" y="162" style="fill:currentColor">ek aur: b d a c e f</text>
+</svg>
+<figcaption>DAG ko aise khencha hai ki saare arrows left → right jaayein — aisa har order topological order hai. Blue "in" = in-degree; in 0 wale (a, b) hi sabse pehle aa sakte hain.</figcaption>
+</figure>
 
 **Tareeka 1 — Kahn:** jinka in-degree (aane wale edges) 0 hai unme se ek nikaalo, uske out-edges hatao, repeat.
 - In-degree: a 0, b 0, c 2, d 1, e 2, f 1.

@@ -70,6 +70,24 @@ $X \to Y$ ("X determines Y") ka matlab: kisi bhi do rows me agar X ki values sam
 
 Yahan dept → hod dikh raha hai (CS hamesha Rao). Lekin name → dept nahi (Asha ke do alag dept). Ek instance FD ko **tod** sakta hai, prove nahi kar sakta — FD schema ka rule hai.
 
+<figure class="fig">
+<svg viewBox="0 0 480 126" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<defs><marker id="db-fd-nf-s1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="115" y="16" text-anchor="middle" font-weight="bold">dept → hod ✓</text>
+<rect x="30" y="28" width="70" height="28" rx="6" fill="none" style="stroke:var(--info)"/><text x="65" y="47" text-anchor="middle">CS</text><rect x="150" y="28" width="70" height="28" rx="6" fill="none" style="stroke:var(--good)"/><text x="185" y="47" text-anchor="middle">Rao</text>
+<rect x="30" y="68" width="70" height="28" rx="6" fill="none" style="stroke:var(--info)"/><text x="65" y="87" text-anchor="middle">EE</text><rect x="150" y="68" width="70" height="28" rx="6" fill="none" style="stroke:var(--good)"/><text x="185" y="87" text-anchor="middle">Sen</text>
+<line x1="100" y1="42" x2="148" y2="42" style="stroke:var(--good)" marker-end="url(#db-fd-nf-s1-arrow)"/><line x1="100" y1="82" x2="148" y2="82" style="stroke:var(--good)" marker-end="url(#db-fd-nf-s1-arrow)"/>
+<text x="115" y="116" text-anchor="middle" style="fill:var(--muted)">har dept ka ek hi hod</text>
+<line x1="240" y1="8" x2="240" y2="120" style="stroke:var(--muted)" stroke-dasharray="4 4"/>
+<text x="365" y="16" text-anchor="middle" font-weight="bold">name → dept ✗</text>
+<rect x="270" y="48" width="70" height="28" rx="6" fill="none" style="stroke:var(--info)"/><text x="305" y="67" text-anchor="middle">Asha</text>
+<rect x="390" y="28" width="70" height="28" rx="6" fill="none" style="stroke:var(--bad)"/><text x="425" y="47" text-anchor="middle">CS</text><rect x="390" y="68" width="70" height="28" rx="6" fill="none" style="stroke:var(--bad)"/><text x="425" y="87" text-anchor="middle">EE</text>
+<line x1="340" y1="58" x2="388" y2="44" style="stroke:var(--bad)" marker-end="url(#db-fd-nf-s1-arrow)"/><line x1="340" y1="66" x2="388" y2="80" style="stroke:var(--bad)" marker-end="url(#db-fd-nf-s1-arrow)"/>
+<text x="365" y="116" text-anchor="middle" style="fill:var(--bad)">Asha ke 2 dept: toota</text>
+</svg>
+<figcaption>dept → hod: har dept se ek hi hod nikalta hai. name → dept nahi: Asha se do alag dept nikal rahe hain.</figcaption>
+</figure>
+
 **Trivial FD:** $X \to Y$ jahan $Y \subseteq X$ (jaise AB → A). Ye hamesha sach hai, isliye normal form tests me ignore karte hain.
 
 Dhyan do: FD "ek taraf" chalta hai. A → B se B → A nahi milta.
@@ -88,6 +106,19 @@ Dhyan do: FD "ek taraf" chalta hai. A → B se B → A nahi milta.
 - $(AD)^+$: {A, D} → B → C → ab C aur D dono → E → F. = {A, B, C, D, E, F}. Superkey!
 
 Isliye A → C implied hai (C ∈ $A^+$), lekin A → E nahi.
+
+<figure class="fig">
+<svg viewBox="0 0 440 138" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<text x="137" y="16" text-anchor="middle" font-weight="bold">A</text><text x="177" y="16" text-anchor="middle" font-weight="bold">B</text><text x="217" y="16" text-anchor="middle" font-weight="bold">C</text><text x="257" y="16" text-anchor="middle" font-weight="bold">D</text><text x="297" y="16" text-anchor="middle" font-weight="bold">E</text><text x="337" y="16" text-anchor="middle" font-weight="bold">F</text>
+<text x="8" y="38">shuru: {A, D}</text><rect x="120" y="24" width="34" height="18" rx="4" style="fill:var(--info);stroke:var(--info)" fill-opacity="0.15"/><text x="137" y="38" text-anchor="middle">A</text><rect x="160" y="24" width="34" height="18" rx="4" fill="none" style="stroke:var(--muted)" stroke-dasharray="3 3"/><rect x="200" y="24" width="34" height="18" rx="4" fill="none" style="stroke:var(--muted)" stroke-dasharray="3 3"/><rect x="240" y="24" width="34" height="18" rx="4" style="fill:var(--info);stroke:var(--info)" fill-opacity="0.15"/><text x="257" y="38" text-anchor="middle">D</text><rect x="280" y="24" width="34" height="18" rx="4" fill="none" style="stroke:var(--muted)" stroke-dasharray="3 3"/><rect x="320" y="24" width="34" height="18" rx="4" fill="none" style="stroke:var(--muted)" stroke-dasharray="3 3"/>
+<text x="8" y="60">A → B chali</text><rect x="120" y="46" width="34" height="18" rx="4" style="fill:var(--info);stroke:var(--info)" fill-opacity="0.15"/><text x="137" y="60" text-anchor="middle">A</text><rect x="160" y="46" width="34" height="18" rx="4" style="fill:var(--good);stroke:var(--good)" fill-opacity="0.35"/><text x="177" y="60" text-anchor="middle">B</text><rect x="200" y="46" width="34" height="18" rx="4" fill="none" style="stroke:var(--muted)" stroke-dasharray="3 3"/><rect x="240" y="46" width="34" height="18" rx="4" style="fill:var(--info);stroke:var(--info)" fill-opacity="0.15"/><text x="257" y="60" text-anchor="middle">D</text><rect x="280" y="46" width="34" height="18" rx="4" fill="none" style="stroke:var(--muted)" stroke-dasharray="3 3"/><rect x="320" y="46" width="34" height="18" rx="4" fill="none" style="stroke:var(--muted)" stroke-dasharray="3 3"/>
+<text x="8" y="82">B → C chali</text><rect x="120" y="68" width="34" height="18" rx="4" style="fill:var(--info);stroke:var(--info)" fill-opacity="0.15"/><text x="137" y="82" text-anchor="middle">A</text><rect x="160" y="68" width="34" height="18" rx="4" style="fill:var(--info);stroke:var(--info)" fill-opacity="0.15"/><text x="177" y="82" text-anchor="middle">B</text><rect x="200" y="68" width="34" height="18" rx="4" style="fill:var(--good);stroke:var(--good)" fill-opacity="0.35"/><text x="217" y="82" text-anchor="middle">C</text><rect x="240" y="68" width="34" height="18" rx="4" style="fill:var(--info);stroke:var(--info)" fill-opacity="0.15"/><text x="257" y="82" text-anchor="middle">D</text><rect x="280" y="68" width="34" height="18" rx="4" fill="none" style="stroke:var(--muted)" stroke-dasharray="3 3"/><rect x="320" y="68" width="34" height="18" rx="4" fill="none" style="stroke:var(--muted)" stroke-dasharray="3 3"/>
+<text x="8" y="104">CD → E chali</text><rect x="120" y="90" width="34" height="18" rx="4" style="fill:var(--info);stroke:var(--info)" fill-opacity="0.15"/><text x="137" y="104" text-anchor="middle">A</text><rect x="160" y="90" width="34" height="18" rx="4" style="fill:var(--info);stroke:var(--info)" fill-opacity="0.15"/><text x="177" y="104" text-anchor="middle">B</text><rect x="200" y="90" width="34" height="18" rx="4" style="fill:var(--info);stroke:var(--info)" fill-opacity="0.15"/><text x="217" y="104" text-anchor="middle">C</text><rect x="240" y="90" width="34" height="18" rx="4" style="fill:var(--info);stroke:var(--info)" fill-opacity="0.15"/><text x="257" y="104" text-anchor="middle">D</text><rect x="280" y="90" width="34" height="18" rx="4" style="fill:var(--good);stroke:var(--good)" fill-opacity="0.35"/><text x="297" y="104" text-anchor="middle">E</text><rect x="320" y="90" width="34" height="18" rx="4" fill="none" style="stroke:var(--muted)" stroke-dasharray="3 3"/>
+<text x="8" y="126">E → F chali</text><rect x="120" y="112" width="34" height="18" rx="4" style="fill:var(--info);stroke:var(--info)" fill-opacity="0.15"/><text x="137" y="126" text-anchor="middle">A</text><rect x="160" y="112" width="34" height="18" rx="4" style="fill:var(--info);stroke:var(--info)" fill-opacity="0.15"/><text x="177" y="126" text-anchor="middle">B</text><rect x="200" y="112" width="34" height="18" rx="4" style="fill:var(--info);stroke:var(--info)" fill-opacity="0.15"/><text x="217" y="126" text-anchor="middle">C</text><rect x="240" y="112" width="34" height="18" rx="4" style="fill:var(--info);stroke:var(--info)" fill-opacity="0.15"/><text x="257" y="126" text-anchor="middle">D</text><rect x="280" y="112" width="34" height="18" rx="4" style="fill:var(--info);stroke:var(--info)" fill-opacity="0.15"/><text x="297" y="126" text-anchor="middle">E</text><rect x="320" y="112" width="34" height="18" rx="4" style="fill:var(--good);stroke:var(--good)" fill-opacity="0.35"/><text x="337" y="126" text-anchor="middle">F</text>
+<text x="362" y="104" style="fill:var(--muted)">C, D dono</text><text x="362" y="126" style="fill:var(--good)">superkey!</text>
+</svg>
+<figcaption>(AD)⁺ banta hua: har row me ek FD chalti hai aur ek naya attribute (hara) judta hai. CD → E tabhi chali jab C aur D dono aa gaye; ant me saare 6 mil gaye, to AD superkey hai.</figcaption>
+</figure>
 
 Dhyan do: chain ko ulta mat padho. A → B → C se C ke closure me A nahi aata: $C^+$ = {C}.
 
@@ -112,6 +143,24 @@ Inse nikalne wale rules:
 
 AB → C sach hai (dono AB alag hain), par A = 1 ke liye C = 5 aur 6 — A → C jhooth.
 
+<figure class="fig">
+<svg viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<defs><marker id="db-fd-nf-s3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="107" y="16" text-anchor="middle" font-weight="bold">Transitivity</text>
+<rect x="15" y="56" width="44" height="28" rx="6" fill="none" style="stroke:var(--info)"/><text x="37" y="75" text-anchor="middle">X</text><rect x="85" y="56" width="44" height="28" rx="6" fill="none" style="stroke:var(--info)"/><text x="107" y="75" text-anchor="middle">Y</text><rect x="155" y="56" width="44" height="28" rx="6" fill="none" style="stroke:var(--info)"/><text x="177" y="75" text-anchor="middle">Z</text>
+<line x1="59" y1="70" x2="83" y2="70" stroke="currentColor" marker-end="url(#db-fd-nf-s3-arrow)"/><line x1="129" y1="70" x2="153" y2="70" stroke="currentColor" marker-end="url(#db-fd-nf-s3-arrow)"/>
+<path d="M37,56 Q107,14 175,54" fill="none" style="stroke:var(--good)" marker-end="url(#db-fd-nf-s3-arrow)"/>
+<text x="107" y="108" text-anchor="middle" style="fill:var(--good)">to X → Z bhi</text>
+<line x1="225" y1="8" x2="225" y2="114" style="stroke:var(--muted)" stroke-dasharray="4 4"/>
+<text x="367" y="16" text-anchor="middle" font-weight="bold">LHS mat todo</text>
+<rect x="240" y="28" width="100" height="26" rx="6" fill="none" style="stroke:var(--info)"/><text x="290" y="46" text-anchor="middle">A=1, B=1</text><rect x="400" y="28" width="60" height="26" rx="6" fill="none" style="stroke:var(--good)"/><text x="430" y="46" text-anchor="middle">C=5</text>
+<rect x="240" y="62" width="100" height="26" rx="6" fill="none" style="stroke:var(--info)"/><text x="290" y="80" text-anchor="middle">A=1, B=2</text><rect x="400" y="62" width="60" height="26" rx="6" fill="none" style="stroke:var(--good)"/><text x="430" y="80" text-anchor="middle">C=6</text>
+<line x1="340" y1="41" x2="398" y2="41" style="stroke:var(--good)" marker-end="url(#db-fd-nf-s3-arrow)"/><line x1="340" y1="75" x2="398" y2="75" style="stroke:var(--good)" marker-end="url(#db-fd-nf-s3-arrow)"/>
+<text x="290" y="108" text-anchor="middle" style="fill:var(--good)">AB → C ✓</text><text x="420" y="108" text-anchor="middle" style="fill:var(--bad)">A=1 par C=5, 6 ✗</text>
+</svg>
+<figcaption>Left: X → Y aur Y → Z se X → Z milta hai (transitivity). Right: AB → C sach hai, par akela A = 1 do alag C deta hai, isliye A → C jhooth: LHS todna galat.</figcaption>
+</figure>
+
 Dhyan do: RHS split = theek; LHS split = galat.
 
 ### 4. Candidate keys dhoondhna
@@ -131,6 +180,25 @@ Candidate key = minimal set X jiska $X^+$ = R.
 
 Swap trick: AB key hai; D → B, to B ki jagah D: AD bhi key. C → D, to AC bhi.
 
+<figure class="fig">
+<svg viewBox="0 0 480 142" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<defs><marker id="db-fd-nf-s4-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<rect x="12" y="14" width="56" height="90" rx="6" fill="none" style="stroke:var(--muted)" stroke-dasharray="4 3"/>
+<rect x="20" y="22" width="40" height="28" rx="6" fill="none" style="stroke:var(--mark)" stroke-width="2"/><text x="40" y="41" text-anchor="middle">A</text><rect x="20" y="68" width="40" height="28" rx="6" fill="none" style="stroke:var(--info)"/><text x="40" y="87" text-anchor="middle">B</text>
+<line x1="68" y1="59" x2="116" y2="59" stroke="currentColor" marker-end="url(#db-fd-nf-s4-arrow)"/>
+<rect x="118" y="45" width="40" height="28" rx="6" fill="none" style="stroke:var(--info)"/><text x="138" y="64" text-anchor="middle">C</text>
+<line x1="158" y1="59" x2="206" y2="59" stroke="currentColor" marker-end="url(#db-fd-nf-s4-arrow)"/>
+<rect x="208" y="45" width="40" height="28" rx="6" fill="none" style="stroke:var(--info)"/><text x="228" y="64" text-anchor="middle">D</text>
+<path d="M228,73 Q215,118 62,90" fill="none" stroke="currentColor" marker-end="url(#db-fd-nf-s4-arrow)"/>
+<text x="12" y="134" style="fill:var(--mark)">A kisi RHS pe nahi → har key me A</text>
+<text x="380" y="18" text-anchor="middle" font-weight="bold">3 candidate keys</text>
+<rect x="300" y="28" width="160" height="24" rx="6" style="fill:var(--good);stroke:var(--good)" fill-opacity="0.15"/><text x="380" y="45" text-anchor="middle">(AB)⁺ = ABCD ✓</text>
+<rect x="300" y="58" width="160" height="24" rx="6" style="fill:var(--good);stroke:var(--good)" fill-opacity="0.15"/><text x="380" y="75" text-anchor="middle">(AC)⁺ = ABCD ✓</text>
+<rect x="300" y="88" width="160" height="24" rx="6" style="fill:var(--good);stroke:var(--good)" fill-opacity="0.15"/><text x="380" y="105" text-anchor="middle">(AD)⁺ = ABCD ✓</text>
+</svg>
+<figcaption>Arrows: AB → C, C → D, D → B. A pe koi arrow aata hi nahi, isliye A har key me hai. A ke saath B, C ya D me se koi ek jodo to closure poora ABCD: 3 keys.</figcaption>
+</figure>
+
 **Do alag cycles ka shortcut:** agar attributes do independent cycles me hon (A → B → C → A aur D → E → D), to key ko har cycle se ek attribute chahiye: keys = 3 × 2 = 6 (m·n).
 
 Dhyan do: pehli key pe ruk jaana sabse common galti hai; aur jitni keys utne prime attributes.
@@ -138,6 +206,14 @@ Dhyan do: pehli key pe ruk jaana sabse common galti hai; aur jitni keys utne pri
 ### 5. Prime attribute
 
 **Prime** = kisi bhi candidate key ka member. Upar wale example me keys AB, AC, AD → prime = {A, B, C, D} (sab). Non-prime = baaki.
+
+<figure class="fig">
+<svg viewBox="0 0 480 96" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<text x="8" y="31">sirf AB mili</text><rect x="150" y="12" width="38" height="28" rx="6" style="fill:var(--good);stroke:var(--good)" fill-opacity="0.15"/><text x="169" y="31" text-anchor="middle">A</text><rect x="194" y="12" width="38" height="28" rx="6" style="fill:var(--good);stroke:var(--good)" fill-opacity="0.15"/><text x="213" y="31" text-anchor="middle">B</text><rect x="238" y="12" width="38" height="28" rx="6" fill="none" style="stroke:var(--bad)" stroke-dasharray="4 3"/><text x="257" y="31" text-anchor="middle">C</text><rect x="282" y="12" width="38" height="28" rx="6" fill="none" style="stroke:var(--bad)" stroke-dasharray="4 3"/><text x="301" y="31" text-anchor="middle">D</text><text x="332" y="31" style="fill:var(--bad)">C, D non-prime? ✗</text>
+<text x="8" y="75">AB, AC, AD mili</text><rect x="150" y="56" width="38" height="28" rx="6" style="fill:var(--good);stroke:var(--good)" fill-opacity="0.15"/><text x="169" y="75" text-anchor="middle">A</text><rect x="194" y="56" width="38" height="28" rx="6" style="fill:var(--good);stroke:var(--good)" fill-opacity="0.15"/><text x="213" y="75" text-anchor="middle">B</text><rect x="238" y="56" width="38" height="28" rx="6" style="fill:var(--good);stroke:var(--good)" fill-opacity="0.15"/><text x="257" y="75" text-anchor="middle">C</text><rect x="282" y="56" width="38" height="28" rx="6" style="fill:var(--good);stroke:var(--good)" fill-opacity="0.15"/><text x="301" y="75" text-anchor="middle">D</text><text x="332" y="75" style="fill:var(--good)">sab prime ✓</text>
+</svg>
+<figcaption>Prime = kisi bhi ek key ka member. Sirf pehli key AB pe ruk gaye to C aur D galti se non-prime lagte hain; teeno keys lo to chaaron prime hain.</figcaption>
+</figure>
 
 Dhyan do: ek attribute prime hone ke liye **kisi ek** key me hona kaafi hai. Doosri key bhool gaye to galat bolo ge ki attribute non-prime hai.
 
@@ -159,6 +235,24 @@ Pehle **saari keys** nikalo, prime/non-prime decide karo. Phir har nontrivial FD
 
 **Example 2:** R(A, B, C, D), F = {AB → C, C → D, D → B} (keys AB, AC, AD; sab prime). C → D: C superkey nahi ($C^+$ = {C, D, B}), par D prime → 3NF ok, BCNF fail. Highest: **3NF**.
 
+<figure class="fig">
+<svg viewBox="0 0 520 138" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<defs><marker id="db-fd-nf-s6-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="8" y="12" style="fill:var(--muted)">FD X → A pe teen sawal:</text>
+<rect x="8" y="20" width="104" height="30" rx="6" fill="none" style="stroke:var(--info)"/><text x="60" y="40" text-anchor="middle">X superkey?</text><rect x="152" y="20" width="84" height="30" rx="6" fill="none" style="stroke:var(--info)"/><text x="194" y="40" text-anchor="middle">A prime?</text><rect x="276" y="20" width="116" height="30" rx="6" fill="none" style="stroke:var(--info)"/><text x="334" y="40" text-anchor="middle">X ⊂ kisi key?</text>
+<line x1="112" y1="35" x2="150" y2="35" stroke="currentColor" marker-end="url(#db-fd-nf-s6-arrow)"/><line x1="236" y1="35" x2="274" y2="35" stroke="currentColor" marker-end="url(#db-fd-nf-s6-arrow)"/><line x1="392" y1="35" x2="430" y2="35" stroke="currentColor" marker-end="url(#db-fd-nf-s6-arrow)"/>
+<text x="131" y="29" text-anchor="middle" style="fill:var(--muted)">nahi</text><text x="255" y="29" text-anchor="middle" style="fill:var(--muted)">nahi</text><text x="411" y="29" text-anchor="middle" style="fill:var(--muted)">nahi</text>
+<line x1="60" y1="50" x2="60" y2="82" stroke="currentColor" marker-end="url(#db-fd-nf-s6-arrow)"/><line x1="194" y1="50" x2="194" y2="82" stroke="currentColor" marker-end="url(#db-fd-nf-s6-arrow)"/><line x1="334" y1="50" x2="334" y2="82" stroke="currentColor" marker-end="url(#db-fd-nf-s6-arrow)"/>
+<text x="66" y="70" style="fill:var(--muted)">haan</text><text x="200" y="70" style="fill:var(--muted)">haan</text><text x="340" y="70" style="fill:var(--muted)">haan</text>
+<rect x="20" y="84" width="80" height="28" rx="6" style="fill:var(--good);stroke:var(--good)" fill-opacity="0.15"/><text x="60" y="103" text-anchor="middle">BCNF ✓</text>
+<rect x="140" y="84" width="108" height="28" rx="6" style="fill:var(--mark);stroke:var(--mark)" fill-opacity="0.15"/><text x="194" y="103" text-anchor="middle">3NF ✓ BCNF ✗</text>
+<rect x="272" y="84" width="124" height="28" rx="6" style="fill:var(--bad);stroke:var(--bad)" fill-opacity="0.15"/><text x="334" y="103" text-anchor="middle">partial: 2NF ✗</text>
+<rect x="432" y="14" width="84" height="44" rx="6" style="fill:var(--bad);stroke:var(--bad)" fill-opacity="0.15"/><text x="474" y="32" text-anchor="middle">transitive</text><text x="474" y="50" text-anchor="middle">3NF ✗</text>
+<text x="194" y="130" text-anchor="middle" style="fill:var(--muted)">Ex 2: C → D</text><text x="334" y="130" text-anchor="middle" style="fill:var(--muted)">Ex 1: A → B</text>
+</svg>
+<figcaption>Har FD X → A pe left se right teen sawal poochho; pehli "haan" pe neeche utar jao. Teeno "nahi" = transitive dependency. Ex 2 ka C → D beech wale box me girta hai (D prime), Ex 1 ka A → B partial hai.</figcaption>
+</figure>
+
 **Shortcuts:**
 - Do attributes wali table hamesha BCNF (koi bhi nontrivial FD A → B ho to A khud key hai).
 - Saare attributes prime ⇒ kam se kam 3NF (har A prime hai).
@@ -178,6 +272,21 @@ FDs ka sabse chhota equivalent set. **Teen kadam, isi order me:**
 2. AB → D: $A^+$ = {A, B, C, D} me D hai → B extraneous → A → D.
 3. Ab {A → B, A → C, B → C, A → D, D → C}. A → C: baaki se $A^+$ = {A, B, C, D} ∋ C → redundant, hatao. Baaki chaar me se koi hatane par uska RHS closure se nikal jaata hai (jaise B → C hatao to $B^+$ = {B}).
 4. Minimal cover: **{A → B, B → C, A → D, D → C}** (4 FDs).
+
+<figure class="fig">
+<svg viewBox="0 0 500 146" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<defs><marker id="db-fd-nf-s7-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<rect x="30" y="58" width="40" height="28" rx="6" fill="none" style="stroke:var(--info)"/><text x="50" y="77" text-anchor="middle">A</text><rect x="190" y="8" width="40" height="28" rx="6" fill="none" style="stroke:var(--info)"/><text x="210" y="27" text-anchor="middle">B</text><rect x="190" y="108" width="40" height="28" rx="6" fill="none" style="stroke:var(--info)"/><text x="210" y="127" text-anchor="middle">D</text><rect x="350" y="58" width="40" height="28" rx="6" fill="none" style="stroke:var(--info)"/><text x="370" y="77" text-anchor="middle">C</text>
+<line x1="60" y1="57" x2="188" y2="24" style="stroke:var(--good)" stroke-width="2" marker-end="url(#db-fd-nf-s7-arrow)"/><line x1="230" y1="24" x2="360" y2="57" style="stroke:var(--good)" stroke-width="2" marker-end="url(#db-fd-nf-s7-arrow)"/>
+<line x1="60" y1="87" x2="188" y2="120" style="stroke:var(--good)" stroke-width="2" marker-end="url(#db-fd-nf-s7-arrow)"/><line x1="230" y1="120" x2="360" y2="87" style="stroke:var(--good)" stroke-width="2" marker-end="url(#db-fd-nf-s7-arrow)"/>
+<line x1="70" y1="72" x2="348" y2="72" style="stroke:var(--bad)" stroke-dasharray="5 4" marker-end="url(#db-fd-nf-s7-arrow)"/>
+<text x="210" y="64" text-anchor="middle" style="fill:var(--bad)">A → C hatao</text>
+<text x="210" y="90" text-anchor="middle" style="fill:var(--muted)">A → B → C se mil gaya</text>
+<text x="8" y="140" style="fill:var(--muted)">AB → D ban gaya A → D</text>
+<text x="404" y="70" style="fill:var(--good)">4 FDs bachi</text>
+</svg>
+<figcaption>Minimal cover ki 4 FDs mote arrows hain. A → C dashed hai kyunki wo A → B → C se waise bhi mil jaati hai (redundant). AB → D me B faltu tha, to wo A → D ban gayi.</figcaption>
+</figure>
 
 **Do sets equivalent kab?** F aur G equivalent iff G ki har FD F se nikle aur F ki har FD G se (closure test dono taraf).
 
@@ -202,6 +311,20 @@ Table ko $R_1, R_2$ me todna **lossless** hai agar $R_1 \bowtie R_2$ wapas exact
 
 AB = {(1,x), (2,x)}, BCD = {(x,5,p), (x,6,q)}. Join on B → 4 rows: (1,x,5,p), (1,x,6,q), (2,x,5,p), (2,x,6,q). Do **spurious** (nakli) rows aa gayi.
 
+<figure class="fig">
+<svg viewBox="0 0 440 128" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<text x="75" y="18" text-anchor="middle" font-weight="bold">AB</text><text x="265" y="18" text-anchor="middle" font-weight="bold">BCD</text>
+<rect x="40" y="28" width="70" height="26" rx="6" fill="none" style="stroke:var(--info)"/><text x="75" y="46" text-anchor="middle">1, x</text><rect x="40" y="68" width="70" height="26" rx="6" fill="none" style="stroke:var(--info)"/><text x="75" y="86" text-anchor="middle">2, x</text>
+<rect x="220" y="28" width="90" height="26" rx="6" fill="none" style="stroke:var(--info)"/><text x="265" y="46" text-anchor="middle">x, 5, p</text><rect x="220" y="68" width="90" height="26" rx="6" fill="none" style="stroke:var(--info)"/><text x="265" y="86" text-anchor="middle">x, 6, q</text>
+<line x1="110" y1="41" x2="220" y2="41" style="stroke:var(--good)" stroke-width="2"/><line x1="110" y1="81" x2="220" y2="81" style="stroke:var(--good)" stroke-width="2"/>
+<line x1="110" y1="41" x2="220" y2="81" style="stroke:var(--bad)" stroke-dasharray="5 4"/><line x1="110" y1="81" x2="220" y2="41" style="stroke:var(--bad)" stroke-dasharray="5 4"/>
+<text x="326" y="38" font-weight="bold">join: 4 rows</text>
+<text x="326" y="60" style="fill:var(--good)">2 asli ✓</text><text x="326" y="80" style="fill:var(--bad)">2 nakli ✗</text>
+<text x="165" y="118" text-anchor="middle" style="fill:var(--muted)">B = x sabse jud gaya</text>
+</svg>
+<figcaption>Lossy {AB, BCD}: B = x dono taraf har row me hai, to har row har row se jud jaati hai: 4 rows, jinme 2 (dashed) nakli hain. B kisi part ki key hota to har row ka ek hi partner hota.</figcaption>
+</figure>
+
 Teen ya zyada parts ho to: do parts ko lossless tareeke se jodo, phir result ko teesre se (ya chase table method). **Koi common attribute nahi** (jaise {AB, CD}) → join = Cartesian product → lossy.
 
 Dhyan do: "lossy" ka matlab rows kam nahi hoti — **zyada** (galat) rows aati hain, isliye information "lose" hoti hai.
@@ -213,6 +336,23 @@ Decomposition **dependency preserving** hai agar har original FD, parts pe proje
 **Test (har FD X → Y ke liye):** Z = X. Repeat: har part $R_i$ ke liye Z = Z ∪ ($(Z \cap R_i)^+ \cap R_i$). Jab Z badhna band ho, dekho $Y \subseteq Z$.
 
 **Classic example:** R(A, B, C), F = {AB → C, C → B}. Keys AB, AC (sab prime) → 3NF; C → B se BCNF fail. BCNF ke liye todo {BC, AC}: common C, C → B → lossless ✓. Par AB → C: Z = AB; Z ∩ BC = B, $B^+$ = B; Z ∩ AC = A, $A^+$ = A. Z nahi badha, C nahi mila → **lost**. Is R ka koi bhi BCNF decomposition AB → C preserve nahi karta.
+
+<figure class="fig">
+<svg viewBox="0 0 440 142" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<defs><marker id="db-fd-nf-s9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="8" y="28" style="fill:var(--muted)">AB → C, C → B</text>
+<rect x="180" y="10" width="36" height="26" rx="4" fill="none" stroke="currentColor"/><text x="198" y="28" text-anchor="middle">A</text><rect x="220" y="10" width="36" height="26" rx="4" fill="none" stroke="currentColor"/><text x="238" y="28" text-anchor="middle">B</text><rect x="260" y="10" width="36" height="26" rx="4" fill="none" stroke="currentColor"/><text x="278" y="28" text-anchor="middle">C</text>
+<text x="310" y="28" style="fill:var(--muted)">todo: {BC, AC}</text>
+<line x1="220" y1="38" x2="102" y2="86" stroke="currentColor" marker-end="url(#db-fd-nf-s9-arrow)"/><line x1="256" y1="38" x2="374" y2="86" stroke="currentColor" marker-end="url(#db-fd-nf-s9-arrow)"/>
+<rect x="60" y="88" width="36" height="26" rx="4" style="fill:var(--bad);stroke:var(--bad)" fill-opacity="0.15"/><text x="78" y="106" text-anchor="middle">B</text><rect x="100" y="88" width="36" height="26" rx="4" fill="none" style="stroke:var(--info)"/><text x="118" y="106" text-anchor="middle">C</text>
+<rect x="340" y="88" width="36" height="26" rx="4" style="fill:var(--bad);stroke:var(--bad)" fill-opacity="0.15"/><text x="358" y="106" text-anchor="middle">A</text><rect x="380" y="88" width="36" height="26" rx="4" fill="none" style="stroke:var(--info)"/><text x="398" y="106" text-anchor="middle">C</text>
+<line x1="138" y1="101" x2="338" y2="101" style="stroke:var(--bad)" stroke-dasharray="5 4"/>
+<text x="238" y="94" text-anchor="middle" style="fill:var(--bad)">B idhar, A udhar</text>
+<text x="238" y="120" text-anchor="middle" font-weight="bold" style="fill:var(--bad)">AB → C lost ✗</text>
+<text x="98" y="134" text-anchor="middle" style="fill:var(--good)">C → B andar ✓</text><text x="378" y="134" text-anchor="middle" style="fill:var(--muted)">koi FD nahi</text>
+</svg>
+<figcaption>C → B poori ki poori BC table ke andar hai, to preserve. AB → C ke A aur B alag-alag tables me chale gaye, isliye bina join ke check nahi ho sakti: lost.</figcaption>
+</figure>
 
 **Do important facts:**
 - **3NF synthesis** (minimal cover ki har FD ki ek table + agar zaroori ho to ek key ki table): hamesha lossless **aur** dependency preserving.

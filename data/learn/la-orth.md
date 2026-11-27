@@ -68,6 +68,27 @@ Dhyan do: PD form har non-zero vector par positive hai — origin ek unique mini
 
 **Example:** $(1,2,2)$ ki length $\sqrt{1+4+4}=3$. $(2,1)\cdot(-1,2)=-2+2=0$, to perpendicular.
 
+<figure class="fig">
+<svg viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="la-orth-s1-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--info)"/></marker>
+<marker id="la-orth-s1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--good)"/></marker>
+</defs>
+<line x1="20" y1="125" x2="235" y2="125" style="stroke:var(--muted)" stroke-width="1"/>
+<line x1="120" y1="142" x2="120" y2="14" style="stroke:var(--muted)" stroke-width="1"/>
+<line x1="120" y1="125" x2="200" y2="85" style="stroke:var(--info)" stroke-width="3" marker-end="url(#la-orth-s1-i)"/>
+<line x1="120" y1="125" x2="80" y2="45" style="stroke:var(--good)" stroke-width="3" marker-end="url(#la-orth-s1-g)"/>
+<polyline points="128.9,120.5 124.5,111.6 115.5,116.1" style="fill:none;stroke:currentColor" stroke-width="1"/>
+<text x="160" y="141" font-size="12" fill="currentColor">a = (2,1)</text>
+<text x="8" y="40" font-size="12" fill="currentColor">x = (−1,2)</text>
+<text x="250" y="36" font-size="12" fill="currentColor">a·x = 2(−1) + 1(2)</text>
+<text x="250" y="54" font-size="12" style="fill:var(--good)">= 0 → 90°</text>
+<text x="250" y="86" font-size="12" fill="currentColor">‖a‖² = a·a = 5</text>
+<text x="250" y="104" font-size="12" fill="currentColor">‖a‖ = √5 ≈ 2.24</text>
+</svg>
+<figcaption>Dot product 0 aaya, to a aur x ke beech 90° hai. Length² = a·a = 5 (bina root); length uska root √5.</figcaption>
+</figure>
+
 **Dhyan do:** $\|x\|^2=x^Tx$ (square ke saath, bina root). Projection formulas me yahi aata hai.
 
 ### 2. Line par projection
@@ -78,6 +99,33 @@ $$Px=\frac{a^Tx}{a^Ta}\,a,\qquad P=\frac{aa^T}{a^Ta}.$$
 ($aa^T$ ek $n\times n$ matrix hai; $a^Ta$ ek number.)
 
 **Example:** $a=(2,1)$, $x=(3,4)$: $a^Tx=6+4=10$, $a^Ta=5$, $c=2$, $p=(4,2)$. Matrix: $P=\frac15\begin{pmatrix}4&2\\2&1\end{pmatrix}$, aur $P(3,4)=\frac15(12+8,\,6+4)=(4,2)$. ✓
+
+<figure class="fig">
+<svg viewBox="0 0 400 165" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="la-orth-s2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--good)"/></marker>
+</defs>
+<line x1="20" y1="150" x2="220" y2="150" style="stroke:var(--muted)" stroke-width="1"/>
+<line x1="30" y1="160" x2="30" y2="14" style="stroke:var(--muted)" stroke-width="1"/>
+<line x1="30" y1="150" x2="214" y2="58" style="stroke:var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="30" y1="150" x2="150" y2="90" style="stroke:var(--mark)" stroke-width="3"/>
+<line x1="30" y1="150" x2="90" y2="120" style="stroke:var(--info)" stroke-width="5"/>
+<line x1="30" y1="150" x2="120" y2="30" style="stroke:var(--good)" stroke-width="2.5" marker-end="url(#la-orth-s2-g)"/>
+<line x1="150" y1="90" x2="120" y2="30" style="stroke:var(--bad)" stroke-width="2" stroke-dasharray="4 3"/>
+<polyline points="142.0,94.0 137.9,86.0 146.0,82.0" style="fill:none;stroke:currentColor" stroke-width="1"/>
+<circle cx="150" cy="90" r="3.5" style="fill:var(--mark);stroke:var(--mark)"/>
+<text x="128" y="30" font-size="12" fill="currentColor">x = (3,4)</text>
+<text x="142" y="62" font-size="12" style="fill:var(--bad)">x − p</text>
+<text x="156" y="106" font-size="12" fill="currentColor">p = (4,2)</text>
+<text x="84" y="142" font-size="12" fill="currentColor">a = (2,1)</text>
+<text x="240" y="36" font-size="12" fill="currentColor">c = aᵀx / aᵀa</text>
+<text x="240" y="54" font-size="12" fill="currentColor">= 10 / 5 = 2</text>
+<text x="240" y="78" font-size="12" style="fill:var(--mark)">p = 2a = (4,2)</text>
+<text x="240" y="104" font-size="12" fill="currentColor">aᵀa = 5 = length²</text>
+<text x="240" y="122" font-size="12" style="fill:var(--bad)">(√5 se divide nahi)</text>
+</svg>
+<figcaption>x ki parchhai p line par wahan girti hai jahan error x − p line se 90° banata hai. p = 2a, kyunki c = 10/5; neeche length² = 5 aata hai, length √5 nahi.</figcaption>
+</figure>
 
 **Dhyan do:** denominator $a^Ta=\|a\|^2$ hai, $\|a\|$ nahi. Check: agar $a$ ko double kar do to $P$ nahi badalna chahiye (line wahi hai) — $\frac{(2a)(2a)^T}{(2a)^T(2a)}=\frac{4aa^T}{4a^Ta}$ ✓. $\|a\|$ se divide karte to ye test fail hota.
 
@@ -93,6 +141,30 @@ Yahi linear regression ka "normal equation" hai.
 3. $p=A\hat x=(0,1,1)$, error $b-p=(1,1,-1)$.
 4. Check: $(1,0,1)\cdot(1,1,-1)=0$ ✓, $(0,1,1)\cdot(1,1,-1)=0$ ✓. $\|b-p\|^2=3$.
 
+<figure class="fig">
+<svg viewBox="0 0 400 166" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="la-orth-s3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--good)"/></marker>
+<marker id="la-orth-s3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mark)"/></marker>
+</defs>
+<polygon points="20,140 300,140 330,80 50,80" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)" stroke-width="1"/>
+<line x1="70" y1="120" x2="135" y2="133" style="stroke:var(--info)" stroke-width="2"/>
+<line x1="70" y1="120" x2="90" y2="92" style="stroke:var(--info)" stroke-width="2"/>
+<line x1="70" y1="120" x2="190" y2="105" style="stroke:var(--mark)" stroke-width="3" marker-end="url(#la-orth-s3-m)"/>
+<line x1="70" y1="120" x2="190" y2="30" style="stroke:var(--good)" stroke-width="2.5" marker-end="url(#la-orth-s3-g)"/>
+<line x1="190" y1="105" x2="190" y2="30" style="stroke:var(--bad)" stroke-width="2" stroke-dasharray="4 3"/>
+<polyline points="181.1,106.1 181.1,97.1 190,96" style="fill:none;stroke:currentColor" stroke-width="1"/>
+<text x="139" y="132" font-size="12" fill="currentColor">a₁</text>
+<text x="56" y="104" font-size="12" fill="currentColor">a₂</text>
+<text x="198" y="32" font-size="12" fill="currentColor">b = (1,2,0)</text>
+<text x="198" y="66" font-size="12" style="fill:var(--bad)">b − p = (1,1,−1)</text>
+<text x="198" y="120" font-size="12" fill="currentColor">p = (0,1,1)</text>
+<text x="24" y="158" font-size="12" style="fill:var(--info)">plane = A ke columns</text>
+<text x="250" y="158" font-size="12" fill="currentColor">‖b − p‖² = 3</text>
+</svg>
+<figcaption>b plane ke bahar hai; uski parchhai p = (0,1,1) plane par girti hai. Error b − p = (1,1,−1) plane ke dono columns a₁, a₂ se 90° par hai (sketch, scale par nahi).</figcaption>
+</figure>
+
 **Dhyan do:** $(A^TA)^{-1}=A^{-1}(A^T)^{-1}$ mat likho — $A$ square nahi hai, $A^{-1}$ exist hi nahi karta. Galti se karoge to $P=I$ aa jaayega (jo sirf square invertible $A$ ke liye sahi hai).
 
 ### 4. Orthogonal projection ki properties
@@ -103,6 +175,33 @@ Orthogonal projection matrix $\iff P^2=P$ **aur** $P^T=P$.
 - $I-P$ bhi projection hai — complement (perpendicular space) par. $P(I-P)=P-P^2=0$.
 
 **Example:** $P=\begin{pmatrix}0.5&0.5\\0.5&0.5\end{pmatrix}$ (line $(1,1)$ par): $P^2=P$, symmetric, trace $1$ = rank $1$.
+
+<figure class="fig">
+<svg viewBox="0 0 440 150" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="la-orth-s4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--good)"/></marker>
+<marker id="la-orth-s4-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--info)"/></marker>
+</defs>
+<line x1="20" y1="120" x2="190" y2="120" style="stroke:var(--muted)" stroke-width="1"/>
+<line x1="70" y1="145" x2="70" y2="12" style="stroke:var(--muted)" stroke-width="1"/>
+<line x1="50" y1="140" x2="150" y2="40" style="stroke:var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="70" y1="120" x2="130" y2="60" style="stroke:var(--mark)" stroke-width="3.5"/>
+<line x1="70" y1="120" x2="100" y2="30" style="stroke:var(--good)" stroke-width="2.5" marker-end="url(#la-orth-s4-g)"/>
+<line x1="100" y1="30" x2="130" y2="60" style="stroke:var(--bad)" stroke-width="2" stroke-dasharray="4 3"/>
+<polyline points="124.3,65.7 118.7,60.0 124.3,54.3" style="fill:none;stroke:currentColor" stroke-width="1"/>
+<circle cx="130" cy="60" r="3.5" style="fill:var(--mark);stroke:var(--mark)"/>
+<line x1="70" y1="120" x2="40" y2="90" style="stroke:var(--info)" stroke-width="2.5" marker-end="url(#la-orth-s4-i)"/>
+<text x="106" y="28" font-size="12" fill="currentColor">x = (1,3)</text>
+<text x="138" y="66" font-size="12" style="fill:var(--mark)">Px</text>
+<text x="24" y="88" font-size="12" style="fill:var(--info)">w</text>
+<text x="205" y="28" font-size="12" fill="currentColor">x = (1,3) → Px = (2,2)</text>
+<text x="205" y="48" font-size="12" fill="currentColor">P(Px) = (2,2) → P² = P</text>
+<text x="205" y="74" font-size="12" style="fill:var(--mark)">line par: Pv = v → λ = 1</text>
+<text x="205" y="94" font-size="12" style="fill:var(--info)">w ⊥ line: Pw = 0 → λ = 0</text>
+<text x="205" y="120" font-size="12" fill="currentColor">trace = 1 = rank</text>
+</svg>
+<figcaption>P har vector ko (1,1) wali line par gira deta hai. Jo pehle se line par hai (Px) woh wahi rehta hai, isliye P² = P aur λ = 1; perpendicular w zero ban jaata hai, λ = 0.</figcaption>
+</figure>
 
 **Dhyan do:** sirf $P^2=P$ (idempotent) kaafi nahi. $\begin{pmatrix}1&1\\0&0\end{pmatrix}$ idempotent hai par symmetric nahi — ye "tircha" (oblique) projection hai, orthogonal nahi.
 
@@ -117,11 +216,66 @@ Properties aur *kyun*:
 
 **Example:** $Q=\begin{pmatrix}0.6&-0.8\\0.8&0.6\end{pmatrix}$: columns ki length $\sqrt{0.36+0.64}=1$, dot product $-0.48+0.48=0$. $\det=0.36+0.64=1$ (rotation). $4\times4$ orthogonal $Q$ ke liye $|\det(3Q)|=3^4\cdot1=81$.
 
+<figure class="fig">
+<svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="la-orth-s5-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--info)"/></marker>
+<marker id="la-orth-s5-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mark)"/></marker>
+</defs>
+<circle cx="90" cy="90" r="60" style="fill:none;stroke:var(--muted)" stroke-width="1.5"/>
+<line x1="90" y1="90" x2="150" y2="90" style="stroke:var(--muted)" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="90" y1="90" x2="90" y2="30" style="stroke:var(--muted)" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="90" y1="90" x2="126" y2="42" style="stroke:var(--info)" stroke-width="3" marker-end="url(#la-orth-s5-i)"/>
+<line x1="90" y1="90" x2="42" y2="54" style="stroke:var(--mark)" stroke-width="3" marker-end="url(#la-orth-s5-m)"/>
+<polyline points="95.4,82.8 88.2,77.4 82.8,84.6" style="fill:none;stroke:currentColor" stroke-width="1"/>
+<path d="M114 90 A24 24 0 0 0 104.4 70.8" style="fill:none;stroke:currentColor" stroke-width="1"/>
+<text x="154" y="104" font-size="12" style="fill:var(--muted)">e₁</text>
+<text x="96" y="24" font-size="12" style="fill:var(--muted)">e₂</text>
+<text x="130" y="38" font-size="12" style="fill:var(--info)">Qe₁</text>
+<text x="8" y="48" font-size="12" style="fill:var(--mark)">Qe₂</text>
+<text x="204" y="34" font-size="12" style="fill:var(--info)">Qe₁ = (0.6, 0.8)</text>
+<text x="204" y="52" font-size="12" style="fill:var(--mark)">Qe₂ = (−0.8, 0.6)</text>
+<text x="204" y="78" font-size="12" fill="currentColor">length: √(0.36+0.64) = 1</text>
+<text x="204" y="96" font-size="12" fill="currentColor">Qe₁·Qe₂ = −0.48+0.48 = 0</text>
+<text x="204" y="122" font-size="12" fill="currentColor">det = 0.36 + 0.64 = 1</text>
+<text x="204" y="140" font-size="12" style="fill:var(--good)">→ rotation, length same</text>
+</svg>
+<figcaption>Q ne e₁, e₂ ko ghuma diya, par dono tips ab bhi unit circle par hain (length 1) aur aapas me 90° par. Orthogonal matrix ghumata hai, kheenchta nahi.</figcaption>
+</figure>
+
 **Dhyan do:** "orthogonal $\Rightarrow$ eigenvalues $\pm1$" galat hai. $90°$ rotation $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ ke eigenvalues $\pm i$ hain.
 
 ### 6. Reflection (Householder) $H=I-2uu^T$
 $\|u\|=1$ lo. $Hu=u-2u(u^Tu)=-u$ (eigenvalue $-1$). Jo $w\perp u$: $Hw=w$ (eigenvalue $1$, $n-1$ baar). To $H$ ek mirror hai jo $u$ ko ulta karta hai.
 - $H^T=H$ (symmetric), $H^TH=H^2=I$ (orthogonal), $\det H=-1$, $\operatorname{tr}H=n-2$.
+
+<figure class="fig">
+<svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="la-orth-s6-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--info)"/></marker>
+<marker id="la-orth-s6-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--good)"/></marker>
+</defs>
+<line x1="20" y1="75" x2="262" y2="75" style="stroke:var(--muted)" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="190" y1="35" x2="190" y2="115" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="2 3"/>
+<line x1="90" y1="75" x2="90" y2="25" style="stroke:var(--info)" stroke-width="3" marker-end="url(#la-orth-s6-i)"/>
+<line x1="90" y1="75" x2="90" y2="125" style="stroke:var(--info)" stroke-width="3" stroke-dasharray="5 3" marker-end="url(#la-orth-s6-i)"/>
+<line x1="90" y1="75" x2="190" y2="35" style="stroke:var(--good)" stroke-width="2.5" marker-end="url(#la-orth-s6-g)"/>
+<line x1="90" y1="75" x2="190" y2="115" style="stroke:var(--good)" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#la-orth-s6-g)"/>
+<line x1="90" y1="75" x2="150" y2="75" style="stroke:var(--mark)" stroke-width="4"/>
+<text x="96" y="30" font-size="12" style="fill:var(--info)">u</text>
+<text x="96" y="132" font-size="12" style="fill:var(--info)">Hu = −u</text>
+<text x="196" y="36" font-size="12" style="fill:var(--good)">x</text>
+<text x="196" y="122" font-size="12" style="fill:var(--good)">Hx</text>
+<text x="152" y="70" font-size="12" style="fill:var(--mark)">w</text>
+<text x="212" y="70" font-size="12" style="fill:var(--muted)">mirror</text>
+<text x="272" y="34" font-size="12" style="fill:var(--info)">Hu = −u → λ = −1</text>
+<text x="272" y="54" font-size="12" style="fill:var(--mark)">Hw = w → λ = 1</text>
+<text x="272" y="80" font-size="12" fill="currentColor">det H = −1</text>
+<text x="272" y="106" font-size="12" fill="currentColor">H² = I: do baar</text>
+<text x="272" y="124" font-size="12" fill="currentColor">mirror = wapas</text>
+</svg>
+<figcaption>H ek aaina hai (dashed line, u ke perpendicular): u ulta ho jaata hai (−u), aaine ke andar wala w waisa hi rehta hai, aur har x ka pratibimb Hx banta hai.</figcaption>
+</figure>
 
 **Example:** $u=\frac13(1,2,2)$ ($\|u\|=1$ ✓), $n=3$: eigenvalues $-1,1,1$, trace $1$, det $-1$.
 
@@ -133,6 +287,26 @@ $$ax^2+bxy+cy^2=\begin{pmatrix}x&y\end{pmatrix}\begin{pmatrix}a&b/2\\b/2&c\end{p
 **Kyun $b/2$:** multiply karo to cross term do baar aata hai: $a_{12}xy+a_{21}yx=2a_{12}xy$. To $2a_{12}=b$.
 
 **Example:** $3x^2+4xy+2y^2\to\begin{pmatrix}3&2\\2&2\end{pmatrix}$. Teen variables: $x^2+2y^2+3z^2+4xy-2yz\to\begin{pmatrix}1&2&0\\2&2&-1\\0&-1&3\end{pmatrix}$.
+
+<figure class="fig">
+<svg viewBox="0 0 380 144" xmlns="http://www.w3.org/2000/svg">
+<text x="14" y="28" font-size="13" fill="currentColor">Q = 3x² + 4xy + 2y²</text>
+<text x="14" y="62" font-size="12" style="fill:var(--info)">3x² → 3 (diagonal)</text>
+<text x="14" y="86" font-size="12" style="fill:var(--mark)">4xy → 2 aur 2</text>
+<text x="14" y="110" font-size="12" style="fill:var(--good)">2y² → 2 (diagonal)</text>
+<rect x="225" y="44" width="60" height="36" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)" stroke-width="1.5"/>
+<rect x="285" y="44" width="60" height="36" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)" stroke-width="1.5"/>
+<rect x="225" y="80" width="60" height="36" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)" stroke-width="1.5"/>
+<rect x="285" y="80" width="60" height="36" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)" stroke-width="1.5"/>
+<text y="34" font-size="12" text-anchor="middle" style="fill:var(--muted)"><tspan x="255">x</tspan><tspan x="315">y</tspan></text>
+<text y="67" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="255">3</tspan><tspan x="315">2</tspan></text>
+<text y="103" font-size="13" text-anchor="middle" fill="currentColor"><tspan x="255">2</tspan><tspan x="315">2</tspan></text>
+<text x="212" y="67" font-size="12" text-anchor="middle" style="fill:var(--muted)">x</text>
+<text x="212" y="103" font-size="12" text-anchor="middle" style="fill:var(--muted)">y</text>
+<text x="285" y="136" font-size="12" text-anchor="middle" style="fill:var(--mark)">2xy + 2yx = 4xy</text>
+</svg>
+<figcaption>xy ka coefficient 4 do khanon me aadha-aadha (2 aur 2) baithta hai, kyunki xy aur yx wale khane milkar 4xy banate hain. x², y² ke coefficient diagonal par.</figcaption>
+</figure>
 
 **Dhyan do:** off-diagonal me poora coefficient (yahan $4$) daal diya to form double count hoga aur definiteness ka answer badal sakta hai.
 
@@ -151,6 +325,35 @@ $2\times2$ shortcut: PD $\iff a_{11}>0$ aur $\det>0$. $\det<0\Rightarrow$ indefi
 
 **Example:** $\begin{pmatrix}3&2\\2&2\end{pmatrix}$: $3>0$, $\det=6-4=2>0$ → PD. $\begin{pmatrix}1&3\\3&2\end{pmatrix}$: $\det=2-9=-7<0$ → indefinite. $\begin{pmatrix}1&2\\2&4\end{pmatrix}$: $\det=0$ → PSD (eigenvalues $0,5$).
 
+<figure class="fig">
+<svg viewBox="0 0 420 162" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="70" cy="60" rx="15" ry="4.6" transform="rotate(52 70 60)" style="fill:none;stroke:var(--good)" stroke-width="1.5"/>
+<ellipse cx="70" cy="60" rx="30" ry="9.3" transform="rotate(52 70 60)" style="fill:none;stroke:var(--good)" stroke-width="1.5"/>
+<ellipse cx="70" cy="60" rx="45" ry="14" transform="rotate(52 70 60)" style="fill:none;stroke:var(--good)" stroke-width="1.5"/>
+<g transform="translate(210 60) rotate(-49.7)">
+<line x1="-22" y1="-37.8" x2="22" y2="37.8" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="-22" y1="37.8" x2="22" y2="-37.8" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M22 34 Q4 0 22 -34" style="fill:none;stroke:var(--good)" stroke-width="1.5"/>
+<path d="M-22 34 Q-4 0 -22 -34" style="fill:none;stroke:var(--good)" stroke-width="1.5"/>
+<path d="M16 34 Q0 6 -16 34" style="fill:none;stroke:var(--bad)" stroke-width="1.5"/>
+<path d="M16 -34 Q0 -6 -16 -34" style="fill:none;stroke:var(--bad)" stroke-width="1.5"/>
+</g>
+<g transform="translate(350 60) rotate(26.57)">
+<line x1="-38" y1="-28" x2="38" y2="-28" style="stroke:var(--good)" stroke-width="1.5"/>
+<line x1="-38" y1="-14" x2="38" y2="-14" style="stroke:var(--good)" stroke-width="1.5"/>
+<line x1="-38" y1="0" x2="38" y2="0" style="stroke:var(--mark)" stroke-width="2.5"/>
+<line x1="-38" y1="14" x2="38" y2="14" style="stroke:var(--good)" stroke-width="1.5"/>
+<line x1="-38" y1="28" x2="38" y2="28" style="stroke:var(--good)" stroke-width="1.5"/>
+</g>
+<text y="124" font-size="12" text-anchor="middle" fill="currentColor"><tspan x="70">[3 2; 2 2]</tspan><tspan x="210">[1 3; 3 2]</tspan><tspan x="350">[1 2; 2 4]</tspan></text>
+<text y="140" font-size="12" text-anchor="middle" fill="currentColor"><tspan x="70">3 +ve, det 2 +ve</tspan><tspan x="210">det = −7 (−ve)</tspan><tspan x="350">det = 0</tspan></text>
+<text x="70" y="156" font-size="12" text-anchor="middle" style="fill:var(--good)">PD (katori)</text>
+<text x="210" y="156" font-size="12" text-anchor="middle" style="fill:var(--bad)">indefinite (saddle)</text>
+<text x="350" y="156" font-size="12" text-anchor="middle" style="fill:var(--mark)">PSD, PD nahi</text>
+</svg>
+<figcaption>Teeno example ke contours: PD me band ellipses (katori, sirf origin par 0), indefinite me saddle (hara +, lal −), PSD me seedhi lines (beech wali poori line par Q = 0).</figcaption>
+</figure>
+
 **Dhyan do:** "sab entries positive $\Rightarrow$ PD" galat (upar wala $\begin{pmatrix}1&3\\3&2\end{pmatrix}$ dekho). "Negative off-diagonal $\Rightarrow$ PD nahi" bhi galat: $\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$ PD hai (eigenvalues $1,3$). Aur PSD ke liye leading minors $\ge0$ kaafi nahi: $\begin{pmatrix}0&0\\0&-1\end{pmatrix}$ ke leading minors $0,0$ hain par ye PSD nahi.
 
 ### 9. Gram matrix $A^TA$
@@ -158,6 +361,33 @@ $x^T(A^TA)x=(Ax)^T(Ax)=\|Ax\|^2\ge0$. To $A^TA$ hamesha symmetric PSD hai.
 PD kab? $\|Ax\|^2=0\iff Ax=0$. Agar columns independent hain to $Ax=0$ sirf $x=0$ par, to PD. Columns dependent $\Rightarrow$ PSD par PD nahi.
 
 **Example:** $A$ ke columns $(1,2,0)$ aur $(2,4,0)$ (doosra = 2×pehla): $A^TA=\begin{pmatrix}5&10\\10&20\end{pmatrix}$, $\det=100-100=0$ → PSD, PD nahi.
+
+<figure class="fig">
+<svg viewBox="0 0 420 162" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="la-orth-s9-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--info)"/></marker>
+<marker id="la-orth-s9-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mark)"/></marker>
+</defs>
+<text x="210" y="18" font-size="12" text-anchor="middle" fill="currentColor">xᵀ(AᵀA)x = ‖Ax‖² ≥ 0 hamesha</text>
+<line x1="207" y1="28" x2="207" y2="160" style="stroke:var(--muted)" stroke-width="1"/>
+<line x1="40" y1="112" x2="120" y2="96" style="stroke:var(--info)" stroke-width="3" marker-end="url(#la-orth-s9-i)"/>
+<line x1="40" y1="112" x2="75" y2="42" style="stroke:var(--info)" stroke-width="3" marker-end="url(#la-orth-s9-i)"/>
+<text x="124" y="100" font-size="12" style="fill:var(--info)">c₁</text>
+<text x="80" y="42" font-size="12" style="fill:var(--info)">c₂</text>
+<text x="104" y="138" font-size="12" text-anchor="middle" fill="currentColor">Ax = 0 sirf x = 0 par</text>
+<text x="104" y="156" font-size="12" text-anchor="middle" style="fill:var(--good)">independent → PD</text>
+<line x1="232" y1="112" x2="272" y2="32" style="stroke:var(--mark)" stroke-width="2.5" marker-end="url(#la-orth-s9-m)"/>
+<line x1="232" y1="112" x2="252" y2="72" style="stroke:var(--info)" stroke-width="5"/>
+<text x="260" y="84" font-size="12" style="fill:var(--info)">c₁</text>
+<text x="280" y="36" font-size="12" style="fill:var(--mark)">c₂ = 2c₁</text>
+<text x="300" y="62" font-size="12" fill="currentColor">c₁ = (1,2,0)</text>
+<text x="300" y="78" font-size="12" fill="currentColor">c₂ = (2,4,0)</text>
+<text x="300" y="98" font-size="12" fill="currentColor">det AᵀA = 0</text>
+<text x="314" y="138" font-size="12" text-anchor="middle" fill="currentColor">2c₁ − c₂ = 0 → x = (2,−1)</text>
+<text x="314" y="156" font-size="12" text-anchor="middle" style="fill:var(--bad)">‖Ax‖² = 0 → PSD, PD nahi</text>
+</svg>
+<figcaption>Baayein: columns alag direction me hain, Ax sirf x = 0 par zero hota hai, to AᵀA PD. Daayein: c₂ = 2c₁ ek hi line par, non-zero x = (2,−1) par bhi Ax = 0, isliye sirf PSD.</figcaption>
+</figure>
 
 **Dhyan do:** $m<n$ ho ($A$ chauda) to $n$ columns $\mathbb R^m$ me independent ho hi nahi sakte, to $A^TA$ ($n\times n$) kabhi PD nahi.
 
@@ -170,6 +400,32 @@ $$\lambda_{\min}\le R(x)=\frac{x^TAx}{x^Tx}\le\lambda_{\max}.$$
 - $a_{ii}=e_i^TAe_i$, to har diagonal entry $[\lambda_{\min},\lambda_{\max}]$ me hoti hai.
 
 **Example:** $A=\begin{pmatrix}3&1\\1&3\end{pmatrix}$: eigenvalues $4,2$. Unit vectors par max $4$ (at $(1,1)/\sqrt2$), min $2$.
+
+<figure class="fig">
+<svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg">
+<circle cx="90" cy="80" r="55" style="fill:none;stroke:var(--muted)" stroke-width="1.5"/>
+<line x1="45" y1="125" x2="135" y2="35" style="stroke:var(--good)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="45" y1="35" x2="135" y2="125" style="stroke:var(--bad)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="145" cy="80" r="4" style="fill:var(--info);stroke:var(--info)"/>
+<circle cx="90" cy="25" r="4" style="fill:var(--info);stroke:var(--info)"/>
+<circle cx="128.9" cy="41.1" r="5" style="fill:var(--good);stroke:var(--good)"/>
+<circle cx="128.9" cy="118.9" r="5" style="fill:var(--bad);stroke:var(--bad)"/>
+<text x="152" y="85" font-size="12" style="fill:var(--info)">3</text>
+<text x="97" y="20" font-size="12" style="fill:var(--info)">3</text>
+<text x="140" y="36" font-size="12" style="fill:var(--good)">4 = max</text>
+<text x="140" y="134" font-size="12" style="fill:var(--bad)">2 = min</text>
+<text x="315" y="30" font-size="12" text-anchor="middle" fill="currentColor">xᵀAx jab ‖x‖ = 1</text>
+<line x1="240" y1="84" x2="400" y2="84" style="stroke:var(--muted)" stroke-width="1"/>
+<line x1="254" y1="84" x2="376" y2="84" style="stroke:var(--info)" stroke-width="5"/>
+<circle cx="254" cy="84" r="5" style="fill:var(--bad);stroke:var(--bad)"/>
+<circle cx="315" cy="84" r="4" style="fill:var(--info);stroke:var(--info)"/>
+<circle cx="376" cy="84" r="5" style="fill:var(--good);stroke:var(--good)"/>
+<text x="254" y="108" font-size="12" text-anchor="middle" style="fill:var(--bad)">λmin = 2</text>
+<text x="315" y="68" font-size="12" text-anchor="middle" style="fill:var(--info)">diagonal 3</text>
+<text x="376" y="108" font-size="12" text-anchor="middle" style="fill:var(--good)">λmax = 4</text>
+</svg>
+<figcaption>Unit circle ke har point par xᵀAx ki value: (1,1) wali direction me sabse badi (4 = λmax), (1,−1) wali me sabse chhoti (2 = λmin). Axes par value 3 (diagonal entry) beech me hai.</figcaption>
+</figure>
 
 **Dhyan do:** max = $\lambda_{\max}$ sign ke saath, largest $|\lambda|$ nahi. $\operatorname{diag}(2,-3,1)$ ka max $2$ hai, $3$ nahi. Aur max largest diagonal entry bhi nahi (upar example me diagonal $3$, max $4$).
 

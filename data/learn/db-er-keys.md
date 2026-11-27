@@ -92,6 +92,29 @@ Attributes ke teen special types:
 
 **Example:** Student(roll, name, addr(street, city), age derived, phone multivalued). Tables: `Student(roll, name, street, city)` aur `Student_phone(roll, phone)`. Kul 2.
 
+<figure class="fig">
+<svg viewBox="0 0 500 152" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<defs><marker id="db-er-keys-s1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<rect x="10" y="8" width="170" height="24" rx="5" fill="none" stroke="currentColor"/><text x="95" y="25" text-anchor="middle">addr (composite)</text>
+<line x1="180" y1="20" x2="214" y2="20" stroke="currentColor" marker-end="url(#db-er-keys-s1-arrow)"/><text x="222" y="25" style="fill:var(--good)">2 columns: street, city</text>
+<rect x="10" y="38" width="170" height="24" rx="5" fill="none" stroke="currentColor"/><text x="95" y="55" text-anchor="middle">age (derived)</text>
+<line x1="180" y1="50" x2="214" y2="50" stroke="currentColor" marker-end="url(#db-er-keys-s1-arrow)"/><text x="222" y="55" style="fill:var(--muted)">store hi nahi karte</text>
+<rect x="10" y="68" width="170" height="24" rx="5" fill="none" stroke="currentColor"/><text x="95" y="85" text-anchor="middle">phone (multivalued)</text>
+<line x1="180" y1="80" x2="214" y2="80" stroke="currentColor" marker-end="url(#db-er-keys-s1-arrow)"/><text x="222" y="85" style="fill:var(--mark)">alag table, har phone ki row</text>
+<text x="10" y="114" font-weight="bold">Student</text><text x="280" y="114" font-weight="bold">Student_phone</text>
+<rect x="10" y="120" width="56" height="24" style="fill:var(--mark);fill-opacity:0.2;stroke:none"/>
+<rect x="10" y="120" width="224" height="24" fill="none" stroke="currentColor"/>
+<path d="M66,120 V144 M122,120 V144 M178,120 V144" fill="none" stroke="currentColor"/>
+<text x="38" y="136" text-anchor="middle" font-weight="bold">roll</text><text x="94" y="136" text-anchor="middle" font-weight="bold">name</text><text x="150" y="136" text-anchor="middle" font-weight="bold">street</text><text x="206" y="136" text-anchor="middle" font-weight="bold">city</text>
+<rect x="280" y="120" width="112" height="24" style="fill:var(--mark);fill-opacity:0.2;stroke:none"/>
+<rect x="280" y="120" width="112" height="24" fill="none" stroke="currentColor"/>
+<path d="M336,120 V144" fill="none" stroke="currentColor"/>
+<text x="308" y="136" text-anchor="middle" font-weight="bold">roll</text><text x="364" y="136" text-anchor="middle" font-weight="bold">phone</text>
+<text x="404" y="137" font-weight="bold">= 2 tables</text>
+</svg>
+<figcaption>Composite ke tukde columns bante hain, derived store nahi hota, multivalued ki alag table. Rangeen cell = key. Kul 2 tables.</figcaption>
+</figure>
+
 Dhyan do: composite = columns (0 nayi table), multivalued = nayi table (1). Dono ko ulta mat karna.
 
 ### 2. Relationship ki cardinality aur participation
@@ -101,6 +124,24 @@ Dhyan do: composite = columns (0 nayi table), multivalued = nayi table (1). Dono
 **Participation** batati hai ki kya har row ka judna zaroori hai. **Total** participation = har row ko kam se kam ek partner chahiye (ER me double line). **Partial** = kuch rows bina partner ke bhi reh sakti hain.
 
 **Example:** "Har employee exactly ek department me kaam karta hai, ek department me kai employees." Ye Dept–Emp 1:N hai, aur Employee ki participation total hai.
+
+<figure class="fig">
+<svg viewBox="0 0 500 124" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<rect x="10" y="20" width="80" height="34" fill="none" stroke="currentColor"/><text x="50" y="42" text-anchor="middle">Dept</text>
+<polygon points="190,12 245,37 190,62 135,37" fill="none" style="stroke:var(--info)"/><text x="190" y="42" text-anchor="middle">Works</text>
+<rect x="290" y="20" width="80" height="34" fill="none" stroke="currentColor"/><text x="330" y="42" text-anchor="middle">Emp</text>
+<line x1="90" y1="37" x2="135" y2="37" stroke="currentColor"/><line x1="245" y1="34" x2="290" y2="34" stroke="currentColor"/><line x1="245" y1="40" x2="290" y2="40" stroke="currentColor"/>
+<text x="112" y="29" text-anchor="middle" font-weight="bold">1</text><text x="268" y="26" text-anchor="middle" font-weight="bold">N</text>
+<text x="10" y="88">1 : N = cardinality (kitne partner)</text>
+<text x="10" y="110" style="fill:var(--mark)">double line = total (har Emp ka dept zaroori)</text>
+<line x1="424" y1="40" x2="470" y2="20" style="stroke:var(--muted)"/><line x1="424" y1="40" x2="470" y2="50" style="stroke:var(--muted)"/><line x1="424" y1="90" x2="470" y2="80" style="stroke:var(--muted)"/><line x1="424" y1="90" x2="470" y2="110" style="stroke:var(--muted)"/>
+<circle cx="424" cy="40" r="4" style="fill:var(--info);stroke:var(--info)"/><circle cx="424" cy="90" r="4" style="fill:var(--info);stroke:var(--info)"/>
+<circle cx="470" cy="20" r="4" fill="currentColor" stroke="currentColor"/><circle cx="470" cy="50" r="4" fill="currentColor" stroke="currentColor"/><circle cx="470" cy="80" r="4" fill="currentColor" stroke="currentColor"/><circle cx="470" cy="110" r="4" fill="currentColor" stroke="currentColor"/>
+<text x="416" y="45" text-anchor="end">D1</text><text x="416" y="95" text-anchor="end">D2</text>
+<text x="478" y="25">e1</text><text x="478" y="55">e2</text><text x="478" y="85">e3</text><text x="478" y="115">e4</text>
+</svg>
+<figcaption>1 aur N cardinality batate hain: ek dept, kai employees. Emp side ki double line = total participation: har employee ki line kisi dept tak jaati hai.</figcaption>
+</figure>
 
 Dhyan do: cardinality "kitne", participation "zaroori hai ya nahi". Dono alag sawal hain.
 
@@ -112,6 +153,34 @@ Dhyan do: cardinality "kitne", participation "zaroori hai ya nahi". Dono alag sa
 
 **Example:** `Emp(eid, name, did)` jahan `did` → `Dept(did)`. Agar Employee ki participation total hai to `did` ko `NOT NULL` declare kar sakte hain.
 
+<figure class="fig">
+<svg viewBox="0 0 510 118" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<defs><marker id="db-er-keys-s3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="10" y="16" font-weight="bold">Emp (many side)</text><text x="248" y="16" font-weight="bold">Dept (one)</text>
+<rect x="114" y="22" width="48" height="88" style="fill:var(--info);fill-opacity:0.2;stroke:none"/>
+<rect x="10" y="22" width="152" height="88" fill="none" stroke="currentColor"/>
+<path d="M10,44 H162 M10,66 H162 M10,88 H162 M58,22 V110 M114,22 V110" fill="none" stroke="currentColor"/>
+<text x="34" y="38" text-anchor="middle" font-weight="bold">eid</text><text x="86" y="38" text-anchor="middle" font-weight="bold">name</text><text x="138" y="38" text-anchor="middle" font-weight="bold">did</text>
+<text x="34" y="60" text-anchor="middle">e1</text><text x="86" y="60" text-anchor="middle">Anu</text><text x="138" y="60" text-anchor="middle">D1</text>
+<text x="34" y="82" text-anchor="middle">e2</text><text x="86" y="82" text-anchor="middle">Ravi</text><text x="138" y="82" text-anchor="middle">D1</text>
+<text x="34" y="104" text-anchor="middle">e3</text><text x="86" y="104" text-anchor="middle">Sara</text><text x="138" y="104" text-anchor="middle">D2</text>
+<line x1="158" y1="33" x2="244" y2="33" stroke="currentColor" marker-end="url(#db-er-keys-s3-arrow)"/><text x="203" y="28" text-anchor="middle" style="fill:var(--info)">FK</text>
+<rect x="248" y="22" width="56" height="66" style="fill:var(--mark);fill-opacity:0.2;stroke:none"/>
+<rect x="248" y="22" width="56" height="66" fill="none" stroke="currentColor"/>
+<path d="M248,44 H304 M248,66 H304" fill="none" stroke="currentColor"/>
+<text x="276" y="38" text-anchor="middle" font-weight="bold">did</text>
+<text x="276" y="60" text-anchor="middle">D1</text>
+<text x="276" y="82" text-anchor="middle">D2</text>
+<text x="352" y="16" style="fill:var(--bad)">galat: Dept me eid</text>
+<rect x="352" y="22" width="120" height="44" fill="none" stroke="currentColor"/>
+<path d="M352,44 H472 M400,22 V66" fill="none" stroke="currentColor"/>
+<text x="376" y="38" text-anchor="middle" font-weight="bold">did</text><text x="436" y="38" text-anchor="middle" font-weight="bold">eid</text>
+<text x="376" y="60" text-anchor="middle">D1</text><text x="436" y="60" text-anchor="middle" style="fill:var(--bad)">e1, e2</text>
+<text x="352" y="86" style="fill:var(--bad)">ek cell, 2 values</text><text x="352" y="104" style="fill:var(--bad)">1NF toot gaya</text>
+</svg>
+<figcaption>FK did many side (Emp) me jaata hai: har employee ka ek hi dept, to ek column kaafi. Ulta karne par ek cell me kai values aa jaati hain.</figcaption>
+</figure>
+
 Dhyan do: FK hamesha **many** side me jaata hai. "One" side me rakhna galat hai.
 
 ### 4. 1:1 relationship — FK kisi bhi side, ya merge
@@ -121,6 +190,24 @@ Dhyan do: FK hamesha **many** side me jaata hai. "One" side me rakhna galat hai.
 **Kyun merge?** Dono total + 1:1 matlab har A ka exactly ek B aur har B ka exactly ek A. Rows perfectly jode me aati hain, koi akeli row nahi bachti, to ek hi row me dono ki info rakh do.
 
 **Example:** Doctor–Cabin, 1:1, har doctor ke paas ek cabin aur har cabin kisi doctor ka: ek table `Doctor(did, name, cabin_no, floor)`.
+
+<figure class="fig">
+<svg viewBox="0 0 500 112" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<defs><marker id="db-er-keys-s4-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<rect x="60" y="13" width="90" height="34" fill="none" stroke="currentColor"/><text x="105" y="35" text-anchor="middle">Doctor</text>
+<polygon points="230,8 275,30 230,52 185,30" fill="none" style="stroke:var(--info)"/><text x="230" y="35" text-anchor="middle">1 : 1</text>
+<rect x="310" y="13" width="90" height="34" fill="none" stroke="currentColor"/><text x="355" y="35" text-anchor="middle">Cabin</text>
+<line x1="150" y1="27" x2="187" y2="27" stroke="currentColor"/><line x1="150" y1="33" x2="187" y2="33" stroke="currentColor"/><line x1="273" y1="27" x2="310" y2="27" stroke="currentColor"/><line x1="273" y1="33" x2="310" y2="33" stroke="currentColor"/>
+<text x="412" y="35" style="fill:var(--mark)">dono total</text>
+<line x1="230" y1="52" x2="230" y2="76" stroke="currentColor" marker-end="url(#db-er-keys-s4-arrow)"/><text x="240" y="69">merge: ek hi table</text>
+<text x="118" y="97" text-anchor="end" font-weight="bold">Doctor</text>
+<rect x="126" y="80" width="40" height="24" style="fill:var(--mark);fill-opacity:0.2;stroke:none"/>
+<rect x="126" y="80" width="208" height="24" fill="none" stroke="currentColor"/>
+<path d="M166,80 V104 M214,80 V104 M286,80 V104" fill="none" stroke="currentColor"/>
+<text x="146" y="96" text-anchor="middle" font-weight="bold">did</text><text x="190" y="96" text-anchor="middle" font-weight="bold">name</text><text x="250" y="96" text-anchor="middle" font-weight="bold">cabin_no</text><text x="310" y="96" text-anchor="middle" font-weight="bold">floor</text>
+</svg>
+<figcaption>Dono side double line (total) aur 1:1 ho to Doctor aur Cabin ek hi table me aa jaate hain. Sirf ek side total ho to merge nahi, FK lagao.</figcaption>
+</figure>
 
 Dhyan do: sirf ek side total ho to merge nahi; FK lagao. Merge tabhi jab **dono** total.
 
@@ -132,6 +219,30 @@ Dhyan do: sirf ek side total ho to merge nahi; FK lagao. Merge tabhi jab **dono*
 
 **Example:** `Enrolls(roll, cid, grade)`, key = (roll, cid). Ternary Prescribes(Doctor, Patient, Drug) → `Prescribes(did, pid, code)`, key = (did, pid, code).
 
+<figure class="fig">
+<svg viewBox="0 0 460 134" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<text x="10" y="16" font-weight="bold">Enrolls (M:N)</text><text x="200" y="16" font-weight="bold">Prescribes (ternary)</text>
+<rect x="10" y="22" width="96" height="88" style="fill:var(--mark);fill-opacity:0.2;stroke:none"/>
+<rect x="10" y="22" width="152" height="88" fill="none" stroke="currentColor"/>
+<path d="M10,44 H162 M10,66 H162 M10,88 H162 M58,22 V110 M106,22 V110" fill="none" stroke="currentColor"/>
+<text x="34" y="38" text-anchor="middle" font-weight="bold">roll</text><text x="82" y="38" text-anchor="middle" font-weight="bold">cid</text><text x="134" y="38" text-anchor="middle" font-weight="bold">grade</text>
+<text x="34" y="60" text-anchor="middle">1</text><text x="82" y="60" text-anchor="middle">C1</text><text x="134" y="60" text-anchor="middle">A</text>
+<text x="34" y="82" text-anchor="middle">1</text><text x="82" y="82" text-anchor="middle">C2</text><text x="134" y="82" text-anchor="middle">B</text>
+<text x="34" y="104" text-anchor="middle">2</text><text x="82" y="104" text-anchor="middle">C1</text><text x="134" y="104" text-anchor="middle">A</text>
+<text x="10" y="127">key = (roll, cid)</text>
+<rect x="200" y="24" width="72" height="22" fill="none" stroke="currentColor"/><text x="236" y="40" text-anchor="middle">Doctor</text>
+<rect x="284" y="24" width="80" height="22" fill="none" stroke="currentColor"/><text x="324" y="40" text-anchor="middle">Patient</text>
+<rect x="376" y="24" width="64" height="22" fill="none" stroke="currentColor"/><text x="408" y="40" text-anchor="middle">Drug</text>
+<line x1="236" y1="46" x2="272" y2="84" style="stroke:var(--muted)"/><line x1="324" y1="46" x2="320" y2="84" style="stroke:var(--muted)"/><line x1="408" y1="46" x2="368" y2="84" style="stroke:var(--muted)"/>
+<rect x="248" y="84" width="144" height="22" style="fill:var(--mark);fill-opacity:0.2;stroke:none"/>
+<rect x="248" y="84" width="144" height="22" fill="none" stroke="currentColor"/>
+<path d="M296,84 V106 M344,84 V106" fill="none" stroke="currentColor"/>
+<text x="272" y="100" text-anchor="middle" font-weight="bold">did</text><text x="320" y="100" text-anchor="middle" font-weight="bold">pid</text><text x="368" y="100" text-anchor="middle" font-weight="bold">code</text>
+<text x="320" y="127" text-anchor="middle">key = (did, pid, code)</text>
+</svg>
+<figcaption>M:N aur ternary relationship ki apni table banti hai. Key = saari participating keys milakar (rangeen columns); grade key me nahi.</figcaption>
+</figure>
+
 Dhyan do: `grade` jaisa attribute key me nahi jaata (jab ek jodi ek hi baar aati hai).
 
 ### 6. Weak entity — key = owner key + partial key
@@ -141,6 +252,28 @@ Dhyan do: `grade` jaisa attribute key me nahi jaata (jab ek jodi ek hi baar aati
 **Rule:** weak entity ki apni table; key = owner ki key + partial key. Identifying relationship (double diamond) ki koi table nahi.
 
 **Example:** `Room(bid, room_no, area)`, key = (bid, room_no). Agar Room aur Guest ke beech M:N `Booked` ho, to `Booked(bid, room_no, gid, date)` ki key = (bid, room_no, gid) — Room ki poori key (dono columns) + Guest ki key.
+
+<figure class="fig">
+<svg viewBox="0 0 500 132" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<text x="10" y="16" font-weight="bold">Room (weak entity)</text><text x="200" y="16" font-weight="bold">Booked (Room–Guest, M:N)</text>
+<rect x="10" y="22" width="112" height="88" style="fill:var(--mark);fill-opacity:0.2;stroke:none"/>
+<rect x="10" y="22" width="160" height="88" fill="none" stroke="currentColor"/>
+<path d="M10,44 H170 M10,66 H170 M10,88 H170 M50,22 V110 M122,22 V110" fill="none" stroke="currentColor"/>
+<text x="30" y="38" text-anchor="middle" font-weight="bold">bid</text><text x="86" y="38" text-anchor="middle" font-weight="bold">room_no</text><text x="146" y="38" text-anchor="middle" font-weight="bold">area</text>
+<text x="30" y="60" text-anchor="middle">B1</text><text x="86" y="60" text-anchor="middle" style="fill:var(--bad)">101</text><text x="146" y="60" text-anchor="middle">…</text>
+<text x="30" y="82" text-anchor="middle">B1</text><text x="86" y="82" text-anchor="middle">102</text><text x="146" y="82" text-anchor="middle">…</text>
+<text x="30" y="104" text-anchor="middle">B2</text><text x="86" y="104" text-anchor="middle" style="fill:var(--bad)">101</text><text x="146" y="104" text-anchor="middle">…</text>
+<text x="10" y="127">key = (bid, room_no)</text>
+<rect x="200" y="22" width="152" height="22" style="fill:var(--mark);fill-opacity:0.2;stroke:none"/>
+<rect x="200" y="22" width="200" height="22" fill="none" stroke="currentColor"/>
+<path d="M240,22 V44 M312,22 V44 M352,22 V44" fill="none" stroke="currentColor"/>
+<text x="220" y="38" text-anchor="middle" font-weight="bold">bid</text><text x="276" y="38" text-anchor="middle" font-weight="bold">room_no</text><text x="332" y="38" text-anchor="middle" font-weight="bold">gid</text><text x="376" y="38" text-anchor="middle" font-weight="bold">date</text>
+<path d="M201,49 V54 H311 V49" fill="none" stroke="currentColor"/><text x="256" y="70" text-anchor="middle">Room ki poori key</text>
+<path d="M313,49 V54 H351 V49 M332,54 V76" fill="none" stroke="currentColor"/><text x="332" y="90" text-anchor="middle">+ Guest key</text>
+<text x="200" y="116" style="fill:var(--bad)">101 do baar: room_no akela key nahi</text>
+</svg>
+<figcaption>Room ki key = owner ki bid + partial key room_no, kyunki 101 do buildings me hai. Booked me Room ki poori key (dono columns) jaati hai, saath me Guest ki gid.</figcaption>
+</figure>
 
 Dhyan do: weak entity ka partial key akela kabhi key nahi; hamesha owner key jodo.
 
@@ -163,6 +296,21 @@ $$\text{min tables} = \#\text{strong} + \#\text{weak} + \#\text{multivalued attr
 
 **Example:** 3 strong entities, 1 multivalued attribute, 1 M:N, 1 1:N → 3 + 1 + 1 + 0 = 5.
 
+<figure class="fig">
+<svg viewBox="0 0 500 80" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<rect x="10" y="14" width="44" height="34" style="fill:var(--info);fill-opacity:0.2;stroke:currentColor"/><line x1="10" y1="25" x2="54" y2="25" stroke="currentColor"/>
+<rect x="60" y="14" width="44" height="34" style="fill:var(--info);fill-opacity:0.2;stroke:currentColor"/><line x1="60" y1="25" x2="104" y2="25" stroke="currentColor"/>
+<rect x="110" y="14" width="44" height="34" style="fill:var(--info);fill-opacity:0.2;stroke:currentColor"/><line x1="110" y1="25" x2="154" y2="25" stroke="currentColor"/>
+<rect x="190" y="14" width="44" height="34" style="fill:var(--mark);fill-opacity:0.2;stroke:currentColor"/><line x1="190" y1="25" x2="234" y2="25" stroke="currentColor"/>
+<rect x="270" y="14" width="44" height="34" style="fill:var(--good);fill-opacity:0.2;stroke:currentColor"/><line x1="270" y1="25" x2="314" y2="25" stroke="currentColor"/>
+<rect x="350" y="14" width="44" height="34" fill="none" style="stroke:var(--muted)" stroke-dasharray="4 3"/><text x="372" y="36" text-anchor="middle" style="fill:var(--muted)">0</text>
+<text x="172" y="36" text-anchor="middle">+</text><text x="252" y="36" text-anchor="middle">+</text><text x="332" y="36" text-anchor="middle">+</text>
+<text x="410" y="36" font-weight="bold">= 5 tables</text>
+<text x="82" y="68" text-anchor="middle">3 strong</text><text x="212" y="68" text-anchor="middle">1 multivalued</text><text x="292" y="68" text-anchor="middle">1 M:N</text><text x="372" y="68" text-anchor="middle" style="fill:var(--muted)">1:N (FK)</text>
+</svg>
+<figcaption>Strong entity, multivalued attribute aur M:N ek-ek table dete hain; 1:N sirf FK deta hai, table nahi. 3 + 1 + 1 + 0 = 5.</figcaption>
+</figure>
+
 Dhyan do: composite aur derived attribute 0 tables dete hain.
 
 ### 8. Superkey, candidate key, primary key
@@ -174,6 +322,18 @@ Dhyan do: composite aur derived attribute 0 tables dete hain.
 Ek relation me kai candidate keys ho sakti hain (Student me `roll` aur `email` dono).
 
 **Example:** Student(roll, name, email). Agar {roll} key hai, to {roll, name} bhi superkey hai, par candidate nahi (name hatao, phir bhi unique hai, yaani minimal nahi).
+
+<figure class="fig">
+<svg viewBox="0 0 500 130" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<rect x="6" y="6" width="488" height="118" fill="none" stroke="currentColor"/><text x="14" y="23" font-weight="bold">Superkeys</text>
+<rect x="14" y="30" width="290" height="88" fill="none" style="stroke:var(--info)"/><text x="22" y="47" style="fill:var(--info)">Candidate keys (minimal)</text>
+<rect x="22" y="54" width="130" height="58" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)"/><text x="30" y="72" style="fill:var(--mark)">Primary key</text><text x="30" y="97" font-weight="bold">{roll}</text>
+<text x="190" y="90" font-weight="bold">{email}</text>
+<text x="316" y="47">{roll, name}</text><text x="316" y="69">{roll, email}</text><text x="316" y="91">{roll, name, email}</text>
+<text x="316" y="113" style="fill:var(--muted)">minimal nahi</text>
+</svg>
+<figcaption>Har candidate key superkey hai, par {roll, name} jaisi badi superkey candidate nahi (name hata sakte ho). Primary key = candidate keys me se chuni hui ek.</figcaption>
+</figure>
 
 Dhyan do: har candidate key superkey hai, par har superkey candidate key nahi.
 
@@ -212,6 +372,23 @@ Dhyan do: overlap ghatana bhoolne par 24 aata hai — sabse common galti.
 
 Table ka ek **instance** = kisi ek waqt pe uski rows. Agar kisi column me duplicate dikh gaya (do rows me name = "Anu"), to wo column key **nahi** ho sakta — instance ne key ko **disprove** kar diya. Par agar duplicate nahi dikha, to bhi wo key hai ye **prove** nahi hota; kal nayi row aa sakti hai. Key ek rule hai (schema ka), data ka accident nahi.
 
+<figure class="fig">
+<svg viewBox="0 0 500 128" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<rect x="58" y="32" width="56" height="44" style="fill:var(--bad);fill-opacity:0.2;stroke:none"/>
+<rect x="10" y="10" width="160" height="88" fill="none" stroke="currentColor"/>
+<path d="M10,32 H170 M10,54 H170 M10,76 H170 M58,10 V98 M114,10 V98" fill="none" stroke="currentColor"/>
+<text x="34" y="26" text-anchor="middle" font-weight="bold">roll</text><text x="86" y="26" text-anchor="middle" font-weight="bold">name</text><text x="142" y="26" text-anchor="middle" font-weight="bold">city</text>
+<text x="34" y="48" text-anchor="middle">1</text><text x="86" y="48" text-anchor="middle" style="fill:var(--bad)">Anu</text><text x="142" y="48" text-anchor="middle">Pune</text>
+<text x="34" y="70" text-anchor="middle">2</text><text x="86" y="70" text-anchor="middle" style="fill:var(--bad)">Anu</text><text x="142" y="70" text-anchor="middle">Agra</text>
+<text x="34" y="92" text-anchor="middle">3</text><text x="86" y="92" text-anchor="middle">Ravi</text><text x="142" y="92" text-anchor="middle">Delhi</text>
+<rect x="10" y="98" width="160" height="22" fill="none" style="stroke:var(--muted)" stroke-dasharray="4 3"/><text x="34" y="113" text-anchor="middle" style="fill:var(--muted)">4</text><text x="86" y="113" text-anchor="middle" style="fill:var(--muted)">Sara</text><text x="142" y="113" text-anchor="middle" style="fill:var(--muted)">Pune</text>
+<text x="186" y="58" style="fill:var(--bad)">name: Anu do baar → key NAHI ✗</text>
+<text x="186" y="86">city: abhi unique, par key prove nahi</text>
+<text x="186" y="113" style="fill:var(--muted)">kal ki nayi row: Pune dobara</text>
+</svg>
+<figcaption>Duplicate dikha to wo column key nahi: ye pakka. Duplicate nahi dikha to bhi key pakki nahi, kal ki nayi row use tod sakti hai.</figcaption>
+</figure>
+
 Dhyan do: "is instance se kaun sa set key **nahi** ho sakta" — ye poocha ja sakta hai; "kaun sa key hai" sirf instance se nahi bata sakte.
 
 ### 11. Integrity constraints
@@ -221,6 +398,31 @@ Dhyan do: "is instance se kaun sa set key **nahi** ho sakta" — ye poocha ja sa
 - FK apni hi table ko bhi point kar sakta hai (**self-reference**), jaise `Emp.mgr → Emp.eid`.
 
 **Kaun si operation violation kar sakti hai?** Socho: violation tab hota hai jab referencing side (Emp) ke paas aisi value aa jaaye jiska match nahi, ya referenced side (Dept) se aisi value chali jaaye jo use ho rahi hai.
+
+<figure class="fig">
+<svg viewBox="0 0 510 118" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<defs><marker id="db-er-keys-s11-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="10" y="16" font-weight="bold">Emp</text><text x="322" y="16" font-weight="bold">Dept</text>
+<rect x="50" y="22" width="56" height="66" style="fill:var(--info);fill-opacity:0.2;stroke:none"/>
+<rect x="10" y="88" width="96" height="22" style="fill:var(--bad);fill-opacity:0.2;stroke:none"/>
+<rect x="10" y="22" width="96" height="88" fill="none" stroke="currentColor"/>
+<path d="M10,44 H106 M10,66 H106 M10,88 H106 M50,22 V110" fill="none" stroke="currentColor"/>
+<text x="30" y="38" text-anchor="middle" font-weight="bold">eid</text><text x="78" y="38" text-anchor="middle" font-weight="bold">did</text>
+<text x="30" y="60" text-anchor="middle">e1</text><text x="78" y="60" text-anchor="middle">D1</text>
+<text x="30" y="82" text-anchor="middle">e2</text><text x="78" y="82" text-anchor="middle" style="fill:var(--good)">NULL</text>
+<text x="30" y="104" text-anchor="middle" style="fill:var(--bad)">e3</text><text x="78" y="104" text-anchor="middle" style="fill:var(--bad)">D9</text>
+<line x1="106" y1="55" x2="318" y2="55" stroke="currentColor" marker-end="url(#db-er-keys-s11-arrow)"/><text x="212" y="49" text-anchor="middle" style="fill:var(--info)">FK</text>
+<text x="114" y="81" style="fill:var(--good)">✓ NULL FK chalega</text><text x="114" y="103" style="fill:var(--bad)">✗ insert reject: D9 nahi</text>
+<rect x="322" y="22" width="56" height="66" style="fill:var(--mark);fill-opacity:0.2;stroke:none"/>
+<rect x="322" y="22" width="56" height="66" fill="none" stroke="currentColor"/>
+<path d="M322,44 H378 M322,66 H378" fill="none" stroke="currentColor"/>
+<text x="350" y="38" text-anchor="middle" font-weight="bold">did</text>
+<text x="350" y="60" text-anchor="middle">D1</text>
+<text x="350" y="82" text-anchor="middle">D2</text>
+<text x="386" y="59" style="fill:var(--bad)">✗ delete reject</text><text x="386" y="81" style="fill:var(--good)">✓ delete ok</text>
+</svg>
+<figcaption>Emp.did ya to NULL ho ya Dept me maujood ho. D9 wali insert aur use ho rahi D1 ka delete dono reject; NULL FK aur unused D2 ka delete chal jaate hain.</figcaption>
+</figure>
 
 | Operation | Violation ho sakta hai? |
 |---|---|
@@ -239,6 +441,29 @@ Referenced row delete hone par kya ho, ye FK ke saath likhte hain:
 - **RESTRICT / NO ACTION** (default): delete hi reject.
 - **ON DELETE CASCADE:** referencing rows bhi delete.
 - **ON DELETE SET NULL:** referencing column NULL ho jaata hai.
+
+<figure class="fig">
+<svg viewBox="0 0 510 112" xmlns="http://www.w3.org/2000/svg" font-size="13" fill="currentColor">
+<text x="255" y="16" text-anchor="middle">Dept se D1 delete karo. Emp row (e1, D1) ka kya hoga?</text>
+<rect x="10" y="26" width="156" height="80" rx="6" fill="none" style="stroke:var(--muted)"/><text x="88" y="44" text-anchor="middle" font-weight="bold">RESTRICT (default)</text>
+<rect x="36" y="52" width="104" height="22" fill="none" stroke="currentColor"/>
+<path d="M84,52 V74" fill="none" stroke="currentColor"/>
+<text x="60" y="68" text-anchor="middle">e1</text><text x="112" y="68" text-anchor="middle">D1</text>
+<text x="88" y="96" text-anchor="middle" style="fill:var(--bad)">delete hi reject</text>
+<rect x="177" y="26" width="156" height="80" rx="6" fill="none" style="stroke:var(--muted)"/><text x="255" y="44" text-anchor="middle" font-weight="bold">ON DELETE CASCADE</text>
+<rect x="203" y="52" width="104" height="22" fill="none" stroke="currentColor"/>
+<path d="M251,52 V74" fill="none" stroke="currentColor"/>
+<text x="227" y="68" text-anchor="middle">e1</text><text x="279" y="68" text-anchor="middle">D1</text>
+<line x1="195" y1="63" x2="315" y2="63" style="stroke:var(--bad)" stroke-width="2"/><text x="255" y="96" text-anchor="middle" style="fill:var(--bad)">Emp row bhi delete</text>
+<rect x="344" y="26" width="156" height="80" rx="6" fill="none" style="stroke:var(--muted)"/><text x="422" y="44" text-anchor="middle" font-weight="bold">ON DELETE SET NULL</text>
+<rect x="418" y="52" width="56" height="22" style="fill:var(--mark);fill-opacity:0.2;stroke:none"/>
+<rect x="370" y="52" width="104" height="22" fill="none" stroke="currentColor"/>
+<path d="M418,52 V74" fill="none" stroke="currentColor"/>
+<text x="394" y="68" text-anchor="middle">e1</text><text x="446" y="68" text-anchor="middle" style="fill:var(--mark)">NULL</text>
+<text x="422" y="96" text-anchor="middle" style="fill:var(--mark)">did NULL ho gaya</text>
+</svg>
+<figcaption>Ek hi delete, teen alag nateeje: RESTRICT rok deta hai, CASCADE Emp ki row bhi uda deta hai, SET NULL sirf did ko NULL kar deta hai.</figcaption>
+</figure>
 
 Cascade ek **chain** hai: ek delete se doosri table ki rows delete hoti hain, aur un deletes se teesri table ke actions fire hote hain. Isliye row-by-row trace karo.
 

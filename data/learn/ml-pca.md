@@ -67,6 +67,20 @@ Tiny example: points $(1,1), (3,1), (3,5), (5,5)$. Mean $= (3, 3)$. Centered: $(
 - $\sum \tilde x_1^2 = 4 + 0 + 0 + 4 = 8$, $\sum \tilde x_1\tilde x_2 = 4 + 0 + 0 + 4 = 8$, $\sum \tilde x_2^2 = 4 + 4 + 4 + 4 = 16$.
 - Divisor $n = 4$: $C = \begin{pmatrix} 2 & 2 \\ 2 & 4 \end{pmatrix}$.
 
+<figure class="fig">
+<svg viewBox="0 0 460 150" xmlns="http://www.w3.org/2000/svg">
+<line x1="40" y1="130" x2="150" y2="130" stroke="currentColor"/><line x1="40" y1="130" x2="40" y2="22" stroke="currentColor"/>
+<text x="140" y="144" style="fill:currentColor" font-size="11">x₁</text><text x="22" y="30" style="fill:currentColor" font-size="11">x₂</text><text x="40" y="14" style="fill:currentColor" font-size="12">pehle</text>
+<circle cx="57" cy="113" r="5" style="fill:var(--info)"/><circle cx="91" cy="113" r="5" style="fill:var(--info)"/><circle cx="91" cy="45" r="5" style="fill:var(--info)"/><circle cx="125" cy="45" r="5" style="fill:var(--info)"/><path d="M86 74 L96 84 M96 74 L86 84" style="fill:none;stroke:var(--mark)" stroke-width="2.5"/>
+<text x="101" y="83" style="fill:var(--mark)" font-size="12">mean (3, 3)</text><text x="134" y="49" style="fill:currentColor" font-size="11">(5,5)</text>
+<line x1="206" y1="76" x2="253" y2="76" style="stroke:var(--mark)" stroke-width="2"/><path d="M262 76 L253 80 L253 72 Z" style="fill:var(--mark)"/><text x="234" y="66" text-anchor="middle" style="fill:var(--mark)" font-size="12">mean ghatao</text>
+<line x1="298" y1="76" x2="422" y2="76" stroke="currentColor"/><line x1="360" y1="132" x2="360" y2="20" stroke="currentColor"/>
+<circle cx="326" cy="110" r="5" style="fill:var(--info)"/><circle cx="360" cy="110" r="5" style="fill:var(--info)"/><circle cx="360" cy="42" r="5" style="fill:var(--info)"/><circle cx="394" cy="42" r="5" style="fill:var(--info)"/><path d="M355 71 L365 81 M365 71 L355 81" style="fill:none;stroke:var(--mark)" stroke-width="2.5"/>
+<text x="368" y="94" style="fill:var(--mark)" font-size="12">mean (0, 0)</text><text x="403" y="46" style="fill:currentColor" font-size="11">(2,2)</text><text x="317" y="114" text-anchor="end" style="fill:currentColor" font-size="11">(−2,−2)</text><text x="300" y="14" style="fill:currentColor" font-size="12">centering ke baad</text>
+</svg>
+<figcaption>Har point se mean (3, 3) ghatao: cloud ka beech origin par aa jaata hai, shape wahi rehti hai. Isi centred data se covariance banta hai: x₁ ki variance 2, x₂ ki 4, covariance 2.</figcaption>
+</figure>
+
 Dhyan do: divisor $n$ ho ya $n-1$, eigenvectors same rehte hain, par eigenvalues ka scale badalta hai — NAT me jo divisor diya ho wahi lo.
 
 ### 2. Variance kisi bhi direction me: $u^\top C u$
@@ -77,6 +91,18 @@ $$\frac1n\sum_i (u^\top \tilde x_i)^2 = \frac1n\sum_i u^\top \tilde x_i \tilde x
 Tiny example: $C = \begin{pmatrix} 3 & 1 \\ 1 & 3 \end{pmatrix}$.
 - $u = (1, 0)$: $u^\top C u = 3$ (bas pehla diagonal entry).
 - $u = (1,1)/\sqrt2$: $\frac12(3 + 1 + 1 + 3) = 4$.
+
+<figure class="fig">
+<svg viewBox="0 0 480 146" xmlns="http://www.w3.org/2000/svg">
+<circle cx="60.7" cy="106.3" r="3.5" style="fill:var(--muted)"/><circle cx="110.4" cy="118.1" r="3.5" style="fill:var(--muted)"/><circle cx="88.5" cy="124.1" r="3.5" style="fill:var(--muted)"/><circle cx="122" cy="54.2" r="3.5" style="fill:var(--muted)"/><circle cx="128.8" cy="69.1" r="3.5" style="fill:var(--muted)"/><circle cx="103.1" cy="72" r="3.5" style="fill:var(--muted)"/><circle cx="72.5" cy="71.3" r="3.5" style="fill:var(--muted)"/><circle cx="58.6" cy="87.8" r="3.5" style="fill:var(--muted)"/><circle cx="111.1" cy="61.2" r="3.5" style="fill:var(--muted)"/><circle cx="81.3" cy="19.3" r="3.5" style="fill:var(--muted)"/><circle cx="93.9" cy="82.2" r="3.5" style="fill:var(--muted)"/><circle cx="96.7" cy="79.8" r="3.5" style="fill:var(--muted)"/><circle cx="82" cy="80.3" r="3.5" style="fill:var(--muted)"/><circle cx="146.8" cy="50.7" r="3.5" style="fill:var(--muted)"/><circle cx="97.1" cy="50.8" r="3.5" style="fill:var(--muted)"/><circle cx="146.6" cy="56.7" r="3.5" style="fill:var(--muted)"/>
+<line x1="30" y1="74" x2="169" y2="74" style="stroke:var(--info)" stroke-width="2"/><path d="M178 74 L169 78 L169 70 Z" style="fill:var(--info)"/><line x1="48" y1="126" x2="151.6" y2="22.4" style="stroke:var(--mark)" stroke-width="2"/><path d="M158 16 L154.5 25.2 L148.8 19.5 Z" style="fill:var(--mark)"/>
+<text x="184" y="78" style="fill:var(--info)" font-size="11">(1, 0)</text><text x="162" y="16" style="fill:var(--mark)" font-size="11">(1, 1)/√2</text>
+<text x="248" y="26" style="fill:var(--info)" font-size="12">u = (1, 0): variance 3</text><line x1="248" y1="44" x2="452" y2="44" style="stroke:var(--info)"/><circle cx="292.3" cy="44" r="3.5" style="fill:var(--info);fill-opacity:0.6"/><circle cx="365.2" cy="44" r="3.5" style="fill:var(--info);fill-opacity:0.6"/><circle cx="333.1" cy="44" r="3.5" style="fill:var(--info);fill-opacity:0.6"/><circle cx="382.2" cy="44" r="3.5" style="fill:var(--info);fill-opacity:0.6"/><circle cx="392.3" cy="44" r="3.5" style="fill:var(--info);fill-opacity:0.6"/><circle cx="354.5" cy="44" r="3.5" style="fill:var(--info);fill-opacity:0.6"/><circle cx="309.7" cy="44" r="3.5" style="fill:var(--info);fill-opacity:0.6"/><circle cx="289.2" cy="44" r="3.5" style="fill:var(--info);fill-opacity:0.6"/><circle cx="366.3" cy="44" r="3.5" style="fill:var(--info);fill-opacity:0.6"/><circle cx="322.6" cy="44" r="3.5" style="fill:var(--info);fill-opacity:0.6"/><circle cx="341.1" cy="44" r="3.5" style="fill:var(--info);fill-opacity:0.6"/><circle cx="345.1" cy="44" r="3.5" style="fill:var(--info);fill-opacity:0.6"/><circle cx="323.6" cy="44" r="3.5" style="fill:var(--info);fill-opacity:0.6"/><circle cx="418.7" cy="44" r="3.5" style="fill:var(--info);fill-opacity:0.6"/><circle cx="345.7" cy="44" r="3.5" style="fill:var(--info);fill-opacity:0.6"/><circle cx="418.3" cy="44" r="3.5" style="fill:var(--info);fill-opacity:0.6"/><line x1="311.9" y1="56" x2="388.1" y2="56" style="stroke:var(--info)" stroke-width="3"/>
+<text x="248" y="86" style="fill:var(--mark)" font-size="12">u = (1, 1)/√2: variance 4</text><line x1="248" y1="104" x2="452" y2="104" style="stroke:var(--mark)"/><circle cx="275.7" cy="104" r="3.5" style="fill:var(--mark);fill-opacity:0.6"/><circle cx="315" cy="104" r="3.5" style="fill:var(--mark);fill-opacity:0.6"/><circle cx="286.1" cy="104" r="3.5" style="fill:var(--mark);fill-opacity:0.6"/><circle cx="393.3" cy="104" r="3.5" style="fill:var(--mark);fill-opacity:0.6"/><circle cx="385" cy="104" r="3.5" style="fill:var(--mark);fill-opacity:0.6"/><circle cx="355.2" cy="104" r="3.5" style="fill:var(--mark);fill-opacity:0.6"/><circle cx="324.2" cy="104" r="3.5" style="fill:var(--mark);fill-opacity:0.6"/><circle cx="292.7" cy="104" r="3.5" style="fill:var(--mark);fill-opacity:0.6"/><circle cx="374.8" cy="104" r="3.5" style="fill:var(--mark);fill-opacity:0.6"/><circle cx="387.4" cy="104" r="3.5" style="fill:var(--mark);fill-opacity:0.6"/><circle cx="335.2" cy="104" r="3.5" style="fill:var(--mark);fill-opacity:0.6"/><circle cx="340.5" cy="104" r="3.5" style="fill:var(--mark);fill-opacity:0.6"/><circle cx="324.8" cy="104" r="3.5" style="fill:var(--mark);fill-opacity:0.6"/><circle cx="422.7" cy="104" r="3.5" style="fill:var(--mark);fill-opacity:0.6"/><circle cx="371.1" cy="104" r="3.5" style="fill:var(--mark);fill-opacity:0.6"/><circle cx="416.3" cy="104" r="3.5" style="fill:var(--mark);fill-opacity:0.6"/><line x1="306" y1="116" x2="394" y2="116" style="stroke:var(--mark)" stroke-width="3"/>
+<text x="350" y="138" text-anchor="middle" style="fill:currentColor" font-size="11">moti line = phailaav (±1 SD)</text>
+</svg>
+<figcaption>Right me har ruler par points ke shadows hain: (1, 0) par kam phaile (variance 3), (1, 1)/√2 par zyada (variance 4). Kisi bhi unit direction u me shadows ki variance = uᵀCu.</figcaption>
+</figure>
 
 Dhyan do: $u$ ko pehle normalise karo. $(1,1)$ seedha daaloge to $8$ aayega — double.
 
@@ -95,12 +121,38 @@ $$\lambda = \frac{T}{2} \pm \sqrt{\frac{T^2}{4} - D}$$
 
 Tiny example: $C = \begin{pmatrix} 3 & 1 \\ 1 & 3 \end{pmatrix}$: $T = 6$, $D = 8$, $\lambda = 3 \pm 1 = 4, 2$. PC1 $= (1,1)/\sqrt2$ (check: $Cu = (4,4)/\sqrt2 = 4u$ ✓). Upar step 2 me $(1,1)/\sqrt2$ par variance 4 aayi thi — wahi $\lambda_{\max}$.
 
+<figure class="fig">
+<svg viewBox="0 0 480 150" xmlns="http://www.w3.org/2000/svg">
+<circle cx="60.7" cy="110.3" r="3.5" style="fill:var(--muted)"/><circle cx="110.4" cy="122.1" r="3.5" style="fill:var(--muted)"/><circle cx="88.5" cy="128.1" r="3.5" style="fill:var(--muted)"/><circle cx="122" cy="58.2" r="3.5" style="fill:var(--muted)"/><circle cx="128.8" cy="73.1" r="3.5" style="fill:var(--muted)"/><circle cx="103.1" cy="76" r="3.5" style="fill:var(--muted)"/><circle cx="72.5" cy="75.3" r="3.5" style="fill:var(--muted)"/><circle cx="58.6" cy="91.8" r="3.5" style="fill:var(--muted)"/><circle cx="111.1" cy="65.2" r="3.5" style="fill:var(--muted)"/><circle cx="81.3" cy="23.3" r="3.5" style="fill:var(--muted)"/><circle cx="93.9" cy="86.2" r="3.5" style="fill:var(--muted)"/><circle cx="96.7" cy="83.8" r="3.5" style="fill:var(--muted)"/><circle cx="82" cy="84.3" r="3.5" style="fill:var(--muted)"/><circle cx="146.8" cy="54.7" r="3.5" style="fill:var(--muted)"/><circle cx="97.1" cy="54.8" r="3.5" style="fill:var(--muted)"/><circle cx="146.6" cy="60.7" r="3.5" style="fill:var(--muted)"/>
+<line x1="100" y1="78" x2="133.2" y2="44.8" style="stroke:var(--mark)" stroke-width="3"/><path d="M140.3 37.7 L136.4 47.9 L130.1 41.6 Z" style="fill:var(--mark)"/><line x1="100" y1="78" x2="121.4" y2="99.4" style="stroke:var(--good)" stroke-width="3"/><path d="M128.5 106.5 L118.2 102.6 L124.6 96.2 Z" style="fill:var(--good)"/><circle cx="100" cy="78" r="3.5" style="fill:currentColor"/>
+<text x="146.3" y="39.7" style="fill:var(--mark)" font-size="12">PC1, λ₁ = 4</text><text x="134.5" y="116.5" style="fill:var(--good)" font-size="12">PC2, λ₂ = 2</text>
+<line x1="262" y1="124" x2="458" y2="124" stroke="currentColor"/><line x1="262" y1="124" x2="262" y2="26" stroke="currentColor"/>
+<polyline points="262,72 267.3,67.5 272.6,63.1 277.8,59 283.1,55.3 288.4,52.1 293.7,49.5 298.9,47.6 304.2,46.4 309.5,46 314.8,46.4 320.1,47.6 325.3,49.5 330.6,52.1 335.9,55.3 341.2,59 346.4,63.1 351.7,67.5 357,72 362.3,76.5 367.6,80.9 372.8,85 378.1,88.7 383.4,91.9 388.7,94.5 393.9,96.4 399.2,97.6 404.5,98 409.8,97.6 415.1,96.4 420.3,94.5 425.6,91.9 430.9,88.7 436.2,85 441.4,80.9 446.7,76.5 452,72" fill="none" stroke="currentColor" stroke-width="2"/>
+<circle cx="309.5" cy="46" r="5" style="fill:var(--mark)"/><circle cx="404.5" cy="98" r="5" style="fill:var(--good)"/><circle cx="262" cy="72" r="3.5" style="fill:var(--info)"/>
+<text x="309.5" y="36" text-anchor="middle" style="fill:var(--mark)" font-size="12">max 4 = λ₁</text><text x="404.5" y="118" text-anchor="middle" style="fill:var(--good)" font-size="12">min 2 = λ₂</text>
+<text x="270" y="88" style="fill:var(--info)" font-size="11">3</text><line x1="262" y1="124" x2="262" y2="128" stroke="currentColor"/><text x="262" y="141" text-anchor="middle" style="fill:currentColor" font-size="11">0°</text><line x1="309.5" y1="124" x2="309.5" y2="128" stroke="currentColor"/><text x="309.5" y="141" text-anchor="middle" style="fill:currentColor" font-size="11">45°</text><line x1="357" y1="124" x2="357" y2="128" stroke="currentColor"/><text x="357" y="141" text-anchor="middle" style="fill:currentColor" font-size="11">90°</text><line x1="404.5" y1="124" x2="404.5" y2="128" stroke="currentColor"/><text x="404.5" y="141" text-anchor="middle" style="fill:currentColor" font-size="11">135°</text><line x1="452" y1="124" x2="452" y2="128" stroke="currentColor"/><text x="452" y="141" text-anchor="middle" style="fill:currentColor" font-size="11">180°</text>
+<text x="268" y="20" style="fill:currentColor" font-size="11">uᵀCu, jab u ghoomta hai</text>
+</svg>
+<figcaption>Right: direction u ko 0° se 180° ghumao to uᵀCu 45° par sabse bada (4) aur 135° par sabse chhota (2) hota hai. Left: wahi do directions PC1 = (1, 1)/√2 aur PC2 hain; un par variance = eigenvalues 4 aur 2.</figcaption>
+</figure>
+
 Dhyan do: off-diagonal non-zero ho to diagonal entries eigenvalues **nahi** hain. $\lambda_{\max}$ hamesha largest diagonal entry se $\ge$ hota hai.
 
 ### 4. Special shapes of $C$
 
 - **Diagonal $C$:** PCs = coordinate axes, eigenvalues = diagonal entries.
 - **Block-diagonal $C$:** har block ke eigenvalues alag nikaalo. Example: $C = \begin{pmatrix} 3 & 0 & 0 \\ 0 & 5 & 2 \\ 0 & 2 & 2 \end{pmatrix}$: block $(3)$ → 3; block $\begin{pmatrix} 5 & 2 \\ 2 & 2\end{pmatrix}$: $T = 7$, $D = 6$, $\lambda = 3.5 \pm 2.5 = 6, 1$. Sab: $6, 3, 1$.
+
+<figure class="fig">
+<svg viewBox="0 0 460 132" xmlns="http://www.w3.org/2000/svg">
+<rect x="28" y="22" width="36" height="30" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)" stroke-width="2"/><rect x="64" y="52" width="72" height="60" style="fill:var(--mark);fill-opacity:0.2;stroke:var(--mark)" stroke-width="2"/>
+<text x="46" y="42" text-anchor="middle" style="fill:currentColor" font-size="13">3</text><text x="82" y="42" text-anchor="middle" style="fill:var(--muted)" font-size="13">0</text><text x="118" y="42" text-anchor="middle" style="fill:var(--muted)" font-size="13">0</text><text x="46" y="72" text-anchor="middle" style="fill:var(--muted)" font-size="13">0</text><text x="82" y="72" text-anchor="middle" style="fill:currentColor" font-size="13">5</text><text x="118" y="72" text-anchor="middle" style="fill:currentColor" font-size="13">2</text><text x="46" y="102" text-anchor="middle" style="fill:var(--muted)" font-size="13">0</text><text x="82" y="102" text-anchor="middle" style="fill:currentColor" font-size="13">2</text><text x="118" y="102" text-anchor="middle" style="fill:currentColor" font-size="13">2</text>
+<line x1="142" y1="37" x2="178" y2="37" style="stroke:var(--info)" stroke-width="1.5"/><path d="M186 37 L178 40.6 L178 33.4 Z" style="fill:var(--info)"/><line x1="142" y1="82" x2="178" y2="82" style="stroke:var(--mark)" stroke-width="1.5"/><path d="M186 82 L178 85.6 L178 78.4 Z" style="fill:var(--mark)"/>
+<text x="194" y="41" style="fill:var(--info)" font-size="12">block (3) → λ = 3</text><text x="194" y="76" style="fill:var(--mark)" font-size="12">block [5 2; 2 2]: T = 7, D = 6</text><text x="194" y="94" style="fill:var(--mark)" font-size="12">λ = 3.5 ± 2.5 = 6, 1</text>
+<text x="194" y="124" style="fill:currentColor" font-size="12" font-weight="bold">sab eigenvalues: 6, 3, 1</text>
+</svg>
+<figcaption>Zero wale rows/columns matrix ko do blocks me tod dete hain; har block ke eigenvalues alag nikaalo, phir sab ko milao. Poora matrix diagonal ho to diagonal entries hi eigenvalues hain.</figcaption>
+</figure>
 
 Dhyan do: block nikaalte waqt galat rows/columns mat milao — zero wale rows/columns se block pehchaano.
 
@@ -113,6 +165,17 @@ $$\frac1n\sum_i \lVert x_i - \hat x_i\rVert^2 = \sum_{j > k}\lambda_j$$
 
 Tiny example: eigenvalues $5, 3, 1, 1$ (total 10). Top 2: ratio $= 8/10 = 0.8$, reconstruction MSE $= 1 + 1 = 2$. Lost fraction $= 0.2$.
 
+<figure class="fig">
+<svg viewBox="0 0 460 132" xmlns="http://www.w3.org/2000/svg">
+<line x1="30" y1="104" x2="236" y2="104" stroke="currentColor"/>
+<rect x="44" y="24" width="34" height="80" style="fill:var(--good);fill-opacity:0.3;stroke:var(--good)"/><text x="61" y="18" text-anchor="middle" style="fill:var(--good)" font-size="12" font-weight="bold">5</text><text x="61" y="122" text-anchor="middle" style="fill:currentColor" font-size="12">λ₁</text><rect x="92" y="56" width="34" height="48" style="fill:var(--good);fill-opacity:0.3;stroke:var(--good)"/><text x="109" y="50" text-anchor="middle" style="fill:var(--good)" font-size="12" font-weight="bold">3</text><text x="109" y="122" text-anchor="middle" style="fill:currentColor" font-size="12">λ₂</text><rect x="140" y="88" width="34" height="16" style="fill:var(--bad);fill-opacity:0.3;stroke:var(--bad)"/><text x="157" y="82" text-anchor="middle" style="fill:var(--bad)" font-size="12" font-weight="bold">1</text><text x="157" y="122" text-anchor="middle" style="fill:currentColor" font-size="12">λ₃</text><rect x="188" y="88" width="34" height="16" style="fill:var(--bad);fill-opacity:0.3;stroke:var(--bad)"/><text x="205" y="82" text-anchor="middle" style="fill:var(--bad)" font-size="12" font-weight="bold">1</text><text x="205" y="122" text-anchor="middle" style="fill:currentColor" font-size="12">λ₄</text>
+<text x="256" y="34" style="fill:var(--good)" font-size="12">rakhe (top 2): 5 + 3 = 8</text><text x="256" y="52" style="fill:var(--good)" font-size="12" font-weight="bold">explained = 8/10 = 0.8</text>
+<text x="256" y="84" style="fill:var(--bad)" font-size="12">chhode: 1 + 1 = 2</text><text x="256" y="102" style="fill:var(--bad)" font-size="12" font-weight="bold">= reconstruction MSE</text>
+<text x="256" y="124" style="fill:currentColor" font-size="11">total = trace = 10</text>
+</svg>
+<figcaption>Hare bars (rakhe hue PCs) ka hissa = explained ratio 8/10 = 0.8. Laal bars (chhode hue) ka sum = reconstruction error 2, yaani lost fraction 0.2.</figcaption>
+</figure>
+
 Dhyan do: "retained" aur "lost" ko mix mat karo; question ke shabd dhyan se padho.
 
 ### 6. SVD route
@@ -123,6 +186,16 @@ To PCs = $V$ ke columns, aur $\lambda_k = \sigma_k^2 / n$.
 
 Tiny example: $n = 4$, singular values $6, 2$ → $\lambda = 36/4, 4/4 = 9, 1$. Explained by PC1 $= 0.9$.
 
+<figure class="fig">
+<svg viewBox="0 0 520 70" xmlns="http://www.w3.org/2000/svg">
+<rect x="8" y="30" width="84" height="30" rx="6" style="fill:none;stroke:currentColor"/><text x="50" y="50" text-anchor="middle" style="fill:currentColor" font-size="13">σ = 6, 2</text><rect x="146" y="30" width="96" height="30" rx="6" style="fill:none;stroke:currentColor"/><text x="194" y="50" text-anchor="middle" style="fill:currentColor" font-size="13">σ² = 36, 4</text><rect x="300" y="30" width="84" height="30" rx="6" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)"/><text x="342" y="50" text-anchor="middle" style="fill:currentColor" font-size="13">λ = 9, 1</text><rect x="398" y="30" width="116" height="30" rx="6" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/><text x="456" y="50" text-anchor="middle" style="fill:currentColor" font-size="13">PC1: 9/10 = 0.9</text>
+<line x1="94" y1="45" x2="136" y2="45" stroke="currentColor" stroke-width="1.5"/><path d="M144 45 L136 48.6 L136 41.4 Z" style="fill:currentColor"/><line x1="244" y1="45" x2="290" y2="45" stroke="currentColor" stroke-width="1.5"/><path d="M298 45 L290 48.6 L290 41.4 Z" style="fill:currentColor"/><line x1="386" y1="45" x2="389" y2="45" stroke="currentColor" stroke-width="1.5"/><path d="M396 45 L389 48.1 L389 41.9 Z" style="fill:currentColor"/>
+<text x="119" y="22" text-anchor="middle" style="fill:var(--mark)" font-size="12">square</text><text x="271" y="22" text-anchor="middle" style="fill:var(--mark)" font-size="12">÷ n = 4</text>
+<text x="342" y="22" text-anchor="middle" style="fill:currentColor" font-size="11">variance</text><text x="456" y="22" text-anchor="middle" style="fill:currentColor" font-size="11">explained</text>
+</svg>
+<figcaption>Singular value seedha variance nahi hai: pehle square karo, phir n se divide karo, tab eigenvalue (variance) milta hai.</figcaption>
+</figure>
+
 Dhyan do: singular value khud variance nahi hai; square karo aur $n$ (ya diya hua divisor) se divide karo.
 
 ### 7. Centering bhoole to kya?
@@ -131,11 +204,36 @@ Bina centering ke matrix $\frac1n\sum x_i x_i^\top = C + \bar x\bar x^\top$ bant
 
 Tiny example: upar wale 4 points (mean $(3,3)$) ka uncentered matrix $\begin{pmatrix} 11 & 11 \\ 11 & 13\end{pmatrix}$ hai; iska top eigenvalue $\approx 23.05$, jabki sahi $\lambda_{\max} \approx 5.24$.
 
+<figure class="fig">
+<svg viewBox="0 0 480 156" xmlns="http://www.w3.org/2000/svg">
+<line x1="36" y1="138" x2="170" y2="138" stroke="currentColor"/><line x1="36" y1="138" x2="36" y2="20" stroke="currentColor"/>
+<line x1="36" y1="138" x2="71.1" y2="99.6" style="stroke:var(--bad)" stroke-width="3"/><path d="M77.8 92.2 L74.4 102.6 L67.7 96.6 Z" style="fill:var(--bad)"/><line x1="96" y1="78" x2="118.1" y2="42.3" style="stroke:var(--good)" stroke-width="3"/><path d="M123.3 33.8 L121.9 44.6 L114.3 39.9 Z" style="fill:var(--good)"/>
+<circle cx="56" cy="118" r="5" style="fill:var(--info)"/><circle cx="96" cy="118" r="5" style="fill:var(--info)"/><circle cx="96" cy="38" r="5" style="fill:var(--info)"/><circle cx="136" cy="38" r="5" style="fill:var(--info)"/><path d="M91 73 L101 83 M101 73 L91 83" style="fill:none;stroke:currentColor" stroke-width="2"/>
+<text x="32" y="151" text-anchor="end" style="fill:currentColor" font-size="11">0</text><text x="105" y="92" style="fill:currentColor" font-size="11">mean</text>
+<text x="196" y="40" style="fill:var(--bad)" font-size="12">bina centering: arrow origin se</text><text x="196" y="58" style="fill:var(--bad)" font-size="12">mean ki taraf, λ ≈ 23.05 (galat)</text>
+<text x="196" y="96" style="fill:var(--good)" font-size="12">centering ke baad: PC1 mean se,</text><text x="196" y="114" style="fill:var(--good)" font-size="12">spread ki direction, λ ≈ 5.24</text>
+</svg>
+<figcaption>Centering bhoolo to top direction origin se mean ki taraf point karti hai (laal) aur eigenvalue phool kar 23.05 ho jaata hai. Sahi PC1 (hara) mean se nikal kar cloud ke phailaav ke saath jaata hai, λ ≈ 5.24.</figcaption>
+</figure>
+
 Dhyan do: uncentered PCA ke bhi eigenvectors hote hain — bas wo galat sawaal ka jawab dete hain.
 
 ### 8. Scaling aur standardisation
 
 Feature ko $c$ se multiply karo to uski variance $c^2$ guna, aur PCs us feature ki taraf jhuk jaate hain. Example: $C = I$ (2×2) me feature 1 ko 3 se multiply → $C = \operatorname{diag}(9, 1)$ → PC1 = feature-1 axis, sirf units badalne se!
+
+<figure class="fig">
+<svg viewBox="0 0 480 122" xmlns="http://www.w3.org/2000/svg">
+<circle cx="70" cy="62" r="24" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)"/><path d="M246 62 A72 24 0 1 0 390 62 A72 24 0 1 0 246 62 Z" style="fill:var(--info);fill-opacity:0.12;stroke:var(--info)"/>
+<circle cx="70" cy="62" r="3" style="fill:var(--info)"/><circle cx="86.8" cy="50" r="3" style="fill:var(--info)"/><circle cx="55.6" cy="47.6" r="3" style="fill:var(--info)"/><circle cx="50.8" cy="69.2" r="3" style="fill:var(--info)"/><circle cx="82" cy="78.8" r="3" style="fill:var(--info)"/><circle cx="72.4" cy="41.6" r="3" style="fill:var(--info)"/><circle cx="65.2" cy="81.2" r="3" style="fill:var(--info)"/><circle cx="90.4" cy="64.4" r="3" style="fill:var(--info)"/><circle cx="62.8" cy="57.2" r="3" style="fill:var(--info)"/><circle cx="78.4" cy="59.6" r="3" style="fill:var(--info)"/>
+<circle cx="318" cy="62" r="3" style="fill:var(--info)"/><circle cx="368.4" cy="50" r="3" style="fill:var(--info)"/><circle cx="274.8" cy="47.6" r="3" style="fill:var(--info)"/><circle cx="260.4" cy="69.2" r="3" style="fill:var(--info)"/><circle cx="354" cy="78.8" r="3" style="fill:var(--info)"/><circle cx="325.2" cy="41.6" r="3" style="fill:var(--info)"/><circle cx="303.6" cy="81.2" r="3" style="fill:var(--info)"/><circle cx="379.2" cy="64.4" r="3" style="fill:var(--info)"/><circle cx="296.4" cy="57.2" r="3" style="fill:var(--info)"/><circle cx="343.2" cy="59.6" r="3" style="fill:var(--info)"/>
+<line x1="122" y1="62" x2="209" y2="62" stroke="currentColor" stroke-width="1.5"/><path d="M218 62 L209 66 L209 58 Z" style="fill:currentColor"/><text x="170" y="52" text-anchor="middle" style="fill:currentColor" font-size="12">feature 1 × 3</text>
+<line x1="318" y1="62" x2="406" y2="62" style="stroke:var(--mark)" stroke-width="3"/><path d="M416 62 L406 66.5 L406 57.5 Z" style="fill:var(--mark)"/><text x="420" y="66" style="fill:var(--mark)" font-size="12" font-weight="bold">PC1</text>
+<text x="70" y="20" text-anchor="middle" style="fill:currentColor" font-size="12">C = I</text><text x="318" y="20" text-anchor="middle" style="fill:currentColor" font-size="12">C = diag(9, 1)</text>
+<text x="100" y="112" text-anchor="middle" style="fill:currentColor" font-size="11">koi khaas direction nahi</text><text x="328" y="112" text-anchor="middle" style="fill:var(--mark)" font-size="11">PC1 = feature-1 axis</text>
+</svg>
+<figcaption>Wahi points, bas feature 1 ki unit badli (× 3): variance 1 se 9 ho gayi aur PC1 us feature ki axis par chala gaya. Isliye alag units ho to pehle standardise karo.</figcaption>
+</figure>
 
 Isliye alag units (cm, rupees, years) ho to pehle **standardise** karo (mean ghatao, SD se divide). Ye correlation-matrix PCA hai. Sirf centering kaafi nahi.
 
@@ -148,6 +246,19 @@ Dhyan do: "PCA scale-invariant hai" galat hai.
 | Labels | nahi chahiye (unsupervised) | chahiye (supervised) |
 | Objective | max variance | max $\dfrac{\text{between-class scatter}}{\text{within-class scatter}}$ (Fisher) |
 | Max directions | $d$ (features jitne) | $C - 1$ ($C$ = classes) |
+
+<figure class="fig">
+<svg viewBox="0 0 480 132" xmlns="http://www.w3.org/2000/svg">
+<circle cx="46" cy="47" r="4" style="fill:var(--muted)"/><circle cx="68" cy="56" r="4" style="fill:var(--muted)"/><circle cx="90" cy="48" r="4" style="fill:var(--muted)"/><circle cx="112" cy="55" r="4" style="fill:var(--muted)"/><circle cx="134" cy="48" r="4" style="fill:var(--muted)"/><circle cx="156" cy="56" r="4" style="fill:var(--muted)"/><circle cx="178" cy="47" r="4" style="fill:var(--muted)"/><circle cx="46" cy="89" r="4" style="fill:var(--muted)"/><circle cx="68" cy="80" r="4" style="fill:var(--muted)"/><circle cx="90" cy="88" r="4" style="fill:var(--muted)"/><circle cx="112" cy="81" r="4" style="fill:var(--muted)"/><circle cx="134" cy="88" r="4" style="fill:var(--muted)"/><circle cx="156" cy="80" r="4" style="fill:var(--muted)"/><circle cx="178" cy="89" r="4" style="fill:var(--muted)"/>
+<circle cx="274" cy="47" r="4" style="fill:var(--info)"/><circle cx="296" cy="56" r="4" style="fill:var(--info)"/><circle cx="318" cy="48" r="4" style="fill:var(--info)"/><circle cx="340" cy="55" r="4" style="fill:var(--info)"/><circle cx="362" cy="48" r="4" style="fill:var(--info)"/><circle cx="384" cy="56" r="4" style="fill:var(--info)"/><circle cx="406" cy="47" r="4" style="fill:var(--info)"/><circle cx="274" cy="89" r="4" style="fill:var(--good)"/><circle cx="296" cy="80" r="4" style="fill:var(--good)"/><circle cx="318" cy="88" r="4" style="fill:var(--good)"/><circle cx="340" cy="81" r="4" style="fill:var(--good)"/><circle cx="362" cy="88" r="4" style="fill:var(--good)"/><circle cx="384" cy="80" r="4" style="fill:var(--good)"/><circle cx="406" cy="89" r="4" style="fill:var(--good)"/>
+<line x1="28" y1="68" x2="186" y2="68" style="stroke:var(--mark)" stroke-width="3"/><path d="M196 68 L186 72.5 L186 63.5 Z" style="fill:var(--mark)"/><text x="200" y="72" style="fill:var(--mark)" font-size="12" font-weight="bold">PC1</text>
+<line x1="428" y1="102" x2="428" y2="40" style="stroke:var(--bad)" stroke-width="3"/><path d="M428 30 L432.5 40 L423.5 40 Z" style="fill:var(--bad)"/><text x="436" y="72" style="fill:var(--bad)" font-size="12" font-weight="bold">LDA</text>
+<text x="112" y="16" text-anchor="middle" style="fill:currentColor" font-size="12">PCA: labels nahi dekhta</text><text x="340" y="16" text-anchor="middle" style="fill:currentColor" font-size="12">LDA: labels chahiye</text>
+<text x="112" y="124" text-anchor="middle" style="fill:var(--mark)" font-size="11">max variance direction</text><text x="344" y="124" text-anchor="middle" style="fill:var(--bad)" font-size="11">classes alag karne wali direction</text>
+<line x1="228" y1="8" x2="228" y2="126" style="stroke:var(--muted)" stroke-dasharray="3 4"/>
+</svg>
+<figcaption>Dono taraf wahi points: PCA ko rang (labels) nahi dikhte, to wo lambai wali direction chunta hai aur classes mix ho jaati hain. LDA labels dekh kar classes ko alag karne wali direction chunta hai; 2 classes ho to sirf 1 direction (C − 1).</figcaption>
+</figure>
 
 $C - 1$ kyun: between-class scatter $S_B = \sum_c n_c(\mu_c - \mu)(\mu_c - \mu)^\top$ me $C$ vectors $(\mu_c - \mu)$ hain, jinka weighted sum $\sum_c n_c(\mu_c - \mu) = 0$ hai. To sirf $C - 1$ independent → rank $\le C - 1$.
 

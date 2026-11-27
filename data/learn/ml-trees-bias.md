@@ -93,6 +93,31 @@ Dhyan do: training error akela dekh kar model mat chuno — wo hamesha complex m
 
 Tree me har **internal node** ek sawaal hai (jaise "age ≤ 30?" ya "Outlook = Sunny?"), har branch ek answer, aur har **leaf** ek prediction (us leaf ke training examples ki majority class). Naya point aaye to root se shuru karke sawaalon ke answers ke hisaab se neeche jaao.
 
+<figure class="fig">
+<svg viewBox="0 0 460 194" xmlns="http://www.w3.org/2000/svg">
+<rect x="165" y="8" width="130" height="30" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="230" y="28" font-size="13" text-anchor="middle" fill="currentColor">age ≤ 30?</text>
+<line x1="205" y1="38" x2="100" y2="84" stroke="currentColor"/>
+<line x1="255" y1="38" x2="355" y2="84" style="stroke:var(--mark)" stroke-width="2.5"/><line x1="325" y1="114" x2="270" y2="148" style="stroke:var(--mark)" stroke-width="2.5"/>
+<line x1="385" y1="114" x2="400" y2="148" stroke="currentColor"/>
+<text x="112" y="58" font-size="12" style="fill:var(--info)">haan</text><text x="318" y="58" font-size="12" style="fill:var(--info)">nahi</text>
+<text x="250" y="134" font-size="12" style="fill:var(--info)">haan</text><text x="402" y="134" font-size="12" style="fill:var(--info)">nahi</text>
+<rect x="40" y="84" width="120" height="44" rx="6" fill="none" style="stroke:var(--good)" stroke-width="1.5"/>
+<text x="100" y="102" font-size="12" text-anchor="middle" fill="currentColor">4+ / 1−</text><text x="100" y="120" font-size="12" text-anchor="middle" style="fill:var(--good)">predict +</text>
+<rect x="270" y="84" width="170" height="30" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="355" y="104" font-size="13" text-anchor="middle" fill="currentColor">Outlook = Sunny?</text>
+<rect x="215" y="148" width="110" height="40" rx="6" fill="none" style="stroke:var(--mark)" stroke-width="2.5"/>
+<text x="270" y="164" font-size="12" text-anchor="middle" fill="currentColor">1+ / 3−</text><text x="270" y="181" font-size="12" text-anchor="middle" style="fill:var(--mark)">predict −</text>
+<rect x="345" y="148" width="110" height="40" rx="6" fill="none" style="stroke:var(--good)" stroke-width="1.5"/>
+<text x="400" y="164" font-size="12" text-anchor="middle" fill="currentColor">3+ / 0−</text><text x="400" y="181" font-size="12" text-anchor="middle" style="fill:var(--good)">predict +</text>
+<text x="40" y="28" font-size="12" style="fill:var(--muted)">node = sawaal</text>
+<text x="8" y="146" font-size="12" style="fill:var(--muted)">leaf = majority class</text>
+<text x="8" y="168" font-size="12" fill="currentColor">naya: age 45, Sunny</text>
+<text x="8" y="185" font-size="12" style="fill:var(--mark)">→ nahi → haan → −</text>
+</svg>
+<figcaption>Har box ek sawaal, har branch ek answer, har leaf apni majority class bolta hai. Naya point (age 45, Sunny) moti line se neeche jaata hai aur − predict hota hai.</figcaption>
+</figure>
+
 Tree **greedily** banta hai: har node par wo split chuno jo abhi impurity sabse zyada ghatata hai; phir har child par yahi dohraao, jab tak node pure na ho jaaye ya koi stopping rule (max depth, min samples) na lage.
 
 **Dhyan do:** greedy matlab har step par local best — poore tree ka global best guarantee nahi.
@@ -104,6 +129,24 @@ $$H = -\sum_i p_i\log_2 p_i, \qquad (0\log 0 = 0 \text{ maana jaata hai}).$$
 Ye "kitna surprise / confusion" hai. Pure node ($p = 1$): $H = 0$. Do classes 50–50: $H = -2 \times 0.5\log_2 0.5 = 1$ (binary maximum). $k$ classes barabar: $H = \log_2 k$.
 
 Example: 6+, 2− → $p = 0.75, 0.25$. $H = -(0.75\log_2 0.75 + 0.25\log_2 0.25) = 0.75(0.415) + 0.25(2) = 0.311 + 0.5 = 0.811$.
+
+<figure class="fig">
+<svg viewBox="0 0 470 184" xmlns="http://www.w3.org/2000/svg">
+<line x1="50" y1="160" x2="300" y2="160" stroke="currentColor"/><line x1="50" y1="160" x2="50" y2="20" stroke="currentColor"/>
+<polyline points="50,160 52.4,149.5 57.2,134.7 64.4,117.4 74,99 86,80.7 98,66.1 110,54.5 122,45.4 134,38.6 146,33.8 158,30.9 170,30 182,30.9 194,33.8 206,38.6 218,45.4 230,54.5 242,66.1 254,80.7 266,99 275.6,117.4 282.8,134.7 287.6,149.5 290,160" fill="none" style="stroke:var(--info)" stroke-width="2.5"/>
+<line x1="230" y1="160" x2="230" y2="54.5" style="stroke:var(--mark)" stroke-dasharray="3 3"/><line x1="50" y1="54.5" x2="230" y2="54.5" style="stroke:var(--mark)" stroke-dasharray="3 3"/>
+<line x1="170" y1="160" x2="170" y2="30" style="stroke:var(--muted)" stroke-dasharray="2 3"/>
+<circle cx="230" cy="54.5" r="5" style="fill:var(--mark)"/><circle cx="170" cy="30" r="5" style="fill:var(--bad)"/><circle cx="50" cy="160" r="5" style="fill:var(--good)"/><circle cx="290" cy="160" r="5" style="fill:var(--good)"/>
+<text x="38" y="35" font-size="12" fill="currentColor">1</text><text x="6" y="58.5" font-size="12" style="fill:var(--mark)">0.811</text>
+<text x="50" y="177" font-size="12" text-anchor="middle" fill="currentColor">0</text><text x="170" y="177" font-size="12" text-anchor="middle" fill="currentColor">0.5</text><text x="230" y="177" font-size="12" text-anchor="middle" style="fill:var(--mark)">0.75</text><text x="290" y="177" font-size="12" text-anchor="middle" fill="currentColor">1</text>
+<text x="308" y="164" font-size="12" fill="currentColor">p</text><text x="14" y="16" font-size="12" fill="currentColor">H (bits)</text>
+<text x="316" y="46" font-size="12" style="fill:var(--mark)">6+ / 2−: p = 0.75</text>
+<text x="316" y="63" font-size="12" style="fill:var(--mark)">H = 0.811 bits</text>
+<text x="316" y="96" font-size="12" style="fill:var(--bad)">50–50: H = 1 (max)</text>
+<text x="316" y="129" font-size="12" style="fill:var(--good)">pure node: H = 0</text>
+</svg>
+<figcaption>Entropy = confusion. Pure node (p = 0 ya 1) par 0, 50–50 par maximum 1. Example 6+/2− (p = 0.75) beech me: H = 0.811.</figcaption>
+</figure>
 
 Yaad rakhne layak: $H(0.25) = 0.811$, $H(1/3) = 0.918$, $H(0.2) = 0.722$, $H(1/6) = 0.650$, $H(0.1) = 0.469$.
 
@@ -117,6 +160,27 @@ Matlab: node se do random examples (replacement ke saath) uthao, to unki classes
 
 Example: 6+, 2−: $G = 1 - (0.5625 + 0.0625) = 0.375$. Teen classes 5, 3, 2 (n = 10): $G = 1 - (0.25 + 0.09 + 0.04) = 0.62$.
 
+<figure class="fig">
+<svg viewBox="0 0 480 172" xmlns="http://www.w3.org/2000/svg">
+<circle cx="24" cy="26" r="9" style="fill:var(--good)"/><circle cx="48" cy="26" r="9" style="fill:var(--good)"/><circle cx="72" cy="26" r="9" style="fill:var(--good)"/><circle cx="96" cy="26" r="9" style="fill:var(--good)"/><circle cx="120" cy="26" r="9" style="fill:var(--good)"/><circle cx="144" cy="26" r="9" style="fill:var(--good)"/><circle cx="168" cy="26" r="9" style="fill:var(--bad)"/><circle cx="192" cy="26" r="9" style="fill:var(--bad)"/>
+<text x="12" y="56" font-size="12" fill="currentColor">6+ / 2−: p = 0.75, 0.25</text>
+<text x="12" y="84" font-size="12" fill="currentColor">Gini = 1 − (0.75² + 0.25²)</text>
+<text x="12" y="102" font-size="12" style="fill:var(--good)">= 1 − 0.625 = 0.375</text>
+<text x="12" y="132" font-size="12" fill="currentColor">misclass. = 1 − 0.75</text>
+<text x="12" y="150" font-size="12" style="fill:var(--muted)">= 0.25</text>
+<line x1="270" y1="150" x2="458" y2="150" stroke="currentColor"/><line x1="270" y1="150" x2="270" y2="28" stroke="currentColor"/>
+<polyline points="270,150 279,129.1 288,110.4 297,93.9 306,79.6 315,67.5 324,57.6 333,49.9 342,44.4 351,41.1 360,40 369,41.1 378,44.4 387,49.9 396,57.6 405,67.5 414,79.6 423,93.9 432,110.4 441,129.1 450,150" fill="none" style="stroke:var(--good)" stroke-width="2.5"/>
+<polyline points="270,150 360,40 450,150" fill="none" style="stroke:var(--muted)" stroke-dasharray="4 3"/>
+<line x1="405" y1="150" x2="405" y2="67.5" style="stroke:var(--muted)" stroke-dasharray="2 3"/>
+<circle cx="405" cy="67.5" r="4.5" style="fill:var(--good)"/><circle cx="405" cy="95" r="4.5" style="fill:var(--muted)"/>
+<text x="413" y="65.5" font-size="12" style="fill:var(--good)">0.375</text><text x="397" y="108" font-size="12" text-anchor="end" style="fill:var(--muted)">0.25</text>
+<text x="244" y="44" font-size="12" fill="currentColor">0.5</text><text x="462" y="154" font-size="12" fill="currentColor">p</text>
+<text x="270" y="166" font-size="12" text-anchor="middle" fill="currentColor">0</text><text x="360" y="166" font-size="12" text-anchor="middle" fill="currentColor">0.5</text><text x="405" y="166" font-size="12" text-anchor="middle" fill="currentColor">0.75</text><text x="450" y="166" font-size="12" text-anchor="middle" fill="currentColor">1</text>
+<text x="280" y="62" font-size="12" style="fill:var(--good)">Gini</text><text x="326" y="142" font-size="12" style="fill:var(--muted)">misclass.</text>
+</svg>
+<figcaption>8 examples me 6+ aur 2−. Gini = 1 − (fractions ke squares ka sum) = 0.375; misclassification error = 1 − sabse bada fraction = 0.25.</figcaption>
+</figure>
+
 **Misclassification error:** $1 - \max_i p_i$ (majority predict karne par galti ka fraction). Ye split rank karne ke liye bahut "mota" hai — aksar do splits ko barabar bata deta hai jab entropy unme farak dekh leti hai (Example 3).
 
 **Dhyan do:** Gini $= 1 - \sum p^2$, sirf $\sum p^2$ nahi. Binary Gini 1 tak kabhi nahi jaata.
@@ -127,6 +191,28 @@ $$\text{Gain} = H(\text{parent}) - \sum_k \frac{n_k}{n}H(\text{child}_k).$$
 Har child ki entropy ko uske **size ke fraction** se weight karo. Gini ke saath same formula "Gini decrease" deta hai. Sabse bada gain wala split chuno.
 
 Example (picture): parent 5+/5−, $H = 1$. Children 4+/1− aur 1+/4−, dono $H = 0.722$, dono ka weight $5/10$. Weighted $= 0.722$. Gain $= 1 - 0.722 = 0.278$.
+
+<figure class="fig">
+<svg viewBox="0 0 500 182" xmlns="http://www.w3.org/2000/svg">
+<rect x="70" y="8" width="120" height="40" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="130" y="25" font-size="13" text-anchor="middle" fill="currentColor">5+ / 5−</text><text x="130" y="42" font-size="12" text-anchor="middle" style="fill:var(--bad)">H = 1</text>
+<line x1="105" y1="48" x2="65" y2="104" stroke="currentColor"/><line x1="155" y1="48" x2="195" y2="104" stroke="currentColor"/>
+<text x="18" y="80" font-size="12" style="fill:var(--info)">× 5/10</text><text x="186" y="80" font-size="12" style="fill:var(--info)">× 5/10</text>
+<rect x="10" y="104" width="110" height="40" rx="6" fill="none" style="stroke:var(--good)" stroke-width="1.5"/><rect x="140" y="104" width="110" height="40" rx="6" fill="none" style="stroke:var(--good)" stroke-width="1.5"/>
+<text x="65" y="121" font-size="13" text-anchor="middle" fill="currentColor">4+ / 1−</text><text x="65" y="138" font-size="12" text-anchor="middle" style="fill:var(--good)">H = 0.722</text>
+<text x="195" y="121" font-size="13" text-anchor="middle" fill="currentColor">1+ / 4−</text><text x="195" y="138" font-size="12" text-anchor="middle" style="fill:var(--good)">H = 0.722</text>
+<text x="280" y="22" font-size="12" fill="currentColor">parent H = 1</text>
+<rect x="280" y="28" width="200" height="22" style="fill:var(--bad);fill-opacity:0.15;stroke:var(--bad)"/>
+<text x="280" y="76" font-size="12" fill="currentColor">weighted H = 0.722</text>
+<rect x="280" y="82" width="72.2" height="22" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/><rect x="352.2" y="82" width="72.2" height="22" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/>
+<rect x="424.4" y="82" width="55.6" height="22" style="fill:var(--mark);fill-opacity:0.3;stroke:var(--mark)" stroke-dasharray="4 3"/>
+<text x="316.1" y="98" font-size="12" text-anchor="middle" fill="currentColor">0.361</text><text x="388.3" y="98" font-size="12" text-anchor="middle" fill="currentColor">0.361</text>
+<line x1="424.4" y1="50" x2="424.4" y2="82" style="stroke:var(--muted)" stroke-dasharray="2 3"/><line x1="480" y1="50" x2="480" y2="82" style="stroke:var(--muted)" stroke-dasharray="2 3"/>
+<text x="452.2" y="122" font-size="12" text-anchor="middle" style="fill:var(--mark)">gain</text><text x="452.2" y="138" font-size="12" text-anchor="middle" style="fill:var(--mark)">0.278</text>
+<text x="40" y="172" font-size="13" style="fill:var(--mark)">Gain = 1 − (5/10)(0.722) − (5/10)(0.722) = 0.278</text>
+</svg>
+<figcaption>Har child ki entropy ko uske size (5/10) se weight karo: 0.361 + 0.361 = 0.722. Parent ke 1 me se jo hissa bacha, wahi gain 0.278 hai.</figcaption>
+</figure>
 
 **Gain $\ge 0$ kyun:** parent ka class-fraction children ke fractions ka weighted average hai. Entropy concave hai, to "average ki entropy $\ge$ entropies ka average" (Jensen). Yaani split se weighted impurity kabhi nahi badhti.
 
@@ -142,6 +228,24 @@ Socho hum alag-alag random training sets par same algorithm baar-baar train kart
 
 Dartboard socho: bias = teer ka average centre se kitna door; variance = teer aapas me kitne bikhre hue.
 
+<figure class="fig">
+<svg viewBox="0 0 480 140" xmlns="http://www.w3.org/2000/svg">
+<circle cx="62" cy="52" r="44" fill="none" style="stroke:var(--muted)"/><circle cx="62" cy="52" r="29" fill="none" style="stroke:var(--muted)"/><circle cx="62" cy="52" r="14" fill="none" style="stroke:var(--muted)"/><circle cx="62" cy="52" r="3" fill="currentColor"/>
+<circle cx="58" cy="49" r="3.5" style="fill:var(--mark)"/><circle cx="67" cy="50" r="3.5" style="fill:var(--mark)"/><circle cx="62" cy="57" r="3.5" style="fill:var(--mark)"/><circle cx="57" cy="55" r="3.5" style="fill:var(--mark)"/><circle cx="66" cy="56" r="3.5" style="fill:var(--mark)"/><circle cx="62" cy="45" r="3.5" style="fill:var(--mark)"/>
+<text x="62" y="116" font-size="12" text-anchor="middle" style="fill:var(--good)">bias kam</text><text x="62" y="133" font-size="12" text-anchor="middle" style="fill:var(--good)">variance kam</text>
+<circle cx="180" cy="52" r="44" fill="none" style="stroke:var(--muted)"/><circle cx="180" cy="52" r="29" fill="none" style="stroke:var(--muted)"/><circle cx="180" cy="52" r="14" fill="none" style="stroke:var(--muted)"/><circle cx="180" cy="52" r="3" fill="currentColor"/>
+<circle cx="150" cy="42" r="3.5" style="fill:var(--mark)"/><circle cx="205" cy="30" r="3.5" style="fill:var(--mark)"/><circle cx="188" cy="82" r="3.5" style="fill:var(--mark)"/><circle cx="162" cy="76" r="3.5" style="fill:var(--mark)"/><circle cx="208" cy="64" r="3.5" style="fill:var(--mark)"/><circle cx="167" cy="18" r="3.5" style="fill:var(--mark)"/>
+<text x="180" y="116" font-size="12" text-anchor="middle" style="fill:var(--good)">bias kam</text><text x="180" y="133" font-size="12" text-anchor="middle" style="fill:var(--bad)">variance bada</text>
+<circle cx="298" cy="52" r="44" fill="none" style="stroke:var(--muted)"/><circle cx="298" cy="52" r="29" fill="none" style="stroke:var(--muted)"/><circle cx="298" cy="52" r="14" fill="none" style="stroke:var(--muted)"/><circle cx="298" cy="52" r="3" fill="currentColor"/>
+<circle cx="316" cy="31" r="3.5" style="fill:var(--mark)"/><circle cx="325" cy="32" r="3.5" style="fill:var(--mark)"/><circle cx="320" cy="39" r="3.5" style="fill:var(--mark)"/><circle cx="315" cy="37" r="3.5" style="fill:var(--mark)"/><circle cx="324" cy="38" r="3.5" style="fill:var(--mark)"/><circle cx="320" cy="27" r="3.5" style="fill:var(--mark)"/><line x1="298" y1="52" x2="320" y2="34" style="stroke:var(--info)" stroke-width="2.5"/>
+<text x="298" y="116" font-size="12" text-anchor="middle" style="fill:var(--bad)">bias bada</text><text x="298" y="133" font-size="12" text-anchor="middle" style="fill:var(--good)">variance kam</text>
+<circle cx="416" cy="52" r="44" fill="none" style="stroke:var(--muted)"/><circle cx="416" cy="52" r="29" fill="none" style="stroke:var(--muted)"/><circle cx="416" cy="52" r="14" fill="none" style="stroke:var(--muted)"/><circle cx="416" cy="52" r="3" fill="currentColor"/>
+<circle cx="405.5" cy="35.5" r="3.5" style="fill:var(--mark)"/><circle cx="446.8" cy="26.5" r="3.5" style="fill:var(--mark)"/><circle cx="434" cy="65.5" r="3.5" style="fill:var(--mark)"/><circle cx="414.5" cy="61" r="3.5" style="fill:var(--mark)"/><circle cx="449" cy="52" r="3.5" style="fill:var(--mark)"/><circle cx="418.2" cy="17.5" r="3.5" style="fill:var(--mark)"/><line x1="416" y1="52" x2="428" y2="43" style="stroke:var(--info)" stroke-width="2.5"/>
+<text x="416" y="116" font-size="12" text-anchor="middle" style="fill:var(--bad)">bias bada</text><text x="416" y="133" font-size="12" text-anchor="middle" style="fill:var(--bad)">variance bada</text>
+</svg>
+<figcaption>Centre = sach f(x₀); har teer = ek alag training set ka prediction. Bias = teeron ka average centre se kitna door (neeli line); variance = teer aapas me kitne bikhre.</figcaption>
+</figure>
+
 **Dhyan do:** bias aur variance ek model ke nahi, ek **learning method** ke hote hain (bahut saare training sets par average).
 
 ### 6. Bias–variance decomposition
@@ -151,6 +255,17 @@ $$E[(y - \hat f(x_0))^2] = \text{bias}^2 + \text{variance} + \sigma^2.$$
 **Kyun:** $y - \hat f = \varepsilon + (f - \hat f)$. Square karke expectation: cross term $2E[\varepsilon]E[f - \hat f] = 0$. Bacha $\sigma^2 + E[(f - \hat f)^2]$. Ab $f - \hat f = (f - E\hat f) + (E\hat f - \hat f)$; square karke expectation: pehla term constant, doosre ka mean 0, to cross term 0. Bacha $(f - E\hat f)^2 + \mathrm{Var}(\hat f) = \text{bias}^2 + \text{variance}$.
 
 Example: bias $0.4$, variance $0.1$, noise SD $0.3$: $0.16 + 0.1 + 0.09 = 0.35$.
+
+<figure class="fig">
+<svg viewBox="0 0 440 102" xmlns="http://www.w3.org/2000/svg">
+<text x="120" y="20" font-size="12" text-anchor="middle" fill="currentColor">bias 0.4 → square</text><text x="345" y="20" font-size="12" text-anchor="middle" fill="currentColor">SD 0.3 → square</text>
+<rect x="40" y="28" width="160" height="30" style="fill:var(--muted);fill-opacity:0.25;stroke:var(--muted)"/><rect x="200" y="28" width="100" height="30" style="fill:var(--mark);fill-opacity:0.25;stroke:var(--mark)"/><rect x="300" y="28" width="90" height="30" style="fill:var(--bad);fill-opacity:0.25;stroke:var(--bad)"/>
+<text x="120" y="48" font-size="12" text-anchor="middle" fill="currentColor">bias² = 0.16</text><text x="250" y="48" font-size="12" text-anchor="middle" fill="currentColor">var 0.1</text><text x="345" y="48" font-size="12" text-anchor="middle" fill="currentColor">σ² = 0.09</text>
+<polyline points="40,66 40,72 390,72 390,66" fill="none" stroke="currentColor"/>
+<text x="215" y="92" font-size="13" text-anchor="middle" style="fill:var(--mark)">expected error = 0.16 + 0.1 + 0.09 = 0.35</text>
+</svg>
+<figcaption>Expected squared error ke teen tukde: bias², variance aur noise σ². Bias aur noise SD ko pehle square karo, phir jodo. σ² wala tukda koi model nahi ghata sakta.</figcaption>
+</figure>
 
 **Estimator wala version:** $\theta$ ko estimate karne wala $T$: $\text{MSE} = E[(T - \theta)^2] = \text{bias}^2 + \mathrm{Var}(T)$. Agar $T = cX$, to $E[T] = cE[X]$ aur $\mathrm{Var}(T) = c^2\mathrm{Var}(X)$.
 
@@ -164,6 +279,27 @@ Noise $\sigma^2$ ko koi model kam nahi kar sakta — ye **irreducible error** ha
 |---|---|---|
 | Training aur test error dono high, aur paas-paas | High bias (underfit) | complex model, zyada features, kam regularisation |
 | Training error low, test error bahut zyada (bada gap) | High variance (overfit) | zyada data, regularisation, simple model, bagging |
+
+<figure class="fig">
+<svg viewBox="0 0 500 160" xmlns="http://www.w3.org/2000/svg">
+<rect x="15" y="8" width="140" height="92" fill="none" style="stroke:var(--muted)"/>
+<polyline points="25,42.9 145,44.6" fill="none" style="stroke:var(--bad)" stroke-width="2.5"/>
+<circle cx="25" cy="78" r="3.5" fill="currentColor"/><circle cx="45" cy="49.4" r="3.5" fill="currentColor"/><circle cx="65" cy="14.5" r="3.5" fill="currentColor"/><circle cx="85" cy="19.2" r="3.5" fill="currentColor"/><circle cx="105" cy="14.5" r="3.5" fill="currentColor"/><circle cx="125" cy="51" r="3.5" fill="currentColor"/><circle cx="145" cy="79.6" r="3.5" fill="currentColor"/>
+<text x="85" y="118" font-size="13" text-anchor="middle" fill="currentColor">underfit (high bias)</text>
+<text x="85" y="136" font-size="12" text-anchor="middle" style="fill:var(--bad)">train error: high</text><text x="85" y="153" font-size="12" text-anchor="middle" style="fill:var(--bad)">test error: high</text>
+<rect x="180" y="8" width="140" height="92" fill="none" style="stroke:var(--muted)"/>
+<polyline points="190,80.1 192,75.7 194,71.5 196,67.4 198,63.5 200,59.8 202,56.2 204,52.7 206,49.4 208,46.2 210,43.2 212,40.3 214,37.6 216,35 218,32.6 220,30.3 222,28.2 224,26.2 226,24.4 228,22.7 230,21.2 232,19.8 234,18.5 236,17.4 238,16.5 240,15.7 242,15.1 244,14.6 246,14.2 248,14 250,14 252,14.1 254,14.4 256,14.8 258,15.3 260,16 262,16.8 264,17.8 266,19 268,20.3 270,21.7 272,23.3 274,25 276,26.9 278,29 280,31.2 282,33.5 284,36 286,38.6 288,41.4 290,44.3 292,47.4 294,50.6 296,54 298,57.5 300,61.2 302,65 304,69 306,73.1 308,77.4 310,81.8" fill="none" style="stroke:var(--good)" stroke-width="2.5"/>
+<circle cx="190" cy="78" r="3.5" fill="currentColor"/><circle cx="210" cy="49.4" r="3.5" fill="currentColor"/><circle cx="230" cy="14.5" r="3.5" fill="currentColor"/><circle cx="250" cy="19.2" r="3.5" fill="currentColor"/><circle cx="270" cy="14.5" r="3.5" fill="currentColor"/><circle cx="290" cy="51" r="3.5" fill="currentColor"/><circle cx="310" cy="79.6" r="3.5" fill="currentColor"/>
+<text x="250" y="118" font-size="13" text-anchor="middle" fill="currentColor">sahi fit</text>
+<text x="250" y="136" font-size="12" text-anchor="middle" style="fill:var(--good)">train error: low</text><text x="250" y="153" font-size="12" text-anchor="middle" style="fill:var(--good)">test error: low</text>
+<rect x="345" y="8" width="140" height="92" fill="none" style="stroke:var(--muted)"/>
+<polyline points="355,78 357,87.1 359,91.3 361,91.7 363,89.2 365,84.6 367,78.5 369,71.5 371,64.1 373,56.7 375,49.4 377,42.6 379,36.5 381,31.1 383,26.4 385,22.6 387,19.6 389,17.4 391,15.8 393,14.9 395,14.5 397,14.5 399,14.8 401,15.4 403,16.2 405,16.9 407,17.7 409,18.3 411,18.8 413,19.1 415,19.2 417,19.1 419,18.7 421,18.2 423,17.5 425,16.8 427,16 429,15.3 431,14.7 433,14.4 435,14.5 437,14.9 439,16 441,17.7 443,20.1 445,23.2 447,27.2 449,32.1 451,37.7 453,44 455,51 457,58.4 459,66.1 461,73.7 463,80.7 465,86.9 467,91.5 469,94 471,93.5 473,89 475,79.6" fill="none" style="stroke:var(--bad)" stroke-width="2.5"/>
+<circle cx="355" cy="78" r="3.5" fill="currentColor"/><circle cx="375" cy="49.4" r="3.5" fill="currentColor"/><circle cx="395" cy="14.5" r="3.5" fill="currentColor"/><circle cx="415" cy="19.2" r="3.5" fill="currentColor"/><circle cx="435" cy="14.5" r="3.5" fill="currentColor"/><circle cx="455" cy="51" r="3.5" fill="currentColor"/><circle cx="475" cy="79.6" r="3.5" fill="currentColor"/>
+<text x="415" y="118" font-size="13" text-anchor="middle" fill="currentColor">overfit (high var.)</text>
+<text x="415" y="136" font-size="12" text-anchor="middle" style="fill:var(--good)">train error: ~0</text><text x="415" y="153" font-size="12" text-anchor="middle" style="fill:var(--bad)">test error: high</text>
+</svg>
+<figcaption>Wahi 7 points, teen models. Seedhi line pattern pakad hi nahi paati (dono errors high). Bahut tedha curve har point ko chhoota hai par beech me bhatakta hai (train ~0, test high).</figcaption>
+</figure>
 
 Complexity badhane par: bias ↓, variance ↑, training error lagataar ↓, test error U-shape.
 

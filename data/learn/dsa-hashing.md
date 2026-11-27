@@ -104,6 +104,29 @@ $$\alpha = \frac{n}{m} \quad (\text{ek slot par average kitni keys})$$
 
 **Example:** figure 1 me n = 6, m = 5 → α = 1.2. Figure 2 me n = 5, m = 8 → α = 0.625.
 
+<figure class="fig">
+<svg viewBox="0 0 400 128" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="dsa-hashing-s1-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:currentColor"/></marker></defs>
+<text x="200" y="18" text-anchor="middle" style="fill:var(--info)">key 17: h = 17 mod 5 = 2</text>
+<line x1="200" y1="24" x2="200" y2="44" style="stroke:var(--info)" marker-end="url(#dsa-hashing-s1-arrow)"/>
+<rect x="168" y="46" width="64" height="32" style="fill:var(--mark);fill-opacity:0.25;stroke:var(--mark)"/>
+<rect x="40" y="46" width="320" height="32" style="fill:none;stroke:currentColor"/>
+<path d="M104 46 V78 M168 46 V78 M232 46 V78 M296 46 V78" style="fill:none;stroke:currentColor"/>
+<text x="72" y="67" text-anchor="middle" style="fill:currentColor">20</text>
+<text x="136" y="67" text-anchor="middle" style="fill:var(--muted)">–</text>
+<text x="200" y="67" text-anchor="middle" style="fill:currentColor">7 12 17</text>
+<text x="264" y="67" text-anchor="middle" style="fill:var(--muted)">–</text>
+<text x="328" y="67" text-anchor="middle" style="fill:currentColor">9 4</text>
+<text x="72" y="96" text-anchor="middle" style="fill:var(--muted)">0</text>
+<text x="136" y="96" text-anchor="middle" style="fill:var(--muted)">1</text>
+<text x="200" y="96" text-anchor="middle" style="fill:var(--muted)">2</text>
+<text x="264" y="96" text-anchor="middle" style="fill:var(--muted)">3</text>
+<text x="328" y="96" text-anchor="middle" style="fill:var(--muted)">4</text>
+<text x="200" y="120" text-anchor="middle" style="fill:currentColor">n = 6 keys, m = 5 slots → α = 6/5 = 1.2</text>
+</svg>
+<figcaption>Hash function key ko seedha slot number deta hai (17 → slot 2). Load factor α = keys / slots = 6/5 = 1.2, m/n nahi.</figcaption>
+</figure>
+
 Dhyan do: α = n/m hai, m/n nahi. Chaining me α > 1 ho sakta hai (chain lambi ho jaati hai); open addressing me har key ko apna slot chahiye, to α ≤ 1.
 
 ### 2. Chaining: insert, search, delete
@@ -111,6 +134,40 @@ Dhyan do: α = n/m hai, m/n nahi. Chaining me α > 1 ho sakta hai (chain lambi h
 - **Insert:** slot $h(k)$ ki chain me jod do (stem batata hai front par ya end par).
 - **Search:** slot $h(k)$ ki chain me ek-ek key compare karo.
 - **Delete:** chain se node hata do — bas. Koi special marker nahi chahiye.
+
+<figure class="fig">
+<svg viewBox="0 0 480 166" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="dsa-hashing-s2-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:currentColor"/></marker></defs>
+<text x="20" y="18" style="fill:currentColor">search 17: slot 17 mod 5 = 2, phir chain me compare</text>
+<rect x="20" y="30" width="56" height="32" style="fill:none;stroke:currentColor"/>
+<text x="48" y="51" text-anchor="middle" style="fill:var(--muted)">slot 2</text>
+<rect x="112" y="32" width="50" height="28" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<text x="137" y="51" text-anchor="middle" style="fill:currentColor">7</text>
+<line x1="76" y1="46" x2="110" y2="46" style="stroke:currentColor" marker-end="url(#dsa-hashing-s2-arrow)"/>
+<text x="137" y="78" text-anchor="middle" style="fill:var(--bad)">≠ 17</text>
+<rect x="202" y="32" width="50" height="28" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<text x="227" y="51" text-anchor="middle" style="fill:currentColor">12</text>
+<line x1="162" y1="46" x2="200" y2="46" style="stroke:currentColor" marker-end="url(#dsa-hashing-s2-arrow)"/>
+<text x="227" y="78" text-anchor="middle" style="fill:var(--bad)">≠ 17</text>
+<rect x="292" y="32" width="50" height="28" style="fill:var(--good);fill-opacity:0.25;stroke:currentColor"/>
+<text x="317" y="51" text-anchor="middle" style="fill:currentColor">17</text>
+<line x1="252" y1="46" x2="290" y2="46" style="stroke:currentColor" marker-end="url(#dsa-hashing-s2-arrow)"/>
+<text x="317" y="78" text-anchor="middle" style="fill:var(--good)">= 17 ✓</text>
+<text x="360" y="51" style="fill:var(--info)">3 comparisons</text>
+<text x="20" y="104" style="fill:currentColor">delete 12: 7 ka arrow seedha 17 par — bas</text>
+<rect x="20" y="116" width="56" height="32" style="fill:none;stroke:currentColor"/>
+<text x="48" y="137" text-anchor="middle" style="fill:var(--muted)">slot 2</text>
+<line x1="76" y1="132" x2="110" y2="132" style="stroke:currentColor" marker-end="url(#dsa-hashing-s2-arrow)"/>
+<rect x="112" y="118" width="50" height="28" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<text x="137" y="137" text-anchor="middle" style="fill:currentColor">7</text>
+<rect x="202" y="118" width="50" height="28" style="fill:none;stroke:var(--bad);stroke-dasharray:4 3"/>
+<text x="227" y="137" text-anchor="middle" style="fill:var(--bad)">12</text>
+<rect x="292" y="118" width="50" height="28" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<text x="317" y="137" text-anchor="middle" style="fill:currentColor">17</text>
+<path d="M 162 140 Q 227 176 290 140" style="fill:none;stroke:currentColor" marker-end="url(#dsa-hashing-s2-arrow)"/>
+</svg>
+<figcaption>Search sirf apne slot ki chain dekhta hai, ek-ek key compare karke. Delete me node chain se nikal jaata hai; koi special marker nahi chahiye.</figcaption>
+</figure>
 
 **Worst case:** saari n keys ek hi slot me → ek chain of length n → search Θ(n). Isliye hashing "expected O(1)" hai, worst-case O(1) nahi.
 
@@ -128,6 +185,45 @@ Do alag sawaal hain, aur dono ka average alag cheez par hota hai.
 - Successful: slot 0 → 1; slot 2 → 1 + 2 + 3 = 6; slot 4 → 1 + 2 = 3. Total 10, average $10/6 \approx 1.67$.
 - Unsuccessful: (1 + 0 + 3 + 0 + 2)/5 = 6/5 = 1.2.
 
+<figure class="fig">
+<svg viewBox="0 0 500 190" xmlns="http://www.w3.org/2000/svg">
+<rect x="20" y="30" width="30" height="130" style="fill:none;stroke:currentColor"/>
+<path d="M20 56 H50 M20 82 H50 M20 108 H50 M20 134 H50" style="fill:none;stroke:currentColor"/>
+<text x="35" y="48" text-anchor="middle" style="fill:var(--muted)">0</text>
+<rect x="72" y="33" width="40" height="20" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<text x="92" y="48" text-anchor="middle" style="fill:currentColor">20</text>
+<text x="35" y="74" text-anchor="middle" style="fill:var(--muted)">1</text>
+<text x="35" y="100" text-anchor="middle" style="fill:var(--muted)">2</text>
+<rect x="72" y="85" width="40" height="20" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<text x="92" y="100" text-anchor="middle" style="fill:currentColor">7</text>
+<rect x="128" y="85" width="40" height="20" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<text x="148" y="100" text-anchor="middle" style="fill:currentColor">12</text>
+<rect x="184" y="85" width="40" height="20" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<text x="204" y="100" text-anchor="middle" style="fill:currentColor">17</text>
+<text x="35" y="126" text-anchor="middle" style="fill:var(--muted)">3</text>
+<text x="35" y="152" text-anchor="middle" style="fill:var(--muted)">4</text>
+<rect x="72" y="137" width="40" height="20" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<text x="92" y="152" text-anchor="middle" style="fill:currentColor">9</text>
+<rect x="128" y="137" width="40" height="20" style="fill:var(--mark);fill-opacity:0.25;stroke:currentColor"/>
+<text x="148" y="152" text-anchor="middle" style="fill:currentColor">4</text>
+<path d="M50 43 H72 M50 95 H72 M112 95 H128 M168 95 H184 M50 147 H72 M112 147 H128" style="fill:none;stroke:currentColor"/>
+<text x="300" y="20" text-anchor="middle" style="fill:var(--good)">successful</text>
+<text x="430" y="20" text-anchor="middle" style="fill:var(--info)">unsuccessful</text>
+<text x="300" y="48" text-anchor="middle" style="fill:var(--good)">1</text>
+<text x="430" y="48" text-anchor="middle" style="fill:var(--info)">1</text>
+<text x="430" y="74" text-anchor="middle" style="fill:var(--info)">0</text>
+<text x="300" y="100" text-anchor="middle" style="fill:var(--good)">1 + 2 + 3 = 6</text>
+<text x="430" y="100" text-anchor="middle" style="fill:var(--info)">3</text>
+<text x="430" y="126" text-anchor="middle" style="fill:var(--info)">0</text>
+<text x="300" y="152" text-anchor="middle" style="fill:var(--good)">1 + 2 = 3</text>
+<text x="430" y="152" text-anchor="middle" style="fill:var(--info)">2</text>
+<line x1="248" y1="165" x2="480" y2="165" style="stroke:var(--muted)"/>
+<text x="300" y="182" text-anchor="middle" style="fill:var(--good)">10 / 6 ≈ 1.67</text>
+<text x="430" y="182" text-anchor="middle" style="fill:var(--info)">6 / 5 = 1.2</text>
+</svg>
+<figcaption>Successful: har key ka cost = chain me uski position (1, 2, 3); 6 keys par average. Unsuccessful: har slot ki poori chain length (khaali = 0); 5 slots par average.</figcaption>
+</figure>
+
 **Formulas (simple uniform hashing):**
 - Unsuccessful ≈ α — kyunki average chain length hi α hai, aur poori chain dekhni padti hai. Upar: 1.2 = α ✓.
 - Successful ≈ $1 + \alpha/2$ — kyunki key khud 1 comparison, plus uske pehle jitni keys us chain me hain; average me chain ki aadhi keys (≈ α/2) usse pehle hoti hain.
@@ -143,6 +239,45 @@ Pehla khaali slot milte hi key wahan rakh do.
 **Example (figure 2):** m = 8. 11: h = 3 → i=0 slot 3 (bhara), i=1 slot 4 (bhara), i=2 slot 5 (khaali) → slot 5, **3 probes** (final slot bhi gina).
 
 **Wrap-around:** end ke baad slot 0: m = 10 me ghar 9 bhara ho to agla probe (9+1) % 10 = 0.
+
+<figure class="fig">
+<svg viewBox="0 0 480 230" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="dsa-hashing-s4-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:currentColor"/></marker></defs>
+<rect x="90" y="50" width="200" height="34" style="fill:var(--mark);fill-opacity:0.25;stroke:var(--mark)"/>
+<rect x="290" y="50" width="50" height="34" style="fill:var(--good);fill-opacity:0.25;stroke:var(--good)"/>
+<rect x="40" y="50" width="400" height="34" style="fill:none;stroke:currentColor"/>
+<path d="M90 50 V84 M140 50 V84 M190 50 V84 M240 50 V84 M290 50 V84 M340 50 V84 M390 50 V84" style="fill:none;stroke:currentColor"/>
+<text x="115" y="72" text-anchor="middle" style="fill:currentColor">9</text>
+<text x="165" y="72" text-anchor="middle" style="fill:currentColor">17</text>
+<text x="215" y="72" text-anchor="middle" style="fill:currentColor">25</text>
+<text x="265" y="72" text-anchor="middle" style="fill:currentColor">3</text>
+<text x="315" y="72" text-anchor="middle" style="fill:currentColor">11</text>
+<text x="65" y="102" text-anchor="middle" style="fill:var(--muted)">0</text>
+<text x="115" y="102" text-anchor="middle" style="fill:var(--muted)">1</text>
+<text x="165" y="102" text-anchor="middle" style="fill:var(--muted)">2</text>
+<text x="215" y="102" text-anchor="middle" style="fill:var(--muted)">3</text>
+<text x="265" y="102" text-anchor="middle" style="fill:var(--muted)">4</text>
+<text x="315" y="102" text-anchor="middle" style="fill:var(--muted)">5</text>
+<text x="365" y="102" text-anchor="middle" style="fill:var(--muted)">6</text>
+<text x="415" y="102" text-anchor="middle" style="fill:var(--muted)">7</text>
+<text x="215" y="20" text-anchor="middle" style="fill:var(--bad)">i=0</text>
+<text x="265" y="20" text-anchor="middle" style="fill:var(--bad)">i=1</text>
+<text x="315" y="20" text-anchor="middle" style="fill:var(--good)">i=2</text>
+<path d="M 222 48 Q 240 28 258 47" style="fill:none;stroke:var(--bad)" marker-end="url(#dsa-hashing-s4-arrow)"/>
+<path d="M 272 48 Q 290 28 308 47" style="fill:none;stroke:var(--bad)" marker-end="url(#dsa-hashing-s4-arrow)"/>
+<text x="240" y="124" text-anchor="middle" style="fill:currentColor">11 ka ghar 3: bhara → 4: bhara → 5: khaali = 3 probes</text>
+<rect x="400" y="178" width="40" height="26" style="fill:var(--mark);fill-opacity:0.25;stroke:var(--mark)"/>
+<rect x="40" y="178" width="40" height="26" style="fill:var(--good);fill-opacity:0.25;stroke:var(--good)"/>
+<rect x="40" y="178" width="400" height="26" style="fill:none;stroke:currentColor"/>
+<path d="M80 178 V204 M120 178 V204 M160 178 V204 M200 178 V204 M240 178 V204 M280 178 V204 M320 178 V204 M360 178 V204 M400 178 V204" style="fill:none;stroke:currentColor"/>
+<path d="M 420 176 C 420 140, 60 140, 60 176" style="fill:none;stroke:var(--info)" marker-end="url(#dsa-hashing-s4-arrow)"/>
+<text x="240" y="170" text-anchor="middle" style="fill:var(--info)">(9 + 1) % 10 = 0</text>
+<text x="60" y="222" text-anchor="middle" style="fill:var(--muted)">0</text>
+<text x="420" y="222" text-anchor="middle" style="fill:var(--muted)">9</text>
+<text x="240" y="222" text-anchor="middle" style="fill:currentColor">m = 10: ghar 9 bhara → agla probe slot 0</text>
+</svg>
+<figcaption>Upar (m = 8): 11 apne ghar 3 se ek-ek slot aage badhta hai aur slot 5 par baithta hai — 3 probes, final slot gin kar. Neeche: end ke baad probe wrap hokar slot 0 par aata hai.</figcaption>
+</figure>
 
 **Primary clustering:** jo bhi key cluster ke kisi bhi slot par hash ho, wo cluster ke end par jaakar use aur lamba karti hai. Lamba cluster → aur zyada keys usme girti hain → aur lamba. Runs badhte jaate hain.
 
@@ -160,6 +295,39 @@ Offsets 0, 1, 4, 9, 16, … — har baar mod m lo.
 - 24: 3, 4 bhare → (3+4) % 7 = 0.
 - 31: 3, 4, 0 bhare → (3+9) % 7 = 12 % 7 = 5.
 
+<figure class="fig">
+<svg viewBox="0 0 480 148" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="dsa-hashing-s5-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:currentColor"/></marker></defs>
+<text x="240" y="16" text-anchor="middle" style="fill:var(--info)">i = 0, 1, 2, 3 → offsets 0, 1, 4, 9</text>
+<rect x="44" y="70" width="56" height="34" style="fill:var(--mark);fill-opacity:0.25;stroke:var(--mark)"/>
+<rect x="212" y="70" width="168" height="34" style="fill:var(--mark);fill-opacity:0.25;stroke:var(--mark)"/>
+<rect x="44" y="70" width="392" height="34" style="fill:none;stroke:currentColor"/>
+<path d="M100 70 V104 M156 70 V104 M212 70 V104 M268 70 V104 M324 70 V104 M380 70 V104" style="fill:none;stroke:currentColor"/>
+<text x="72" y="92" text-anchor="middle" style="fill:currentColor">24</text>
+<text x="128" y="92" text-anchor="middle" style="fill:var(--muted)">–</text>
+<text x="184" y="92" text-anchor="middle" style="fill:var(--muted)">–</text>
+<text x="240" y="92" text-anchor="middle" style="fill:currentColor">10</text>
+<text x="296" y="92" text-anchor="middle" style="fill:currentColor">17</text>
+<text x="352" y="92" text-anchor="middle" style="fill:currentColor">31</text>
+<text x="408" y="92" text-anchor="middle" style="fill:var(--muted)">–</text>
+<text x="72" y="122" text-anchor="middle" style="fill:var(--muted)">0</text>
+<text x="128" y="122" text-anchor="middle" style="fill:var(--muted)">1</text>
+<text x="184" y="122" text-anchor="middle" style="fill:var(--muted)">2</text>
+<text x="240" y="122" text-anchor="middle" style="fill:var(--muted)">3</text>
+<text x="296" y="122" text-anchor="middle" style="fill:var(--muted)">4</text>
+<text x="352" y="122" text-anchor="middle" style="fill:var(--muted)">5</text>
+<text x="408" y="122" text-anchor="middle" style="fill:var(--muted)">6</text>
+<text x="72" y="140" text-anchor="middle" style="fill:var(--info)">(3+4)%7</text>
+<text x="240" y="140" text-anchor="middle" style="fill:var(--muted)">ghar</text>
+<text x="296" y="140" text-anchor="middle" style="fill:var(--info)">3+1</text>
+<text x="352" y="140" text-anchor="middle" style="fill:var(--info)">(3+9)%7</text>
+<path d="M 246 68 Q 270 46 292 67" style="fill:none;stroke:var(--info)" marker-end="url(#dsa-hashing-s5-arrow)"/>
+<path d="M 250 68 Q 300 14 349 67" style="fill:none;stroke:var(--info)" marker-end="url(#dsa-hashing-s5-arrow)"/>
+<path d="M 232 68 Q 152 6 76 67" style="fill:none;stroke:var(--info)" marker-end="url(#dsa-hashing-s5-arrow)"/>
+</svg>
+<figcaption>m = 7. Ghar 3 wali keys 10, 17, 24, 31 ek hi sequence 3 → 4 → 0 → 5 par jaati hain (secondary clustering). Slots 1, 2, 6 is sequence me kabhi nahi aate.</figcaption>
+</figure>
+
 Linear jaisa lamba lagataar run nahi banta. Par **same ghar wali keys same sequence** (3, 4, 0, 5, …) follow karti hain — ise **secondary clustering** kehte hain.
 
 **Guarantee:** m prime ho aur α ≤ 1/2 ho to insertion ko khaali slot zaroor milta hai. *Kyun?* i aur j dono < m/2 hon aur $i^2 \equiv j^2 \pmod m$ ho, to m divides $(i-j)(i+j)$; m prime hai aur dono factors 0 aur m ke beech hain (i ≠ j) — impossible. To pehle ⌈m/2⌉ probes alag-alag slots hain, aur table aadhi se kam bhari hai, to unme se ek khaali hoga.
@@ -176,6 +344,42 @@ Dhyan do: quadratic me $i^2$ jodo, i nahi; aur har step par mod m.
 
 **Fix — tombstone:** delete par slot ko "DELETED" mark karo. Search tombstone ko bhara maan kar aage badhta hai; insert use dobara use kar sakta hai.
 
+<figure class="fig">
+<svg viewBox="0 0 480 158" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="dsa-hashing-s6-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:currentColor"/></marker></defs>
+<text x="40" y="18" style="fill:var(--bad)">seedha khaali kiya: search 11 slot 3 par ruk gaya ✗</text>
+<rect x="190" y="26" width="50" height="30" style="fill:var(--bad);fill-opacity:0.2;stroke:var(--bad)"/>
+<rect x="40" y="26" width="400" height="30" style="fill:none;stroke:currentColor"/>
+<path d="M90 26 V56 M140 26 V56 M190 26 V56 M240 26 V56 M290 26 V56 M340 26 V56 M390 26 V56" style="fill:none;stroke:currentColor"/>
+<text x="115" y="46" text-anchor="middle" style="fill:currentColor">9</text>
+<text x="165" y="46" text-anchor="middle" style="fill:currentColor">17</text>
+<text x="215" y="46" text-anchor="middle" style="fill:var(--bad)">∅</text>
+<text x="265" y="46" text-anchor="middle" style="fill:currentColor">3</text>
+<text x="315" y="46" text-anchor="middle" style="fill:currentColor">11</text>
+<text x="65" y="74" text-anchor="middle" style="fill:var(--muted)">0</text>
+<text x="115" y="74" text-anchor="middle" style="fill:var(--muted)">1</text>
+<text x="165" y="74" text-anchor="middle" style="fill:var(--muted)">2</text>
+<text x="215" y="74" text-anchor="middle" style="fill:var(--muted)">3</text>
+<text x="265" y="74" text-anchor="middle" style="fill:var(--muted)">4</text>
+<text x="315" y="74" text-anchor="middle" style="fill:var(--muted)">5</text>
+<text x="365" y="74" text-anchor="middle" style="fill:var(--muted)">6</text>
+<text x="415" y="74" text-anchor="middle" style="fill:var(--muted)">7</text>
+<text x="40" y="96" style="fill:var(--good)">tombstone: search 11 → 3 → 4 → 5 par mil gaya ✓</text>
+<rect x="190" y="104" width="50" height="30" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<rect x="290" y="104" width="50" height="30" style="fill:var(--good);fill-opacity:0.25;stroke:var(--good)"/>
+<rect x="40" y="104" width="400" height="30" style="fill:none;stroke:currentColor"/>
+<path d="M90 104 V134 M140 104 V134 M190 104 V134 M240 104 V134 M290 104 V134 M340 104 V134 M390 104 V134" style="fill:none;stroke:currentColor"/>
+<text x="115" y="124" text-anchor="middle" style="fill:currentColor">9</text>
+<text x="165" y="124" text-anchor="middle" style="fill:currentColor">17</text>
+<text x="215" y="124" text-anchor="middle" style="fill:var(--info)">DEL</text>
+<text x="265" y="124" text-anchor="middle" style="fill:currentColor">3</text>
+<text x="315" y="124" text-anchor="middle" style="fill:currentColor">11</text>
+<path d="M 222 136 Q 240 156 258 137" style="fill:none;stroke:var(--info)" marker-end="url(#dsa-hashing-s6-arrow)"/>
+<path d="M 272 136 Q 290 156 308 137" style="fill:none;stroke:var(--info)" marker-end="url(#dsa-hashing-s6-arrow)"/>
+</svg>
+<figcaption>25 ko hata kar slot 3 khaali chhoda to 11 ki search wahin ruk jaati hai, jabki 11 slot 5 me baitha hai. DEL (tombstone) ko search bhara maan kar aage badhta hai.</figcaption>
+</figure>
+
 Dhyan do: chaining me tombstone nahi chahiye — wahan delete sirf list se node hatana hai.
 
 ### 7. Open addressing me average probes (given table se)
@@ -186,6 +390,46 @@ Dhyan do: chaining me tombstone nahi chahiye — wahan delete sirf list se node 
 **Example (figure 2):** table [–, 9, 17, 25, 3, 11, –, –].
 - Successful: 9 → 1, 17 → 2, 25 → 3, 3 → 2, 11 → 3. Average $11/5 = 2.2$.
 - Unsuccessful (ghar 0..7): 0 → 1; 1 → slots 1,2,3,4,5,6 → 6; 2 → 5; 3 → 4; 4 → 3; 5 → 2; 6 → 1; 7 → 1. Total 23, average $23/8 = 2.875$.
+
+<figure class="fig">
+<svg viewBox="0 0 480 136" xmlns="http://www.w3.org/2000/svg">
+<text x="8" y="20" style="fill:var(--muted)">slot</text>
+<text x="8" y="48" style="fill:currentColor">key</text>
+<text x="8" y="80" style="fill:var(--good)">successful</text>
+<text x="8" y="102" style="fill:var(--info)">unsuccessful</text>
+<rect x="156" y="28" width="220" height="30" style="fill:var(--mark);fill-opacity:0.25;stroke:var(--mark)"/>
+<rect x="112" y="28" width="352" height="30" style="fill:none;stroke:currentColor"/>
+<path d="M156 28 V58 M200 28 V58 M244 28 V58 M288 28 V58 M332 28 V58 M376 28 V58 M420 28 V58" style="fill:none;stroke:currentColor"/>
+<text x="134" y="20" text-anchor="middle" style="fill:var(--muted)">0</text>
+<text x="134" y="102" text-anchor="middle" style="fill:var(--info)">1</text>
+<text x="178" y="20" text-anchor="middle" style="fill:var(--muted)">1</text>
+<text x="178" y="48" text-anchor="middle" style="fill:currentColor">9</text>
+<text x="178" y="80" text-anchor="middle" style="fill:var(--good)">1</text>
+<text x="178" y="102" text-anchor="middle" style="fill:var(--info)">6</text>
+<text x="222" y="20" text-anchor="middle" style="fill:var(--muted)">2</text>
+<text x="222" y="48" text-anchor="middle" style="fill:currentColor">17</text>
+<text x="222" y="80" text-anchor="middle" style="fill:var(--good)">2</text>
+<text x="222" y="102" text-anchor="middle" style="fill:var(--info)">5</text>
+<text x="266" y="20" text-anchor="middle" style="fill:var(--muted)">3</text>
+<text x="266" y="48" text-anchor="middle" style="fill:currentColor">25</text>
+<text x="266" y="80" text-anchor="middle" style="fill:var(--good)">3</text>
+<text x="266" y="102" text-anchor="middle" style="fill:var(--info)">4</text>
+<text x="310" y="20" text-anchor="middle" style="fill:var(--muted)">4</text>
+<text x="310" y="48" text-anchor="middle" style="fill:currentColor">3</text>
+<text x="310" y="80" text-anchor="middle" style="fill:var(--good)">2</text>
+<text x="310" y="102" text-anchor="middle" style="fill:var(--info)">3</text>
+<text x="354" y="20" text-anchor="middle" style="fill:var(--muted)">5</text>
+<text x="354" y="48" text-anchor="middle" style="fill:currentColor">11</text>
+<text x="354" y="80" text-anchor="middle" style="fill:var(--good)">3</text>
+<text x="354" y="102" text-anchor="middle" style="fill:var(--info)">2</text>
+<text x="398" y="20" text-anchor="middle" style="fill:var(--muted)">6</text>
+<text x="398" y="102" text-anchor="middle" style="fill:var(--info)">1</text>
+<text x="442" y="20" text-anchor="middle" style="fill:var(--muted)">7</text>
+<text x="442" y="102" text-anchor="middle" style="fill:var(--info)">1</text>
+<text x="240" y="128" text-anchor="middle" style="fill:currentColor">successful 11/5 = 2.2 · unsuccessful 23/8 = 2.875</text>
+</svg>
+<figcaption>Successful: har key ke insert wale probes; 5 keys par average. Unsuccessful: har slot ko ghar maan kar pehle khaali slot tak gino (ghar 1 se slots 1–6 = 6 probes); 8 slots par average.</figcaption>
+</figure>
 
 **Uniform-hashing estimates** (har probe random slot jaisa):
 - Unsuccessful ≈ $\frac{1}{1-\alpha}$. *Kyun:* har probe bhare slot par α probability se girta hai, to expected probes $1 + \alpha + \alpha^2 + \dots = \frac{1}{1-\alpha}$.

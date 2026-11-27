@@ -112,6 +112,37 @@ None
 ```
 `w=1` ek **default argument** hai: call me na diya to 1 use hoga. `area(w=2, l=7)` me naam se (keyword) values di.
 
+<figure class="fig">
+<svg viewBox="0 0 440 160" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="py-functions-s1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="150" y="16" font-size="12" fill="currentColor">def area(l, w=1):</text>
+<rect x="150" y="22" width="160" height="82" rx="6" fill="none" style="stroke:var(--info)"/>
+<text x="8" y="44" font-size="12" fill="currentColor">area(3, 4)</text>
+<line x1="124" y1="40" x2="146" y2="40" marker-end="url(#py-functions-s1-arrow)" stroke="currentColor"/>
+<text x="230" y="44" font-size="12" text-anchor="middle" fill="currentColor">l=3, w=4</text>
+<line x1="314" y1="40" x2="338" y2="40" marker-end="url(#py-functions-s1-arrow)" stroke="currentColor"/>
+<text x="344" y="44" font-size="12" style="fill:var(--good)">return 12</text>
+<text x="8" y="68" font-size="12" fill="currentColor">area(5)</text>
+<line x1="124" y1="64" x2="146" y2="64" marker-end="url(#py-functions-s1-arrow)" stroke="currentColor"/>
+<text x="230" y="68" font-size="12" text-anchor="middle" style="fill:var(--mark)">l=5, w=1 (default)</text>
+<line x1="314" y1="64" x2="338" y2="64" marker-end="url(#py-functions-s1-arrow)" stroke="currentColor"/>
+<text x="344" y="68" font-size="12" style="fill:var(--good)">return 5</text>
+<text x="8" y="92" font-size="12" fill="currentColor">area(w=2, l=7)</text>
+<line x1="124" y1="88" x2="146" y2="88" marker-end="url(#py-functions-s1-arrow)" stroke="currentColor"/>
+<text x="230" y="92" font-size="12" text-anchor="middle" fill="currentColor">l=7, w=2</text>
+<line x1="314" y1="88" x2="338" y2="88" marker-end="url(#py-functions-s1-arrow)" stroke="currentColor"/>
+<text x="344" y="92" font-size="12" style="fill:var(--good)">return 14</text>
+<text x="150" y="122" font-size="12" fill="currentColor">def greet(name):</text>
+<rect x="150" y="128" width="160" height="26" rx="6" fill="none" style="stroke:var(--info)"/>
+<text x="8" y="146" font-size="12" fill="currentColor">greet("A")</text>
+<line x1="124" y1="142" x2="146" y2="142" marker-end="url(#py-functions-s1-arrow)" stroke="currentColor"/>
+<text x="230" y="146" font-size="12" text-anchor="middle" fill="currentColor">screen par: hi A</text>
+<line x1="314" y1="142" x2="338" y2="142" marker-end="url(#py-functions-s1-arrow)" stroke="currentColor"/>
+<text x="344" y="146" font-size="12" style="fill:var(--bad)">return None</text>
+</svg>
+<figcaption>Function ek machine hai: arguments andar, return value bahar (w na do to default 1). greet sirf screen par likhta hai, return nahi karta, isliye r = None.</figcaption>
+</figure>
+
 Dhyan do: `print` screen par dikhata hai, `return` value lautata hai. Ye dono alag cheezen hain.
 
 ### 2. Recursion ka structure aur call stack
@@ -137,6 +168,41 @@ Output:
 ```
 Table: $f(0)=0$, $f(1)=1$, $f(2)=f(1)+2f(0)=1$, $f(3)=f(2)+2f(1)=3$, $f(4)=3+2\cdot1=5$, $f(5)=5+2\cdot3=11$.
 
+<figure class="fig">
+<svg viewBox="0 0 470 138" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="py-functions-s2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="8" y="16" font-size="12" fill="currentColor">har call ka apna kaagaz</text>
+<rect x="10" y="26" width="160" height="24" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/>
+<text x="18" y="43" font-size="12" style="fill:var(--good)">f(1): base → return 1</text>
+<rect x="10" y="56" width="160" height="24" fill="none" stroke="currentColor"/>
+<text x="18" y="73" font-size="12" fill="currentColor">f(2): ruka hai (wait)</text>
+<rect x="10" y="86" width="160" height="24" fill="none" stroke="currentColor"/>
+<text x="18" y="103" font-size="12" fill="currentColor">f(3): ruka hai (wait)</text>
+<text x="8" y="128" font-size="12" style="fill:var(--info)">upar wala pehle return</text>
+<text x="212" y="16" font-size="12" fill="currentColor">bottom-up table: base se bharo</text>
+<path d="M212,44h84v28h-84z" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/>
+<path d="M422,44h42v28h-42z" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)"/>
+<path d="M212,44h252v28h-252z M254,44v28 M296,44v28 M338,44v28 M380,44v28 M422,44v28" fill="none" stroke="currentColor"/>
+<text x="233" y="38" font-size="12" text-anchor="middle" fill="currentColor">f(0)</text>
+<text x="233" y="63" font-size="14" text-anchor="middle" fill="currentColor">0</text>
+<text x="275" y="38" font-size="12" text-anchor="middle" fill="currentColor">f(1)</text>
+<text x="275" y="63" font-size="14" text-anchor="middle" fill="currentColor">1</text>
+<text x="317" y="38" font-size="12" text-anchor="middle" fill="currentColor">f(2)</text>
+<text x="317" y="63" font-size="14" text-anchor="middle" fill="currentColor">1</text>
+<text x="359" y="38" font-size="12" text-anchor="middle" fill="currentColor">f(3)</text>
+<text x="359" y="63" font-size="14" text-anchor="middle" fill="currentColor">3</text>
+<text x="401" y="38" font-size="12" text-anchor="middle" fill="currentColor">f(4)</text>
+<text x="401" y="63" font-size="14" text-anchor="middle" fill="currentColor">5</text>
+<text x="443" y="38" font-size="12" text-anchor="middle" fill="currentColor">f(5)</text>
+<text x="443" y="63" font-size="14" text-anchor="middle" fill="currentColor">11</text>
+<path d="M401,74 Q422,90 438,76" marker-end="url(#py-functions-s2-arrow)" fill="none" style="stroke:var(--mark)"/>
+<path d="M359,74 Q398,106 446,76" marker-end="url(#py-functions-s2-arrow)" fill="none" style="stroke:var(--mark)"/>
+<text x="212" y="112" font-size="12" fill="currentColor">f(5) = f(4) + 2×f(3)</text>
+<text x="212" y="130" font-size="12" style="fill:var(--mark)">= 5 + 2×3 = 11</text>
+</svg>
+<figcaption>Left: har call ka apna kaagaz; base wala pehle lautta hai, tab neeche wale aage chalte hain. Right: table base (green) se bharo; f(5) ko bas pichhle do boxes chahiye.</figcaption>
+</figure>
+
 Dhyan do: top-down call kholne ki jagah bottom-up table banao — kam galti hoti hai.
 
 ### 3. Recursive call se pehle vs baad me likhi lines
@@ -157,6 +223,32 @@ Output:
 ```
 3 2 1 1 2 3 
 ```
+
+<figure class="fig">
+<svg viewBox="0 0 440 168" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="16" font-size="12" style="fill:var(--info)">neeche: call se pehle</text>
+<text x="420" y="16" font-size="12" text-anchor="end" style="fill:var(--mark)">upar: call ke baad</text>
+<line x1="80" y1="40" x2="360" y2="40" stroke-dasharray="4 4" style="stroke:var(--muted)"/>
+<line x1="140" y1="75" x2="300" y2="75" stroke-dasharray="4 4" style="stroke:var(--muted)"/>
+<polyline points="20,40 80,40 80,75 140,75 140,110 200,110 200,145 240,145 240,110 300,110 300,75 360,75 360,40 420,40" stroke-width="2" fill="none" stroke="currentColor"/>
+<text x="50" y="34" font-size="12" text-anchor="middle" style="fill:var(--info)">print 3</text>
+<text x="50" y="55" font-size="12" text-anchor="middle" fill="currentColor">show(3)</text>
+<text x="390" y="34" font-size="12" text-anchor="middle" style="fill:var(--mark)">print 3</text>
+<text x="390" y="55" font-size="12" text-anchor="middle" fill="currentColor">show(3)</text>
+<text x="110" y="69" font-size="12" text-anchor="middle" style="fill:var(--info)">print 2</text>
+<text x="110" y="90" font-size="12" text-anchor="middle" fill="currentColor">show(2)</text>
+<text x="330" y="69" font-size="12" text-anchor="middle" style="fill:var(--mark)">print 2</text>
+<text x="330" y="90" font-size="12" text-anchor="middle" fill="currentColor">show(2)</text>
+<text x="170" y="104" font-size="12" text-anchor="middle" style="fill:var(--info)">print 1</text>
+<text x="170" y="125" font-size="12" text-anchor="middle" fill="currentColor">show(1)</text>
+<text x="270" y="104" font-size="12" text-anchor="middle" style="fill:var(--mark)">print 1</text>
+<text x="270" y="125" font-size="12" text-anchor="middle" fill="currentColor">show(1)</text>
+<text x="220" y="139" font-size="12" text-anchor="middle" style="fill:var(--good)">base</text>
+<text x="220" y="160" font-size="12" text-anchor="middle" fill="currentColor">show(0)</text>
+<text x="420" y="160" font-size="12" text-anchor="end" fill="currentColor">output: 3 2 1 1 2 3</text>
+</svg>
+<figcaption>Utarte waqt call se pehle wali print chalti hai (3 2 1), base se wapas chadhte waqt baad wali print (1 2 3). Isliye output 3 2 1 1 2 3.</figcaption>
+</figure>
 
 Accumulator wala pattern (result ek parameter me banta jaata hai) — number ko ulta karna:
 
@@ -218,6 +310,36 @@ Output:
 15
 ```
 
+<figure class="fig">
+<svg viewBox="0 0 440 174" xmlns="http://www.w3.org/2000/svg">
+<text x="8" y="14" font-size="12" fill="currentColor">fib(5): har box ek call (andar n). 1+2+4+6+2 = 15</text>
+<path d="M52,138L30,148 M52,138L74,148 M85,108L52,118 M85,108L118,118 M184,108L162,118 M184,108L206,118 M134.5,78L85,88 M134.5,78L184,88 M272,108L250,118 M272,108L294,118 M305,78L272,88 M305,78L338,88 M219.8,48L134.5,58 M219.8,48L305,58" fill="none" stroke="currentColor"/>
+<path d="M38,118h28v20h-28z M71,88h28v20h-28z M170,88h28v20h-28z M120.5,58h28v20h-28z M258,88h28v20h-28z M291,58h28v20h-28z M205.8,28h28v20h-28z" stroke-width="1.5" fill="none" style="stroke:var(--info)"/>
+<path d="M16,148h28v20h-28z M60,148h28v20h-28z M104,118h28v20h-28z M148,118h28v20h-28z M192,118h28v20h-28z M236,118h28v20h-28z M280,118h28v20h-28z M324,88h28v20h-28z" stroke-width="1.5" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/>
+<text x="30" y="163" font-size="12" text-anchor="middle" fill="currentColor">1</text>
+<text x="74" y="163" font-size="12" text-anchor="middle" fill="currentColor">0</text>
+<text x="52" y="133" font-size="12" text-anchor="middle" fill="currentColor">2</text>
+<text x="118" y="133" font-size="12" text-anchor="middle" fill="currentColor">1</text>
+<text x="85" y="103" font-size="12" text-anchor="middle" fill="currentColor">3</text>
+<text x="162" y="133" font-size="12" text-anchor="middle" fill="currentColor">1</text>
+<text x="206" y="133" font-size="12" text-anchor="middle" fill="currentColor">0</text>
+<text x="184" y="103" font-size="12" text-anchor="middle" fill="currentColor">2</text>
+<text x="134.5" y="73" font-size="12" text-anchor="middle" fill="currentColor">4</text>
+<text x="250" y="133" font-size="12" text-anchor="middle" fill="currentColor">1</text>
+<text x="294" y="133" font-size="12" text-anchor="middle" fill="currentColor">0</text>
+<text x="272" y="103" font-size="12" text-anchor="middle" fill="currentColor">2</text>
+<text x="338" y="103" font-size="12" text-anchor="middle" fill="currentColor">1</text>
+<text x="305" y="73" font-size="12" text-anchor="middle" fill="currentColor">3</text>
+<text x="219.8" y="43" font-size="12" text-anchor="middle" fill="currentColor">5</text>
+<text x="372" y="43" font-size="12" style="fill:var(--mark)">1 call</text>
+<text x="372" y="73" font-size="12" style="fill:var(--mark)">2 calls</text>
+<text x="372" y="103" font-size="12" style="fill:var(--mark)">4 calls</text>
+<text x="372" y="133" font-size="12" style="fill:var(--mark)">6 calls</text>
+<text x="372" y="163" font-size="12" style="fill:var(--mark)">2 calls</text>
+</svg>
+<figcaption>fib(5) ka call tree: har box ek call hai, sabse upar wali aur green base-case (n &lt; 2) calls bhi. Saare boxes gino: 15.</figcaption>
+</figure>
+
 Dhyan do: top call aur base-case calls bhoolna sabse common galti hai. Shak ho to tree bana ke nodes gino.
 
 ### 5. Memoisation me calls
@@ -242,6 +364,40 @@ Output:
 ```
 Kyun 11: $n=6,5,4,3,2$ — har ek ek baar compute hota hai aur 2 calls karta hai ($2\times5=10$), plus top call 1 = 11. General: $2n-1$ (for $n\ge1$). `f(10)` → 19.
 
+<figure class="fig">
+<svg viewBox="0 0 460 130" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="py-functions-s5-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="10" y="16" font-size="12" fill="currentColor">f(6) memo ke saath: 11 boxes = 11 calls</text>
+<text x="409" y="24" font-size="12" text-anchor="middle" style="fill:var(--good)">base</text>
+<path d="M10,30h58v24h-58z M84,30h58v24h-58z M158,30h58v24h-58z M232,30h58v24h-58z M306,30h58v24h-58z" fill="none" style="stroke:var(--info)"/>
+<path d="M380,30h58v24h-58z M306,86h58v24h-58z" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/>
+<path d="M10,86h58v24h-58z M84,86h58v24h-58z M158,86h58v24h-58z M232,86h58v24h-58z" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)"/>
+<path d="M39,54V86 M113,54V86 M187,54V86 M261,54V86 M335,54V86" fill="none" stroke="currentColor"/>
+<line x1="69" y1="42" x2="83" y2="42" marker-end="url(#py-functions-s5-arrow)" stroke="currentColor"/>
+<line x1="143" y1="42" x2="157" y2="42" marker-end="url(#py-functions-s5-arrow)" stroke="currentColor"/>
+<line x1="217" y1="42" x2="231" y2="42" marker-end="url(#py-functions-s5-arrow)" stroke="currentColor"/>
+<line x1="291" y1="42" x2="305" y2="42" marker-end="url(#py-functions-s5-arrow)" stroke="currentColor"/>
+<line x1="365" y1="42" x2="379" y2="42" marker-end="url(#py-functions-s5-arrow)" stroke="currentColor"/>
+<text x="39" y="47" font-size="12" text-anchor="middle" fill="currentColor">f(6)</text>
+<text x="113" y="47" font-size="12" text-anchor="middle" fill="currentColor">f(5)</text>
+<text x="187" y="47" font-size="12" text-anchor="middle" fill="currentColor">f(4)</text>
+<text x="261" y="47" font-size="12" text-anchor="middle" fill="currentColor">f(3)</text>
+<text x="335" y="47" font-size="12" text-anchor="middle" fill="currentColor">f(2)</text>
+<text x="409" y="47" font-size="12" text-anchor="middle" fill="currentColor">f(1)</text>
+<text x="39" y="103" font-size="12" text-anchor="middle" fill="currentColor">f(4)</text>
+<text x="39" y="124" font-size="12" text-anchor="middle" style="fill:var(--mark)">hit</text>
+<text x="113" y="103" font-size="12" text-anchor="middle" fill="currentColor">f(3)</text>
+<text x="113" y="124" font-size="12" text-anchor="middle" style="fill:var(--mark)">hit</text>
+<text x="187" y="103" font-size="12" text-anchor="middle" fill="currentColor">f(2)</text>
+<text x="187" y="124" font-size="12" text-anchor="middle" style="fill:var(--mark)">hit</text>
+<text x="261" y="103" font-size="12" text-anchor="middle" fill="currentColor">f(1)</text>
+<text x="261" y="124" font-size="12" text-anchor="middle" style="fill:var(--mark)">hit</text>
+<text x="335" y="103" font-size="12" text-anchor="middle" fill="currentColor">f(0)</text>
+<text x="335" y="124" font-size="12" text-anchor="middle" style="fill:var(--good)">base</text>
+</svg>
+<figcaption>Upar f(6) se f(1) tak pehli call ki chain, neeche har box ki doosri call. Orange boxes memo hit hain (turant return), par call phir bhi gini jaati hai: 6 + 5 = 11.</figcaption>
+</figure>
+
 Dhyan do: memo hit "free" nahi hai agar question "function kitni baar call hua" pooch raha hai.
 
 ### 6. Mutable default argument (bada trap)
@@ -264,6 +420,37 @@ Output:
 ([1, 2],)
 ```
 `a` aur `b` dono **wahi ek default list** hain, isliye print ke time dono `[1, 2]`. `c` ko nayi list mili.
+
+<figure class="fig">
+<svg viewBox="0 0 470 150" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="py-functions-s6-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="150" y="22" font-size="12" style="fill:var(--mark)">default bag: sirf EK, def ke waqt bana</text>
+<rect x="150" y="40" width="100" height="40" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)"/>
+<line x1="200" y1="40" x2="200" y2="80" style="stroke:var(--mark)"/>
+<text x="175" y="66" font-size="15" text-anchor="middle" fill="currentColor">1</text>
+<text x="225" y="66" font-size="15" text-anchor="middle" fill="currentColor">2</text>
+<text x="10" y="54" font-size="12" fill="currentColor">add(1)</text>
+<text x="10" y="78" font-size="12" fill="currentColor">add(2)</text>
+<line x1="62" y1="50" x2="146" y2="54" marker-end="url(#py-functions-s6-arrow)" stroke="currentColor"/>
+<line x1="62" y1="74" x2="146" y2="68" marker-end="url(#py-functions-s6-arrow)" stroke="currentColor"/>
+<rect x="310" y="36" width="28" height="22" fill="none" style="stroke:var(--info)"/>
+<text x="324" y="52" font-size="12" text-anchor="middle" fill="currentColor">a</text>
+<rect x="310" y="64" width="28" height="22" fill="none" style="stroke:var(--info)"/>
+<text x="324" y="80" font-size="12" text-anchor="middle" fill="currentColor">b</text>
+<line x1="308" y1="47" x2="254" y2="54" marker-end="url(#py-functions-s6-arrow)" stroke="currentColor"/>
+<line x1="308" y1="75" x2="254" y2="68" marker-end="url(#py-functions-s6-arrow)" stroke="currentColor"/>
+<text x="348" y="65" font-size="12" style="fill:var(--mark)">a is b → True</text>
+<text x="150" y="102" font-size="12" style="fill:var(--good)">argument diya → alag nayi list</text>
+<rect x="150" y="110" width="50" height="34" fill="none" style="stroke:var(--good)"/>
+<text x="175" y="133" font-size="15" text-anchor="middle" fill="currentColor">3</text>
+<text x="10" y="131" font-size="12" fill="currentColor">add(3, [])</text>
+<line x1="94" y1="127" x2="146" y2="127" marker-end="url(#py-functions-s6-arrow)" stroke="currentColor"/>
+<rect x="310" y="116" width="28" height="22" fill="none" style="stroke:var(--info)"/>
+<text x="324" y="132" font-size="12" text-anchor="middle" fill="currentColor">c</text>
+<line x1="308" y1="127" x2="204" y2="127" marker-end="url(#py-functions-s6-arrow)" stroke="currentColor"/>
+</svg>
+<figcaption>add(1) aur add(2) dono usi ek default bag me daalte hain, isliye a aur b dono [1, 2] hain (ek hi object). add(3, []) ne apna naya bag diya, isliye c = [3].</figcaption>
+</figure>
 
 **Safe tarika:** default `None` rakho aur andar nayi list banao:
 
@@ -300,6 +487,31 @@ def f():
 f()
 ```
 Ye `5` print nahi karta; `UnboundLocalError` deta hai (Python 3.15 ka message: `cannot access local variable 'x' where it is not associated with a value`). Kyunki `x = 10` ki wajah se `x` local hai, aur `print(x)` ke waqt local `x` me abhi koi value nahi.
+
+<figure class="fig">
+<svg viewBox="0 0 440 166" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="py-functions-s7-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<rect x="6" y="6" width="428" height="154" rx="8" fill="none" style="stroke:var(--muted)"/>
+<text x="14" y="22" font-size="12" fill="currentColor">Built-in: print, len …</text>
+<text x="426" y="22" font-size="12" text-anchor="end" fill="currentColor">andar se bahar dhoondho</text>
+<rect x="20" y="30" width="400" height="122" rx="8" fill="none" style="stroke:var(--info)"/>
+<text x="28" y="47" font-size="12" style="fill:var(--info)">Global (file)</text>
+<rect x="180" y="36" width="70" height="20" fill="none" style="stroke:var(--info)"/>
+<text x="215" y="51" font-size="12" text-anchor="middle" fill="currentColor">x = 5</text>
+<rect x="40" y="62" width="360" height="82" rx="8" stroke-width="2" fill="none" style="stroke:var(--good)"/>
+<text x="48" y="79" font-size="12" style="fill:var(--good)">Local: f()</text>
+<line x1="215" y1="96" x2="215" y2="56" stroke-dasharray="3 3" style="stroke:var(--muted)"/>
+<text x="215" y="83" font-size="16" text-anchor="middle" font-weight="bold" style="fill:var(--bad)">×</text>
+<text x="228" y="80" font-size="12" fill="currentColor">Global tak gaya hi nahi</text>
+<text x="52" y="113" font-size="12" fill="currentColor">print(x)</text>
+<line x1="112" y1="109" x2="176" y2="109" marker-end="url(#py-functions-s7-arrow)" stroke="currentColor"/>
+<rect x="180" y="96" width="70" height="26" stroke-dasharray="4 3" fill="none" style="stroke:var(--bad)"/>
+<text x="215" y="114" font-size="12" text-anchor="middle" style="fill:var(--bad)">x = ?</text>
+<text x="258" y="113" font-size="12" style="fill:var(--bad)">khaali → Error</text>
+<text x="52" y="136" font-size="12" fill="currentColor">x = 10 likha hai → x poore f me local</text>
+</svg>
+<figcaption>f me x = 10 likha hai, isliye x ka slot Local kamre me hai aur print(x) wahin ruk jaata hai; slot abhi khaali hai, isliye UnboundLocalError. Global x = 5 tak baat pahunchti hi nahi.</figcaption>
+</figure>
 
 Builtin ko shadow karna sirf us function me asar karta hai:
 
@@ -361,6 +573,31 @@ i G
 ```
 `inner` ne `outer` ka `x` badla ("i"); `other` ne module ka `x` badla ("G").
 
+<figure class="fig">
+<svg viewBox="0 0 440 170" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="py-functions-s8-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<rect x="6" y="6" width="428" height="158" rx="8" fill="none" style="stroke:var(--info)"/>
+<text x="14" y="24" font-size="12" style="fill:var(--info)">module (file)</text>
+<rect x="300" y="12" width="124" height="22" style="fill:var(--info);fill-opacity:0.15;stroke:var(--info)"/>
+<text x="362" y="28" font-size="12" text-anchor="middle" fill="currentColor">x = "g" → "G"</text>
+<rect x="20" y="42" width="400" height="114" rx="8" fill="none" style="stroke:var(--mark)"/>
+<text x="28" y="60" font-size="12" style="fill:var(--mark)">outer()</text>
+<rect x="110" y="48" width="124" height="22" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)"/>
+<text x="172" y="64" font-size="12" text-anchor="middle" fill="currentColor">x = "o" → "i"</text>
+<rect x="36" y="96" width="160" height="50" rx="6" fill="none" style="stroke:var(--good)"/>
+<text x="44" y="114" font-size="12" fill="currentColor">inner(): nonlocal x</text>
+<text x="44" y="134" font-size="12" fill="currentColor">x = "i"</text>
+<rect x="240" y="96" width="160" height="50" rx="6" fill="none" style="stroke:var(--good)"/>
+<text x="248" y="114" font-size="12" fill="currentColor">other(): global x</text>
+<text x="248" y="134" font-size="12" fill="currentColor">x = "G"</text>
+<line x1="140" y1="94" x2="160" y2="73" stroke-width="1.5" marker-end="url(#py-functions-s8-arrow)" stroke="currentColor"/>
+<line x1="362" y1="94" x2="362" y2="37" stroke-width="1.5" marker-end="url(#py-functions-s8-arrow)" stroke="currentColor"/>
+<text x="44" y="88" font-size="12" fill="currentColor">ek kamra bahar</text>
+<text x="354" y="84" font-size="12" text-anchor="end" fill="currentColor">seedha module tak</text>
+</svg>
+<figcaption>nonlocal ek kamra bahar jaata hai: inner ne outer ka x badla (o → i). global seedha sabse bahar jaata hai: other ne module ka x badla (g → G), isliye output i G.</figcaption>
+</figure>
+
 Dhyan do: `global` ko "ek level bahar" mat samjho — wo seedha sabse bahar (module) jaata hai.
 
 ### 9. Closures aur late binding
@@ -381,6 +618,41 @@ Output:
 [0, 1, 4, 9]
 ```
 Pehli line: chaaron lambdas ek hi `i` ko dekhte hain; call ke waqt `i` = 3 (aakhri value), isliye sab 9. Doosri line: `i=i` default argument hai — default `def`/lambda banate waqt evaluate hota hai, isliye har lambda ne us waqt ka `i` freeze kar liya.
+
+<figure class="fig">
+<svg viewBox="0 0 460 152" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="py-functions-s9-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="8" y="16" font-size="12" fill="currentColor">lambda: i * i → live camera</text>
+<line x1="234" y1="8" x2="234" y2="148" style="stroke:var(--muted)"/>
+<path d="M10,26h48v22h-48z M64,26h48v22h-48z M118,26h48v22h-48z M172,26h48v22h-48z" fill="none" style="stroke:var(--info)"/>
+<rect x="70" y="88" width="100" height="26" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)"/>
+<text x="120" y="106" font-size="14" text-anchor="middle" fill="currentColor">i = 3</text>
+<text x="120" y="128" font-size="12" text-anchor="middle" fill="currentColor">(pehle 0, 1, 2 tha)</text>
+<text x="120" y="146" font-size="12" text-anchor="middle" style="fill:var(--mark)">call par sab: 3×3 = 9</text>
+<text x="34" y="42" font-size="12" text-anchor="middle" fill="currentColor">fs[0]</text>
+<line x1="34" y1="48" x2="90" y2="86" marker-end="url(#py-functions-s9-arrow)" stroke="currentColor"/>
+<text x="88" y="42" font-size="12" text-anchor="middle" fill="currentColor">fs[1]</text>
+<line x1="88" y1="48" x2="110" y2="86" marker-end="url(#py-functions-s9-arrow)" stroke="currentColor"/>
+<text x="142" y="42" font-size="12" text-anchor="middle" fill="currentColor">fs[2]</text>
+<line x1="142" y1="48" x2="130" y2="86" marker-end="url(#py-functions-s9-arrow)" stroke="currentColor"/>
+<text x="196" y="42" font-size="12" text-anchor="middle" fill="currentColor">fs[3]</text>
+<line x1="196" y1="48" x2="150" y2="86" marker-end="url(#py-functions-s9-arrow)" stroke="currentColor"/>
+<text x="244" y="16" font-size="12" fill="currentColor">lambda i=i: → apna photo</text>
+<path d="M246,26h46v22h-46z M298,26h46v22h-46z M350,26h46v22h-46z M402,26h46v22h-46z" fill="none" style="stroke:var(--info)"/>
+<path d="M246,88h46v26h-46z M298,88h46v26h-46z M350,88h46v26h-46z M402,88h46v26h-46z" style="fill:var(--good);fill-opacity:0.15;stroke:var(--good)"/>
+<path d="M269,48V88 M321,48V88 M373,48V88 M425,48V88" fill="none" stroke="currentColor"/>
+<text x="269" y="42" font-size="12" text-anchor="middle" fill="currentColor">gs[0]</text>
+<text x="269" y="106" font-size="12" text-anchor="middle" fill="currentColor">i = 0</text>
+<text x="321" y="42" font-size="12" text-anchor="middle" fill="currentColor">gs[1]</text>
+<text x="321" y="106" font-size="12" text-anchor="middle" fill="currentColor">i = 1</text>
+<text x="373" y="42" font-size="12" text-anchor="middle" fill="currentColor">gs[2]</text>
+<text x="373" y="106" font-size="12" text-anchor="middle" fill="currentColor">i = 2</text>
+<text x="425" y="42" font-size="12" text-anchor="middle" fill="currentColor">gs[3]</text>
+<text x="425" y="106" font-size="12" text-anchor="middle" fill="currentColor">i = 3</text>
+<text x="347" y="146" font-size="12" text-anchor="middle" style="fill:var(--good)">call par: 0, 1, 4, 9</text>
+</svg>
+<figcaption>Left: chaaron lambdas ek hi i ko live dekhte hain; call ke waqt i = 3 hai, isliye sab 9. Right: i=i se har lambda ne banate waqt apni photo (0, 1, 2, 3) rakh li, isliye 0 1 4 9.</figcaption>
+</figure>
 
 ```python
 def make():

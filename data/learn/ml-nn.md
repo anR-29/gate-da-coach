@@ -96,6 +96,24 @@ Kyun? Shuru me $w = 0, b = 0$ hota hai, to har score 0 hai. Agar "strictly < 0" 
 
 Tiny example: $w = (1, -1)$, $b = 0$, point $x = (2, 2)$, $y = +1$. $s = 2 - 2 = 0$, $y s = 0 \le 0$ → mistake.
 
+<figure class="fig">
+<svg viewBox="0 0 480 166" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ml-nn-s1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<line x1="65" y1="40" x2="170" y2="72" stroke="currentColor"/><line x1="65" y1="120" x2="170" y2="88" stroke="currentColor"/><line x1="190" y1="30" x2="190" y2="58" stroke="currentColor"/>
+<circle cx="48" cy="40" r="17" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/><circle cx="48" cy="120" r="17" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/><circle cx="190" cy="80" r="22" style="fill:var(--mark);fill-opacity:0.2;stroke:var(--mark)"/>
+<text x="48" y="45" text-anchor="middle" style="fill:currentColor" font-size="13">2</text><text x="48" y="125" text-anchor="middle" style="fill:currentColor" font-size="13">2</text><text x="190" y="85" text-anchor="middle" style="fill:currentColor" font-size="12">s = 0</text>
+<text x="8" y="45" style="fill:currentColor" font-size="12">x₁</text><text x="8" y="125" style="fill:currentColor" font-size="12">x₂</text><text x="190" y="22" text-anchor="middle" style="fill:var(--mark)" font-size="12">b = 0</text>
+<text x="86" y="42" style="fill:var(--mark)" font-size="12">w₁ = 1</text><text x="86" y="130" style="fill:var(--mark)" font-size="12">w₂ = −1</text>
+<line x1="212" y1="80" x2="284" y2="80" stroke="currentColor" marker-end="url(#ml-nn-s1-arrow)"/><text x="248" y="72" text-anchor="middle" style="fill:currentColor" font-size="12">sign(s)</text>
+<line x1="292" y1="80" x2="460" y2="80" style="stroke:var(--muted)"/><line x1="376" y1="132" x2="376" y2="28" style="stroke:var(--muted)"/>
+<line x1="292" y1="116" x2="376" y2="116" style="stroke:var(--info)" stroke-width="3"/><line x1="376" y1="44" x2="460" y2="44" style="stroke:var(--info)" stroke-width="3"/>
+<circle cx="376" cy="80" r="5" style="fill:var(--bad)"/>
+<text x="440" y="36" style="fill:var(--info)" font-size="12">+1</text><text x="296" y="132" style="fill:var(--info)" font-size="12">−1</text><text x="464" y="94" style="fill:currentColor" font-size="12">s</text><text x="383" y="97" style="fill:var(--bad)" font-size="12">s = 0</text>
+<text x="20" y="158" style="fill:currentColor" font-size="12">s = 1·2 + (−1)·2 + 0 = 0</text><text x="228" y="158" style="fill:var(--bad)" font-size="12">y·s = (+1)·0 = 0 ≤ 0 → mistake</text>
+</svg>
+<figcaption>Perceptron: inputs × weights + bias = score s, phir sign(s). Yahan s theek 0 par hai (laal dot) — y·s = 0, to ye bhi mistake gina jaata hai.</figcaption>
+</figure>
+
 Dhyan do: condition $y(w^\top x + b) \le 0$ hai, sirf $w^\top x + b \le 0$ nahi — $y$ se multiply karna zaroori hai.
 
 ### 2. Perceptron update rule
@@ -111,6 +129,24 @@ Tiny example: $w = (0,0)$, $b = 0$, $\eta = 1$. Points in order: $(2,1), +1$; $(
 2. $(1,3)$, $y=-1$: $s = 2 + 3 + 1 = 6$, $ys = -6$ → mistake. $w = (2,1) - (1,3) = (1,-2)$, $b = 0$.
 3. $(0,-1)$, $y = +1$: $s = 0 + 2 + 0 = 2$, $ys = 2 > 0$ → sahi, no change.
 Pass ke baad $w = (1,-2)$, $b = 0$.
+
+<figure class="fig">
+<svg viewBox="0 0 480 174" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ml-nn-s2-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--info)"/></marker></defs><defs><marker id="ml-nn-s2-yx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--bad)"/></marker></defs><defs><marker id="ml-nn-s2-new" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--good)"/></marker></defs>
+<line x1="40" y1="98" x2="176" y2="98" style="stroke:var(--muted)"/><line x1="70" y1="164" x2="70" y2="10" style="stroke:var(--muted)"/>
+<circle cx="96" cy="20" r="5" style="fill:var(--bad)"/><text x="106" y="24" style="fill:var(--bad)" font-size="12">(1,3), y = −1</text>
+<line x1="70" y1="98" x2="122" y2="72" style="stroke:var(--info)" stroke-width="2.5" marker-end="url(#ml-nn-s2-w)"/><text x="128" y="74" style="fill:var(--info)" font-size="12">w = (2,1)</text>
+<line x1="122" y1="72" x2="96" y2="150" style="stroke:var(--bad)" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#ml-nn-s2-yx)"/><text x="118" y="126" style="fill:var(--bad)" font-size="12">+ y·x = (−1,−3)</text>
+<line x1="70" y1="98" x2="96" y2="150" style="stroke:var(--good)" stroke-width="2.5" marker-end="url(#ml-nn-s2-new)"/><text x="104" y="166" style="fill:var(--good)" font-size="12">naya w = (1,−2)</text>
+<text x="250" y="28" style="fill:var(--bad)" font-size="12">score +6, label −1: mistake</text>
+<text x="250" y="58" style="fill:currentColor" font-size="13">w ← w + η·y·x</text>
+<text x="250" y="78" style="fill:currentColor" font-size="12">= (2,1) + (−1)·(1,3)</text>
+<text x="250" y="98" style="fill:var(--good)" font-size="12">= (1,−2)</text>
+<text x="250" y="128" style="fill:currentColor" font-size="13">b ← b + η·y</text>
+<text x="250" y="148" style="fill:var(--good)" font-size="12">= 1 + (−1) = 0</text>
+</svg>
+<figcaption>Trace ka doosra point: (1,3) ka label −1 hai par score +6 aaya. Update w me y·x = (−1,−3) jodta hai, to w us point se door ghoom jaata hai: (2,1) → (1,−2).</figcaption>
+</figure>
 
 Dhyan do: update me $+\eta y x$ hai. $y = -1$ par ye apne aap subtract ho jaata hai; khud se ek aur minus mat lagao.
 
@@ -141,6 +177,23 @@ Important facts:
 | 1, 0 | 1 | 1 | 1 |
 | 1, 1 | 1 | 0 | 0 |
 
+<figure class="fig">
+<svg viewBox="0 0 480 180" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ml-nn-s3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<line x1="25" y1="140" x2="150" y2="140" stroke="currentColor"/><line x1="40" y1="155" x2="40" y2="35" stroke="currentColor"/><line x1="275" y1="140" x2="400" y2="140" stroke="currentColor"/><line x1="290" y1="155" x2="290" y2="35" stroke="currentColor"/>
+<line x1="32" y1="92" x2="88" y2="148" style="stroke:var(--info)" stroke-dasharray="5 4"/><line x1="72" y1="52" x2="128" y2="108" style="stroke:var(--info)" stroke-dasharray="5 4"/>
+<circle cx="40" cy="140" r="7" style="fill:var(--bad)"/><circle cx="120" cy="60" r="7" style="fill:var(--bad)"/><circle cx="120" cy="140" r="7" style="fill:var(--good)"/><circle cx="40" cy="60" r="7" style="fill:var(--good)"/>
+<text x="152" y="144" style="fill:currentColor" font-size="12">x₁</text><text x="20" y="34" style="fill:currentColor" font-size="12">x₂</text><text x="392" y="158" style="fill:currentColor" font-size="12">h₁</text><text x="270" y="34" style="fill:currentColor" font-size="12">h₂</text>
+<line x1="170" y1="95" x2="250" y2="95" stroke="currentColor" marker-end="url(#ml-nn-s3-arrow)"/><text x="210" y="86" text-anchor="middle" style="fill:currentColor" font-size="12">hidden layer</text>
+<text x="210" y="114" text-anchor="middle" style="fill:var(--info)" font-size="12">h₁ = OR</text><text x="210" y="131" text-anchor="middle" style="fill:var(--info)" font-size="12">h₂ = NAND</text>
+<line x1="314" y1="44" x2="386" y2="116" style="stroke:var(--mark)" stroke-width="2"/>
+<circle cx="290" cy="60" r="7" style="fill:var(--bad)"/><circle cx="370" cy="140" r="7" style="fill:var(--bad)"/><circle cx="370" cy="60" r="7" style="fill:var(--good)"/>
+<text x="300" y="78" style="fill:currentColor" font-size="11">(0,0)</text><text x="382" y="136" style="fill:currentColor" font-size="11">(1,1)</text><text x="382" y="56" style="fill:currentColor" font-size="11">(0,1) (1,0)</text>
+<text x="8" y="174" style="fill:var(--info)" font-size="12">input: 1 line kaafi nahi</text><text x="270" y="174" style="fill:var(--mark)" font-size="12">ab 1 line: h₁ + h₂ = 1.5</text>
+</svg>
+<figcaption>Hidden layer points ko nayi jagah bitha deti hai: (0,1) aur (1,0) dono (h₁,h₂) = (1,1) par aa jaate hain. Ab hara (XOR = 1) aur laal (XOR = 0) ek hi line se alag ho jaate hain.</figcaption>
+</figure>
+
 Dhyan do: bias add karne se XOR separable nahi hota (bias sirf line ko khiskata hai). Ek hidden layer of 2 units kaafi hai; 2 hidden layers zaroori nahi.
 
 ### 4. Dense layer, shapes aur parameter count
@@ -154,6 +207,26 @@ Poore network $n_0 \to n_1 \to \dots \to n_L$ ke liye: $\sum_l (n_{l-1} n_l + n_
 
 Tiny example: $5 \to 3 \to 2$: $(5+1)\cdot 3 + (3+1)\cdot 2 = 18 + 8 = 26$.
 
+<figure class="fig">
+<svg viewBox="0 0 470 176" xmlns="http://www.w3.org/2000/svg">
+<line x1="40" y1="20" x2="140" y2="50" stroke="currentColor" opacity="0.6"/><line x1="40" y1="20" x2="140" y2="80" stroke="currentColor" opacity="0.6"/><line x1="40" y1="20" x2="140" y2="110" stroke="currentColor" opacity="0.6"/>
+<line x1="40" y1="50" x2="140" y2="50" stroke="currentColor" opacity="0.6"/><line x1="40" y1="50" x2="140" y2="80" stroke="currentColor" opacity="0.6"/><line x1="40" y1="50" x2="140" y2="110" stroke="currentColor" opacity="0.6"/>
+<line x1="40" y1="80" x2="140" y2="50" stroke="currentColor" opacity="0.6"/><line x1="40" y1="80" x2="140" y2="80" stroke="currentColor" opacity="0.6"/><line x1="40" y1="80" x2="140" y2="110" stroke="currentColor" opacity="0.6"/>
+<line x1="40" y1="110" x2="140" y2="50" stroke="currentColor" opacity="0.6"/><line x1="40" y1="110" x2="140" y2="80" stroke="currentColor" opacity="0.6"/><line x1="40" y1="110" x2="140" y2="110" stroke="currentColor" opacity="0.6"/>
+<line x1="40" y1="140" x2="140" y2="50" stroke="currentColor" opacity="0.6"/><line x1="40" y1="140" x2="140" y2="80" stroke="currentColor" opacity="0.6"/><line x1="40" y1="140" x2="140" y2="110" stroke="currentColor" opacity="0.6"/>
+<line x1="140" y1="50" x2="240" y2="65" stroke="currentColor" opacity="0.6"/><line x1="140" y1="50" x2="240" y2="95" stroke="currentColor" opacity="0.6"/><line x1="140" y1="80" x2="240" y2="65" stroke="currentColor" opacity="0.6"/><line x1="140" y1="80" x2="240" y2="95" stroke="currentColor" opacity="0.6"/><line x1="140" y1="110" x2="240" y2="65" stroke="currentColor" opacity="0.6"/><line x1="140" y1="110" x2="240" y2="95" stroke="currentColor" opacity="0.6"/>
+<circle cx="40" cy="20" r="10" style="fill:var(--info)"/><circle cx="40" cy="50" r="10" style="fill:var(--info)"/><circle cx="40" cy="80" r="10" style="fill:var(--info)"/><circle cx="40" cy="110" r="10" style="fill:var(--info)"/><circle cx="40" cy="140" r="10" style="fill:var(--info)"/>
+<circle cx="140" cy="50" r="10" style="fill:var(--mark)"/><circle cx="140" cy="80" r="10" style="fill:var(--mark)"/><circle cx="140" cy="110" r="10" style="fill:var(--mark)"/><circle cx="240" cy="65" r="10" style="fill:var(--good)"/><circle cx="240" cy="95" r="10" style="fill:var(--good)"/>
+<text x="40" y="168" text-anchor="middle" style="fill:currentColor" font-size="12">5 inputs</text><text x="140" y="168" text-anchor="middle" style="fill:currentColor" font-size="12">3 hidden</text><text x="240" y="168" text-anchor="middle" style="fill:currentColor" font-size="12">2 outputs</text>
+<text x="290" y="26" style="fill:var(--mark)" font-size="12">layer 1 (5 → 3):</text>
+<text x="290" y="44" style="fill:currentColor" font-size="12">W 3×5 = 15, b 3 → 18</text>
+<text x="290" y="78" style="fill:var(--good)" font-size="12">layer 2 (3 → 2):</text>
+<text x="290" y="96" style="fill:currentColor" font-size="12">W 2×3 = 6, b 2 → 8</text>
+<text x="290" y="130" style="fill:var(--mark)" font-size="13">total = 18 + 8 = 26</text>
+</svg>
+<figcaption>Har line ek weight (15 + 6), har rangeen non-input neuron ka ek bias (3 + 2). Total 26 parameters; input layer ka koi parameter nahi.</figcaption>
+</figure>
+
 Dhyan do: units (neurons) ginna parameters ginna nahi hai, aur biases bhoolna bahut common hai.
 
 ### 5. Activations aur forward pass
@@ -166,6 +239,25 @@ $\sigma'$ kyun aisa: $\sigma = (1 + e^{-z})^{-1}$, derivative $= e^{-z}/(1 + e^{
 
 Tiny example: $W = \begin{pmatrix} 1 & -1 \\ 2 & 0 \end{pmatrix}$, $b = (0, -5)$, $x = (3, 1)$. $z = (3 - 1 + 0,\; 6 + 0 - 5) = (2, 1)$. ReLU → $(2, 1)$. Agar $b_2 = -7$ hota to $z_2 = -1$ → ReLU 0.
 
+<figure class="fig">
+<svg viewBox="0 0 480 168" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ml-nn-s5-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<line x1="57" y1="45" x2="170" y2="45" stroke="currentColor"/><line x1="57" y1="125" x2="170" y2="125" stroke="currentColor"/><line x1="55" y1="53" x2="170" y2="117" stroke="currentColor"/><line x1="55" y1="117" x2="170" y2="53" stroke="currentColor"/>
+<circle cx="40" cy="45" r="17" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/><circle cx="40" cy="125" r="17" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/>
+<text x="40" y="50" text-anchor="middle" style="fill:currentColor" font-size="13">3</text><text x="40" y="130" text-anchor="middle" style="fill:currentColor" font-size="13">1</text><text x="4" y="49" style="fill:currentColor" font-size="12">x₁</text><text x="4" y="129" style="fill:currentColor" font-size="12">x₂</text>
+<text x="120" y="39" text-anchor="middle" style="fill:var(--mark)" font-size="12">1</text><text x="120" y="141" text-anchor="middle" style="fill:var(--mark)" font-size="12">0</text><text x="86" y="66" style="fill:var(--mark)" font-size="12">2</text><text x="84" y="115" style="fill:var(--mark)" font-size="12">−1</text>
+<rect x="170" y="28" width="160" height="34" rx="6" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)"/><rect x="170" y="108" width="160" height="34" rx="6" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)"/>
+<text x="250" y="50" text-anchor="middle" style="fill:currentColor" font-size="12">z₁ = 3 − 1 + 0 = 2</text><text x="250" y="130" text-anchor="middle" style="fill:currentColor" font-size="12">z₂ = 6 + 0 − 5 = 1</text>
+<text x="250" y="20" text-anchor="middle" style="fill:var(--mark)" font-size="12">b₁ = 0</text><text x="250" y="160" text-anchor="middle" style="fill:var(--mark)" font-size="12">b₂ = −5</text>
+<line x1="330" y1="45" x2="406" y2="45" stroke="currentColor" marker-end="url(#ml-nn-s5-arrow)"/><line x1="330" y1="125" x2="406" y2="125" stroke="currentColor" marker-end="url(#ml-nn-s5-arrow)"/>
+<text x="368" y="38" text-anchor="middle" style="fill:currentColor" font-size="12">ReLU</text><text x="368" y="118" text-anchor="middle" style="fill:currentColor" font-size="12">ReLU</text>
+<circle cx="425" cy="45" r="17" style="fill:var(--good);fill-opacity:0.2;stroke:var(--good)"/><circle cx="425" cy="125" r="17" style="fill:var(--good);fill-opacity:0.2;stroke:var(--good)"/>
+<text x="425" y="50" text-anchor="middle" style="fill:currentColor" font-size="13">2</text><text x="425" y="130" text-anchor="middle" style="fill:currentColor" font-size="13">1</text><text x="448" y="49" style="fill:currentColor" font-size="12">a₁</text><text x="448" y="129" style="fill:currentColor" font-size="12">a₂</text>
+<text x="180" y="90" style="fill:var(--bad)" font-size="12">b₂ = −7 hota: z₂ = −1 → ReLU 0</text>
+</svg>
+<figcaption>Forward pass: har line par input × weight, sab jodo, bias jodo — z bana. Phir ReLU: positive z waisa hi, negative z ho to 0.</figcaption>
+</figure>
+
 Dhyan do: har hidden layer par ReLU lagao — doosri layer me bhi. Output layer pe usually activation nahi (regression) ya sigmoid/softmax (classification).
 
 ### 6. Activation ke bina depth bekaar
@@ -177,6 +269,26 @@ Ye ek hi affine map $Ax + d$ hai. To 10 linear layers = 1 linear layer; XOR abhi
 Ulta, **universal approximation:** ek hidden layer jisme kaafi nonlinear units (ReLU ya sigmoid) hon, kisi bhi continuous function ko ek bounded closed set par jitna chaho utna accurately approximate kar sakti hai.
 
 Tiny example: $\mathrm{ReLU}(x) - \mathrm{ReLU}(-x) = x$ (har $x$ ke liye), aur $\mathrm{ReLU}(x) + \mathrm{ReLU}(-x) = |x|$. ReLU units jod kar kinked (piecewise linear) shapes ban jaate hain.
+
+<figure class="fig">
+<svg viewBox="0 0 480 148" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ml-nn-s6-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text x="10" y="16" style="fill:currentColor" font-size="12">bina activation: 3 layers</text>
+<rect x="10" y="26" width="62" height="28" rx="5" fill="none" stroke="currentColor"/><rect x="96" y="26" width="62" height="28" rx="5" fill="none" stroke="currentColor"/><rect x="182" y="26" width="62" height="28" rx="5" fill="none" stroke="currentColor"/>
+<text x="41" y="45" text-anchor="middle" style="fill:currentColor" font-size="12">W₁, b₁</text><text x="127" y="45" text-anchor="middle" style="fill:currentColor" font-size="12">W₂, b₂</text><text x="213" y="45" text-anchor="middle" style="fill:currentColor" font-size="12">W₃, b₃</text>
+<line x1="72" y1="40" x2="94" y2="40" stroke="currentColor" marker-end="url(#ml-nn-s6-arrow)"/><line x1="158" y1="40" x2="180" y2="40" stroke="currentColor" marker-end="url(#ml-nn-s6-arrow)"/>
+<text x="127" y="78" text-anchor="middle" style="fill:currentColor" font-size="16">=</text>
+<rect x="57" y="88" width="140" height="28" rx="5" fill="none" style="stroke:var(--bad)" stroke-width="1.5"/><text x="127" y="107" text-anchor="middle" style="fill:var(--bad)" font-size="12">A x + d (1 layer)</text>
+<text x="10" y="140" style="fill:var(--bad)" font-size="12">boundary ab bhi seedhi line</text>
+<text x="262" y="16" style="fill:var(--good)" font-size="12">ReLU jodo → kink banta hai</text>
+<line x1="262" y1="100" x2="318" y2="100" style="stroke:var(--muted)"/><polyline points="262,100 290,100 318,44" fill="none" style="stroke:var(--info)" stroke-width="2.5"/>
+<line x1="338" y1="100" x2="394" y2="100" style="stroke:var(--muted)"/><polyline points="338,44 366,100 394,100" fill="none" style="stroke:var(--info)" stroke-width="2.5"/>
+<line x1="414" y1="100" x2="470" y2="100" style="stroke:var(--muted)"/><polyline points="414,44 442,100 470,44" fill="none" style="stroke:var(--mark)" stroke-width="3"/>
+<text x="328" y="80" text-anchor="middle" style="fill:currentColor" font-size="16">+</text><text x="404" y="80" text-anchor="middle" style="fill:currentColor" font-size="16">=</text>
+<text x="290" y="120" text-anchor="middle" style="fill:currentColor" font-size="12">ReLU(x)</text><text x="366" y="120" text-anchor="middle" style="fill:currentColor" font-size="12">ReLU(−x)</text><text x="442" y="120" text-anchor="middle" style="fill:var(--mark)" font-size="12">|x|</text>
+</svg>
+<figcaption>Bina activation ke kitni bhi layers milkar ek hi linear layer A x + d hain. ReLU lagao to units jodkar mudi hui (kinked) shape ban jaati hai, jaise |x|.</figcaption>
+</figure>
 
 Dhyan do: "sigmoid hidden units + linear output = linear function" galat hai; output hidden values me linear hai, input me nahi.
 
@@ -197,6 +309,19 @@ Backprop ki shuruaat output ke pre-activation $z$ par gradient se hoti hai.
 **Softmax + CE kyun $p_k - y_k$:** $p_j = e^{z_j}/\sum_i e^{z_i}$, $\partial p_j/\partial z_k = p_j(\delta_{jk} - p_k)$. $L = -\sum_j y_j \ln p_j$, to $\partial L/\partial z_k = -\sum_j y_j(\delta_{jk} - p_k) = -y_k + p_k\sum_j y_j = p_k - y_k$ (one-hot me $\sum_j y_j = 1$).
 
 Tiny example: logits $z = (\ln 3, 0, 0)$ → $e^z = (3, 1, 1)$, $p = (0.6, 0.2, 0.2)$. True class 2: $\partial L/\partial z = (0.6, -0.8, 0.2)$.
+
+<figure class="fig">
+<svg viewBox="0 0 460 136" xmlns="http://www.w3.org/2000/svg">
+<text x="44" y="18" text-anchor="middle" style="fill:var(--muted)" font-size="12">class</text><text x="122" y="18" text-anchor="middle" style="fill:var(--muted)" font-size="12">z</text><text x="192" y="18" text-anchor="middle" style="fill:var(--muted)" font-size="12">eᶻ</text><text x="262" y="18" text-anchor="middle" style="fill:var(--muted)" font-size="12">p</text><text x="332" y="18" text-anchor="middle" style="fill:var(--muted)" font-size="12">y</text><text x="408" y="18" text-anchor="middle" style="fill:var(--mark)" font-size="12">p − y</text>
+<rect x="8" y="52" width="444" height="26" style="fill:var(--mark);fill-opacity:0.15;stroke:var(--mark)"/>
+<line x1="8" y1="26" x2="452" y2="26" style="stroke:var(--muted)"/><line x1="8" y1="104" x2="452" y2="104" style="stroke:var(--muted)"/><line x1="370" y1="8" x2="370" y2="104" style="stroke:var(--muted)"/>
+<text x="44" y="44" text-anchor="middle" style="fill:currentColor" font-size="13">1</text><text x="122" y="44" text-anchor="middle" style="fill:currentColor" font-size="13">ln 3</text><text x="192" y="44" text-anchor="middle" style="fill:currentColor" font-size="13">3</text><text x="262" y="44" text-anchor="middle" style="fill:currentColor" font-size="13">0.6</text><text x="332" y="44" text-anchor="middle" style="fill:currentColor" font-size="13">0</text><text x="408" y="44" text-anchor="middle" style="fill:var(--mark)" font-size="13">0.6</text>
+<text x="44" y="70" text-anchor="middle" style="fill:currentColor" font-size="13">2 (true)</text><text x="122" y="70" text-anchor="middle" style="fill:currentColor" font-size="13">0</text><text x="192" y="70" text-anchor="middle" style="fill:currentColor" font-size="13">1</text><text x="262" y="70" text-anchor="middle" style="fill:currentColor" font-size="13">0.2</text><text x="332" y="70" text-anchor="middle" style="fill:currentColor" font-size="13">1</text><text x="408" y="70" text-anchor="middle" style="fill:var(--mark)" font-size="13">−0.8</text>
+<text x="44" y="96" text-anchor="middle" style="fill:currentColor" font-size="13">3</text><text x="122" y="96" text-anchor="middle" style="fill:currentColor" font-size="13">0</text><text x="192" y="96" text-anchor="middle" style="fill:currentColor" font-size="13">1</text><text x="262" y="96" text-anchor="middle" style="fill:currentColor" font-size="13">0.2</text><text x="332" y="96" text-anchor="middle" style="fill:currentColor" font-size="13">0</text><text x="408" y="96" text-anchor="middle" style="fill:var(--mark)" font-size="13">0.2</text>
+<text x="122" y="126" style="fill:var(--muted)" font-size="12">eᶻ ka sum = 5, p = eᶻ / 5</text><text x="346" y="126" style="fill:var(--mark)" font-size="12">∂L/∂z = p − y</text>
+</svg>
+<figcaption>Softmax + cross-entropy: gradient bas p − y hai. True class (2) par p − 1 = −0.8 (negative: is logit ko badhao), baaki par p hi.</figcaption>
+</figure>
 
 Squared error + sigmoid me extra $p(1-p)$ factor hai; jab sigmoid saturate ho ($p \approx 0$ ya $1$) to ye ~0 ho jaata hai aur learning ruk jaati hai — chahe prediction bilkul galat ho. CE me ye problem nahi.
 
@@ -222,6 +347,25 @@ Tiny example (scalar): $\hat y = w_2\,\mathrm{ReLU}(w_1 x + b_1)$, $L = \tfrac12
 - $\partial L/\partial h = 2 \cdot w_2 = 4$; gate ($z > 0$) = 1, to $\delta = 4$.
 - $\partial L/\partial w_1 = \delta \cdot x = 12$, $\partial L/\partial b_1 = 4$.
 
+<figure class="fig">
+<svg viewBox="0 0 480 186" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ml-nn-s8-fwd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><defs><marker id="ml-nn-s8-back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--bad)"/></marker></defs>
+<text x="36" y="16" text-anchor="middle" style="fill:currentColor" font-size="12">x</text><text x="150" y="16" text-anchor="middle" style="fill:currentColor" font-size="12">z</text><text x="264" y="16" text-anchor="middle" style="fill:currentColor" font-size="12">h</text><text x="378" y="16" text-anchor="middle" style="fill:currentColor" font-size="12">ŷ</text><text x="452" y="16" text-anchor="middle" style="fill:currentColor" font-size="12">y = 4</text>
+<line x1="52" y1="48" x2="133" y2="48" stroke="currentColor" marker-end="url(#ml-nn-s8-fwd)"/><line x1="166" y1="48" x2="247" y2="48" stroke="currentColor" marker-end="url(#ml-nn-s8-fwd)"/><line x1="280" y1="48" x2="361" y2="48" stroke="currentColor" marker-end="url(#ml-nn-s8-fwd)"/><line x1="394" y1="48" x2="436" y2="48" stroke="currentColor" marker-end="url(#ml-nn-s8-fwd)"/>
+<circle cx="36" cy="48" r="16" style="fill:var(--info);fill-opacity:0.2;stroke:var(--info)"/><circle cx="150" cy="48" r="16" style="fill:var(--mark);fill-opacity:0.2;stroke:var(--mark)"/><circle cx="264" cy="48" r="16" style="fill:var(--mark);fill-opacity:0.2;stroke:var(--mark)"/><circle cx="378" cy="48" r="16" style="fill:var(--good);fill-opacity:0.2;stroke:var(--good)"/><circle cx="452" cy="48" r="16" style="fill:var(--bad);fill-opacity:0.2;stroke:var(--bad)"/>
+<text x="36" y="53" text-anchor="middle" style="fill:currentColor" font-size="13">3</text><text x="150" y="53" text-anchor="middle" style="fill:currentColor" font-size="13">3</text><text x="264" y="53" text-anchor="middle" style="fill:currentColor" font-size="13">3</text><text x="378" y="53" text-anchor="middle" style="fill:currentColor" font-size="13">6</text><text x="452" y="53" text-anchor="middle" style="fill:currentColor" font-size="13">L</text>
+<text x="93" y="40" text-anchor="middle" style="fill:var(--info)" font-size="11">w₁=1, b₁=0</text><text x="207" y="40" text-anchor="middle" style="fill:var(--info)" font-size="11">ReLU</text><text x="321" y="40" text-anchor="middle" style="fill:var(--info)" font-size="11">w₂ = 2</text>
+<text x="378" y="100" text-anchor="middle" style="fill:var(--bad)" font-size="12">∂L/∂ŷ = 2</text><text x="264" y="100" text-anchor="middle" style="fill:var(--bad)" font-size="12">∂L/∂h = 4</text><text x="150" y="100" text-anchor="middle" style="fill:var(--bad)" font-size="12">δ = 4</text>
+<line x1="452" y1="66" x2="420" y2="90" style="stroke:var(--bad)" stroke-width="1.5" marker-end="url(#ml-nn-s8-back)"/><line x1="340" y1="96" x2="304" y2="96" style="stroke:var(--bad)" stroke-width="1.5" marker-end="url(#ml-nn-s8-back)"/><line x1="226" y1="96" x2="174" y2="96" style="stroke:var(--bad)" stroke-width="1.5" marker-end="url(#ml-nn-s8-back)"/>
+<text x="322" y="86" text-anchor="middle" style="fill:var(--bad)" font-size="11">× w₂</text><text x="200" y="86" text-anchor="middle" style="fill:var(--bad)" font-size="11">× gate 1</text><text x="456" y="86" text-anchor="middle" style="fill:var(--bad)" font-size="11">ŷ − y</text>
+<text x="8" y="130" style="fill:var(--mark)" font-size="12">∂L/∂w₁ = δ·x = 12</text><text x="166" y="130" style="fill:var(--mark)" font-size="12">∂L/∂b₁ = δ = 4</text><text x="300" y="130" style="fill:var(--mark)" font-size="12">∂L/∂w₂ = 2·h = 6</text>
+<text x="8" y="160" style="fill:currentColor" font-size="12">z ≤ 0 hota: gate = 0 → δ = 0</text><text x="8" y="178" style="fill:var(--bad)" font-size="12">gradient ruk jaata (dead ReLU)</text>
+<line x1="466" y1="166" x2="404" y2="166" style="stroke:var(--bad)" stroke-width="1.5" marker-end="url(#ml-nn-s8-back)"/><rect x="394" y="150" width="6" height="32" fill="currentColor" stroke="currentColor"/><line x1="388" y1="166" x2="330" y2="166" style="stroke:var(--muted)" stroke-dasharray="3 4"/>
+<text x="310" y="170" text-anchor="middle" style="fill:var(--muted)" font-size="12">0</text><text x="432" y="158" text-anchor="middle" style="fill:var(--bad)" font-size="11">gradient</text><text x="358" y="158" text-anchor="middle" style="fill:var(--muted)" font-size="11">gate 0</text>
+</svg>
+<figcaption>Upar forward values (3, 3, 3, 6), neeche laal gradient ulta behta hai: 2 → 4 → δ = 4. Weight ka gradient = δ × us weight ka input. ReLU gate 0 ho to gradient wahin ruk jaata hai.</figcaption>
+</figure>
+
 Dhyan do: agar sab hidden weights shuru me barabar hon to har unit ko same gradient milta hai aur wo hamesha identical rehte hain (symmetry). Isliye random initialisation.
 
 ### 9. Ek SGD step
@@ -230,6 +374,26 @@ SGD (stochastic gradient descent): ek example (ya chhota batch) ka gradient lo a
 $$w \leftarrow w - \eta\, \nabla_w L$$
 
 Tiny example 1: $\hat y = wx$, $L = \tfrac12(\hat y - y)^2$, $w = 1$, $(x, y) = (2, 4)$, $\eta = 0.1$. $\hat y = 2$, $\nabla = (2 - 4)\cdot 2 = -4$, new $w = 1 + 0.4 = 1.4$. Agar $L = (\hat y - y)^2$ hota: $\nabla = -8$, new $w = 1.8$.
+
+<figure class="fig">
+<svg viewBox="0 0 480 174" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ml-nn-s9-step" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--mark)"/></marker></defs>
+<line x1="30" y1="150" x2="262" y2="150" stroke="currentColor"/><line x1="40" y1="158" x2="40" y2="20" stroke="currentColor"/>
+<polyline points="48,32.4 52,40.6 56,48.6 60,56.2 64,63.6 68,70.7 72,77.4 76,83.8 80,90 84,95.8 88,101.4 92,106.6 96,111.6 100,116.2 104,120.6 108,124.7 112,128.4 116,131.9 120,135 124,137.8 128,140.4 132,142.7 136,144.6 140,146.2 144,147.6 148,148.7 152,149.4 156,149.8 160,150 164,149.8 168,149.4 172,148.7 176,147.6 180,146.2 184,144.6 188,142.7 192,140.4 196,137.8 200,135 204,131.8 208,128.4 212,124.6 216,120.6 220,116.2 224,111.6 228,106.6 232,101.4 236,95.8 240,90 244,83.8 248,77.4 252,70.6 256,63.6" fill="none" style="stroke:var(--info)" stroke-width="2.5"/>
+<line x1="48" y1="42" x2="116" y2="144" style="stroke:var(--bad)" stroke-dasharray="4 3"/>
+<line x1="80" y1="150" x2="80" y2="90" style="stroke:var(--muted)" stroke-dasharray="2 3"/><line x1="112" y1="150" x2="112" y2="128.4" style="stroke:var(--muted)" stroke-dasharray="2 3"/>
+<line x1="84" y1="81" x2="115" y2="119.4" style="stroke:var(--mark)" stroke-width="2" marker-end="url(#ml-nn-s9-step)"/>
+<circle cx="80" cy="90" r="5" style="fill:var(--bad)"/><circle cx="112" cy="128.4" r="5" style="fill:var(--good)"/><circle cx="160" cy="150" r="4" fill="none" style="stroke:var(--muted)"/>
+<text x="80" y="166" text-anchor="middle" style="fill:currentColor" font-size="12">1</text><text x="112" y="166" text-anchor="middle" style="fill:currentColor" font-size="12">1.4</text><text x="160" y="166" text-anchor="middle" style="fill:currentColor" font-size="12">2</text><text x="266" y="154" style="fill:currentColor" font-size="12">w</text><text x="24" y="22" style="fill:currentColor" font-size="12">L</text>
+<text x="284" y="28" style="fill:var(--info)" font-size="12">L = ½(2w − 4)²</text>
+<text x="284" y="56" style="fill:var(--bad)" font-size="12">w = 1: gradient = −4</text>
+<text x="284" y="84" style="fill:currentColor" font-size="13">w ← w − η·gradient</text>
+<text x="284" y="104" style="fill:var(--good)" font-size="12">= 1 − 0.1·(−4) = 1.4</text>
+<text x="284" y="132" style="fill:var(--mark)" font-size="12">loss: 2 → 0.72 (ghata)</text>
+<text x="284" y="160" style="fill:var(--muted)" font-size="12">minimum: w = 2</text>
+</svg>
+<figcaption>w = 1 par slope −4 hai (curve daayin taraf neeche jaata hai). Gradient ki ulti taraf chhota kadam: w = 1.4, loss 2 se 0.72. Plus kar dete to loss badhta.</figcaption>
+</figure>
 
 Tiny example 2 (logistic): $w = (0,0)$, $b = 0$, $x = (1, 2)$, $y = 1$, $\eta = 0.5$. $p = \sigma(0) = 0.5$, $\partial L/\partial z = -0.5$, $\nabla_w = -0.5\,x = (-0.5, -1)$. New $w = (0.25, 0.5)$, new $b = 0.25$.
 

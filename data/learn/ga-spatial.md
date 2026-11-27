@@ -115,6 +115,34 @@ Row 1-2-3-4 me: 1 aur 3 ke beech ek square (2) hai → 1 opposite 3. Isi tarah 2
 
 **Example:** 5 regions ki ring + beech me ek circle jo sabko chhoota hai: ring (odd) → 3, hub → **4**. Agar ring 6 ki hoti → 2 + 1 = **3**.
 
+<figure class="fig">
+<svg viewBox="0 0 460 170" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<path d="M115 12A60 60 0 0 1 167 42L135.8 60A24 24 0 0 0 115 48ZM167 102A60 60 0 0 1 115 132L115 96A24 24 0 0 0 135.8 84ZM63 102A60 60 0 0 1 63 42L94.2 60A24 24 0 0 0 94.2 84Z" style="fill:var(--info);fill-opacity:0.35" stroke="currentColor" stroke-width="1.5"/>
+<path d="M167 42A60 60 0 0 1 167 102L135.8 84A24 24 0 0 0 135.8 60ZM115 132A60 60 0 0 1 63 102L94.2 84A24 24 0 0 0 115 96ZM63 42A60 60 0 0 1 115 12L115 48A24 24 0 0 0 94.2 60Z" style="fill:var(--good);fill-opacity:0.35" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="115" cy="72" r="24" style="fill:var(--mark);fill-opacity:0.35" stroke="currentColor" stroke-width="1.5"/>
+<text x="136" y="40.1" text-anchor="middle" fill="currentColor">1</text>
+<text x="157" y="76.5" text-anchor="middle" fill="currentColor">2</text>
+<text x="136" y="112.9" text-anchor="middle" fill="currentColor">1</text>
+<text x="94" y="112.9" text-anchor="middle" fill="currentColor">2</text>
+<text x="73" y="76.5" text-anchor="middle" fill="currentColor">1</text>
+<text x="94" y="40.1" text-anchor="middle" fill="currentColor">2</text>
+<text x="115" y="76.5" text-anchor="middle" fill="currentColor">3</text>
+<text x="115" y="160" text-anchor="middle" fill="currentColor">6 ki ring: 2 + hub 1 = 3</text>
+<path d="M345 12A60 60 0 0 1 402.1 53.5L367.8 64.6A24 24 0 0 0 345 48ZM380.3 120.5A60 60 0 0 1 309.7 120.5L330.9 91.4A24 24 0 0 0 359.1 91.4Z" style="fill:var(--info);fill-opacity:0.35" stroke="currentColor" stroke-width="1.5"/>
+<path d="M402.1 53.5A60 60 0 0 1 380.3 120.5L359.1 91.4A24 24 0 0 0 367.8 64.6ZM309.7 120.5A60 60 0 0 1 287.9 53.5L322.2 64.6A24 24 0 0 0 330.9 91.4Z" style="fill:var(--good);fill-opacity:0.35" stroke="currentColor" stroke-width="1.5"/>
+<path d="M287.9 53.5A60 60 0 0 1 345 12L345 48A24 24 0 0 0 322.2 64.6Z" style="fill:var(--mark);fill-opacity:0.35" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="345" cy="72" r="24" style="fill:var(--bad);fill-opacity:0.35" stroke="currentColor" stroke-width="1.5"/>
+<text x="369.7" y="42.5" text-anchor="middle" fill="currentColor">1</text>
+<text x="384.9" y="89.5" text-anchor="middle" fill="currentColor">2</text>
+<text x="345" y="118.5" text-anchor="middle" fill="currentColor">1</text>
+<text x="305.1" y="89.5" text-anchor="middle" fill="currentColor">2</text>
+<text x="320.3" y="42.5" text-anchor="middle" fill="currentColor">3</text>
+<text x="345" y="76.5" text-anchor="middle" fill="currentColor">4</text>
+<text x="345" y="160" text-anchor="middle" fill="currentColor">5 ki ring: 3 + hub 1 = 4</text>
+</svg>
+<figcaption>Number = colour. Even ring (6) me 1, 2 baari-baari se chal jaate hain. Odd ring (5) me aakhri region dono padosiyon se takrata hai, isliye colour 3. Hub sabko chhoota hai, uska colour alag: +1.</figcaption>
+</figure>
+
 **Dhyan do:** Diagonal regions jo sirf ek kone (point) par milte hain, adjacent **nahi** hain — woh same colour le sakte hain.
 
 ### 2. Cube nets
@@ -128,6 +156,38 @@ Row 1-2-3-4 me: 1 aur 3 ke beech ek square (2) hai → 1 opposite 3. Isi tarah 2
 
 **Example:** Upar wala cross net: 1↔3, 2↔4, 5↔6.
 
+<figure class="fig">
+<svg viewBox="0 0 440 148" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<rect x="30" y="48" width="34" height="34" style="fill:var(--info);fill-opacity:0.35" stroke="currentColor" stroke-width="1.5"/>
+<rect x="64" y="48" width="34" height="34" style="fill:var(--good);fill-opacity:0.35" stroke="currentColor" stroke-width="1.5"/>
+<rect x="98" y="48" width="34" height="34" style="fill:var(--info);fill-opacity:0.35" stroke="currentColor" stroke-width="1.5"/>
+<rect x="132" y="48" width="34" height="34" style="fill:var(--good);fill-opacity:0.35" stroke="currentColor" stroke-width="1.5"/>
+<rect x="64" y="14" width="34" height="34" style="fill:var(--mark);fill-opacity:0.35" stroke="currentColor" stroke-width="1.5"/>
+<rect x="64" y="82" width="34" height="34" style="fill:var(--mark);fill-opacity:0.35" stroke="currentColor" stroke-width="1.5"/>
+<text x="47" y="71" text-anchor="middle" fill="currentColor" font-size="16">1</text>
+<text x="81" y="71" text-anchor="middle" fill="currentColor" font-size="16">2</text>
+<text x="115" y="71" text-anchor="middle" fill="currentColor" font-size="16">3</text>
+<text x="149" y="71" text-anchor="middle" fill="currentColor" font-size="16">4</text>
+<text x="81" y="37" text-anchor="middle" fill="currentColor" font-size="16">5</text>
+<text x="81" y="105" text-anchor="middle" fill="currentColor" font-size="16">6</text>
+<text x="98" y="138" text-anchor="middle" fill="currentColor">same colour = opposite</text>
+<rect x="255" y="24" width="26" height="26" style="fill:var(--bad);fill-opacity:0.35" stroke="currentColor" stroke-width="1.5"/>
+<text x="268" y="42" text-anchor="middle" fill="currentColor">1</text>
+<rect x="281" y="24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="294" y="42" text-anchor="middle" fill="currentColor">2</text>
+<rect x="307" y="24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="320" y="42" text-anchor="middle" fill="currentColor">3</text>
+<rect x="333" y="24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="346" y="42" text-anchor="middle" fill="currentColor">4</text>
+<rect x="359" y="24" width="26" height="26" style="fill:var(--bad);fill-opacity:0.35" stroke="currentColor" stroke-width="1.5"/>
+<text x="372" y="42" text-anchor="middle" fill="currentColor">5</text>
+<rect x="281" y="50" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="320" y="100" text-anchor="middle" fill="currentColor" font-size="12">4 squares = side faces ki ring</text>
+<text x="320" y="118" text-anchor="middle" style="fill:var(--bad)" font-size="12">5th wala 1st par chadhega ✘</text>
+</svg>
+<figcaption>Left: ek line me ek chhod kar wale squares opposite hain (1–3, 2–4, 5–6), same colour se dikhaye. Right: 5 squares ek line me ho toh 5th wala 1st ke upar aa jaata hai, cube nahi banta.</figcaption>
+</figure>
+
 **Dhyan do:** "Sabse door wala opposite" galat hai. Alternate rule use karo.
 
 ### 3. Dice views
@@ -138,6 +198,39 @@ Row 1-2-3-4 me: 1 aur 3 ke beech ek square (2) hai → 1 opposite 3. Isi tarah 2
 
 **Example:** View 1: top 1, front 2, right 3. View 2: top 1, front 3, right 6. Ring: 2 → 3 → 6 → ? Toh 2 aur 6 do step door → **2 opposite 6**.
 
+<figure class="fig">
+<svg viewBox="0 0 480 130" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<path d="M20 45h50v50h-50zM20 45l20-20h50l-20 20M70 95l20-20V25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="55" y="40" text-anchor="middle" style="fill:var(--muted)" font-size="16">1</text>
+<text x="45" y="76" text-anchor="middle" style="fill:var(--mark)" font-size="16">2</text>
+<text x="80" y="65" text-anchor="middle" style="fill:var(--info)" font-size="16">3</text>
+<text x="55" y="115" text-anchor="middle" fill="currentColor" font-size="12">View 1</text>
+<path d="M130 45h50v50h-50zM130 45l20-20h50l-20 20M180 95l20-20V25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="165" y="40" text-anchor="middle" style="fill:var(--muted)" font-size="16">1</text>
+<text x="155" y="76" text-anchor="middle" style="fill:var(--info)" font-size="16">3</text>
+<text x="190" y="65" text-anchor="middle" style="fill:var(--mark)" font-size="16">6</text>
+<text x="165" y="115" text-anchor="middle" fill="currentColor" font-size="12">View 2</text>
+<line x1="222" y1="62" x2="240" y2="62" stroke="currentColor" stroke-width="2"/>
+<polygon points="240,57 250,62 240,67" fill="currentColor"/>
+<rect x="262" y="42" width="40" height="36" rx="5" style="fill:var(--mark);fill-opacity:0.3;stroke:var(--mark)" stroke-width="2"/>
+<text x="282" y="66" text-anchor="middle" fill="currentColor" font-size="16">2</text>
+<text x="309" y="65" text-anchor="middle" fill="currentColor">→</text>
+<rect x="316" y="42" width="40" height="36" rx="5" style="fill:none;stroke:var(--info)" stroke-width="2"/>
+<text x="336" y="66" text-anchor="middle" fill="currentColor" font-size="16">3</text>
+<text x="363" y="65" text-anchor="middle" fill="currentColor">→</text>
+<rect x="370" y="42" width="40" height="36" rx="5" style="fill:var(--mark);fill-opacity:0.3;stroke:var(--mark)" stroke-width="2"/>
+<text x="390" y="66" text-anchor="middle" fill="currentColor" font-size="16">6</text>
+<text x="417" y="65" text-anchor="middle" fill="currentColor">→</text>
+<rect x="424" y="42" width="40" height="36" rx="5" style="fill:none;stroke:var(--info)" stroke-width="2"/>
+<text x="444" y="66" text-anchor="middle" fill="currentColor" font-size="16">?</text>
+<path d="M282 40Q336 12 390 40" fill="none" style="stroke:var(--mark)" stroke-width="2"/>
+<text x="336" y="14" text-anchor="middle" style="fill:var(--mark)">do step door = opposite</text>
+<text x="363" y="100" text-anchor="middle" fill="currentColor" font-size="12">top same → side faces ki ring</text>
+<text x="363" y="120" text-anchor="middle" style="fill:var(--mark)" font-size="14">2 opposite 6</text>
+</svg>
+<figcaption>Dono views me top 1 hai. Front → right padho: 2 → 3, phir 3 → 6. Ring 2 → 3 → 6 → ? ban gayi; ring me do step door wale faces (2 aur 6) opposite hain.</figcaption>
+</figure>
+
 **Dhyan do:** "Opposite faces ka sum 7" sirf standard die par hota hai. Question me "not a standard die" ho toh ye rule bilkul mat lagao.
 
 ### 4. Paper folding and punching
@@ -145,6 +238,34 @@ Row 1-2-3-4 me: 1 aur 3 ke beech ek square (2) hai → 1 opposite 3. Isi tarah 2
 **Rule:** Kholte waqt folds ko **ulte order** me kholo (aakhri fold pehle). Har kholne par har chhed crease ke across reflect hota hai: crease se same doori, doosri taraf. $k$ folds → ek punch se max $2^k$ chhed.
 
 **Example:** Square ko left-onto-right modo (crease beech me, vertical), phir top-onto-bottom (crease horizontal). Ek chhed karo. Pehle horizontal fold kholo → 2 chhed (upar-neeche mirror). Phir vertical kholo → 4 chhed, chaaron quadrant me ek-ek, symmetric.
+
+<figure class="fig">
+<svg viewBox="0 0 480 140" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<rect x="35" y="20" width="90" height="90" fill="none" style="stroke:var(--muted)" stroke-dasharray="3 4"/>
+<rect x="80" y="65" width="45" height="45" fill="none" stroke="currentColor" stroke-width="2"/>
+<circle cx="98" cy="92" r="5" style="fill:var(--mark)"/>
+<text x="80" y="130" text-anchor="middle" fill="currentColor" font-size="12">1. do fold, 1 punch</text>
+<line x1="139" y1="65" x2="173" y2="65" stroke="currentColor"/>
+<polygon points="173,60 183,65 173,70" fill="currentColor"/>
+<rect x="195" y="20" width="90" height="90" fill="none" style="stroke:var(--muted)" stroke-dasharray="3 4"/>
+<rect x="240" y="20" width="45" height="90" fill="none" stroke="currentColor" stroke-width="2"/>
+<line x1="240" y1="65" x2="285" y2="65" stroke="currentColor" stroke-dasharray="5 4"/>
+<circle cx="258" cy="92" r="5" style="fill:var(--mark)"/>
+<circle cx="258" cy="38" r="5" style="fill:var(--info)"/>
+<text x="240" y="130" text-anchor="middle" fill="currentColor" font-size="12">2. upar kholo: 2</text>
+<line x1="299" y1="65" x2="333" y2="65" stroke="currentColor"/>
+<polygon points="333,60 343,65 333,70" fill="currentColor"/>
+<rect x="355" y="20" width="90" height="90" fill="none" stroke="currentColor" stroke-width="2"/>
+<line x1="355" y1="65" x2="445" y2="65" stroke="currentColor" stroke-dasharray="5 4"/>
+<line x1="400" y1="20" x2="400" y2="110" stroke="currentColor" stroke-dasharray="5 4"/>
+<circle cx="418" cy="92" r="5" style="fill:var(--mark)"/>
+<circle cx="418" cy="38" r="5" style="fill:var(--info)"/>
+<circle cx="382" cy="92" r="5" style="fill:var(--info)"/>
+<circle cx="382" cy="38" r="5" style="fill:var(--info)"/>
+<text x="400" y="130" text-anchor="middle" fill="currentColor" font-size="12">3. left kholo: 4</text>
+</svg>
+<figcaption>Orange = asli punch, blue = reflection se bane chhed. Aakhri fold pehle kholo: chhed horizontal crease ke paar reflect hua (2). Phir pehla fold kholo: dono chhed vertical crease ke paar reflect hue (4).</figcaption>
+</figure>
 
 **Diagonal fold:** Bottom-left aadha top-right par moda (crease = diagonal). Chhed $(a, b)$ par ho toh doosra chhed $(b, a)$ par — diagonal ke across reflection x aur y ko swap karta hai.
 
@@ -160,6 +281,45 @@ Row 1-2-3-4 me: 1 aur 3 ke beech ek square (2) hai → 1 opposite 3. Isi tarah 2
 
 **Example:** L shape: $(0,0), (0,1), (0,2), (1,2)$. Rotate: $(2,0), (1,0), (0,0), (0,1)$ — upar wali figure ka beech wala grid.
 
+<figure class="fig">
+<svg viewBox="0 0 460 154" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<path d="M50 42h84v84h-84zM78 42v84M106 42v84M50 70h84M50 98h84" fill="none" style="stroke:var(--muted)"/>
+<rect x="50" y="42" width="28" height="28" style="fill:var(--info);fill-opacity:0.6" stroke="none"/>
+<rect x="50" y="70" width="28" height="28" style="fill:var(--info);fill-opacity:0.6" stroke="none"/>
+<rect x="50" y="98" width="28" height="28" style="fill:var(--info);fill-opacity:0.6" stroke="none"/>
+<rect x="78" y="98" width="28" height="28" style="fill:var(--mark)" stroke="none"/>
+<text x="64" y="36" text-anchor="middle" style="fill:var(--muted)" font-size="11">0</text>
+<text x="41" y="60" text-anchor="middle" style="fill:var(--muted)" font-size="11">0</text>
+<text x="92" y="36" text-anchor="middle" style="fill:var(--muted)" font-size="11">1</text>
+<text x="41" y="88" text-anchor="middle" style="fill:var(--muted)" font-size="11">1</text>
+<text x="120" y="36" text-anchor="middle" style="fill:var(--muted)" font-size="11">2</text>
+<text x="41" y="116" text-anchor="middle" style="fill:var(--muted)" font-size="11">2</text>
+<path d="M220 42h84v84h-84zM248 42v84M276 42v84M220 70h84M220 98h84" fill="none" style="stroke:var(--muted)"/>
+<rect x="276" y="42" width="28" height="28" style="fill:var(--info);fill-opacity:0.6" stroke="none"/>
+<rect x="248" y="42" width="28" height="28" style="fill:var(--info);fill-opacity:0.6" stroke="none"/>
+<rect x="220" y="42" width="28" height="28" style="fill:var(--info);fill-opacity:0.6" stroke="none"/>
+<rect x="220" y="70" width="28" height="28" style="fill:var(--mark)" stroke="none"/>
+<text x="234" y="36" text-anchor="middle" style="fill:var(--muted)" font-size="11">0</text>
+<text x="211" y="60" text-anchor="middle" style="fill:var(--muted)" font-size="11">0</text>
+<text x="262" y="36" text-anchor="middle" style="fill:var(--muted)" font-size="11">1</text>
+<text x="211" y="88" text-anchor="middle" style="fill:var(--muted)" font-size="11">1</text>
+<text x="290" y="36" text-anchor="middle" style="fill:var(--muted)" font-size="11">2</text>
+<text x="211" y="116" text-anchor="middle" style="fill:var(--muted)" font-size="11">2</text>
+<text x="92" y="20" text-anchor="middle" style="fill:var(--muted)" font-size="11">x →</text>
+<text x="22" y="88" text-anchor="middle" style="fill:var(--muted)" font-size="11">y ↓</text>
+<text x="172" y="72" text-anchor="middle" fill="currentColor" font-size="12">90° CW</text>
+<text x="172" y="92" text-anchor="middle" fill="currentColor" font-size="18">→</text>
+<text x="92" y="146" text-anchor="middle" fill="currentColor" font-size="12">Original</text>
+<text x="262" y="146" text-anchor="middle" fill="currentColor" font-size="12">90° clockwise</text>
+<text x="326" y="40" fill="currentColor">(x,y) → (2−y, x)</text>
+<text x="326" y="64" style="fill:var(--info)">(0,0) → (2,0)</text>
+<text x="326" y="82" style="fill:var(--info)">(0,1) → (1,0)</text>
+<text x="326" y="100" style="fill:var(--info)">(0,2) → (0,0)</text>
+<text x="326" y="118" style="fill:var(--mark)">(1,2) → (0,1)</text>
+</svg>
+<figcaption>Har cell par formula lagao (m = 2). Bar ka column x = 0 ghoom kar top row y = 0 ban gaya; orange paon (1,2) se (0,1) par aa gaya. x aur y ki jagah badli hai, yahi rotation ki pehchaan hai.</figcaption>
+</figure>
+
 **Dhyan do:** Rotation me x aur y **hamesha swap** hote hain. Agar tumhare answer me sirf x badla (y same), toh tumne mirror bana diya. 90° anticlockwise: $(x, y) \to (y,\ m - x)$; 180°: $(m - x,\ m - y)$.
 
 ### 6. Mirror and water images
@@ -170,6 +330,36 @@ Row 1-2-3-4 me: 1 aur 3 ke beech ek square (2) hai → 1 opposite 3. Isi tarah 2
 
 **Example:** L ka paon $(1, 2)$: vertical mirror → $(1, 2)$ (beech ka column, same); bar $(0, y) \to (2, y)$. Water image → bar $(0, 0..2)$ same column, paon $(1, 0)$ upar chala gaya.
 
+<figure class="fig">
+<svg viewBox="0 0 440 148" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<path d="M30 26h78v78h-78zM56 26v78M82 26v78M30 52h78M30 78h78" fill="none" style="stroke:var(--muted)"/>
+<rect x="30" y="26" width="26" height="26" style="fill:var(--info);fill-opacity:0.6" stroke="none"/>
+<rect x="30" y="52" width="26" height="26" style="fill:var(--info);fill-opacity:0.6" stroke="none"/>
+<rect x="30" y="78" width="26" height="26" style="fill:var(--info);fill-opacity:0.6" stroke="none"/>
+<rect x="56" y="78" width="26" height="26" style="fill:var(--mark)" stroke="none"/>
+<text x="69" y="124" text-anchor="middle" fill="currentColor" font-size="12">Original</text>
+<path d="M181 26h78v78h-78zM207 26v78M233 26v78M181 52h78M181 78h78" fill="none" style="stroke:var(--muted)"/>
+<rect x="233" y="26" width="26" height="26" style="fill:var(--info);fill-opacity:0.6" stroke="none"/>
+<rect x="233" y="52" width="26" height="26" style="fill:var(--info);fill-opacity:0.6" stroke="none"/>
+<rect x="233" y="78" width="26" height="26" style="fill:var(--info);fill-opacity:0.6" stroke="none"/>
+<rect x="207" y="78" width="26" height="26" style="fill:var(--mark)" stroke="none"/>
+<text x="220" y="124" text-anchor="middle" fill="currentColor" font-size="12">Vertical mirror</text>
+<text x="220" y="141" text-anchor="middle" style="fill:var(--muted)" font-size="12">(x,y) → (2−x, y)</text>
+<path d="M332 26h78v78h-78zM358 26v78M384 26v78M332 52h78M332 78h78" fill="none" style="stroke:var(--muted)"/>
+<rect x="332" y="78" width="26" height="26" style="fill:var(--info);fill-opacity:0.6" stroke="none"/>
+<rect x="332" y="52" width="26" height="26" style="fill:var(--info);fill-opacity:0.6" stroke="none"/>
+<rect x="332" y="26" width="26" height="26" style="fill:var(--info);fill-opacity:0.6" stroke="none"/>
+<rect x="358" y="26" width="26" height="26" style="fill:var(--mark)" stroke="none"/>
+<text x="371" y="124" text-anchor="middle" fill="currentColor" font-size="12">Water image</text>
+<text x="371" y="141" text-anchor="middle" style="fill:var(--muted)" font-size="12">(x,y) → (x, 2−y)</text>
+<line x1="144.5" y1="20" x2="144.5" y2="110" style="stroke:var(--info)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="144.5" y="14" text-anchor="middle" style="fill:var(--info)" font-size="12">aaina</text>
+<path d="M332 16q5-5 10 0t10 0t10 0t10 0t10 0t10 0" fill="none" style="stroke:var(--info)" stroke-width="2"/>
+<text x="398" y="20" style="fill:var(--info)" font-size="12">paani</text>
+</svg>
+<figcaption>Vertical mirror: bar left column se right column me gaya, paon (1,2) wahi raha. Water image: bar wahi raha, paon neeche (1,2) se upar (1,0) chala gaya. Dono me bar khada hi hai, leta nahi.</figcaption>
+</figure>
+
 **Dhyan do:** Mirror kabhi orientation (khada/leta) nahi badalta; rotation badalta hai.
 
 ### 7. Mirror clock
@@ -179,6 +369,33 @@ Row 1-2-3-4 me: 1 aur 3 ke beech ek square (2) hai → 1 opposite 3. Isi tarah 2
 **Kyun:** Mirror left-right palat deta hai. Hand jo 12 se clockwise $\theta$ angle par hai, mirror me $360° - \theta$ par dikhta hai. $360° - \theta$ wala time = 12:00 se utna hi pehle.
 
 **Example:** Mirror me 4:37 dikhe → $11{:}60 - 4{:}37 = 7{:}23$.
+
+<figure class="fig">
+<svg viewBox="0 0 460 148" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<circle cx="70" cy="70" r="50" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M70 27L70 20M91.5 32.8L95 26.7M107.2 48.5L113.3 45M113 70L120 70M107.2 91.5L113.3 95M91.5 107.2L95 113.3M70 113L70 120M48.5 107.2L45 113.3M32.8 91.5L26.7 95M27 70L20 70M32.8 48.5L26.7 45M48.5 32.8L45 26.7" fill="none" stroke="currentColor"/>
+<text x="70" y="40" text-anchor="middle" style="fill:var(--muted)" font-size="11">12</text>
+<line x1="70" y1="70" x2="87.2" y2="89.5" style="stroke:var(--mark)" stroke-width="4"/>
+<line x1="70" y1="70" x2="43.2" y2="99.7" style="stroke:var(--info)" stroke-width="2"/>
+<circle cx="70" cy="70" r="3" fill="currentColor"/>
+<text x="70" y="140" text-anchor="middle" fill="currentColor">aaine me 4:37</text>
+<circle cx="220" cy="70" r="50" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M220 27L220 20M241.5 32.8L245 26.7M257.2 48.5L263.3 45M263 70L270 70M257.2 91.5L263.3 95M241.5 107.2L245 113.3M220 113L220 120M198.5 107.2L195 113.3M182.8 91.5L176.7 95M177 70L170 70M182.8 48.5L176.7 45M198.5 32.8L195 26.7" fill="none" stroke="currentColor"/>
+<text x="220" y="40" text-anchor="middle" style="fill:var(--muted)" font-size="11">12</text>
+<line x1="220" y1="70" x2="202.8" y2="89.5" style="stroke:var(--mark)" stroke-width="4"/>
+<line x1="220" y1="70" x2="246.8" y2="99.7" style="stroke:var(--info)" stroke-width="2"/>
+<circle cx="220" cy="70" r="3" fill="currentColor"/>
+<text x="220" y="140" text-anchor="middle" fill="currentColor">asli time 7:23</text>
+<line x1="145" y1="20" x2="145" y2="124" style="stroke:var(--info)" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="145" y="14" text-anchor="middle" style="fill:var(--info)" font-size="12">aaina</text>
+<text x="420" y="48" text-anchor="end" fill="currentColor" font-size="17">11:60</text>
+<text x="420" y="72" text-anchor="end" fill="currentColor" font-size="17">− 4:37</text>
+<line x1="340" y1="80" x2="424" y2="80" stroke="currentColor" stroke-width="1.5"/>
+<text x="420" y="102" text-anchor="end" style="fill:var(--good)" font-size="17">= 7:23</text>
+<text x="376" y="128" text-anchor="middle" style="fill:var(--muted)" font-size="12">12:00 ko 11:60 likho</text>
+</svg>
+<figcaption>Aaina har sui ko 12 ki line ke doosri taraf utne hi angle par dikhata hai (left-right palat). Isliye asli time = 11:60 − 4:37 = 7:23.</figcaption>
+</figure>
 
 **Dhyan do:** $12 - 4 = 8$, $60 - 37 = 23$ → "8:23" galat — ek ghanta borrow bhool gaye. Agar shown time 12:xx ho, toh 12 ko 0 maano: 12:20 dikhe → $11{:}60 - 0{:}20 = 11{:}40$.
 
@@ -192,6 +409,26 @@ Row 1-2-3-4 me: 1 aur 3 ke beech ek square (2) hai → 1 opposite 3. Isi tarah 2
 
 **Example:** $n = 4$ apex lines, $k = 2$ horizontals → $2 \times 6 = 12$.
 
+<figure class="fig">
+<svg viewBox="0 0 464 160" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<polygon points="110,14 95,75 155,75" style="fill:var(--mark);fill-opacity:0.35" stroke="none"/>
+<path d="M110 14L20 136M110 14L80 136M110 14L140 136M110 14L200 136" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path d="M65 75H155M20 136H200" fill="none" style="stroke:var(--info)" stroke-width="2"/>
+<text x="20" y="152" text-anchor="middle" fill="currentColor" font-size="12">1</text>
+<text x="80" y="152" text-anchor="middle" fill="currentColor" font-size="12">2</text>
+<text x="140" y="152" text-anchor="middle" fill="currentColor" font-size="12">3</text>
+<text x="200" y="152" text-anchor="middle" fill="currentColor" font-size="12">4</text>
+<text x="163" y="79" style="fill:var(--info)" font-size="12">h1</text>
+<text x="208" y="140" style="fill:var(--info)" font-size="12">h2</text>
+<text x="244" y="32" fill="currentColor">Har triangle =</text>
+<text x="244" y="50" style="fill:var(--mark)">2 apex lines + 1 horizontal</text>
+<text x="244" y="80" fill="currentColor">4 apex lines → 6 jode</text>
+<text x="244" y="98" style="fill:var(--info)">2 horizontals (h1, h2)</text>
+<text x="244" y="128" style="fill:var(--good)" font-size="15">Total = 2 × 6 = 12</text>
+</svg>
+<figcaption>Orange triangle = apex lines 2 aur 4 + horizontal h1. Aise hi 4 lines me se 2 chunne ke 6 tareeke, aur har jode ke saath h1 ya h2: 6 × 2 = 12 triangles.</figcaption>
+</figure>
+
 **Dhyan do:** Sides aur base ko ginna mat bhoolo — woh bhi apex lines / horizontals hain.
 
 ### 9. Counting squares in a grid
@@ -201,6 +438,25 @@ Row 1-2-3-4 me: 1 aur 3 ke beech ek square (2) hai → 1 opposite 3. Isi tarah 2
 **Kyun:** $k \times k$ square ka top-left kona horizontally $m - k + 1$ jagah aur vertically $n - k + 1$ jagah rakh sakte ho.
 
 **Example:** 4 × 3: $k=1$: $4 \times 3 = 12$; $k=2$: $3 \times 2 = 6$; $k=3$: $2 \times 1 = 2$. Total **20**.
+
+<figure class="fig">
+<svg viewBox="0 0 420 134" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<path d="M25 12h88v66h-88zM47 12v66M69 12v66M91 12v66M25 34h88M25 56h88" fill="none" style="stroke:var(--muted)"/>
+<rect x="25" y="12" width="22" height="22" style="fill:var(--mark);fill-opacity:0.25;stroke:var(--mark)" stroke-width="2"/>
+<path d="M36 23h67M36 45h67M36 67h67" fill="none" style="stroke:var(--info)" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.1 21.9"/>
+<text x="69" y="98" text-anchor="middle" fill="currentColor">1×1: 4 × 3 = 12</text>
+<path d="M166 12h88v66h-88zM188 12v66M210 12v66M232 12v66M166 34h88M166 56h88" fill="none" style="stroke:var(--muted)"/>
+<rect x="166" y="12" width="44" height="44" style="fill:var(--mark);fill-opacity:0.25;stroke:var(--mark)" stroke-width="2"/>
+<path d="M177 23h45M177 45h45" fill="none" style="stroke:var(--info)" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.1 21.9"/>
+<text x="210" y="98" text-anchor="middle" fill="currentColor">2×2: 3 × 2 = 6</text>
+<path d="M307 12h88v66h-88zM329 12v66M351 12v66M373 12v66M307 34h88M307 56h88" fill="none" style="stroke:var(--muted)"/>
+<rect x="307" y="12" width="66" height="66" style="fill:var(--mark);fill-opacity:0.25;stroke:var(--mark)" stroke-width="2"/>
+<path d="M318 23h23" fill="none" style="stroke:var(--info)" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.1 21.9"/>
+<text x="351" y="98" text-anchor="middle" fill="currentColor">3×3: 2 × 1 = 2</text>
+<text x="210" y="124" text-anchor="middle" style="fill:var(--good)" font-size="15">Total = 12 + 6 + 2 = 20</text>
+</svg>
+<figcaption>Orange = ek k × k square. Har blue dot ek jagah hai jahan us square ka top-left cell baith sakta hai. Dots gino: 12, 6, 2. Sab sizes jodo: 20.</figcaption>
+</figure>
 
 **Dhyan do:** Sirf unit squares (12) gin kar ruk jaana sabse common galti.
 
@@ -212,11 +468,58 @@ Row 1-2-3-4 me: 1 aur 3 ke beech ek square (2) hai → 1 opposite 3. Isi tarah 2
 - Cube, centre se, space diagonal ke **perpendicular** → **regular hexagon** (6 edges ke midpoints).
 - Cylinder, axis ke perpendicular → circle; **tilted** cut jo sirf curved surface kaate → **ellipse**.
 
+<figure class="fig">
+<svg viewBox="0 0 520 142" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<path d="M22,92L42,72L88,72M42,72L42,26" fill="none" style="stroke:var(--muted)" stroke-dasharray="3 3"/>
+<polygon points="22,69 68,69 88,49 42,49" style="fill:var(--info);fill-opacity:0.4;stroke:var(--info)" stroke-width="2"/>
+<path d="M22,92L68,92L68,46L22,46L22,92M22,46L42,26L88,26L68,46M68,92L88,72L88,26" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="55" y="116" text-anchor="middle" fill="currentColor" font-size="12">parallel cut →</text>
+<text x="55" y="133" text-anchor="middle" style="fill:var(--info)" font-size="12">square</text>
+<path d="M160,92L180,72L226,72M180,72L180,26" fill="none" style="stroke:var(--muted)" stroke-dasharray="3 3"/>
+<polygon points="160,46 226,26 206,92" style="fill:var(--mark);fill-opacity:0.4;stroke:var(--mark)" stroke-width="2"/>
+<path d="M160,92L206,92L206,46L160,46L160,92M160,46L180,26L226,26L206,46M206,92L226,72L226,26" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="193" y="116" text-anchor="middle" fill="currentColor" font-size="12">corner cut →</text>
+<text x="193" y="133" text-anchor="middle" style="fill:var(--mark)" font-size="12">equilateral triangle</text>
+<path d="M366,92L346,72L300,72M346,72L346,26" fill="none" style="stroke:var(--muted)" stroke-dasharray="3 3"/>
+<polygon points="356,82 366,69 343,46 310,36 300,49 323,72" style="fill:var(--good);fill-opacity:0.4;stroke:var(--good)" stroke-width="2"/>
+<path d="M320,92L366,92L366,46L320,46L320,92M320,46L300,26L346,26L366,46M320,92L300,72L300,26" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="333" y="116" text-anchor="middle" fill="currentColor" font-size="12">diagonal ke ⟂ cut →</text>
+<text x="333" y="133" text-anchor="middle" style="fill:var(--good)" font-size="12">regular hexagon</text>
+<path d="M437 34V84A28 9 0 0 0 493 84V34" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path d="M437 34A28 9 0 1 0 493 34A28 9 0 1 0 437 34Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path d="M437 72A29.7 8 -19.7 1 0 493 52A29.7 8 -19.7 1 0 437 72Z" style="fill:var(--bad);fill-opacity:0.4;stroke:var(--bad)" stroke-width="2"/>
+<text x="465" y="116" text-anchor="middle" fill="currentColor" font-size="12">tilted cut →</text>
+<text x="465" y="133" text-anchor="middle" style="fill:var(--bad)" font-size="12">ellipse</text>
+</svg>
+<figcaption>Rangeen hissa = kati hui surface. Corner cut ki teeno sides face diagonals hain (sab barabar), isliye equilateral. Centre se, space diagonal ke perpendicular cut chhe edges ke midpoints se guzarta hai: hexagon.</figcaption>
+</figure>
+
 **Dhyan do:** Corner cut ko "right triangle" sochna galat — teeno sides barabar hain.
 
 ### 11. Pieces jodna (assembly)
 
 **Method:** (1) Khaali jagah ka **area** (cells) gino; option ka area match hona chahiye. (2) Phir shape match karo — option ko **rotate** karke try karo. (3) Agar "not flipped" likha hai, toh mirror image wala piece **reject**.
+
+<figure class="fig">
+<svg viewBox="0 0 460 136" xmlns="http://www.w3.org/2000/svg" font-size="13">
+<path d="M30 30h20v20h-20zM30 50h20v20h-20zM30 70h20v20h-20zM50 70h20v20h-20z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="50" y="18" text-anchor="middle" fill="currentColor" font-size="12">khaali jagah</text>
+<text x="50" y="110" text-anchor="middle" fill="currentColor" font-size="12">4 cells</text>
+<path d="M135 30h20v20h-20zM135 50h20v20h-20zM135 70h20v20h-20zM155 70h20v20h-20zM175 70h20v20h-20z" style="fill:var(--bad);fill-opacity:0.3;stroke:var(--bad)" stroke-width="1.5"/>
+<text x="165" y="18" text-anchor="middle" fill="currentColor" font-size="12">(A)</text>
+<text x="165" y="110" text-anchor="middle" style="fill:var(--bad)" font-size="12">5 cells ✘</text>
+<text x="165" y="127" text-anchor="middle" style="fill:var(--muted)" font-size="12">area alag</text>
+<path d="M245 40h20v20h-20zM265 40h20v20h-20zM285 40h20v20h-20zM245 60h20v20h-20z" style="fill:var(--good);fill-opacity:0.3;stroke:var(--good)" stroke-width="1.5"/>
+<text x="275" y="18" text-anchor="middle" fill="currentColor" font-size="12">(B)</text>
+<text x="275" y="110" text-anchor="middle" style="fill:var(--good)" font-size="12">4 cells ✔</text>
+<text x="275" y="127" text-anchor="middle" style="fill:var(--muted)" font-size="12">ghumao → fit</text>
+<path d="M380 30h20v20h-20zM380 50h20v20h-20zM380 70h20v20h-20zM360 70h20v20h-20z" style="fill:var(--bad);fill-opacity:0.3;stroke:var(--bad)" stroke-width="1.5"/>
+<text x="380" y="18" text-anchor="middle" fill="currentColor" font-size="12">(C)</text>
+<text x="380" y="110" text-anchor="middle" style="fill:var(--bad)" font-size="12">mirror piece ✘</text>
+<text x="380" y="127" text-anchor="middle" style="fill:var(--muted)" font-size="12">flip mana ho toh</text>
+</svg>
+<figcaption>(A) area se hi kat gaya. (B) ko 90° ghumao toh khaali jagah me baith jaata hai. (C) us shape ka mirror hai: kitna bhi ghumao, bina palte fit nahi hoga.</figcaption>
+</figure>
 
 **Dhyan do:** Mirror piece area aur shape dono me "almost" fit lagta hai — flip allowed hai ya nahi, stem me dekho.
 
