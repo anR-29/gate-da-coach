@@ -434,7 +434,7 @@ section.card { overflow-x: auto; }
 .lesson details { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin: 10px 0 18px; background: var(--panel); }
 .lesson details > summary { cursor: pointer; font-weight: 600; color: var(--info); min-height: 28px; }
 .lesson details[open] > summary { margin-bottom: 6px; }
-.fig { margin: 22px 0; color: var(--ink); }
+.fig { margin: 22px 0; color: var(--ink); overflow-x: auto; }
 .fig svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
 .fig figcaption { text-align: center; font-size: 13px; color: var(--muted); margin-top: 8px; }
 /* hints, 10-second check, Seekho piece, "Kahan atke?" */

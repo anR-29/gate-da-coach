@@ -1,0 +1,192 @@
+{
+ "ps-clt-sum-05": [
+  "Sawaal total load ka hai, yaani 64 independent weights ka sum — per-parcel average ka nahi. Sum mein kya add hota hai: SD ya variance?",
+  "Sum $S$ ke liye $E[S]=n\\mu=64\\times2$, $\\mathrm{Var}(S)=n\\sigma^2=64\\times0.5^2$, aur SD uska square root.",
+  "$\\mathrm{Var}(S)=64\\times0.25$ nikalo, phir uska root lo. Trap: variance ko hi SD bol dena, ya SD ko seedha 64 se multiply kar dena."
+ ],
+ "ps-clt-sum-06": [
+  "1640 kg ki limit total weight pe hai, to 25 iid weights ke sum $S$ ka mean aur SD chahiye. 'Exceeds' matlab right tail.",
+  "$E[S]=25\\times64$, $\\mathrm{SD}(S)=10\\sqrt{25}$; phir $z=\\dfrac{1640-E[S]}{\\mathrm{SD}(S)}$ aur $P=1-\\Phi(z)$.",
+  "$E[S]=1600$, $\\mathrm{SD}(S)=50$. Ab $z$ nikalo aur right tail lo. Trap: SD ko $25\\times10=250$ lena — tab $z=0.16$ aata hai, jo galat hai."
+ ],
+ "ps-clt-sum-07": [
+  "Population wahi hai, sirf $n$ 16 se 144 hua. SE $n$ pe kaise depend karta hai — $1/n$ ya $1/\\sqrt n$?",
+  "$SE=\\sigma/\\sqrt n$. Pehle $n=16$ se $\\sigma=1.5\\times\\sqrt{16}$ nikalo, phir $\\sigma/\\sqrt{144}$.",
+  "$\\sigma=1.5\\times4=6$. Ab ise $\\sqrt{144}$ se divide karo. Trap: SE ko $16/144$ se scale karna — sahi factor $\\sqrt{16/144}$ hai."
+ ],
+ "ps-clt-sum-08": [
+  "$\\bar X$ ka spread SE hota hai, $\\sigma=12$ nahi. Aur $48$ se $54$ ka interval mean 50 ke around symmetric nahi hai — dono ends ka $z$ alag aayega.",
+  "$SE=12/\\sqrt{36}$; $z_1=(48-50)/SE$, $z_2=(54-50)/SE$; $P=\\Phi(z_2)-\\Phi(z_1)$, aur $\\Phi(-a)=1-\\Phi(a)$.",
+  "$SE=2$, to $z_1=-1$ aur $z_2=2$. Ab $\\Phi(2)-\\Phi(-1)$ nikalo. Trap: $\\Phi(-1)$ ki jagah $\\Phi(1)$ ghata dena."
+ ],
+ "ps-clt-sum-09": [
+  "CLT kiske baare mein hai — sum/mean ke, ya har ek $X_i$ ke? Har statement mein dekho claim mean ka hai, SD ka, ya shape ka.",
+  "$E[S_n]=n\\mu$ (exact, har $n$), $\\mathrm{SD}(S_n)=\\sigma\\sqrt n$, $SE(\\bar X)=\\sigma/\\sqrt n$; normal shape sirf sum/mean ko bade $n$ pe milti hai.",
+  "SE wale option ke liye $\\sigma/\\sqrt{400}$ aur $\\sigma/\\sqrt{100}$ compare karo. Trap: sochna ki bada $n$ data ko hi normal bana deta hai."
+ ],
+ "ps-clt-sum-10": [
+  "$\\hat p$ 225 Bernoulli (0/1) values ka sample mean hai, to iska spread SE hai. '$\\le0.16$' mean 0.2 se neeche hai — left tail.",
+  "$E[\\hat p]=0.2$, $SE=\\sqrt{0.2\\times0.8/225}$; $z=(0.16-0.2)/SE$ aur $P=\\Phi(z)$.",
+  "$\\sqrt{0.16}=0.4$ aur $\\sqrt{225}=15$, to $SE=0.4/15$. Ab $z$ nikalo; negative $z$ ke liye $\\Phi(-a)=1-\\Phi(a)$. Trap: $0.4$ ko hi SE maan lena."
+ ],
+ "ps-ci-compute-05": [
+  "Yahan ulta kaam hai: interval diya hai, $\\sigma$ nikalna hai. Interval ki aadhi width hi margin of error hai.",
+  "Margin $=(43.92-36.08)/2=1.96\\,\\sigma/\\sqrt{81}$; isse $\\sigma$ solve karo.",
+  "Margin $=3.92$, to $SE=3.92/1.96=2$. Ab $SE=\\sigma/9$ se $\\sigma$ nikalo. Trap: poori width 7.84 ko margin maan lena, ya SE pe hi ruk jaana."
+ ],
+ "ps-ci-compute-06": [
+  "Confidence 90% hai, 95% nahi — do $z$ values di hain, sahi wali chuno. Aur sirf lower limit chahiye.",
+  "90% mein har tail mein $0.05$ bachta hai, to $z_{0.05}$ lagega: lower $=72-1.645\\times10/\\sqrt{25}$.",
+  "$SE=10/5=2$. Ab $1.645\\times2$ ko 72 se ghatao. Trap: aadat se $1.96$ use kar lena, ya upper limit de dena."
+ ],
+ "ps-ci-compute-07": [
+  "$s^2=6.25$ variance hai, SD nahi — pehle $s$ nikalo. $\\sigma$ unknown aur $n=25$ chhota hai, to teen critical values mein se kaunsi lagegi?",
+  "$\\bar x\\pm t_{0.025,\\,24}\\,s/\\sqrt n$ with $s=\\sqrt{6.25}$, $n=25$; two-sided 95% mein har tail $0.025$.",
+  "$s=2.5$, $SE=2.5/5=0.5$. Ab sahi $t$ se multiply karke 12 ke dono taraf lagao. Trap: 6.25 ko seedha $s$ ki jagah daalna, ya $t_{0.05}$ lena."
+ ],
+ "ps-ci-compute-08": [
+  "Condition total width pe hai, margin pe nahi — width margin ka double hoti hai. 'Smallest $n$' ek integer hoga.",
+  "Width $=2\\times1.96\\times10/\\sqrt n\\le5$, yaani $1.96\\times10/\\sqrt n\\le2.5$, to $n\\ge(1.96\\times10/2.5)^2$.",
+  "$1.96\\times10/2.5=7.84$; ab iska square nikalo aur upar round karo. Trap: 5 ko hi margin maan lena, ya neeche round karna."
+ ],
+ "ps-ci-compute-09": [
+  "Sab options ek hi SE se nikalte hain. Har option mein dekho: margin poocha hai ya width, 95% hai ya 99%, aur $n$ badalne pe kya scale hota hai.",
+  "$SE=20/\\sqrt{100}$; margin $=z\\times SE$ ($1.96$ for 95%, $2.576$ for 99%); width $=2\\times$ margin; margin $\\propto1/\\sqrt n$.",
+  "$SE=2$, to 95% margin $=1.96\\times2$. Isse width aur 99% interval khud check karo. Trap: $n$ 4 guna hone pe margin ko 4 se divide karna."
+ ],
+ "ps-ci-compute-10": [
+  "$\\bar x$ same hai, to centre nahi badlega — sirf margin badlega. $n$ 40 se 360 hua, yaani 9 guna.",
+  "Centre $=(46.5+55.5)/2$, margin $=(55.5-46.5)/2$; margin $\\propto1/\\sqrt n$, to naya margin $=$ purana $/\\sqrt9$.",
+  "Centre 51, purana margin 4.5. Ab margin ko $\\sqrt9$ se divide karke 51 ke dono taraf lagao. Trap: margin ko 9 se divide karna."
+ ],
+ "ps-ci-interpret-05": [
+  "95% procedure ki long-run coverage hai: har interval $\\mu$ ko 0.95 probability se cover karta hai. Sawaal 'do not contain' wale intervals ka hai.",
+  "Har interval ke miss hone ki probability $1-0.95$; expected count $=200\\times(1-0.95)$.",
+  "Miss probability $=0.05$. Ab ise 200 se multiply karo. Trap: cover karne wale intervals gin lena, ya sirf ek tail ($2.5\\%$) lena."
+ ],
+ "ps-ci-interpret-06": [
+  "Dono intervals ek hi sample se bane hain, to centre same hona chahiye — check karo. Phir dekho kaunsa interval zyada chauda hai.",
+  "Margin $=z\\,\\sigma/\\sqrt n$; 99% ka $z$ (2.576) 90% ke $z$ (1.645) se bada hota hai, to 99% interval wider hota hai.",
+  "$A$ ka centre $(21.424+26.576)/2=24$; $B$ ka bhi nikalo aur widths compare karo. Trap: computed interval ke liye '$\\mu$ andar hai with probability 0.99' bolna."
+ ],
+ "ps-ci-interpret-07": [
+  "Statement mein teen cheezein hain: $\\mu$, $\\sigma$ aur $\\bar X$. Inme se kaunsi sample badalne pe badalti hai?",
+  "Frequentist CI mein $\\mu$ ek fixed (unknown) number hai; $\\bar X$ random variable hai, isliye ends $\\bar X\\pm1.96\\sigma/\\sqrt n$ random hain.",
+  "Socho 100 alag samples lo: $\\mu$ wahi rahega, par har baar $\\bar X$ naya aayega. Trap: '$\\mu$ 95% time interval mein girta hai' — hilta interval hai, $\\mu$ nahi."
+ ],
+ "ps-ci-interpret-08": [
+  "Har test ka apna matching CI hota hai: 5% ↔ 95%, 1% ↔ 99%, 10% ↔ 90%. Diya hua interval sirf 5% wale test ka faisla seedha deta hai.",
+  "Rule: two-sided level-$\\alpha$ test $\\mu_0$ ko reject karta hai iff $\\mu_0$ $(1-\\alpha)$ CI ke bahar ho. CI $=22\\pm z\\times1$ with $z=1.645,\\ 1.96,\\ 2.576$.",
+  "99% CI $=22\\pm2.576=(19.424,\\ 24.576)$; dekho 24.2 iske andar hai ya bahar, aur 90% CI khud banao. Trap: '5% pe reject hua to 1% pe bhi hoga'."
+ ],
+ "ps-ci-interpret-09": [
+  "Dono ne alag-alag samples liye hain. Interval kis cheez ke around banta hai — $\\mu$ ke, ya apne sample ke $\\bar x$ ke?",
+  "CI $=\\bar x\\pm$ margin; $\\bar x$ sample pe depend karta hai. Har interval $\\mu$ ko 0.95 probability se cover karta hai, aur samples independent hain.",
+  "'Both contain $\\mu$' ke liye $0.95\\times0.95$ nikalo aur 0.95 se compare karo. Trap: 'at least one must contain' — dono miss bhi kar sakte hain ($0.05^2>0$)."
+ ],
+ "ps-ci-interpret-10": [
+  "$\\sigma$ known aur $n$ fixed hai. Har statement mein poochho: kya random hai ($\\bar X$) aur kya constant hai (margin, $\\mu$)?",
+  "Margin $=1.96\\sigma/\\sqrt n$ har sample ke liye same; centre $=\\bar X$ random. Coverage 0.95 data se pehle ki probability hai, guarantee nahi.",
+  "100 intervals mein cover karne walon ki ginti Binomial$(100,0.95)$ hai — socho 'exactly 95' pakka hai ya sirf average. Trap: long-run average ko har baar ki guarantee maan lena."
+ ],
+ "ps-test-select-06": [
+  "Ye $3\\times4$ contingency table pe independence test hai. df table ke size se aata hai, 500 logon ki ginti se nahi.",
+  "Independence test: df $=(r-1)(c-1)$ with $r=3$, $c=4$.",
+  "$r-1=2$ aur $c-1=3$; ab multiply karo. Trap: cells gin lena ($3\\times4$), ya goodness-of-fit wala 'categories $-1$' lagana."
+ ],
+ "ps-test-select-07": [
+  "Test $\\sigma$ (spread) ka hai, mean ka nahi — to statistic variance wala hoga. Dhyan do: $s=3$ aur $\\sigma_0=2$ SD hain, variance nahi.",
+  "$\\chi^2=\\dfrac{(n-1)s^2}{\\sigma_0^2}$ with $n-1=16$, $s^2=3^2$, $\\sigma_0^2=2^2$.",
+  "$s^2=9$ aur $\\sigma_0^2=4$; ab inhe $n-1$ ke saath formula mein daalo. Trap: SDs ko square kiye bina daalna, ya $n=17$ use karna."
+ ],
+ "ps-test-select-08": [
+  "Sawaal mean ka hai. Do cheezein dekho: $\\sigma=4$ records se known hai, aur data normal hai. $n=10$ chhota hai — par kya sirf isse test badalta hai?",
+  "Mean + $\\sigma$ known (normal data) → $z=\\dfrac{\\bar x-\\mu_0}{\\sigma/\\sqrt n}\\sim N(0,1)$, kisi bhi $n$ pe. $t_{n-1}$ tab lagta hai jab $\\sigma$ ki jagah $s$ ho.",
+  "SE $=4/\\sqrt{10}$ hoga. Ab dekho kis option mein ye SE sahi distribution ke saath hai. Trap: 'chhota sample = $t$' — $t$ ka trigger unknown $\\sigma$ hai."
+ ],
+ "ps-test-select-09": [
+  "Har pairing mein do cheezein check karo: test ka type sahi hai (mean / variance / counts)? Aur df sahi hai?",
+  "Mean, $\\sigma$ unknown → $t_{n-1}$. Ek variance → $\\chi^2_{n-1}$. Goodness of fit → $\\chi^2$, df $=k-1$. Independence → $\\chi^2$, df $=(r-1)(c-1)$.",
+  "Smoking × disease ek $2\\times2$ table hai: df $=(2-1)(2-1)$ nikalo aur 299 se milao. Trap: variance ke sawaal pe 'normal sample' dekh ke $t$ chun lena."
+ ],
+ "ps-test-select-10": [
+  "Model ratio $2:1:1$ bolta hai, to expected counts barabar nahi honge. Pehle 80 plants ko is ratio mein baanto.",
+  "$E=80\\times\\frac24,\\ 80\\times\\frac14,\\ 80\\times\\frac14$; phir $\\chi^2=\\sum\\dfrac{(O-E)^2}{E}$ with $O=48,14,18$.",
+  "$E=40,20,20$, to $O-E=8,-6,-2$. Ab har square ko apne $E$ se divide karke jodo. Trap: teeno ka $E=80/3$ lena, ya $O$ se divide karna."
+ ],
+ "ps-test-logic-05": [
+  "p-value fixed hai (0.04), $\\alpha$ badal raha hai. Poochha hai: kin $\\alpha$ pe decision 'reject' aayega?",
+  "Rule: reject $H_0$ iff $p\\le\\alpha$, yaani $0.04\\le\\alpha$.",
+  "Do values try karo: $\\alpha=0.01$ pe $0.04\\le0.01$ sach hai kya? Aur $\\alpha=0.10$ pe? Trap: inequality ki direction ulti likh dena."
+ ],
+ "ps-test-logic-06": [
+  "Pehle $z$ banana hai ($\\sigma$ known, $n=25$). $H_1:\\mu<50$ left-tailed hai, to p-value left tail ka area hai — double nahi hoga.",
+  "$z=\\dfrac{45.2-50}{10/\\sqrt{25}}$; $p=P(Z\\le z)=\\Phi(z)$, aur $\\Phi(-a)=1-\\Phi(a)$.",
+  "$SE=2$, to $z=-4.8/2=-2.4$. Ab $\\Phi(-2.4)$ ko given value se likho. Trap: tail ko 2 se multiply karna, ya $\\Phi(2.4)$ hi de dena."
+ ],
+ "ps-test-logic-07": [
+  "Ek hi $z=1.75$ se teen alag $H_1$ ke p-values ban rahe hain. Tail $H_1$ se decide hota hai: right, left, ya dono.",
+  "$H_1:\\mu>\\mu_0$: $p=1-\\Phi(1.75)$. $H_1:\\mu<\\mu_0$: $p=\\Phi(1.75)$. Two-sided: $p=2(1-\\Phi(1.75))$. Phir reject iff $p\\le0.05$.",
+  "Right tail $=1-0.9599=0.0401$. Ab ise double karke 0.05 se compare karo, aur left-tailed case alag se dekho. Trap: 'one-sided reject hua to two-sided bhi hoga'."
+ ],
+ "ps-test-logic-08": [
+  "Test two-sided hai, to rejection region dono tails mein hai: $t<-2.131$ ya $t>2.131$. Observed $t$ negative hai.",
+  "Two-sided rule: reject $H_0$ iff $|t|>t_{0.025,15}=2.131$. Yahan $|t|=|-2.50|$.",
+  "$|t|=2.50$ ko 2.131 se compare karo, phir wording dekho. Trap: $-2.50<2.131$ likh ke 'fail to reject' bolna, ya decision ke saath '$P(H_0)$' jod dena."
+ ],
+ "ps-test-logic-09": [
+  "p-value $=P(\\text{itna ya isse zyada extreme result}\\mid H_0)$. $H_1$ 'zyada heads' bolta hai, to extreme ka matlab 7 ya usse zyada heads.",
+  "$H_0$ ke under $X\\sim\\text{Bin}(8,0.5)$: $p=P(X\\ge7)=\\dfrac{\\binom87+\\binom88}{2^8}$.",
+  "$\\binom87=8$, $\\binom88=1$ aur $2^8=256$. Ab fraction nikalo. Trap: sirf $P(X=7)$ lena — 8 heads bhi 'at least as extreme' mein aata hai."
+ ],
+ "ps-errors-power-05": [
+  "Pehle dekho sach kya hai aur decision kya hua: email genuine hai ($H_0$ true), aur filter ne use spam bola ($H_0$ reject).",
+  "Type I: true $H_0$ ko reject karna (false alarm). Type II: $H_1$ true ho par $H_0$ reject na karna (miss).",
+  "2×2 table banao: rows = decision (flag / not flag), columns = sach (genuine / spam). 'Genuine + flag' wala cell dhoondo. Trap: Type I aur II ko ulta yaad rakhna."
+ ],
+ "ps-errors-power-06": [
+  "Type II error $H_1$ ke under hota hai: $p=0.8$ sach hai, phir bhi $H_0$ reject nahi hua. Reject sirf 'all 4 heads' pe hota hai.",
+  "$\\beta=P(\\text{fail to reject}\\mid p=0.8)=1-P(\\text{4 heads}\\mid p=0.8)=1-0.8^4$.",
+  "$0.8^4=0.4096$ — ye power hai. Ab isse $\\beta$ nikalo. Trap: $p=0.5$ use karna (wo $\\alpha$ deta hai), ya power ko hi $\\beta$ bol dena."
+ ],
+ "ps-errors-power-07": [
+  "Yahan ulta sawaal hai: $\\alpha=0.05$ diya hai, cut-off $c$ nikalna hai. $H_1:\\mu>50$ one-sided hai, to poora $\\alpha$ right tail mein hai.",
+  "$\\alpha=P(\\bar X>c\\mid\\mu=50)=0.05\\Rightarrow c=50+z_{0.05}\\times\\dfrac{10}{\\sqrt{25}}$.",
+  "$SE=10/5=2$. Ab sahi $z$ ko 2 se multiply karke 50 mein jodo. Trap: aadat se $1.96$ lena — wo two-sided 5% ke liye hai."
+ ],
+ "ps-errors-power-08": [
+  "Har option ek conditional probability hai. Pehle dekho condition kya hai ($H_0$ true ya $H_1$ true), phir event (reject ya fail to reject).",
+  "$H_0$ true: reject $=\\alpha=0.05$, fail to reject $=0.95$. $H_1$ true: reject $=$ power $=0.80$, fail to reject $=\\beta=1-0.80$.",
+  "2×2 table bhar lo: column '$H_0$ true' mein $0.05,\\ 0.95$; column '$H_1$ true' mein $0.80$ aur baaki. Trap: $P(H_0\\text{ true}\\mid\\text{reject})$ ko $\\alpha$ samajhna — condition ulti hai."
+ ],
+ "ps-errors-power-09": [
+  "Rejections do jagah se aate hain: true $H_0$ wale tests (galti se) aur true $H_1$ wale tests (sahi detection). Dono ki rate alag hai.",
+  "Expected rejections $=900\\times P(\\text{reject}\\mid H_0)+100\\times P(\\text{reject}\\mid H_1)=900\\times0.05+100\\times0.8$.",
+  "$900\\times0.05=45$ false alarms. Ab detections nikal ke jodo. Trap: sirf ek group ginna, ya $\\alpha$ ko saare 1000 tests pe lagana."
+ ],
+ "ps-estimator-05": [
+  "Yahan sum of squares ko $n=5$ se divide kiya hai, $n-1$ se nahi. Kya ye estimator average mein $\\sigma^2$ deta hai?",
+  "$E\\big[\\sum(X_i-\\bar X)^2\\big]=(n-1)\\sigma^2$, to $E\\big[\\frac1n\\sum(X_i-\\bar X)^2\\big]=\\frac{n-1}{n}\\sigma^2$ with $n=5$, $\\sigma^2=20$.",
+  "Factor $\\frac{n-1}{n}=\\frac45$ hai. Ab ise 20 se multiply karo. Trap: ise unbiased maan ke 20 likhna, ya factor ulta ($\\frac54$) lagana."
+ ],
+ "ps-estimator-06": [
+  "$T$ do sample means ka simple average hai, saare 50 values ka mean nahi. Dono means independent hain aur unke variances alag hain.",
+  "$\\mathrm{Var}(T)=\\frac1{2^2}\\big[\\mathrm{Var}(\\bar X_1)+\\mathrm{Var}(\\bar X_2)\\big]$ with $\\mathrm{Var}(\\bar X_1)=\\sigma^2/10$, $\\mathrm{Var}(\\bar X_2)=\\sigma^2/40$.",
+  "$\\frac{\\sigma^2}{10}+\\frac{\\sigma^2}{40}=\\frac{\\sigma^2}{8}$. Ab constant $\\frac12$ ka square bahar lagao. Trap: 2 se divide karna (4 ki jagah), ya $\\sigma^2/50$ maan lena."
+ ],
+ "ps-estimator-07": [
+  "Do alag sawaal hain: bias ($E[T]$) aur precision ($\\mathrm{Var}(T)$). $T_2$ mein ek weight negative hai — dekho isse mean aur variance pe kya asar hota hai.",
+  "$E[aX_1+bX_2]=(a+b)\\mu$; independent ke liye $\\mathrm{Var}(aX_1+bX_2)=(a^2+b^2)\\sigma^2$. $T_1$: $a=b=\\frac12$. $T_2$: $a=2$, $b=-1$.",
+  "$\\mathrm{Var}(T_1)=(\\frac14+\\frac14)\\sigma^2=\\frac{\\sigma^2}2$. Ab $T_2$ ke liye $a^2+b^2$ nikalo aur ratio dekho. Trap: minus sign dekh ke variances ghata dena — $(-1)^2=+1$."
+ ],
+ "ps-estimator-08": [
+  "9 values ka sum 10 se divide ho raha hai, 9 se nahi — to $T$ sample mean nahi hai. Bias $=E[T]-\\mu$, sign ke saath.",
+  "$E[T]=\\dfrac{E[X_1]+\\dots+E[X_9]}{10}=\\dfrac{9\\mu}{10}$ with $\\mu=20$; phir $\\mu$ ghatao.",
+  "$E[T]=9\\times20/10=18$. Ab bias $=E[T]-20$ nikalo. Trap: $E[T]$ ko hi bias bol dena, ya sign chhod dena."
+ ],
+ "ps-estimator-09": [
+  "'Unbiased estimate of variance' ka matlab $s^2$ — isme divisor kya hota hai, $n$ ya $n-1$?",
+  "$s^2=\\dfrac{\\sum(x_i-\\bar x)^2}{n-1}$ with $n=5$; pehle $\\bar x=(3+5+7+9+11)/5$ nikalo.",
+  "$\\bar x=7$, deviations $-4,-2,0,2,4$. Ab squares jodo aur sahi divisor lagao. Trap: 5 se divide karna, ya root le kar SD de dena."
+ ]
+}

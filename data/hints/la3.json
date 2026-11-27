@@ -1,0 +1,162 @@
+{
+ "la-rank-rref-07": [
+  "Rows ko dhyan se dekho: $R_2=(6,-3,9)$ aur $R_1=(2,-1,3)$ mein seedha rishta hai. Sawal ye hai ki reduce karne ke baad kaun si rows bachti hain.",
+  "Rank = row reduction ke baad pivots ki ginti. $R_2-3R_1$ karo, phir $R_3$ mein se $R_1$ ka multiple ghata ke dekho ki wo zero hoti hai ya nahi.",
+  "$R_2-3R_1=(0,0,0)$. Ab $R_3-\\tfrac12R_1$ nikalo: kya ye bhi zero hai? Trap: ek dependent row milte hi independent $R_3$ ko bhi hata dena, ya bina reduce kiye rows ginna."
+ ],
+ "la-rank-rref-08": [
+  "Teeno rows non-zero hain aur koi kisi ka multiple nahi, par rank ginne se pehle check karo: kya $R_3$ baaki do rows ka sum hai?",
+  "$R_1+R_2=(2+1,\\,1+0,\\,0+3)$ nikalo aur $R_3=(3,1,3)$ se compare karo. Jo row combination nikle wo reduce hoke zero ho jaati hai; bachi independent rows = rank.",
+  "$R_3-R_1-R_2=(0,0,0)$, to ek row gayi. Ab dekho $R_1=(2,1,0)$ aur $R_2=(1,0,3)$ ek doosre ke multiple hain ya nahi. Trap: bina reduce kiye teeno rows gin lena."
+ ],
+ "la-rank-rref-09": [
+  "Har option ko alag se check karo. $R_2=(-2,4,-2)$ ko $R_1=(1,-2,1)$ ke saath dekho: sign ulta, size double.",
+  "Rule: ek dependent row sirf ek row hatati hai. Rank = reduce karne ke baad bachi independent rows; $R_3=(0,3,1)$ ka pivot column 2 mein hai.",
+  "$R_2+2R_1$ entry-by-entry nikalo. Phir socho: kya $(0,3,1)$ kisi number se multiply hoke $(1,-2,1)$ ban sakti hai? Trap: 'no zero row' dekh ke rank 3 maan lena, ya $R_3$ ko bhi drop kar dena."
+ ],
+ "la-rank-rref-10": [
+  "Stem ne do steps de diye: dono reduced rows $(0,0,1)$ hain. Sawal ye hai ki do barabar rows mein se kitni hatengi — ek ya dono?",
+  "Echelon form tak jao: new $R_3-$ new $R_2$ karo. Rank = bachi non-zero rows (pivots). Columns se ginne pe bhi same rank aana chahiye.",
+  "New $R_3-$ new $R_2=(0,0,0)$, par new $R_2=(0,0,1)$ wahin hai. Ab pivots gino. Trap: barabar rows dekh ke dono kaat dena, ya $C_2=2C_1$ dekh ke $C_3$ ko bhi bhool jaana."
+ ],
+ "la-rank-rref-11": [
+  "Is $3\\times4$ matrix mein koi row doosri ka seedha multiple nahi dikhti. Isliye aankh se mat gino; pehle column 1 ke neeche zeros banao.",
+  "Operations: $R_2-2R_1$ aur $R_3+R_1$. Phir dono nayi rows ko aapas mein compare karo: kya ek doosri ka multiple hai?",
+  "$R_2-2R_1=(0,-3,2,-2)$. Ab $R_3+R_1$ nikalo aur dekho wo is row ka kitna guna hai. Trap: 'koi multiple nahi dikha' bol ke teeno rows gin lena."
+ ],
+ "la-rank-rref-12": [
+  "$k$ do jagah hai: $R_2$ ke beech mein aur $R_3$ ke end mein. $R_1=(1,2,3)$ se dono rows ko reduce karke dekho kya bachta hai.",
+  "$R_2-2R_1=(0,k-4,0)$ aur $R_3-3R_1=(0,0,k+5-9)$. Rank = 1 + in dono mein se jitni rows non-zero hain.",
+  "Dono reduced rows mein $k-4$ aata hai, par alag columns mein. $k=4$ pe kitni rows zero hoti hain — ek ya dono? Trap: $k=4$ pe sirf ek row hatana."
+ ],
+ "la-rank-rref-13": [
+  "Is $4\\times4$ matrix mein koi zero row ya seedha multiple nahi hai, phir bhi rows gin ke mat likho. Column 1 ko $R_1$ se saaf karo aur aage badho.",
+  "Steps: $R_3-R_1$, $R_4-2R_1$; phir $R_2=(0,1,1,1)$ se column 2 saaf karo. Aakhir mein non-zero rows gino.",
+  "$R_3-R_1=(0,-1,1,-2)$ aur $R_4-2R_1=(0,-2,0,-3)$. Ab inme $R_2$ aur $2R_2$ jodo aur dono results compare karo. Trap: $(0,-1,1,-2)$ ko $-R_2$ samajh lena; entries dhyan se dekho."
+ ],
+ "la-rank-rref-14": [
+  "$t$ sirf last column ki last entry mein hai. Pehle bina $t$ wale hisse ko reduce karo, phir dekho $t$ kahan bachta hai. Columns $C_1,C_2,C_3$ pe bhi nazar daalo.",
+  "$R_2-2R_1$ aur $R_3-R_1$ nikalo, phir unka difference lo: row $(0,0,0,\\ast)$ banegi. Rank 2 ya 3 isi $\\ast$ ke zero hone pe depend karta hai.",
+  "$R_2-2R_1=(0,1,1,-1)$, $R_3-R_1=(0,1,1,t-1)$. Difference nikalo. Columns wale option ke liye $C_1+C_2$ ko $C_3$ se compare karo. Trap: teesra pivot column 4 mein hai, column 3 mein nahi."
+ ],
+ "la-rank-nullity-06": [
+  "Free variables unknowns (columns) mein se aate hain, rows mein se nahi. Yahan columns 9 hain aur reduction ke baad 3 non-zero rows bachi hain.",
+  "Non-zero rows = pivots = rank. Free variables = nullity = $n-\\operatorname{rank}$, jahan $n$ = columns ki ginti $=9$.",
+  "Rank $=3$ hai (4 nahi, kyunki ek row zero ho gayi). Ab $9$ mein se ghatao. Trap: $4-3$ karna (rows se ghatana) ya $9-4$ karna."
+ ],
+ "la-rank-nullity-07": [
+  "General solution mein do free parameters $s,t$ hain. Ye null space ka dimension batata hai; rank usse nikalna hai.",
+  "Rank–nullity: $\\operatorname{rank}A+\\dim N(A)=n$, jahan $n$ = columns $=5$ (solution vectors ke 5 components bhi yahi bolte hain).",
+  "Dono vectors independent hain, to $\\dim N(A)=2$. Ab $5$ mein se ghatao. Trap: nullity ko hi rank bol dena, ya rows ki ginti mein se ghatana."
+ ],
+ "la-rank-nullity-08": [
+  "Null space ka dimension columns ke beech ki dependencies ginta hai. Yahan ek hi dependency di hai: $c_4=c_1+c_2$. Rows 7 hain, par wo is ginti mein nahi aate.",
+  "Rank = independent columns ki ginti $=3$ ($c_1,c_2,c_3$). Nullity $=n-\\operatorname{rank}$ with $n=4$ columns.",
+  "$c_1+c_2-c_4=0$ ko $Xv=0$ ki tarah likho: $v=(1,1,0,-1)^T$. Aise kitne independent $v$ hain? Trap: $7-3$ karna, ya tall matrix ko full column rank maan lena."
+ ],
+ "la-rank-nullity-09": [
+  "Do alag null spaces hain: $N(A)$ input side ($\\mathbb{R}^8$) mein, $N(A^T)$ output side ($\\mathbb{R}^5$) mein. Dono ke liye rank same hai, par 'columns' alag.",
+  "$\\dim N(A)=8-\\operatorname{rank}$ aur $\\dim N(A^T)=5-\\operatorname{rank}$, kyunki $A^T$ ek $8\\times5$ matrix hai. Rank dono ka $3$.",
+  "$\\dim N(A)=8-3=5$. Ab $A^T$ ke liye $5-3$ nikal ke jodo. Trap: dono mein 8 use karna, ya dono mein 5."
+ ],
+ "la-rank-nullity-10": [
+  "Rank nahi diya, isliye har option ko kisi ek possible rank $r$ se match karna hai. $A$ ke 5 columns aur 4 rows hain.",
+  "$\\dim N(A)=5-r$ aur $\\dim N(A^T)=4-r$, with $0\\le r\\le4$. Pair ke dono numbers ek hi $r$ se aane chahiye.",
+  "Pair $(2,2)$ test karo: $5-r=2$ se $r=3$, par tab $4-r=1$ aata hai, 2 nahi. Baaki options aise hi check karo. Trap: $A$ aur $A^T$ ki nullity barabar maan lena."
+ ],
+ "la-rank-nullity-11": [
+  "Sizes pe dhyan do: $AB$ $3\\times3$ hai, $BA$ $5\\times5$ hai. 'Always true' poocha hai, to galat sabit karne ke liye ek counterexample kaafi hai.",
+  "$\\operatorname{rank}(BA)\\le\\min(\\operatorname{rank}A,\\operatorname{rank}B)\\le3$. Nullity = columns − rank. $B$ ke sirf 3 columns hain, $A$ ke 5.",
+  "$A=(I_3\\;\\;0)$ lo aur $B$ = $I_3$ ke neeche do zero rows. $AB$ aur $Bx=0$ ko is example pe test karo. Trap: $A$ wali property (columns zyada) ko $B$ pe laga dena."
+ ],
+ "la-solvability-07": [
+  "Do ranks diye hain aur wo alag hain: $2$ aur $3$. Unknowns ki ginti dekhne se pehle ye socho ki $b$ jodne se rank kyun badha.",
+  "Rule: consistent iff $\\operatorname{rank}A=\\operatorname{rank}[A|b]$. Unique/infinite ka sawal sirf consistent system ke liye uthta hai.",
+  "$\\operatorname{rank}[A|b]>\\operatorname{rank}A$ ka matlab elimination mein row $(0\\;0\\;0\\,|\\,c)$, $c\\neq0$ aati hai. Is row ki equation likho. Trap: $\\operatorname{rank}[A|b]=3$ ko 3 unknowns se match karke 'unique' bolna."
+ ],
+ "la-solvability-08": [
+  "3 equations, sirf 2 unknowns: pehli do equations $x,y$ ko poora fix kar deti hain. Teesri equation ko usi point pe sach hona padega.",
+  "Pehle $x+y=3$ aur $x-y=1$ solve karo (add aur subtract). Phir $c=2x+3y$ us point pe nikalo.",
+  "Add karne se $2x=4$. Ab $y$ nikalo aur $2x+3y$ mein daalo. Trap: teesri equation ko pehli do ka sum maan lena, ya $x$ aur $y$ ki values ulat dena."
+ ],
+ "la-solvability-09": [
+  "Square matrix ke liye 'har $b$ pe exactly ek solution' ka matlab hai $A$ invertible. Har option se poochho: kya ye invertibility pakki karta hai?",
+  "Equivalent conditions ($n\\times n$): $\\det A\\neq0$ ⇔ rank $n$ ⇔ $N(A)=\\{0\\}$. Baaki options ko $\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$ pe test karo.",
+  "$\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$ mein na zero row hai na zero column, aur $b=(1,1)^T$ pe solution bhi hai. Ab $b=(1,0)^T$ try karo. Trap: ek $b$ ka solution dekh ke sab $b$ ke liye maan lena."
+ ],
+ "la-solvability-10": [
+  "'No solution' poocha hai, sirf 'singular' nahi. $\\det=0$ wali $k$ ki do values niklengi; unme se ek pe system consistent bhi ho sakta hai.",
+  "$\\det\\begin{pmatrix}k&1\\\\1&k\\end{pmatrix}=k^2-1$. Jo $k$ ise zero kare, har ek ko equations mein daal ke right sides check karo.",
+  "$k=1$ pe dono equations $x+y=1$ ban jaati hain: infinitely many. Ab doosri trouble value daal ke dono equations add karo. Trap: $\\det=0$ dekhte hi 'no solution' bol dena."
+ ],
+ "la-solvability-11": [
+  "$a$ sirf $z$ ke coefficient mein hai aur $b$ right side mein. Pehli do equations fix hain; elimination ke baad last row hi sab decide karegi.",
+  "$R_2-R_1$, $R_3-R_1$, phir $R_3-2R_2$ karo: last row $(0,0,a-5\\,|\\,b-4)$ banegi. $a-5\\neq0$ ⇒ unique; $a-5=0$ ⇒ right side dekho.",
+  "$a=4,\\ b=4$ pe last row $(0,0,-1\\,|\\,0)$ hai: ye $z$ ko fix karti hai ya free chhodti hai? Baaki options aise hi. Trap: sirf $b-4=0$ dekh ke 'infinite' bolna."
+ ],
+ "la-solvability-12": [
+  "$u$ aur $v$ dono pe $A$ lagane se $b$ milta hai, aur $b\\neq0$. Har option pe $A$ laga ke dekho ki $b$ hi wapas aata hai ya kuch aur.",
+  "Linearity: $A(\\alpha u+\\beta v)=\\alpha b+\\beta b=(\\alpha+\\beta)b$. Solution tabhi hai jab ye $b$ ke barabar ho.",
+  "$A(u+v)=2b$, jo $b$ nahi hai. Baaki teen options ke coefficients ka sum nikalo. Trap: $u-v$ chun lena — wo $Ax=0$ ka solution hai, $Ax=b$ ka nahi."
+ ],
+ "la-det-props-07": [
+  "$\\det B$ seedha nahi diya; product $\\det(AB)$ diya hai. Pehle usse $\\det B$ nikalo, phir inverse ka rule lagao.",
+  "$\\det(AB)=\\det A\\cdot\\det B$, yani $-10=2\\cdot\\det B$. Phir $\\det(B^{-1})=1/\\det B$.",
+  "$\\det B=-10/2=-5$. Ab iska reciprocal lo, sign ke saath. Trap: $\\det B$ pe hi ruk jaana, ya divide ki jagah multiply karke $-20$ lena."
+ ],
+ "la-det-props-08": [
+  "Sirf teesri row badli hai: usme $r_1$ aur $r_2$ ke multiples jode gaye hain. Na koi swap hua, na kisi row ko number se multiply kiya gaya.",
+  "Rule: $R_i\\to R_i+kR_j$ (row replacement) se det par koi factor nahi aata. Yahan ye do baar hua: $+2r_1$ aur $-5r_2$.",
+  "Pehla step $r_3\\to r_3+2r_1$ ek shear hai: is se det par kya factor aata hai? Wahi doosre step pe lagao. Trap: multipliers $2$ aur $-5$ ko det se multiply karna, ya $B$ ko singular maan lena."
+ ],
+ "la-det-props-09": [
+  "Har option ek alag operation hai. Poochho: ye swap hai, scaling hai, ya row replacement? Dekhna ye hai ki det $5$ hi rehta hai ya nahi.",
+  "Rules: $\\det A^T=\\det A$; $R_i\\to R_i+kR_j$ ⇒ no change; ek row $\\times c$ ⇒ det $\\times c$; har swap ⇒ det $\\times(-1)$.",
+  "$2R_2-R_1$ ko do steps mein todo: pehle $R_2\\to2R_2$, phir $-R_1$ jodna. Pehle step ka factor kya hai? Trap: ise simple row replacement samajhna; aur do swaps ke signs alag-alag gino."
+ ],
+ "la-det-props-10": [
+  "$B$ ke columns ko $A$ ke columns se compare karo: column 1 double hai, $a_2$ aur $a_3$ ki jagah badli hai, aur ek column mein $3a_1$ juda hai.",
+  "Column rules row rules jaise hi hain: ek column $\\times2$ ⇒ det $\\times2$; do columns swap ⇒ $\\times(-1)$; doosre column ka multiple jodna ⇒ no change.",
+  "Pehle $3a_1$ hatao: $\\det[\\,2a_1\\;a_3\\;a_2\\,]$ bacha. Ab factor $2$ aur swap ka sign lagao, $\\det A=4$ se. Trap: $2^3$ lena, ya $3a_1$ ko factor 3 ginna."
+ ],
+ "la-det-props-11": [
+  "$A$ nahi diya, sirf $AA^T=4I$. Dono taraf determinant lo; yaad rakho $4I$ ek $3\\times3$ matrix hai.",
+  "$\\det(AA^T)=\\det A\\cdot\\det A^T=(\\det A)^2$ aur $\\det(4I)=4^3$.",
+  "$(\\det A)^2=64$. Ab square root lo aur $\\det A>0$ se sign chuno. Trap: $\\det(4I)=4$ maan lena, ya square root lena bhool jaana."
+ ],
+ "la-det-props-12": [
+  "Size $4\\times4$ hai, to scalar ka power $4$ lagega, aur $(-1)^4=+1$. Har option mein dekho ki inverse, transpose aur scalar sahi tarah handle hue ya nahi.",
+  "Rules: $\\det(cM)=c^4\\det M$, $\\det(M^{-1})=1/\\det M$, $\\det M^T=\\det M$, $\\det(XY)=\\det X\\det Y$. Yahan $\\det A=3$, $\\det B=-2$.",
+  "$\\det(B^{-1}AB)=\\tfrac{1}{-2}\\cdot3\\cdot(-2)$ simplify karo. Phir $\\det(2AB)$ mein $2^4$ lagao. Trap: $2^3$ use karna, $\\det(-B)$ ka sign palat dena, ya $B^{-1}$ ka inverse bhool jaana."
+ ],
+ "la-det-poly-07": [
+  "$A$ upper triangular hai, to eigenvalues seedhe diagonal pe hain. $\\det(A+2I)$ ke liye $\\det A$ mein 2 jodna kaam nahi karega.",
+  "$\\det(A+2I)=\\prod(\\lambda_i+2)$ with $\\lambda=2,-1,1$. (Ya seedha: $A+2I$ bhi triangular hai, uska diagonal multiply karo.)",
+  "Shifted eigenvalues: $2+2=4$, $-1+2=1$, aur teesra nikalo; phir multiply karo. Trap: $\\det A+2$ ya $\\det A+\\det(2I)$ likhna, ya teeno ko add kar dena."
+ ],
+ "la-det-poly-08": [
+  "Eigenvalues diye hain aur $A$ ka polynomial $2A+I$ hai. $\\det A$ nikal ke formula mein mat daalo; har eigenvalue ko alag se badlo.",
+  "$2A+I$ ke eigenvalues $2\\lambda+1$ hain, $\\lambda=3,-1,2$ ke liye. Determinant = in teeno ka product.",
+  "$2(3)+1=7$ aur $2(-1)+1=-1$. Teesra nikalo, phir teeno multiply karo (sign dhyan se). Trap: $2\\det A+1$ karna, ya teeno ko add kar dena."
+ ],
+ "la-det-poly-09": [
+  "$\\det(A^2-cI)=0$ ka matlab: $c$, matrix $A^2$ ka eigenvalue hai — $A$ ka nahi.",
+  "$A^2$ ke eigenvalues $\\lambda^2$ hain: $1^2,\\ (-2)^2,\\ 5^2$. $\\det(A^2-cI)=\\prod(\\lambda_i^2-c)$.",
+  "$(-2)^2=+4$, to $c=-4$ pe factor $4-(-4)=8$ zero nahi hota. Baaki options aise hi check karo. Trap: $A$ ka eigenvalue $5$ ya $\\det A$ seedha utha lena."
+ ],
+ "la-det-poly-10": [
+  "$A$ nahi diya, sirf ek equation jo $A$ satisfy karta hai. Har eigenvalue bhi wahi equation satisfy karega; 'not a scalar multiple of $I$' wali shart bekaar nahi hai.",
+  "$\\lambda^2-\\lambda-6=0$ solve karo: do roots milenge. Phir $\\det(A+I)=(\\lambda_1+1)(\\lambda_2+1)$.",
+  "Roots $3$ aur $-2$ hain. Agar dono eigenvalues $3$ hote to $A=3I$ hota, jo mana hai; to dono roots aate hain. Ab product nikalo. Trap: $\\det A+\\det I$ karna."
+ ],
+ "la-det-poly-11": [
+  "Characteristic equation ke roots hi eigenvalues hain. $\\det(A+I)$ ke liye pehle wo roots chahiye; chhote integers try karo.",
+  "$\\lambda=1$ daalo: $1-6+11-6=0$, to $(\\lambda-1)$ factor hai. Bacha quadratic $\\lambda^2-5\\lambda+6$ factor karo. Phir $\\det(A+I)=\\prod(\\lambda_i+1)$.",
+  "Eigenvalues $1,2,3$ hain. Har ek mein 1 jodo aur multiply karo. Trap: cubic mein $\\lambda=-1$ daal ke sign bhool jaana, ya $\\det A+1$ karna."
+ ],
+ "la-det-poly-12": [
+  "Singular ka matlab $\\det=0$, yani matrix ka koi eigenvalue zero. Har option $A$ ka polynomial hai; uske eigenvalues $p(\\lambda)$ hain.",
+  "$\\lambda=-1,2,3$ ko har polynomial mein daalo: $\\lambda+2$, $\\lambda^2-4$, $\\lambda+6$, $\\lambda^2+\\lambda$. Koi value zero aayi to wo matrix singular.",
+  "$A+2I$: $-1+2,\\ 2+2,\\ 3+2$ — koi zero nahi. Ab $\\lambda^2-4$ aur $\\lambda^2+\\lambda$ check karo. Trap: $2$ eigenvalue hai isliye $A+2I$ singular maan lena (sign), ya $\\det A=-6$ use karna."
+ ]
+}

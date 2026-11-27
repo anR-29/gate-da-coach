@@ -1,0 +1,1386 @@
+{
+ "area": "ps",
+ "skills": {},
+ "questions": [
+  {
+   "id": "ps-clt-sum-05",
+   "skill": "ps.clt-sum",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A van carries 64 parcels. Parcel weights are independent, each with mean 2 kg and SD 0.5 kg. The mean and SD of the total load (in kg) are",
+   "figure": null,
+   "options": [
+    {
+     "text": "mean 128, SD 4",
+     "correct": true,
+     "why": "Mean $64\\times2$; variance $64\\times0.25=16$, so SD $=0.5\\sqrt{64}=4$."
+    },
+    {
+     "text": "mean 128, SD 32",
+     "correct": false,
+     "why": "Multiplied the SD by $n$: $64\\times0.5$. Variances add, so the SD grows only by $\\sqrt n$.",
+     "trap": "C4"
+    },
+    {
+     "text": "mean 128, SD 16",
+     "correct": false,
+     "why": "$16=64\\times0.25$ is the variance of the total, not its SD.",
+     "trap": "C4"
+    },
+    {
+     "text": "mean 2, SD 0.0625",
+     "correct": false,
+     "why": "These describe the average weight per parcel ($\\sigma/\\sqrt n$), not the total.",
+     "trap": "C2"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $E[S]=n\\mu=64\\times2=128$.\n2. $\\mathrm{Var}(S)=n\\sigma^2=64\\times0.25=16$, so $\\mathrm{SD}(S)=4$."
+  },
+  {
+   "id": "ps-clt-sum-06",
+   "skill": "ps.clt-sum",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A lift can safely carry 1640 kg. It is loaded with 25 passengers whose weights are iid with mean 64 kg and SD 10 kg. Using the CLT, find the probability that the total weight exceeds 1640 kg. Use $\\Phi(0.16)=0.5636$, $\\Phi(0.8)=0.7881$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.2119,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": 0.7881,
+     "why": "Gave $\\Phi(0.8)=P(\\text{total}\\le1640)$, the wrong tail.",
+     "trap": "C11"
+    },
+    {
+     "value": 0.4364,
+     "why": "Used SD $=n\\sigma=250$ for the total (or $\\sigma=10$ for the average 65.6): $z=0.16$. The SD of the sum is $\\sigma\\sqrt n=50$.",
+     "trap": "C4"
+    },
+    {
+     "value": 0.5636,
+     "why": "Used SD $=n\\sigma=250$ ($z=0.16$) and also took the wrong tail.",
+     "trap": "C4"
+    }
+   ],
+   "solution": "1. Total $S$: mean $25\\times64=1600$, SD $10\\sqrt{25}=50$.\n2. $z=(1640-1600)/50=0.8$.\n3. $P(S>1640)=1-\\Phi(0.8)=0.2119$."
+  },
+  {
+   "id": "ps-clt-sum-07",
+   "skill": "ps.clt-sum",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "With a sample of size 16, the standard error of the sample mean is 1.5. If the sample size is raised to 144 (same population), find the new standard error.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.5,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": 0.1667,
+     "why": "Scaled by $16/144$; the SE falls like $1/\\sqrt n$, so the factor is $\\sqrt{16/144}=1/3$.",
+     "trap": "C4"
+    },
+    {
+     "value": 4.5,
+     "why": "Multiplied by 3; a larger sample gives a smaller SE.",
+     "trap": "C11"
+    },
+    {
+     "value": 6,
+     "why": "Stopped at the population SD $\\sigma=1.5\\times\\sqrt{16}$.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. $SE=\\sigma/\\sqrt n$, so $\\sigma=1.5\\times4=6$.\n2. New $SE=6/\\sqrt{144}=6/12=0.5$."
+  },
+  {
+   "id": "ps-clt-sum-08",
+   "skill": "ps.clt-sum",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X_1,\\dots,X_{36}$ are iid with mean 50 and SD 12. By the CLT, $P(48<\\bar X<54)$ is approximately (use $\\Phi(0.5)=0.6915$, $\\Phi(1)=0.8413$, $\\Phi(2)=0.9772$)",
+   "figure": null,
+   "options": [
+    {
+     "text": "0.1359",
+     "correct": false,
+     "why": "Computed $\\Phi(2)-\\Phi(1)$: dropped the minus sign of the lower $z=-1$.",
+     "trap": "C11"
+    },
+    {
+     "text": "0.5328",
+     "correct": false,
+     "why": "Used $\\sigma^2/n=144/36=4$ as the SE, giving $z$ from $-0.5$ to $1$.",
+     "trap": "C4"
+    },
+    {
+     "text": "0.1815",
+     "correct": false,
+     "why": "This is the complement, $P(\\bar X\\le48\\text{ or }\\bar X\\ge54)$.",
+     "trap": "C11"
+    },
+    {
+     "text": "0.8185",
+     "correct": true,
+     "why": "$SE=12/6=2$; $z$ runs from $-1$ to $2$: $0.9772-(1-0.8413)=0.8185$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $SE=12/\\sqrt{36}=2$.\n2. $z_1=(48-50)/2=-1$, $z_2=(54-50)/2=2$.\n3. $P=\\Phi(2)-\\Phi(-1)=0.9772-0.1587=0.8185$."
+  },
+  {
+   "id": "ps-clt-sum-09",
+   "skill": "ps.clt-sum",
+   "type": "MSQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X_1,\\dots,X_n$ are iid from a skewed (non-normal) distribution with mean $\\mu$ and SD $\\sigma$. Let $S_n=X_1+\\dots+X_n$. Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "For large $n$, $\\dfrac{S_n-n\\mu}{\\sigma\\sqrt n}$ is approximately $N(0,1)$",
+     "correct": true,
+     "why": "CLT for the sum: centre by $n\\mu$, scale by the SD $\\sigma\\sqrt n$."
+    },
+    {
+     "text": "For large $n$, each $X_i$ is approximately normal",
+     "correct": false,
+     "why": "The CLT is about the sum or the mean; each $X_i$ keeps its skewed distribution whatever $n$ is.",
+     "trap": "C1"
+    },
+    {
+     "text": "The SE of $\\bar X$ at $n=400$ is half of the SE at $n=100$",
+     "correct": true,
+     "why": "$\\sigma/20$ against $\\sigma/10$."
+    },
+    {
+     "text": "$E[S_n]=n\\mu$ holds for every $n$, not only for large $n$",
+     "correct": true,
+     "why": "Linearity of expectation is exact; only the normal shape needs a large $n$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $E[S_n]=n\\mu$ and $\\mathrm{SD}(S_n)=\\sigma\\sqrt n$ hold exactly for every $n$.\n2. The CLT gives the normal shape of $S_n$ (or $\\bar X$) for large $n$; the data themselves stay skewed.\n3. $SE=\\sigma/\\sqrt n$: $\\sigma/20$ is half of $\\sigma/10$."
+  },
+  {
+   "id": "ps-clt-sum-10",
+   "skill": "ps.clt-sum",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Each item from a production line is defective with probability 0.2, independently. Let $\\hat p$ be the fraction of defectives in a sample of 225 items. By the normal approximation (no continuity correction), $P(\\hat p\\le0.16)$ is approximately (use $\\Phi(0.1)=0.5398$, $\\Phi(1.5)=0.9332$)",
+   "figure": null,
+   "options": [
+    {
+     "text": "0.4602",
+     "correct": false,
+     "why": "Used $\\sqrt{p(1-p)}=0.4$ as the SD of $\\hat p$ (forgot $\\sqrt n$): $z=-0.1$.",
+     "trap": "C4"
+    },
+    {
+     "text": "0.0668",
+     "correct": true,
+     "why": "$SE=\\sqrt{0.2\\times0.8/225}=0.4/15$; $z=-0.04/(0.4/15)=-1.5$; $\\Phi(-1.5)=1-0.9332$."
+    },
+    {
+     "text": "0.9332",
+     "correct": false,
+     "why": "Gave $\\Phi(1.5)$, i.e. $P(\\hat p\\ge0.16)$: wrong tail.",
+     "trap": "C11"
+    },
+    {
+     "text": "0.0000",
+     "correct": false,
+     "why": "Divided by the variance $p(1-p)/n\\approx0.0007$ instead of its root: $z\\approx-56$.",
+     "trap": "C4"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\hat p$ is the mean of 225 Bernoulli(0.2) values: mean 0.2, $SE=\\sqrt{0.16/225}=0.4/15\\approx0.0267$.\n2. $z=(0.16-0.2)/0.0267=-1.5$.\n3. $P=\\Phi(-1.5)=1-0.9332=0.0668$. (Same as $P(\\text{count}\\le36)$ with mean 45, SD 6.)"
+  },
+  {
+   "id": "ps-ci-compute-05",
+   "skill": "ps.ci-compute",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A 95% confidence interval for $\\mu$, computed from $n=81$ observations as $\\bar x\\pm1.96\\,\\sigma/\\sqrt n$ with $\\sigma$ known, is $(36.08,\\ 43.92)$. The value of $\\sigma$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "2",
+     "correct": false,
+     "why": "Stopped at the standard error $3.92/1.96$; $\\sigma=SE\\times\\sqrt n$.",
+     "trap": "C6"
+    },
+    {
+     "text": "36",
+     "correct": false,
+     "why": "Used the full width 7.84 as the margin of error.",
+     "trap": "C6"
+    },
+    {
+     "text": "18",
+     "correct": true,
+     "why": "Margin $=3.92=1.96\\,\\sigma/9$, so $\\sigma=2\\times9$."
+    },
+    {
+     "text": "162",
+     "correct": false,
+     "why": "Multiplied the SE by $n=81$ instead of $\\sqrt n=9$.",
+     "trap": "C4"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Margin $=(43.92-36.08)/2=3.92$.\n2. $SE=3.92/1.96=2$.\n3. $\\sigma=SE\\times\\sqrt{81}=18$."
+  },
+  {
+   "id": "ps-ci-compute-06",
+   "skill": "ps.ci-compute",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$n=25$, $\\sigma=10$ (known), $\\bar x=72$. Find the lower limit of the 90% CI for $\\mu$. Given $z_{0.05}=1.645$ and $z_{0.025}=1.96$. Enter a single number.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 68.71,
+    "tol": 0.01
+   },
+   "traps": [
+    {
+     "value": 68.08,
+     "why": "Used $z_{0.025}=1.96$, which belongs to 95%; a 90% interval leaves 0.05 in each tail.",
+     "trap": "C3"
+    },
+    {
+     "value": 75.29,
+     "why": "Gave the upper limit.",
+     "trap": "C11"
+    },
+    {
+     "value": 55.55,
+     "why": "Forgot $\\sqrt n$: used $1.645\\times10$.",
+     "trap": "C4"
+    },
+    {
+     "value": 71.342,
+     "why": "Divided $\\sigma$ by $n$ instead of $\\sqrt n$: $1.645\\times10/25$.",
+     "trap": "C4"
+    }
+   ],
+   "solution": "1. 90% leaves 0.05 in each tail: $z_{0.05}=1.645$.\n2. $SE=10/5=2$, margin $=1.645\\times2=3.29$.\n3. Lower $=72-3.29=68.71$."
+  },
+  {
+   "id": "ps-ci-compute-07",
+   "skill": "ps.ci-compute",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A normal sample of $n=25$ gives $\\bar x=12$ and sample variance $s^2=6.25$ ($\\sigma$ unknown). Given $t_{0.025,24}=2.064$, $t_{0.05,24}=1.711$ and $z_{0.025}=1.96$, the 95% CI for $\\mu$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$(9.42,\\ 14.58)$",
+     "correct": false,
+     "why": "Put the variance 6.25 in place of $s=2.5$: $2.064\\times6.25/5=2.58$.",
+     "trap": "C4"
+    },
+    {
+     "text": "$(11.02,\\ 12.98)$",
+     "correct": false,
+     "why": "Used $z=1.96$ although $\\sigma$ is unknown and $n$ is small.",
+     "trap": "C9"
+    },
+    {
+     "text": "$(11.14,\\ 12.86)$",
+     "correct": false,
+     "why": "Used $t_{0.05,24}=1.711$; a two-sided 95% interval puts 0.025 in each tail.",
+     "trap": "C3"
+    },
+    {
+     "text": "$(10.97,\\ 13.03)$",
+     "correct": true,
+     "why": "$s=2.5$, $SE=2.5/5=0.5$, margin $=2.064\\times0.5=1.032$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $s=\\sqrt{6.25}=2.5$, $SE=2.5/\\sqrt{25}=0.5$, df $=24$.\n2. Margin $=2.064\\times0.5=1.032$.\n3. CI $=12\\pm1.032=(10.97,\\ 13.03)$."
+  },
+  {
+   "id": "ps-ci-compute-08",
+   "skill": "ps.ci-compute",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$\\sigma=10$ is known. What is the smallest $n$ for which the **total width** of the 95% CI for $\\mu$ is at most 5? ($z_{0.025}=1.96$)",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 62,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 61,
+     "why": "Rounded $61.47$ down; at $n=61$ the width is about 5.02.",
+     "trap": "C5"
+    },
+    {
+     "value": 16,
+     "why": "Treated 5 as the margin of error: $(1.96\\times10/5)^2=15.37$. The margin is half the width, 2.5.",
+     "trap": "C6"
+    },
+    {
+     "value": 8,
+     "why": "Forgot to square: $1.96\\times10/2.5=7.84$.",
+     "trap": "C4"
+    }
+   ],
+   "solution": "1. Width $\\le5$ means margin $\\le2.5$.\n2. $1.96\\times10/\\sqrt n\\le2.5\\Rightarrow n\\ge(7.84)^2=61.47$.\n3. Round up: $n=62$."
+  },
+  {
+   "id": "ps-ci-compute-09",
+   "skill": "ps.ci-compute",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$n=100$, $\\sigma=20$ (known), $\\bar x=150$. Given $z_{0.025}=1.96$ and $z_{0.005}=2.576$, which statements are correct?",
+   "figure": null,
+   "options": [
+    {
+     "text": "The 95% margin of error is 3.92",
+     "correct": true,
+     "why": "$SE=20/10=2$ and $1.96\\times2=3.92$."
+    },
+    {
+     "text": "The total width of the 95% CI is 3.92",
+     "correct": false,
+     "why": "3.92 is the half-width; the width is $2\\times3.92=7.84$.",
+     "trap": "C6"
+    },
+    {
+     "text": "The 99% CI is $(144.848,\\ 155.152)$",
+     "correct": true,
+     "why": "$150\\pm2.576\\times2=150\\pm5.152$."
+    },
+    {
+     "text": "With $n=400$ (same $\\sigma$) the 95% margin of error becomes 0.98",
+     "correct": false,
+     "why": "Divided the margin by 4; it falls like $1/\\sqrt n$, so it halves to 1.96.",
+     "trap": "C4"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $SE=20/\\sqrt{100}=2$.\n2. 95%: margin $1.96\\times2=3.92$, width $7.84$. 99%: $150\\pm5.152$.\n3. $n=400$: $SE=1$, margin $1.96$."
+  },
+  {
+   "id": "ps-ci-compute-10",
+   "skill": "ps.ci-compute",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "From a sample of $n=40$, a 95% $z$-interval for $\\mu$ ($\\sigma$ known) is $(46.5,\\ 55.5)$. A larger sample of $n=360$ from the same population happens to give the same $\\bar x$. Its 95% interval is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$(50.5,\\ 51.5)$",
+     "correct": false,
+     "why": "Divided the margin by $360/40=9$; the margin falls like $1/\\sqrt n$, i.e. by a factor 3.",
+     "trap": "C4"
+    },
+    {
+     "text": "$(49.5,\\ 52.5)$",
+     "correct": true,
+     "why": "Centre 51, margin 4.5; $n\\times9$ divides the margin by 3: $51\\pm1.5$."
+    },
+    {
+     "text": "$(37.5,\\ 64.5)$",
+     "correct": false,
+     "why": "Multiplied the margin by 3; a larger sample narrows the interval.",
+     "trap": "C11"
+    },
+    {
+     "text": "$(15.5,\\ 18.5)$",
+     "correct": false,
+     "why": "Divided the endpoints by 3; only the margin scales, the centre $\\bar x$ stays.",
+     "trap": "C9"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Centre $=51$, margin $=4.5$.\n2. $n$ is 9 times larger, so the margin is divided by $\\sqrt9=3$: $1.5$.\n3. New CI $=51\\pm1.5=(49.5,\\ 52.5)$."
+  },
+  {
+   "id": "ps-ci-interpret-05",
+   "skill": "ps.ci-interpret",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A statistician draws 200 independent samples from the same population and builds a 95% confidence interval for $\\mu$ from each one. What is the expected number of these intervals that do **not** contain $\\mu$?",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 10,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 190,
+     "why": "Counted the intervals that do contain $\\mu$.",
+     "trap": "C11"
+    },
+    {
+     "value": 5,
+     "why": "Used 2.5%, one tail of the miss probability; an interval misses $\\mu$ with total probability 5%.",
+     "trap": "C6"
+    },
+    {
+     "value": 0,
+     "why": "Assumed a confidence interval always contains $\\mu$.",
+     "trap": "C8"
+    }
+   ],
+   "solution": "1. Each interval misses $\\mu$ with probability $1-0.95=0.05$.\n2. Expected misses $=200\\times0.05=10$."
+  },
+  {
+   "id": "ps-ci-interpret-06",
+   "skill": "ps.ci-interpret",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "From one sample (with $\\sigma$ known), two $z$-intervals for $\\mu$ were computed: $A=(21.424,\\ 26.576)$ and $B=(22.355,\\ 25.645)$. One is a 90% interval and the other a 99% interval. Which statement is correct?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$B$ is the 99% interval, because higher confidence gives a more precise (narrower) interval",
+     "correct": false,
+     "why": "Direction reversed: higher confidence needs a larger $z$, so a wider interval.",
+     "trap": "C11"
+    },
+    {
+     "text": "$A$ is the 99% interval, and $\\mu$ lies in $A$ with probability 0.99",
+     "correct": false,
+     "why": "$A$ is the 99% interval, but no probability can be attached to the fixed $\\mu$ for a computed interval.",
+     "trap": "C1"
+    },
+    {
+     "text": "$A$ is the 99% interval; both intervals are centred at $\\bar x=24$",
+     "correct": true,
+     "why": "Same data, same centre; the wider one has the larger $z$ (2.576 against 1.645)."
+    },
+    {
+     "text": "They cannot come from the same sample, because their widths differ",
+     "correct": false,
+     "why": "The width depends on the confidence level too, not only on the data.",
+     "trap": "C9"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Centres: $(21.424+26.576)/2=24$ and $(22.355+25.645)/2=24$.\n2. Margins 2.576 and 1.645: the wider interval $A$ has the higher confidence, 99%.\n3. 99% describes the method; $\\mu$ is fixed, so no probability statement about $\\mu$ in $A$."
+  },
+  {
+   "id": "ps-ci-interpret-07",
+   "skill": "ps.ci-interpret",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Before the sample is drawn, $P\\!\\left(\\bar X-1.96\\tfrac{\\sigma}{\\sqrt n}<\\mu<\\bar X+1.96\\tfrac{\\sigma}{\\sqrt n}\\right)=0.95$ (with $\\sigma$ known). In this statement, what is random?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\mu$, which falls inside a fixed interval 95% of the time",
+     "correct": false,
+     "why": "Roles swapped: $\\mu$ is a fixed constant and does not vary from sample to sample.",
+     "trap": "C2"
+    },
+    {
+     "text": "The two endpoints, because they depend on $\\bar X$",
+     "correct": true,
+     "why": "$\\bar X$ changes from sample to sample, so the interval moves; $\\mu$ stays put."
+    },
+    {
+     "text": "Both $\\mu$ and the endpoints",
+     "correct": false,
+     "why": "Only the endpoints move; in this (frequentist) statement $\\mu$ is not a random variable.",
+     "trap": "C1"
+    },
+    {
+     "text": "Nothing: the statement is about 95% of the observations",
+     "correct": false,
+     "why": "The interval is for the mean $\\mu$, not for individual observations.",
+     "trap": "C10"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\mu$ and $\\sigma$ are constants; $\\bar X$ is a random variable.\n2. So the endpoints $\\bar X\\pm1.96\\sigma/\\sqrt n$ are random, and 0.95 is the chance that this random interval covers the fixed $\\mu$."
+  },
+  {
+   "id": "ps-ci-interpret-08",
+   "skill": "ps.ci-interpret",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "With $\\sigma/\\sqrt n=1$ and $\\bar x=22$, the 95% CI for $\\mu$ is $(20.04,\\ 23.96)$. Given $z_{0.05}=1.645$, $z_{0.025}=1.96$ and $z_{0.005}=2.576$, which statements about the same data are true? (All tests are two-sided.)",
+   "figure": null,
+   "options": [
+    {
+     "text": "The 99% CI contains the whole 95% CI",
+     "correct": true,
+     "why": "Same centre 22 with a larger margin: $(19.424,\\ 24.576)$."
+    },
+    {
+     "text": "$H_0:\\mu=24.2$ is rejected at the 5% level",
+     "correct": true,
+     "why": "24.2 lies outside the 95% CI ($|z|=2.2>1.96$)."
+    },
+    {
+     "text": "$H_0:\\mu=24.2$ is rejected at the 1% level",
+     "correct": false,
+     "why": "Rejection at 5% does not carry over to 1%: 24.2 is inside the 99% CI ($|z|=2.2<2.576$).",
+     "trap": "C1"
+    },
+    {
+     "text": "$H_0:\\mu=20.2$ is rejected at the 10% level",
+     "correct": true,
+     "why": "The 90% CI is $(20.355,\\ 23.645)$ and 20.2 is outside it ($|z|=1.8>1.645$), although it is inside the 95% CI."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Level-$\\alpha$ two-sided test rejects $\\mu_0$ iff $\\mu_0$ is outside the $(1-\\alpha)$ CI.\n2. 90%: $22\\pm1.645$; 95%: $22\\pm1.96$; 99%: $22\\pm2.576$ (nested, same centre).\n3. 24.2: outside 95%, inside 99%. 20.2: inside 95%, outside 90%."
+  },
+  {
+   "id": "ps-ci-interpret-09",
+   "skill": "ps.ci-interpret",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Two researchers independently draw samples of the same size from the same population, and each computes a 95% CI for $\\mu$ by the same method. Which statement is correct?",
+   "figure": null,
+   "options": [
+    {
+     "text": "The intervals will usually differ, because each is centred at its own $\\bar x$",
+     "correct": true,
+     "why": "$\\bar x$ varies from sample to sample, so the intervals do too; each covers $\\mu$ in 95% of repetitions."
+    },
+    {
+     "text": "The two intervals must be identical, because $\\mu$ is the same",
+     "correct": false,
+     "why": "The interval is built around $\\bar x$, which differs between samples.",
+     "trap": "C9"
+    },
+    {
+     "text": "At least one of the two intervals must contain $\\mu$",
+     "correct": false,
+     "why": "Both can miss; before sampling that has probability $0.05^2=0.0025$, small but not zero.",
+     "trap": "C8"
+    },
+    {
+     "text": "Before sampling, the probability that both intervals will contain $\\mu$ is 0.95",
+     "correct": false,
+     "why": "The samples are independent, so it is $0.95\\times0.95=0.9025$.",
+     "trap": "C7"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Each interval is $\\bar x\\pm$ margin with its own $\\bar x$, so the two intervals differ.\n2. Coverage is per interval: both cover with probability $0.95^2=0.9025$, both miss with probability $0.05^2=0.0025$."
+  },
+  {
+   "id": "ps-ci-interpret-10",
+   "skill": "ps.ci-interpret",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A 95% CI for $\\mu$ is built as $\\bar X\\pm1.96\\,\\sigma/\\sqrt n$ with $\\sigma$ known and $n$ fixed. Which statements are correct?",
+   "figure": null,
+   "options": [
+    {
+     "text": "Every sample gives an interval of the same width; only the centre changes from sample to sample",
+     "correct": true,
+     "why": "The margin $1.96\\sigma/\\sqrt n$ is a constant; only $\\bar X$ changes."
+    },
+    {
+     "text": "If 100 independent samples are taken, exactly 95 of the intervals will contain $\\mu$",
+     "correct": false,
+     "why": "95 is the expected number; the actual count is random (Binomial(100, 0.95)).",
+     "trap": "C8"
+    },
+    {
+     "text": "Before the sample is drawn, the probability that the interval will contain $\\mu$ is 0.95",
+     "correct": true,
+     "why": "Before the data the interval is random, and 0.95 is exactly its coverage probability."
+    },
+    {
+     "text": "An interval whose centre is farther from $\\mu$ must be wider",
+     "correct": false,
+     "why": "All intervals have the same width; one that misses is simply centred at an unlucky $\\bar x$.",
+     "trap": "C9"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Width $=2\\times1.96\\sigma/\\sqrt n$ is fixed; the centre $\\bar X$ is random.\n2. Coverage 0.95 is a probability before the data, so the number covering out of 100 is random with mean 95."
+  },
+  {
+   "id": "ps-test-select-06",
+   "skill": "ps.test-select",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A survey cross-classifies 500 people by education level (3 categories) and preferred news source (4 categories). For the $\\chi^2$ test of independence, the degrees of freedom are",
+   "figure": null,
+   "options": [
+    {
+     "text": "6",
+     "correct": true,
+     "why": "$(r-1)(c-1)=2\\times3$."
+    },
+    {
+     "text": "12",
+     "correct": false,
+     "why": "Counted the cells, $3\\times4$.",
+     "trap": "C6"
+    },
+    {
+     "text": "11",
+     "correct": false,
+     "why": "Used cells $-1$, the goodness-of-fit rule for 12 categories.",
+     "trap": "C3"
+    },
+    {
+     "text": "499",
+     "correct": false,
+     "why": "Used $n-1$, the rule for a $t$ or variance test on $n$ measurements.",
+     "trap": "C3"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Independence test on an $r\\times c$ table: df $=(r-1)(c-1)$.\n2. $(3-1)(4-1)=6$."
+  },
+  {
+   "id": "ps-test-select-07",
+   "skill": "ps.test-select",
+   "type": "NAT",
+   "marks": 2,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A normal sample of $n=17$ has sample SD $s=3$. To test $H_0:\\sigma=2$, find the value of the $\\chi^2$ test statistic.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 36,
+    "tol": 0.01
+   },
+   "traps": [
+    {
+     "value": 24,
+     "why": "Used $s/\\sigma_0$ without squaring: $16\\times3/2$. The statistic uses variances.",
+     "trap": "C4"
+    },
+    {
+     "value": 38.25,
+     "why": "Used $n=17$ instead of $n-1=16$.",
+     "trap": "C6"
+    },
+    {
+     "value": 2.25,
+     "why": "Gave only the ratio $s^2/\\sigma_0^2$; the factor $n-1$ is missing.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. $\\chi^2=(n-1)s^2/\\sigma_0^2$ with $s^2=9$, $\\sigma_0^2=4$.\n2. $=16\\times9/4=36$, with 16 df."
+  },
+  {
+   "id": "ps-test-select-08",
+   "skill": "ps.test-select",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Packet weights are normally distributed. From long records the population SD is known to be $\\sigma=4$ g. A sample of $n=10$ packets gives $\\bar x=247$ g. To test $H_0:\\mu=250$, the correct statistic and its null distribution are",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\dfrac{247-250}{4/\\sqrt{10}}$, compared with $t_9$",
+     "correct": false,
+     "why": "A small $n$ alone does not call for $t$; $t$ is needed only when $\\sigma$ is replaced by $s$.",
+     "trap": "C9"
+    },
+    {
+     "text": "$\\dfrac{247-250}{4/\\sqrt{10}}$, compared with $N(0,1)$",
+     "correct": true,
+     "why": "Mean of normal data with $\\sigma$ known: the $z$ statistic is exactly $N(0,1)$ for any $n$."
+    },
+    {
+     "text": "$\\dfrac{247-250}{4/10}$, compared with $N(0,1)$",
+     "correct": false,
+     "why": "Divided $\\sigma$ by $n$ instead of $\\sqrt n$.",
+     "trap": "C4"
+    },
+    {
+     "text": "$\\dfrac{(n-1)s^2}{4^2}$, compared with $\\chi^2_9$",
+     "correct": false,
+     "why": "$\\chi^2_{n-1}$ tests a variance; here the question is about the mean.",
+     "trap": "C10"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Parameter: the mean. $\\sigma=4$ is known and the data are normal, so use $z$ even though $n=10$.\n2. $z=(247-250)/(4/\\sqrt{10})\\approx-2.37$, compared with $N(0,1)$."
+  },
+  {
+   "id": "ps-test-select-09",
+   "skill": "ps.test-select",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Which pairings of a question with a test are correct?",
+   "figure": null,
+   "options": [
+    {
+     "text": "Is the mean battery life 40 h? Normal sample of 15, $\\sigma$ unknown → $t$ with 14 df",
+     "correct": true,
+     "why": "A mean with $s$ in place of $\\sigma$: $t_{n-1}$."
+    },
+    {
+     "text": "Is the variance of (normal) rod diameters 0.04? Sample of 20 → $t$ with 19 df",
+     "correct": false,
+     "why": "A single variance is tested with $(n-1)s^2/\\sigma_0^2\\sim\\chi^2_{19}$; $t$ is for means.",
+     "trap": "C9"
+    },
+    {
+     "text": "Do 4 blood groups occur in a claimed ratio? Counts from 200 donors → $\\chi^2$ goodness of fit with 3 df",
+     "correct": true,
+     "why": "Counts in $k=4$ categories: df $=k-1=3$."
+    },
+    {
+     "text": "Are smoking (yes/no) and disease (yes/no) independent? Table of 300 people → $\\chi^2$ with 299 df",
+     "correct": false,
+     "why": "The test is right but the df is $(2-1)(2-1)=1$; $n-1$ is not used for tables.",
+     "trap": "C3"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Mean, $\\sigma$ unknown → $t_{n-1}$; one variance → $\\chi^2_{n-1}$.\n2. Counts: goodness of fit has $k-1$ df, an $r\\times c$ table has $(r-1)(c-1)$ df."
+  },
+  {
+   "id": "ps-test-select-10",
+   "skill": "ps.test-select",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A genetic model predicts three flower colours in the ratio $2:1:1$. Among 80 plants the observed counts are 48, 14 and 18. Compute the $\\chi^2$ goodness-of-fit statistic for this model.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 3.6,
+    "tol": 0.01
+   },
+   "traps": [
+    {
+     "value": 25.9,
+     "why": "Used equal expected counts $80/3$; the model's ratio gives 40, 20, 20.",
+     "trap": "C9"
+    },
+    {
+     "value": 4.127,
+     "why": "Divided each $(O-E)^2$ by $O$ instead of $E$.",
+     "trap": "C3"
+    },
+    {
+     "value": 104,
+     "why": "Added the $(O-E)^2$ values without dividing by $E$.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. Expected: $80\\times\\frac24=40$, $80\\times\\frac14=20$, $20$.\n2. $\\chi^2=\\frac{8^2}{40}+\\frac{6^2}{20}+\\frac{2^2}{20}=1.6+1.8+0.2=3.6$ (2 df)."
+  },
+  {
+   "id": "ps-test-logic-05",
+   "skill": "ps.test-logic",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A test reports a p-value of 0.04. $H_0$ is rejected at exactly those significance levels $\\alpha$ that satisfy",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\alpha\\le0.04$",
+     "correct": false,
+     "why": "Direction reversed: a stricter (smaller) $\\alpha$ makes rejection harder, not easier.",
+     "trap": "C11"
+    },
+    {
+     "text": "$\\alpha\\ge0.96$",
+     "correct": false,
+     "why": "Compared $\\alpha$ with $1-p$; the rule compares $\\alpha$ with $p$ itself.",
+     "trap": "C3"
+    },
+    {
+     "text": "$\\alpha\\ge0.04$",
+     "correct": true,
+     "why": "Reject iff $p\\le\\alpha$; the p-value is the smallest level at which $H_0$ is rejected."
+    },
+    {
+     "text": "$\\alpha=0.05$ only",
+     "correct": false,
+     "why": "5% is a common choice, not the only level; for example $\\alpha=0.10$ also rejects.",
+     "trap": "C1"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Reject $H_0$ iff $p\\le\\alpha$.\n2. With $p=0.04$: every $\\alpha\\ge0.04$ rejects, every smaller $\\alpha$ does not."
+  },
+  {
+   "id": "ps-test-logic-06",
+   "skill": "ps.test-logic",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$\\sigma=10$ is known. A sample of $n=25$ gives $\\bar x=45.2$. For $H_0:\\mu=50$ against $H_1:\\mu<50$, find the p-value. Use $\\Phi(2.4)=0.9918$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.0082,
+    "tol": 0.0005
+   },
+   "traps": [
+    {
+     "value": 0.0164,
+     "why": "Doubled the tail as for a two-sided test; $H_1:\\mu<50$ is one-sided.",
+     "trap": "C6"
+    },
+    {
+     "value": 0.9918,
+     "why": "Took the right tail $P(Z\\ge-2.4)$; for $H_1:\\mu<\\mu_0$ the p-value is the left tail.",
+     "trap": "C11"
+    },
+    {
+     "value": 0.3156,
+     "why": "Forgot $\\sqrt n$: $z=-4.8/10=-0.48$.",
+     "trap": "C4"
+    }
+   ],
+   "solution": "1. $SE=10/5=2$, $z=(45.2-50)/2=-2.4$.\n2. Left-tailed: $p=P(Z\\le-2.4)=1-0.9918=0.0082$."
+  },
+  {
+   "id": "ps-test-logic-07",
+   "skill": "ps.test-logic",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A $z$-test of $H_0:\\mu=\\mu_0$ gives $z=1.75$; $\\Phi(1.75)=0.9599$. With $\\alpha=0.05$, which statements are correct?",
+   "figure": null,
+   "options": [
+    {
+     "text": "For $H_1:\\mu>\\mu_0$: $p=0.0401$ and $H_0$ is rejected",
+     "correct": true,
+     "why": "Right tail $1-0.9599=0.0401\\le0.05$."
+    },
+    {
+     "text": "For $H_1:\\mu\\ne\\mu_0$: $p=0.0802$ and $H_0$ is not rejected",
+     "correct": true,
+     "why": "Two-sided doubles the tail: $0.0802>0.05$."
+    },
+    {
+     "text": "For $H_1:\\mu<\\mu_0$: $p=0.0401$",
+     "correct": false,
+     "why": "The left-tailed p-value is $P(Z\\le1.75)=0.9599$; the data point away from this $H_1$.",
+     "trap": "C11"
+    },
+    {
+     "text": "If the one-sided test rejects $H_0$, the two-sided test at the same $\\alpha$ must also reject",
+     "correct": false,
+     "why": "The two-sided p-value is twice as large; here 0.0401 rejects but 0.0802 does not.",
+     "trap": "C1"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Right-tailed: $p=1-0.9599=0.0401\\le0.05$ → reject.\n2. Two-sided: $p=2\\times0.0401=0.0802>0.05$ → fail to reject.\n3. Left-tailed: $p=\\Phi(1.75)=0.9599$."
+  },
+  {
+   "id": "ps-test-logic-08",
+   "skill": "ps.test-logic",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A two-sided $t$-test at $\\alpha=0.05$ on a normal sample of $n=16$ gives $t=-2.50$. The critical value is $t_{0.025,15}=2.131$. The correct conclusion is",
+   "figure": null,
+   "options": [
+    {
+     "text": "Fail to reject $H_0$, because $-2.50<2.131$",
+     "correct": false,
+     "why": "Compared the signed value with the upper cut-off; a two-sided test uses $|t|$.",
+     "trap": "C11"
+    },
+    {
+     "text": "Reject $H_0$; the probability that $H_0$ is true is below 0.05",
+     "correct": false,
+     "why": "The decision is right, but a test never gives $P(H_0\\text{ true})$.",
+     "trap": "C7"
+    },
+    {
+     "text": "Fail to reject $H_0$, because $|t|>2.131$ means the data agree with $H_0$",
+     "correct": false,
+     "why": "Direction reversed: a statistic beyond the critical value is evidence against $H_0$.",
+     "trap": "C11"
+    },
+    {
+     "text": "Reject $H_0$, because $|t|=2.50>2.131$",
+     "correct": true,
+     "why": "The statistic falls in the rejection region $|t|>2.131$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Two-sided rejection region: $|t|>2.131$.\n2. $|-2.50|=2.50>2.131$ → reject $H_0$ at the 5% level (no statement about $P(H_0)$)."
+  },
+  {
+   "id": "ps-test-logic-09",
+   "skill": "ps.test-logic",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "To test $H_0$: a coin is fair, against $H_1:P(\\text{head})>0.5$, the coin is tossed 8 times and 7 heads appear. Find the p-value (round to 4 decimal places).",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.0352,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": 0.03125,
+     "why": "Used only $P(X=7)=8/256$; 'at least as extreme' also includes 8 heads.",
+     "trap": "C6"
+    },
+    {
+     "value": 0.0703,
+     "why": "Doubled the tail as for a two-sided test; $H_1$ is one-sided.",
+     "trap": "C6"
+    },
+    {
+     "value": 0.0039,
+     "why": "Counted only 8 heads, $1/256$, and left out the observed 7.",
+     "trap": "C5"
+    }
+   ],
+   "solution": "1. $p=P(X\\ge7)$ with $X\\sim\\text{Bin}(8,0.5)$ under $H_0$.\n2. $=\\dfrac{\\binom87+\\binom88}{2^8}=\\dfrac{9}{256}=0.0352$."
+  },
+  {
+   "id": "ps-errors-power-05",
+   "skill": "ps.errors-power",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A spam filter tests $H_0$: 'the email is genuine' against $H_1$: 'the email is spam'. Sending a genuine email to the spam folder is",
+   "figure": null,
+   "options": [
+    {
+     "text": "a Type I error",
+     "correct": true,
+     "why": "$H_0$ is true (genuine) but is rejected (flagged): a false alarm."
+    },
+    {
+     "text": "a Type II error",
+     "correct": false,
+     "why": "Type II is failing to reject $H_0$ when $H_1$ is true: a spam email reaching the inbox.",
+     "trap": "C2"
+    },
+    {
+     "text": "a correct decision whose probability is the power",
+     "correct": false,
+     "why": "Power is the probability of flagging an email that really is spam.",
+     "trap": "C2"
+    },
+    {
+     "text": "a correct decision whose probability is $1-\\alpha$",
+     "correct": false,
+     "why": "$1-\\alpha$ is the probability of keeping a genuine email in the inbox.",
+     "trap": "C2"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Truth: $H_0$ (genuine). Decision: reject $H_0$ (flag as spam).\n2. Rejecting a true $H_0$ is a Type I error."
+  },
+  {
+   "id": "ps-errors-power-06",
+   "skill": "ps.errors-power",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "To test $H_0:p=0.5$ against $H_1:p=0.8$, where $p=P(\\text{head})$, a coin is tossed 4 times and $H_0$ is rejected only if all 4 tosses are heads. Find the probability of a Type II error.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.5904,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": 0.4096,
+     "why": "Gave the power $P(\\text{reject}\\mid p=0.8)=0.8^4$.",
+     "trap": "C2"
+    },
+    {
+     "value": 0.0625,
+     "why": "Gave $\\alpha=0.5^4$, computed under $H_0$.",
+     "trap": "C2"
+    },
+    {
+     "value": 0.9375,
+     "why": "Used $p=0.5$: $1-0.5^4$ is $P(\\text{fail to reject}\\mid H_0)$, not $\\beta$.",
+     "trap": "C7"
+    }
+   ],
+   "solution": "1. $\\beta=P(\\text{fail to reject}\\mid H_1)=1-P(4\\text{ heads}\\mid p=0.8)$.\n2. $=1-0.8^4=1-0.4096=0.5904$."
+  },
+  {
+   "id": "ps-errors-power-07",
+   "skill": "ps.errors-power",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$\\bar X$ is the mean of $n=25$ observations from $N(\\mu,\\ 10^2)$. To test $H_0:\\mu=50$ against $H_1:\\mu>50$, $H_0$ is rejected when $\\bar X>c$. For a Type I error probability of 0.05, $c$ equals (given $z_{0.05}=1.645$, $z_{0.025}=1.96$)",
+   "figure": null,
+   "options": [
+    {
+     "text": "53.29",
+     "correct": true,
+     "why": "$SE=10/5=2$; $c=50+1.645\\times2$."
+    },
+    {
+     "text": "53.92",
+     "correct": false,
+     "why": "Used $z_{0.025}=1.96$; a one-sided test puts all of $\\alpha=0.05$ in one tail.",
+     "trap": "C3"
+    },
+    {
+     "text": "66.45",
+     "correct": false,
+     "why": "Forgot $\\sqrt n$: $50+1.645\\times10$.",
+     "trap": "C4"
+    },
+    {
+     "text": "46.71",
+     "correct": false,
+     "why": "Put the cut-off in the left tail, $50-3.29$; $H_1:\\mu>50$ rejects for large $\\bar X$.",
+     "trap": "C11"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Under $H_0$, $\\bar X\\sim N(50,\\ 2^2)$ since $SE=10/\\sqrt{25}=2$.\n2. $P(\\bar X>c)=0.05\\Rightarrow c=50+1.645\\times2=53.29$."
+  },
+  {
+   "id": "ps-errors-power-08",
+   "skill": "ps.errors-power",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A test has $\\alpha=0.05$ and power $0.80$ against a particular alternative $H_1$. Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$P(\\text{fail to reject }H_0\\mid H_0\\text{ true})=0.20$",
+     "correct": false,
+     "why": "Under $H_0$ this is $1-\\alpha=0.95$; 0.20 is $\\beta$, which is computed under $H_1$.",
+     "trap": "C2"
+    },
+    {
+     "text": "$P(\\text{Type II error})=0.20$",
+     "correct": true,
+     "why": "$\\beta=1-\\text{power}=1-0.80$."
+    },
+    {
+     "text": "$P(H_0\\text{ true}\\mid H_0\\text{ rejected})=0.05$",
+     "correct": false,
+     "why": "$\\alpha$ is $P(\\text{reject}\\mid H_0\\text{ true})$; the reversed conditional needs prior information.",
+     "trap": "C7"
+    },
+    {
+     "text": "$P(\\text{reject }H_0\\mid H_1\\text{ true})=0.95$",
+     "correct": false,
+     "why": "That probability is the power, 0.80; 0.95 is $1-\\alpha$.",
+     "trap": "C2"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Under $H_0$: reject 0.05, fail to reject 0.95.\n2. Under $H_1$: reject 0.80 (power), fail to reject $\\beta=0.20$.\n3. Neither gives $P(H_0\\mid\\text{reject})$."
+  },
+  {
+   "id": "ps-errors-power-09",
+   "skill": "ps.errors-power",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A lab tests 1000 independent hypotheses, each at $\\alpha=0.05$. In 900 of them $H_0$ is true; in the other 100, $H_1$ is true and the test has power 0.8. Find the expected total number of rejections.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 125,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 80,
+     "why": "Counted only the true effects, $100\\times0.8$; true nulls are also rejected at rate $\\alpha$.",
+     "trap": "C6"
+    },
+    {
+     "value": 45,
+     "why": "Counted only the false alarms, $900\\times0.05$.",
+     "trap": "C6"
+    },
+    {
+     "value": 50,
+     "why": "Applied $\\alpha$ to all 1000 tests; $\\alpha$ is the rejection rate only when $H_0$ is true.",
+     "trap": "C9"
+    },
+    {
+     "value": 800,
+     "why": "Applied the power to all 1000 tests; power is the rejection rate only when $H_1$ is true.",
+     "trap": "C9"
+    }
+   ],
+   "solution": "1. False alarms: $900\\times0.05=45$.\n2. Correct detections: $100\\times0.8=80$.\n3. Total expected rejections $=45+80=125$."
+  },
+  {
+   "id": "ps-estimator-05",
+   "skill": "ps.estimator",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X_1,\\dots,X_5$ are iid with variance $\\sigma^2=20$. Find $E\\!\\left[\\dfrac15\\sum_{i=1}^5(X_i-\\bar X)^2\\right]$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 16,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": 20,
+     "why": "Assumed the divisor-$n$ estimator is unbiased; its mean is $\\frac{n-1}{n}\\sigma^2$.",
+     "trap": "C1"
+    },
+    {
+     "value": 25,
+     "why": "Inverted the factor: used $\\frac{n}{n-1}\\sigma^2$.",
+     "trap": "C11"
+    },
+    {
+     "value": 4,
+     "why": "Gave $\\sigma^2/n$, the variance of $\\bar X$.",
+     "trap": "C3"
+    }
+   ],
+   "solution": "1. $E\\big[\\sum(X_i-\\bar X)^2\\big]=(n-1)\\sigma^2=4\\times20=80$.\n2. Dividing by $n=5$ gives $80/5=16$ (biased low)."
+  },
+  {
+   "id": "ps-estimator-06",
+   "skill": "ps.estimator",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Two independent samples are drawn from a population with mean $\\mu$ and variance $\\sigma^2$: one of size 10 with mean $\\bar X_1$, and one of size 40 with mean $\\bar X_2$. For the estimator $T=\\dfrac{\\bar X_1+\\bar X_2}{2}$ of $\\mu$, $\\mathrm{Var}(T)$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\sigma^2/50$",
+     "correct": false,
+     "why": "That is the variance of the mean of all 50 values; $T$ gives the small sample equal weight, so its variance is larger.",
+     "trap": "C10"
+    },
+    {
+     "text": "$\\sigma^2/16$",
+     "correct": false,
+     "why": "Divided the sum $\\frac{\\sigma^2}{10}+\\frac{\\sigma^2}{40}$ by 2 instead of $2^2$.",
+     "trap": "C4"
+    },
+    {
+     "text": "$\\sigma^2/25$",
+     "correct": false,
+     "why": "Used the average sample size 25 as if $T$ were a single sample mean.",
+     "trap": "C3"
+    },
+    {
+     "text": "$\\sigma^2/32$",
+     "correct": true,
+     "why": "$\\frac14\\left(\\frac{\\sigma^2}{10}+\\frac{\\sigma^2}{40}\\right)=\\frac14\\cdot\\frac{\\sigma^2}{8}$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\mathrm{Var}(\\bar X_1)=\\sigma^2/10$, $\\mathrm{Var}(\\bar X_2)=\\sigma^2/40$; they are independent.\n2. $\\mathrm{Var}(T)=\\frac14\\left(\\frac{\\sigma^2}{10}+\\frac{\\sigma^2}{40}\\right)=\\frac14\\cdot\\frac{\\sigma^2}{8}=\\frac{\\sigma^2}{32}$.\n3. $T$ is unbiased but worse than the mean of all 50 values ($\\sigma^2/50$)."
+  },
+  {
+   "id": "ps-estimator-07",
+   "skill": "ps.estimator",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X_1,X_2$ are iid with mean $\\mu$ and variance $\\sigma^2$. Let $T_1=\\dfrac{X_1+X_2}{2}$ and $T_2=2X_1-X_2$. Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$T_2$ is an unbiased estimator of $\\mu$",
+     "correct": true,
+     "why": "$E[T_2]=2\\mu-\\mu=\\mu$; the weights $2$ and $-1$ add to 1."
+    },
+    {
+     "text": "$\\mathrm{Var}(T_2)=3\\sigma^2$",
+     "correct": false,
+     "why": "Subtracted the variances, $4\\sigma^2-\\sigma^2$; for independent terms $\\mathrm{Var}(2X_1-X_2)=4\\sigma^2+\\sigma^2=5\\sigma^2$.",
+     "trap": "C11"
+    },
+    {
+     "text": "$\\mathrm{Var}(T_2)=10\\,\\mathrm{Var}(T_1)$",
+     "correct": true,
+     "why": "$5\\sigma^2$ against $\\sigma^2/2$."
+    },
+    {
+     "text": "Both are unbiased, so $T_1$ and $T_2$ are equally good estimators of $\\mu$",
+     "correct": false,
+     "why": "Among unbiased estimators the one with the smaller variance is better; $T_1$ wins.",
+     "trap": "C1"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $E[T_1]=E[T_2]=\\mu$: both unbiased (weights add to 1).\n2. $\\mathrm{Var}(T_1)=\\sigma^2/2$; $\\mathrm{Var}(T_2)=(2^2+(-1)^2)\\sigma^2=5\\sigma^2$.\n3. Ratio $=10$, so $T_1$ is far more precise."
+  },
+  {
+   "id": "ps-estimator-08",
+   "skill": "ps.estimator",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X_1,\\dots,X_9$ are iid with mean $\\mu=20$. The estimator $T=\\dfrac{X_1+\\dots+X_9}{10}$ is used for $\\mu$. Find its bias, $E[T]-\\mu$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": -2,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": 2,
+     "why": "Sign reversed: $T$ underestimates $\\mu$, so $E[T]-\\mu$ is negative.",
+     "trap": "C11"
+    },
+    {
+     "value": 0,
+     "why": "Assumed $T$ is unbiased like $\\bar X$; the divisor is 10, not 9.",
+     "trap": "C1"
+    },
+    {
+     "value": 18,
+     "why": "Gave $E[T]$ instead of the bias.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. $E[T]=9\\mu/10=18$.\n2. Bias $=18-20=-2$."
+  },
+  {
+   "id": "ps-estimator-09",
+   "skill": "ps.estimator",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A random sample from a population is $3,\\ 5,\\ 7,\\ 9,\\ 11$. The unbiased estimate of the population variance is",
+   "figure": null,
+   "options": [
+    {
+     "text": "8",
+     "correct": false,
+     "why": "Divided $\\sum(x_i-\\bar x)^2=40$ by $n=5$; that estimator is biased low.",
+     "trap": "C6"
+    },
+    {
+     "text": "10",
+     "correct": true,
+     "why": "$\\bar x=7$, $\\sum(x_i-\\bar x)^2=16+4+0+4+16=40$, and $40/(5-1)=10$."
+    },
+    {
+     "text": "3.16",
+     "correct": false,
+     "why": "Gave $s=\\sqrt{10}$, the sample SD, not the variance.",
+     "trap": "C4"
+    },
+    {
+     "text": "40",
+     "correct": false,
+     "why": "Stopped at the sum of squared deviations without dividing by $n-1$.",
+     "trap": "C6"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\bar x=7$; squared deviations $16,4,0,4,16$, sum 40.\n2. $s^2=40/(5-1)=10$."
+  }
+ ]
+}

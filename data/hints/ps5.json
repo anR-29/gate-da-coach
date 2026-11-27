@@ -1,0 +1,212 @@
+{
+ "ps-joint-pmf-06": [
+  "Table mein ek cell $k$ unknown hai. Pehle use fix karna padega — saare 6 cells ka total kitna hona chahiye?",
+  "$k=1-(\\text{baaki 5 cells ka sum})$. Phir $P(X=1)$ = row $X=1$ ke teeno cells ka sum.",
+  "Known cells: $0.10+0.25+0.05+0.20+0.15=0.75$. Ab $k$ nikalo aur row $X=1$ jodo. Trap: sirf $k$ pe ruk jaana, ya row mein $k$ bhool jaana."
+ ],
+ "ps-joint-pmf-07": [
+  "Event $Y>X$ ek cell nahi, kai cells ka group hai. Pehle list karo kaun se $(x,y)$ pairs mein $y$ strictly bada hai.",
+  "$P(Y>X)=\\sum_{y>x}\\frac{xy}{18}$ — favourable cells: $(1,2),(1,3),(2,3)$.",
+  "$p(1,2)=\\frac{2}{18}$. Baaki do cells ke $xy$ nikal ke jodo. Trap: 3 cells / 6 cells mat karo (weights alag hain), aur ties $(1,1),(2,2)$ shamil mat karo."
+ ],
+ "ps-joint-pmf-08": [
+  "Diya hai $P(Y=1\\mid X=\\cdot)$, poocha hai ulta: $P(X=0\\mid Y=1)$. Pehle joint table ke $Y=1$ wale dono cells banao.",
+  "$p(x,1)=P(X=x)\\,P(Y=1\\mid X=x)$; phir $P(X=0\\mid Y=1)=\\dfrac{p(0,1)}{p(0,1)+p(1,1)}$. Yaad: $P(X=1)=0.7$.",
+  "$p(0,1)=0.3\\times0.6=0.18$. Ab $p(1,1)$ nikalo, column total banao aur divide karo. Trap: 0.6 ko hi ulta conditional maan lena, ya 0.18 pe ruk jaana."
+ ],
+ "ps-joint-pmf-09": [
+  "Condition $Y\\ge1$ do columns ko cover karta hai ($Y=1$ aur $Y=2$). Sample space in dono columns tak restrict karo.",
+  "$P(X=2\\mid Y\\ge1)=\\dfrac{p(2,1)+p(2,2)}{P(Y=1)+P(Y=2)}$ — upar sirf row $X=2$ ke cells, neeche dono columns poore.",
+  "Denominator: $0.25+0.05+0.10+0.30=0.70$. Ab numerator $p(2,1)+p(2,2)$ jodo aur divide karo. Trap: $P(X=2)$ se divide karna, ya sirf $Y=2$ column lena."
+ ],
+ "ps-joint-pmf-10": [
+  "Pehle saare marginals nikalo (2 row sums, 3 column sums). Independence wale statement mein dhyan do: wahan sirf ek cell check hua hai.",
+  "Independent iff har cell $p(x,y)=P(X=x)P(Y=y)$ — sabhi 6 cells. Conditional: $P(A\\mid B)=p(\\text{cell})/P(B)$, denominator 'given' wala marginal.",
+  "$P(X=0)=0.12+0.08+0.20=0.4$. Ab $P(Y=1)$ ka column sum nikalo aur cell $(0,1)$ ko product se milao. Trap: joint cell ko hi conditional maan lena."
+ ],
+ "ps-joint-pmf-11": [
+  "Support poora $4\\times4$ grid nahi hai — sirf wo pairs jahan $x\\le y$. Pehle allowed pairs gino, tabhi har pair ki probability milegi.",
+  "Har allowed pair ki probability $=1/(\\text{allowed pairs ki ginti})$; $P(X=2)$ = un pairs ka sum jinme $x=2$.",
+  "$x=1$ ke saath $y=1,2,3,4$ (4 pairs), $x=2$ ke saath 3 pairs, aage bhi gino aur total banao. Trap: 16 se divide karna, ya $y=2$ wale pairs gin lena."
+ ],
+ "ps-uniform-area-06": [
+  "$\\max(X,Y)\\le0.7$ ka matlab socho: bada wala bhi 0.7 se chhota hai, to dono hi chhote hain. Unit square mein ye kaunsa region banta hai?",
+  "$\\max(X,Y)\\le0.7\\iff X\\le0.7$ aur $Y\\le0.7$: corner pe side 0.7 ka square. Probability = uska area (total area 1).",
+  "Region $[0,0.7]\\times[0,0.7]$ hai — iska area nikalo. Trap: sirf ek variable ka 0.7 le lena, ya 'koi ek chhota' wala event $1-0.3^2$ nikal dena."
+ ],
+ "ps-uniform-area-07": [
+  "Unit square pe $0.5\\le X+Y\\le1.5$ do parallel lines ke beech ka band hai. Band ke bahar kya bachta hai — wo dekhna easy hai.",
+  "Bahar do corner triangles: $(0,0)$ pe $x+y<0.5$ aur $(1,1)$ pe $x+y>1.5$. Dono ki legs $0.5$. $P=1-(\\text{dono ka area})$.",
+  "Ek triangle ka area $=\\frac12(0.5)(0.5)=0.125$. Dono ka total 1 se ghatao. Trap: sirf ek corner hatana, ya $X+Y$ ko uniform maan ke $(1.5-0.5)/2$ karna."
+ ],
+ "ps-uniform-area-08": [
+  "Boundary seedhi line nahi, curve $y=x^2$ hai — to triangle formula nahi chalega. Favourable region 'curve ke neeche' hai.",
+  "$P(Y\\le X^2)$ = unit square mein curve ke neeche ka area $=\\int_0^1x^2\\,dx$ (total area 1).",
+  "$\\int x^2\\,dx=\\frac{x^3}{3}$; ab limits 0 se 1 lagao. Trap: $y=x$ jaisi symmetry maan lena, ya curve ke upar wala area de dena."
+ ],
+ "ps-uniform-area-09": [
+  "Ranges alag hain: $X\\in[0,3]$, $Y\\in[0,2]$. Sample space rectangle hai, square nahi; probability = region area / rectangle area.",
+  "Rectangle area $=3\\times2$. Line $x+y=2$ axes ko $(2,0)$ aur $(0,2)$ pe kaat-ti hai — dono points rectangle ke andar hain.",
+  "Region triangle hai: vertices $(0,0),(2,0),(0,2)$, area $\\frac12\\cdot2\\cdot2$. Ab rectangle area se divide karo. Trap: $\\frac12$ bhoolna, ya 4 se divide karna."
+ ],
+ "ps-uniform-area-10": [
+  "Har statement ko unit square pe region bana ke area se judge karo. Dhyan: ek line (jaise $x=y$) ka area kitna hota hai?",
+  "Lines $y=x$ aur $x+y=1$ square ke do diagonals hain. $|X-Y|\\le d$ ke liye $P=1-(1-d)^2$; 'dono $>0.5$' ek corner square hai.",
+  "$|X-Y|\\le0.5$: bahar do triangles, legs $0.5$, har ek ka area $0.125$ — ab $P$ nikal ke statement se milao. Trap: band ki half-width ko hi probability maan lena."
+ ],
+ "ps-uniform-area-11": [
+  "Yahan ulta sawaal hai: probability di hai, cut-off $c$ nikalna hai. $c<1$ ke liye region $x+y\\le c$ ka shape socho.",
+  "Region right triangle hai, dono legs $c$: area $=c^2/2$. Equation: $c^2/2=0.08$.",
+  "To $c^2=2\\times0.08$. Ab square root lo. Trap: $\\frac12$ bhool ke $c^2=0.08$ solve karna, ya $X+Y$ ko uniform maan lena."
+ ],
+ "ps-total-expectation-05": [
+  "Overall mean 62 diya hai, ek group ka mean missing hai. Ye total expectation ka ulta use hai — weights 40% aur 60% hain.",
+  "$62=0.4\\,g+0.6\\times56$, jahan $g$ girls ka mean hai.",
+  "$0.6\\times56=33.6$, to $0.4g=62-33.6$. Ab $g$ nikalo. Trap: $(g+56)/2=62$ likhna (equal weights), ya weights swap karna."
+ ],
+ "ps-total-expectation-06": [
+  "5 ya 6 aane pe game 'same rules' se dobara shuru hota hai — yaani aage ki expected winnings wahi $E$ hai. First roll pe condition karo.",
+  "$E=\\frac16(1+2+3+4)+\\frac26\\,(3+E)$ — 5/6 wali branch mein 3 rupaye mile, phir poora game fir se.",
+  "$\\frac16(1+2+3+4)=\\frac53$ aur $\\frac26\\cdot3=1$, to $E=\\frac83+\\frac E3$. Ab $E$ solve karo. Trap: re-roll wala $E$ chhod dena, ya 3 rupaye bhool jaana."
+ ],
+ "ps-total-expectation-07": [
+  "Conditional mean $n^2$ hai — $N$ ka non-linear function. Har $n$ ke liye alag conditional mean nikal ke probabilities se weight karna hoga.",
+  "$E[T]=\\sum_n n^2\\,P(N=n)=0.5(1^2)+0.3(2^2)+0.2(3^2)$.",
+  "Pehla term $0.5\\times1=0.5$, doosra $0.3\\times4=1.2$. Teesra nikal ke jodo. Trap: pehle $E[N]=1.7$ nikal ke square karna — $E[N^2]\\ne(E[N])^2$."
+ ],
+ "ps-total-expectation-08": [
+  "Coin ka bias khud random hai (teen types). Pehle fixed bias $p$ pe 20 tosses ke expected heads socho, phir coin types pe average karo.",
+  "$E[H\\mid p]=20p$, to $E[H]=20\\,E[p]$ with $E[p]=0.5(0.1)+0.3(0.4)+0.2(0.7)$.",
+  "$0.5(0.1)=0.05$ aur $0.3(0.4)=0.12$; teesra term jod ke $E[p]$ banao, phir 20 se guna karo. Trap: teeno biases ka seedha average $0.4$ le lena."
+ ],
+ "ps-total-expectation-09": [
+  "Do cheezein judge karni hain: $E[X]$ (weighted average) aur $E[XY]$. $E[XY]$ ke liye bhi $Y$ pe condition kar sakte ho — $Y$ fix hone pe wo constant ban jaata hai.",
+  "$E[X]=\\sum_yE[X\\mid Y=y]P(Y=y)$ aur $E[XY]=\\sum_y y\\,E[X\\mid Y=y]\\,P(Y=y)$. $E[X\\mid Y]$ khud $Y$ ka function hai.",
+  "$E[XY]$ ka pehla term: $0.25\\times1\\times8=2$; doosra nikal ke jodo, phir $E[X]E[Y]$ se compare karo ($E[Y]=1.75$). Trap: 8 aur 4 ka seedha average lena."
+ ],
+ "ps-total-expectation-10": [
+  "Total items = $N$ orders ka sum, aur $N$ khud random hai. Pehle $N=n$ fix maan ke expected total socho.",
+  "$E[S\\mid N=n]=2.5\\,n$, to tower rule se $E[S]=2.5\\,E[N]$.",
+  "$E[N]=12$ daalo aur guna karo. Trap: 12 aur 2.5 ko jod dena, ya sochna ki $N$ ka poora distribution chahiye — sirf mean kaafi hai."
+ ],
+ "ps-total-variance-06": [
+  "Teen quantities mein se do di hain: total variance 20 aur within-zone average 12. Teesra — zone means ka variance — formula se seedha nikalta hai.",
+  "$\\mathrm{Var}(X)=E[\\mathrm{Var}(X\\mid Y)]+\\mathrm{Var}(E[X\\mid Y])$, yaani $20=12+\\text{between}$.",
+  "Between part ke liye equation ko rearrange karo. Trap: 20 aur 12 ko jod dena — total mein within pehle se shamil hai; aur $Y$ ka distribution nahi chahiye."
+ ],
+ "ps-total-variance-07": [
+  "$X$ ka mean khud random hai ($Y$). To $X$ ka spread do jagah se aata hai: $Y$ ke around noise (variance 1) aur $Y$ ka apna hilna.",
+  "$\\mathrm{Var}(X)=E[\\mathrm{Var}(X\\mid Y)]+\\mathrm{Var}(E[X\\mid Y])=1+\\mathrm{Var}(Y)$, with $\\mathrm{Var}(U(a,b))=\\frac{(b-a)^2}{12}$.",
+  "$\\mathrm{Var}(Y)=\\frac{(6-0)^2}{12}$ — ise simplify karke within part 1 mein jodo. Trap: sirf 1 pe ruk jaana, ya $\\mathrm{Var}(Y)$ ki jagah $(E[Y])^2=9$ lena."
+ ],
+ "ps-total-variance-08": [
+  "Ulta sawaal: total variance aur within variance diye hain, group means ka gap nikalna hai. Pehle between part alag karo.",
+  "Between $=25-9$. Equal mix mein dono means overall mean se $d/2$ door hain, to between $=\\frac12(d/2)^2+\\frac12(d/2)^2=(d/2)^2$.",
+  "$(d/2)^2=16$ se $d/2$ nikalo, phir gap $d$. Trap: $d/2$ ko hi gap bol dena, ya between variance 16 ko hi gap maan lena."
+ ],
+ "ps-total-variance-09": [
+  "Dono components ka mean same hai (10). Socho: group means ke beech ka spread kitna hoga? Phir sirf ek part bachega.",
+  "Between $=\\mathrm{Var}(E[X\\mid\\text{component}])=0$ kyunki mean hamesha 10. To $\\mathrm{Var}(X)=0.3(4)+0.7(9)$.",
+  "$0.3\\times4=1.2$; ab $0.7\\times9$ nikal ke jodo. Trap: $4+9$ jod dena, ya weights ke bina $(4+9)/2$ lena."
+ ],
+ "ps-total-variance-10": [
+  "Teen batches, barabar probability. Do parts alag nikalo: batch ke andar ka average variance, aur batch means (2, 5, 8) ka variance.",
+  "Within $=\\frac13(3+3+3)$. Between $=\\frac13\\sum(m_i-\\bar m)^2$ with $\\bar m=\\frac{2+5+8}{3}$. Total = within + between.",
+  "$\\bar m=5$, deviations $-3,0,3$ — squares ka average nikalo. 'Doubling' wale statement mein dekho kaunsa part badalta hai aur kaunsa nahi. Trap: batch variances ko average ki jagah jod dena."
+ ],
+ "ps-total-variance-11": [
+  "$\\mathrm{Var}(E[X\\mid G])$ ko andar se padho: $E[X\\mid G]$ group ka mean hai (4 ya 8). Poocha hai in means ka variance — group variances 1 aur 3 ka nahi.",
+  "$E[X\\mid G]$: value 4 w.p. $\\frac12$, value 8 w.p. $\\frac12$. Iska mean $=6$; variance $=\\frac12(4-6)^2+\\frac12(8-6)^2$.",
+  "$(4-6)^2=4$ aur $(8-6)^2=4$ — inka average lo. Trap: $(8-4)^2$ lena, ya within part $\\frac12(1+3)$ de dena."
+ ],
+ "ps-descriptive-05": [
+  "Data frequency table mein hai — har value kai baar aati hai. Median ke liye total count $n$ aur beech ki position chahiye, distinct values ka beech nahi.",
+  "$n=4+3+2+2=11$ (odd), to median = sorted list ki $\\frac{11+1}{2}=6$th value.",
+  "Sorted list: pehle chaar 10 (positions 1–4), phir teen 20… 6th position kahan girti hai dekho. Trap: $(20+30)/2$ lena, ya sabse frequent value de dena."
+ ],
+ "ps-descriptive-06": [
+  "Means ko seedha ghata-jod nahi sakte — totals ke through jao. 12 numbers ka total aur bache hue 9 ka total dono nikal sakte ho.",
+  "Removed sum $=12\\times15-9\\times14$; removed mean $=\\text{removed sum}/3$.",
+  "$12\\times15=180$ aur $9\\times14=126$. Ab difference lo aur 3 se divide karo. Trap: sirf sum pe ruk jaana, ya $15+1$ kar dena."
+ ],
+ "ps-descriptive-07": [
+  "Do kaam hain: pehle mean se missing value $x$ nikalo, phir poora data sort karke median. $x$ nikal ke rukna nahi.",
+  "$2+14+x+5+6=5\\times7$ se $x$ milega. Phir $n=5$ (odd): median = sorted list ki 3rd value.",
+  "Known values ka sum $=27$, to $x=35-27$. Ab paanchon values sort karo aur beech wali lo. Trap: $x$ ko hi median bol dena, ya mean 7 de dena."
+ ],
+ "ps-descriptive-08": [
+  "Har value pe same linear change $2x+3$ laga hai. Socho kaun se measures 'location' batate hain (shift + scale dono lagte hain) aur kaunsa 'spread' (sirf scale).",
+  "Mean, median, mode: naya $=2(\\text{purana})+3$. Range $=\\max-\\min$: $(2M+3)-(2m+3)=2(M-m)$.",
+  "Mean: $2\\times12+3$ nikalo; isi tarah median aur mode. Range ke liye sirf $2\\times20$. Trap: range mein bhi $+3$ jod dena, ya sochna ki mode pe transformation nahi lagta."
+ ],
+ "ps-descriptive-09": [
+  "Do sections ke sizes alag hain (20 aur 30) — combined mean dono means ka seedha average nahi hoga. Totals jodo.",
+  "Combined mean $=\\dfrac{20\\times70+30\\times60}{20+30}$.",
+  "$20\\times70=1400$. Ab section B ka total nikal ke jodo aur 50 se divide karo. Trap: $(70+60)/2$ lena, ya 20 aur 30 ko ulta laga dena."
+ ],
+ "ps-descriptive-10": [
+  "Naya value 30 sabse bada hai, lekin count 5 se 6 ho gaya — ab $n$ even hai. Median ka rule badal jaata hai.",
+  "Sorted six values ke 3rd aur 4th ka average = median.",
+  "Sort karo: 1, 4, 7, … baaki teen lagao, phir 3rd aur 4th ka average lo. Trap: purana median hi rakh lena, ya sirf 4th value lena."
+ ],
+ "ps-covariance-06": [
+  "Doosre argument mein sum $X+Y$ hai. Covariance ko sum pe tod sakte ho — aur ek tukda $X$ ka khud ke saath covariance hoga.",
+  "$\\mathrm{Cov}(X,X+Y)=\\mathrm{Cov}(X,X)+\\mathrm{Cov}(X,Y)$, aur $\\mathrm{Cov}(X,X)=\\mathrm{Var}(X)$.",
+  "$\\mathrm{Cov}(X,X)=4$ (variance, SD 2 nahi). Ab isme $\\mathrm{Cov}(X,Y)=-1$ sign ke saath jodo. Trap: $\\mathrm{Cov}(X,X)$ ko 0 maan lena."
+ ],
+ "ps-covariance-07": [
+  "$\\mathrm{Var}(X+Y)=12$ hai lekin $5+3=8$ — farak covariance se aa raha hai. Pehle usi se Cov nikalo, phir $X-Y$ pe lagao.",
+  "$\\mathrm{Var}(X\\pm Y)=\\mathrm{Var}X+\\mathrm{Var}Y\\pm2\\,\\mathrm{Cov}(X,Y)$. Plus wale se: $12=5+3+2\\,\\mathrm{Cov}$.",
+  "$2\\,\\mathrm{Cov}=12-8=4$. Ab minus wale formula mein yahi $2\\,\\mathrm{Cov}$ ghatao. Trap: Cov $=4$ maan lena (2 se divide bhoolna), ya Cov ko 0 maan lena."
+ ],
+ "ps-covariance-08": [
+  "Correlation unit-free hota hai — scale aur shift se uska size nahi badalta. Lekin yahan ek scale negative ($-3$) hai, uska asar socho.",
+  "$\\rho(aX+b,\\,cY+d)=\\dfrac{ac}{|a|\\,|c|}\\,\\rho(X,Y)$, with $a=2$, $c=-3$.",
+  "$ac=-6$ aur $|a||c|=6$ — ratio nikal ke $0.6$ se guna karo. Trap: covariance ki tarah $2\\times(-3)$ se guna kar dena; $|\\rho|\\le1$ hamesha."
+ ],
+ "ps-covariance-09": [
+  "Correlation diya hai, covariance chahiye — formula ko ulta use karo. Dhyan: variances diye hain, SDs nahi, aur $\\rho$ negative hai.",
+  "$\\mathrm{Cov}=\\rho\\,\\sigma_X\\sigma_Y$ with $\\sigma_X=\\sqrt{16}$, $\\sigma_Y=\\sqrt9$.",
+  "$\\sigma_X\\sigma_Y=4\\times3=12$. Ab $\\rho=-0.5$ se guna karo, sign ke saath. Trap: $16\\times9$ se guna karna, ya minus sign kho dena."
+ ],
+ "ps-covariance-10": [
+  "Teen equally likely points se saare moments nikalne hain: $E[X]$, $E[Y]$, $E[XY]$, aur dono variances. Correlation chahiye, sirf covariance nahi.",
+  "$\\mathrm{Cov}=E[XY]-E[X]E[Y]$ with $E[XY]=\\frac{1\\cdot2+2\\cdot4+3\\cdot3}{3}$; phir $\\rho=\\mathrm{Cov}/(\\sigma_X\\sigma_Y)$.",
+  "$E[X]=2$, $E[Y]=3$, $E[XY]=\\frac{19}{3}$ — Cov nikalo. Phir $\\mathrm{Var}(X)=\\frac{14}{3}-4$ aur $\\mathrm{Var}(Y)$ se SDs banao. Trap: variances ke product se divide karna."
+ ],
+ "ps-covariance-11": [
+  "Chaar general properties hain. Do cheezein alag rakho: covariance (units wali, kisi bhi size ki) aur correlation (normalised).",
+  "$\\rho=\\mathrm{Cov}/(\\sigma_X\\sigma_Y)$; $\\mathrm{Cov}(X,X)=E[X^2]-(E[X])^2$; $\\mathrm{Var}(aX+bY)=a^2\\mathrm{Var}X+b^2\\mathrm{Var}Y+2ab\\,\\mathrm{Cov}$.",
+  "Test case lo: $\\mathrm{Var}(X)=100$ ho to $\\mathrm{Cov}(X,X)$ kitna hoga — kya wo $[-1,1]$ mein hai? $X-Y$ mein $b=-1$, to $b^2$ kya hai? Trap: Cov aur $\\rho$ ke bounds mila dena."
+ ],
+ "ps-cov-independence-05": [
+  "General formula mein ek extra cross term hota hai. Yahan wo gayab hai — iska matlab us term ke baare mein kya hai?",
+  "$\\mathrm{Var}(X+Y)=\\mathrm{Var}X+\\mathrm{Var}Y+2\\,\\mathrm{Cov}(X,Y)$. Diya hua equality tabhi hold karega jab $2\\,\\mathrm{Cov}(X,Y)=0$.",
+  "To Cov $=0$ mila. Ab socho: kya Cov $=0$ se independence nikalti hai? ($X$ symmetric, $Y=X^2$ yaad karo.) Trap: variances add hote dekh ke 'independent' bol dena."
+ ],
+ "ps-cov-independence-06": [
+  "$X,Y$ sirf 0/1 lete hain. Aise variables ke liye $XY=1$ kab hota hai? Usi se $E[XY]$ aur poochi gayi probability jud jaati hai.",
+  "0/1 variables: $E[X]=P(X=1)$, $E[Y]=P(Y=1)$, $E[XY]=P(X=1,Y=1)$. Cov $=0\\Rightarrow E[XY]=E[X]E[Y]$.",
+  "$E[X]=0.4$ aur $E[Y]=0.7$ — inka product hi $E[XY]$ hai. Trap: Cov $=0$ ko 'joint probability 0' padh lena, ya $0.4\\times0.3$ kar dena."
+ ],
+ "ps-cov-independence-07": [
+  "$Y=X^2$ dekh ke 'Cov $=0$' yaad aata hai — lekin wo tab hota hai jab $X$ 0 ke around symmetric ho. Yahan $X\\in\\{0,1,2\\}$ hai; khud compute karo.",
+  "$\\mathrm{Cov}(X,X^2)=E[X^3]-E[X]\\,E[X^2]$; teeno moments $\\{0,1,2\\}$ pe equal weights $\\frac13$ se nikalo.",
+  "$E[X]=1$ aur $E[X^2]=\\frac{0+1+4}{3}=\\frac53$. Ab $E[X^3]=\\frac{0+1+8}{3}$ nikal ke formula mein daalo. Trap: bina compute kiye 0 likh dena."
+ ],
+ "ps-cov-independence-08": [
+  "$S$ aur $D$ dono unhi do dice se bane hain. Do alag sawaal hain: Cov kitna hai, aur kya $S$ jaan ke $D$ ke baare mein kuch pata chalta hai?",
+  "$\\mathrm{Cov}(X_1+X_2,\\,X_1-X_2)=\\mathrm{Var}(X_1)-\\mathrm{Var}(X_2)$ (cross terms cancel). Independence test: $P(D=0\\mid S=12)$ vs $P(D=0)$.",
+  "Dono dice identical hain, to $\\mathrm{Var}(X_1)=\\mathrm{Var}(X_2)$ — Cov nikalo. Phir $S=12$ ka matlab dono dice 6; tab $D$ kya hoga? Trap: Cov 0 dekh ke independence maan lena."
+ ],
+ "ps-cov-independence-09": [
+  "Har statement mein dekho hypothesis kitni strong hai: 'independent' (strong) ya sirf 'uncorrelated / Cov $=0$' (weak). Weak hypothesis se strong conclusions nahi nikalte.",
+  "Independent $X,Y$ ⇒ $g(X),h(Y)$ bhi independent. Cov $=0$ ka matlab sirf $E[XY]=E[X]E[Y]$ — isse zyada kuch nahi.",
+  "Test karo: $(X,Y)$ uniform on $(1,0),(-1,0),(0,1),(0,-1)$ — yahan $Y^2=1-X^2$. Aur transitivity ke liye $Z=X$ rakh ke dekho. Trap: uncorrelated ko independent jaisa treat karna."
+ ],
+ "ps-cov-independence-10": [
+  "Teen moments diye hain — inse covariance nikal sakta hai. Phir socho: covariance ki value dependence ke baare mein kya bata sakti hai?",
+  "$\\mathrm{Cov}=E[XY]-E[X]E[Y]=7-2\\times3$. Rule: independent ⇒ Cov $=0$, to iska contrapositive bhi sahi hai.",
+  "$E[X]E[Y]=6$ ko $E[XY]=7$ se compare karo — Cov zero hai ya nahi? Trap: Cov ki value ko correlation maan lena; $\\rho$ ke liye SDs chahiye."
+ ]
+}

@@ -1,0 +1,1143 @@
+{
+ "area": "la",
+ "skills": {},
+ "questions": [
+  {
+   "id": "la-rank-rref-07",
+   "skill": "la.rank-rref",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $$A=\\begin{pmatrix}2&-1&3\\\\6&-3&9\\\\1&4&0\\end{pmatrix}.$$ Which statement about the row reduction of $A$ is correct?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\operatorname{rank}A=3$: all three rows are non-zero",
+     "correct": false,
+     "why": "Counted non-zero rows before reducing; $R_2-3R_1$ is the zero row.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\operatorname{rank}A=1$: $R_2$ is a multiple of $R_1$, so only $R_1$ survives",
+     "correct": false,
+     "why": "Dropped the independent row $R_3=(1,4,0)$ along with $R_2$; $R_3$ is not a multiple of $R_1$, so it keeps its own pivot.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\operatorname{rank}A=2$: $R_2$ vanishes, and $R_1$, $R_3$ give two pivots",
+     "correct": true,
+     "why": "$R_2-3R_1=0$, and $R_3-\\tfrac12R_1=(0,\\tfrac92,-\\tfrac32)\\neq0$, so two pivots remain."
+    },
+    {
+     "text": "$\\operatorname{rank}A=2$: $R_3$ vanishes, and $R_1$, $R_2$ give two pivots",
+     "correct": false,
+     "why": "Removed the wrong row: $R_1$ and $R_2$ are proportional, so together they give only one pivot; the second pivot comes from $R_3$.",
+     "trap": "C2"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $R_2-3R_1=(0,0,0)$: one row vanishes.\n2. $R_3-\\tfrac12R_1=(0,\\tfrac92,-\\tfrac32)$ is non-zero.\n3. Pivot rows: $R_1$ and the reduced $R_3$. Rank $2$."
+  },
+  {
+   "id": "la-rank-rref-08",
+   "skill": "la.rank-rref",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Find the rank of $$A=\\begin{pmatrix}2&1&0\\\\1&0&3\\\\3&1&3\\end{pmatrix}.$$",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 2,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 3,
+     "why": "Counted the three non-zero rows without reducing; $R_3=R_1+R_2$, so it vanishes.",
+     "trap": "C6"
+    },
+    {
+     "value": 1,
+     "why": "After removing $R_3$, also discarded $R_2$; $R_1$ and $R_2$ are not multiples of each other, so both stay.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. $R_3-R_1-R_2=(0,0,0)$.\n2. $R_1=(2,1,0)$ and $R_2=(1,0,3)$ are not multiples of each other.\n3. Two pivots: rank $2$ (check: $\\det A=0$, so the rank is below 3)."
+  },
+  {
+   "id": "la-rank-rref-09",
+   "skill": "la.rank-rref",
+   "type": "MSQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $$A=\\begin{pmatrix}1&-2&1\\\\-2&4&-2\\\\0&3&1\\end{pmatrix}.$$ Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\operatorname{rank}A=3$, because $A$ has no zero row",
+     "correct": false,
+     "why": "Counted rows before reducing: $R_2+2R_1$ is the zero row, so at most two pivots remain.",
+     "trap": "C6"
+    },
+    {
+     "text": "$R_2+2R_1$ is the zero row",
+     "correct": true,
+     "why": "$(-2,4,-2)+2(1,-2,1)=(0,0,0)$, i.e. $R_2=-2R_1$."
+    },
+    {
+     "text": "$\\operatorname{rank}A=1$, because $R_2$ is a multiple of $R_1$",
+     "correct": false,
+     "why": "One dependent row removes one row only. $R_3=(0,3,1)$ is not a multiple of $R_1$, so it gives a second pivot: rank $2$.",
+     "trap": "C6"
+    },
+    {
+     "text": "$R_1$ and $R_3$ are linearly independent",
+     "correct": true,
+     "why": "$R_3$ starts with $0$ while $R_1$ starts with $1$, so neither is a multiple of the other."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $R_2+2R_1=0$, so $R_2$ vanishes.\n2. $R_1=(1,-2,1)$ and $R_3=(0,3,1)$ are already in echelon form: two pivots.\n3. Rank $2$: not $3$ (no reduction done) and not $1$ (independent $R_3$ dropped)."
+  },
+  {
+   "id": "la-rank-rref-10",
+   "skill": "la.rank-rref",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "For $$A=\\begin{pmatrix}1&2&1\\\\2&4&3\\\\1&2&2\\end{pmatrix}$$ the steps $R_2-2R_1$ and $R_3-R_1$ both give the row $(0,0,1)$. Which conclusion is correct?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\operatorname{rank}A=1$: the two equal rows cancel each other, leaving only $R_1$",
+     "correct": false,
+     "why": "Struck off both equal rows. Subtracting one from the other kills only one of them; the other $(0,0,1)$ stays as a pivot row.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\operatorname{rank}A=2$: one copy of $(0,0,1)$ vanishes, the other is a second pivot row",
+     "correct": true,
+     "why": "Echelon form $\\begin{pmatrix}1&2&1\\\\0&0&1\\\\0&0&0\\end{pmatrix}$ has pivots in columns 1 and 3."
+    },
+    {
+     "text": "$\\operatorname{rank}A=3$: no row of $A$ is a multiple of another row",
+     "correct": false,
+     "why": "Checked only for multiples. $R_2=R_1+R_3$ is a combination, so one row vanishes.",
+     "trap": "C1"
+    },
+    {
+     "text": "$\\operatorname{rank}A=1$: column 2 is twice column 1, so only one column is independent",
+     "correct": false,
+     "why": "One dependent column removes one column only; column 3 $=(1,3,2)^T$ is not a multiple of column 1, so two independent columns remain.",
+     "trap": "C6"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $R_2-2R_1=(0,0,1)$, $R_3-R_1=(0,0,1)$.\n2. New $R_3-$ new $R_2=(0,0,0)$: exactly one row vanishes.\n3. Pivots in columns 1 and 3: rank $2$. (Same count by columns: $C_2=2C_1$, while $C_1$ and $C_3$ are independent.)"
+  },
+  {
+   "id": "la-rank-rref-11",
+   "skill": "la.rank-rref",
+   "type": "NAT",
+   "marks": 1,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Find the rank of $$A=\\begin{pmatrix}1&2&-1&3\\\\2&1&0&4\\\\-1&4&-3&1\\end{pmatrix}.$$",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 2,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 3,
+     "why": "No row is a multiple of another, so all three rows were counted; but $R_3=3R_1-2R_2$.",
+     "trap": "C6"
+    },
+    {
+     "value": 4,
+     "why": "Reported the number of columns; a $3\\times4$ matrix has rank at most 3, and here only 2 pivots survive.",
+     "trap": "C9"
+    },
+    {
+     "value": 1,
+     "why": "After elimination the two new rows are proportional; struck off both instead of one.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. $R_2-2R_1=(0,-3,2,-2)$, $R_3+R_1=(0,6,-4,4)$.\n2. $(0,6,-4,4)=-2\\,(0,-3,2,-2)$, so the new $R_3$ vanishes after adding twice the new $R_2$.\n3. Two pivots remain: rank $2$ (indeed $R_3=3R_1-2R_2$)."
+  },
+  {
+   "id": "la-rank-rref-12",
+   "skill": "la.rank-rref",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "For a real number $k$ let $$A=\\begin{pmatrix}1&2&3\\\\2&k&6\\\\3&6&k+5\\end{pmatrix}.$$ Which statement is correct?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\operatorname{rank}A=2$ when $k=4$, and $3$ otherwise",
+     "correct": false,
+     "why": "At $k=4$ removed only one dependent row. Both $R_2=2R_1$ and $R_3=3R_1$ vanish, leaving rank $1$.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\operatorname{rank}A=3$ for every $k$",
+     "correct": false,
+     "why": "Counted three non-zero rows without reducing; at $k=4$ every row is a multiple of $(1,2,3)$.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\operatorname{rank}A=1$ when $k=4$, and $2$ otherwise",
+     "correct": false,
+     "why": "Treated $(0,k-4,0)$ and $(0,0,k-4)$ as one row because both contain $k-4$; their pivots sit in different columns, so for $k\\neq4$ both count.",
+     "trap": "C10"
+    },
+    {
+     "text": "$\\operatorname{rank}A=1$ when $k=4$, and $3$ otherwise",
+     "correct": true,
+     "why": "$R_2-2R_1=(0,k-4,0)$ and $R_3-3R_1=(0,0,k-4)$: both vanish at $k=4$, and for $k\\neq4$ they give pivots in columns 2 and 3."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $R_2-2R_1=(0,k-4,0)$, $R_3-3R_1=(0,0,k-4)$.\n2. $k\\neq4$: pivots in columns 1, 2, 3, so rank $3$ (indeed $\\det A=(k-4)^2\\neq0$).\n3. $k=4$: both reduced rows are zero, so rank $1$. Rank $2$ never occurs."
+  },
+  {
+   "id": "la-rank-rref-13",
+   "skill": "la.rank-rref",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Find the rank of $$A=\\begin{pmatrix}1&1&0&2\\\\0&1&1&1\\\\1&0&1&0\\\\2&0&0&1\\end{pmatrix}.$$",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 3,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 4,
+     "why": "No row is zero and no row is a multiple of another, so all four were counted; but $R_4=R_1-R_2+R_3$.",
+     "trap": "C6"
+    },
+    {
+     "value": 2,
+     "why": "Took $R_3-R_1=(0,-1,1,-2)$ to be $-R_2=(0,-1,-1,-1)$ and removed it; the last two entries differ, so it gives a pivot.",
+     "trap": "C10"
+    }
+   ],
+   "solution": "1. $R_3-R_1=(0,-1,1,-2)$, $R_4-2R_1=(0,-2,0,-3)$.\n2. Add $R_2$ to the first and $2R_2$ to the second: both become $(0,0,2,-1)$.\n3. One of the two equal rows vanishes; pivots in columns 1, 2, 3. Rank $3$ (indeed $R_4=R_1-R_2+R_3$)."
+  },
+  {
+   "id": "la-rank-rref-14",
+   "skill": "la.rank-rref",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "For a real number $t$ let $$A=\\begin{pmatrix}1&1&2&1\\\\2&3&5&1\\\\1&2&3&t\\end{pmatrix}.$$ Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "For $t=2$ the three rows of $A$ are linearly independent",
+     "correct": true,
+     "why": "Reduction leaves $(0,0,0,t)$ in row 3; for $t=2$ it is a third pivot row, so the rank is $3$."
+    },
+    {
+     "text": "Columns 1, 2, 3 of $A$ are linearly independent when $t\\neq0$",
+     "correct": false,
+     "why": "$C_3=C_1+C_2$ for every $t$ ($t$ sits only in column 4). For $t\\neq0$ the three pivots are in columns 1, 2 and 4.",
+     "trap": "C1"
+    },
+    {
+     "text": "$\\operatorname{rank}A=2$ exactly when $t=0$",
+     "correct": true,
+     "why": "$(R_3-R_1)-(R_2-2R_1)=(0,0,0,t)$ vanishes only at $t=0$, and $R_1,R_2$ always give two pivots."
+    },
+    {
+     "text": "$\\dim N(A)=1$ whenever $t\\neq0$",
+     "correct": true,
+     "why": "For $t\\neq0$ the rank is $3$ and $A$ has 4 columns, so the nullity is $4-3=1$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $R_2-2R_1=(0,1,1,-1)$, $R_3-R_1=(0,1,1,t-1)$.\n2. Subtract: $(0,0,0,t)$.\n3. $t=0$: rank $2$. $t\\neq0$: rank $3$ with pivots in columns 1, 2, 4 (column 3 is never a pivot column because $C_3=C_1+C_2$)."
+  },
+  {
+   "id": "la-rank-nullity-06",
+   "skill": "la.rank-nullity",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Row reduction of a real $4\\times9$ matrix $A$ ends with exactly 3 non-zero rows. How many free variables does the system $Ax=0$ have?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$1$",
+     "correct": false,
+     "why": "Used the number of rows: $4-3$. That is $\\dim N(A^T)$; free variables are counted among the 9 columns.",
+     "trap": "C2"
+    },
+    {
+     "text": "$5$",
+     "correct": false,
+     "why": "Assumed every row gives a pivot ($9-4$); only 3 rows survive, so the rank is 3, not 4.",
+     "trap": "C6"
+    },
+    {
+     "text": "$6$",
+     "correct": true,
+     "why": "Rank $=3$ pivots, so free variables $=$ nullity $=9-3=6$."
+    },
+    {
+     "text": "$3$",
+     "correct": false,
+     "why": "Reported the number of pivot variables, i.e. the rank, instead of $9-\\operatorname{rank}$.",
+     "trap": "C2"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Non-zero rows after reduction $=$ pivots $=\\operatorname{rank}A=3$.\n2. Unknowns $=$ columns $=9$.\n3. Free variables $=9-3=6$."
+  },
+  {
+   "id": "la-rank-nullity-07",
+   "skill": "la.rank-nullity",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "$A$ is a real $3\\times5$ matrix. The general solution of $Ax=0$ is $$x=s\\,(1,0,2,-1,0)^T+t\\,(0,1,1,0,3)^T,\\qquad s,t\\in\\mathbb{R}.$$ Find $\\operatorname{rank}A$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 3,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 2,
+     "why": "Reported the nullity (the number of free parameters $s,t$) as the rank.",
+     "trap": "C2"
+    },
+    {
+     "value": 1,
+     "why": "Subtracted from the number of rows: $3-2$. Rank–nullity uses the 5 columns.",
+     "trap": "C2"
+    }
+   ],
+   "solution": "1. The two vectors are independent, so $\\dim N(A)=2$.\n2. $\\operatorname{rank}A=n-\\text{nullity}=5-2=3$."
+  },
+  {
+   "id": "la-rank-nullity-08",
+   "skill": "la.rank-nullity",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "A data matrix $X$ has 7 rows (samples) and 4 columns (features) $c_1,c_2,c_3,c_4$. The columns $c_1,c_2,c_3$ are linearly independent and $c_4=c_1+c_2$. The dimension of the null space of $X$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$3$",
+     "correct": false,
+     "why": "That is the rank (the number of independent columns), not the nullity.",
+     "trap": "C2"
+    },
+    {
+     "text": "$0$",
+     "correct": false,
+     "why": "Assumed a tall matrix has independent columns; $c_1+c_2-c_4=0$ is a non-trivial combination, so $(1,1,0,-1)^T\\in N(X)$.",
+     "trap": "C1"
+    },
+    {
+     "text": "$4$",
+     "correct": false,
+     "why": "Used the rows: $7-3$. That is $\\dim N(X^T)$; the nullity of $X$ is counted from its 4 columns.",
+     "trap": "C2"
+    },
+    {
+     "text": "$1$",
+     "correct": true,
+     "why": "Rank $=3$ (independent columns $c_1,c_2,c_3$), so nullity $=4-3=1$; $N(X)$ is spanned by $(1,1,0,-1)^T$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Independent columns: $c_1,c_2,c_3$, so $\\operatorname{rank}X=3$.\n2. Nullity $=4-3=1$.\n3. The null vector is the dependency itself: $c_1+c_2-c_4=0$ gives $X(1,1,0,-1)^T=0$."
+  },
+  {
+   "id": "la-rank-nullity-09",
+   "skill": "la.rank-nullity",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "$A$ is a real $5\\times8$ matrix with $\\operatorname{rank}A=3$. Find $\\dim N(A)+\\dim N(A^T)$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 7,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 10,
+     "why": "Used 8 columns for both: $(8-3)+(8-3)$. $A^T$ is $8\\times5$, so it has only 5 columns.",
+     "trap": "C2"
+    },
+    {
+     "value": 4,
+     "why": "Used 5 for both: $(5-3)+(5-3)$. $N(A)$ lives in $\\mathbb{R}^8$, so its dimension is $8-3$.",
+     "trap": "C2"
+    },
+    {
+     "value": 5,
+     "why": "Stopped at $\\dim N(A)=8-3$ and did not add $\\dim N(A^T)$.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. $\\dim N(A)=8-3=5$.\n2. $A^T$ is $8\\times5$ with the same rank 3: $\\dim N(A^T)=5-3=2$.\n3. Sum $=7$ (in general $m+n-2r$)."
+  },
+  {
+   "id": "la-rank-nullity-10",
+   "skill": "la.rank-nullity",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "$A$ is a real $4\\times5$ matrix (its rank is not given). Which of the following can be the pair $\\big(\\dim N(A),\\ \\dim N(A^T)\\big)$?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$(3,\\,2)$",
+     "correct": true,
+     "why": "Rank 2 gives $\\dim N(A)=5-2=3$ and $\\dim N(A^T)=4-2=2$."
+    },
+    {
+     "text": "$(2,\\,2)$",
+     "correct": false,
+     "why": "Assumed $A$ and $A^T$ have equal nullity. Nullity 2 gives rank 3, and then $\\dim N(A^T)=4-3=1$.",
+     "trap": "C9"
+    },
+    {
+     "text": "$(0,\\,1)$",
+     "correct": false,
+     "why": "Swapped rows and columns ($4-4$ and $5-4$). With 5 columns and rank at most 4, $\\dim N(A)\\ge1$.",
+     "trap": "C2"
+    },
+    {
+     "text": "$(1,\\,1)$",
+     "correct": false,
+     "why": "Used 5 for both ($5-4$ and $5-4$). Rank 4 gives $\\dim N(A^T)=4-4=0$.",
+     "trap": "C9"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. With rank $r$: $\\dim N(A)=5-r$ and $\\dim N(A^T)=4-r$.\n2. So the first number is always exactly 1 more than the second.\n3. Only $(3,2)$ fits (it is the case $r=2$)."
+  },
+  {
+   "id": "la-rank-nullity-11",
+   "skill": "la.rank-nullity",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "$A$ is a real $3\\times5$ matrix and $B$ is a real $5\\times3$ matrix. Which statements are always true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$BA$ is singular",
+     "correct": true,
+     "why": "$BA$ is $5\\times5$ but $\\operatorname{rank}(BA)\\le\\operatorname{rank}A\\le3<5$."
+    },
+    {
+     "text": "$AB$ is singular",
+     "correct": false,
+     "why": "$AB$ is $3\\times3$ and can have rank 3: $A=(I_3\\;\\;0)$, $B=\\begin{pmatrix}I_3\\\\0\\end{pmatrix}$ give $AB=I_3$.",
+     "trap": "C8"
+    },
+    {
+     "text": "$Bx=0$ has a non-zero solution",
+     "correct": false,
+     "why": "$B$ has only 3 columns; if they are independent (e.g. $B=\\begin{pmatrix}I_3\\\\0\\end{pmatrix}$) the nullity is $3-3=0$. It is $A$, with 5 columns, that always has one.",
+     "trap": "C2"
+    },
+    {
+     "text": "$\\dim N(BA)\\ge2$",
+     "correct": true,
+     "why": "Rank–nullity on the $5\\times5$ matrix $BA$: nullity $=5-\\operatorname{rank}(BA)\\ge5-3=2$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\operatorname{rank}(BA)\\le3$ and $BA$ has 5 columns: nullity $\\ge2$, so $BA$ is singular.\n2. $AB$ is $3\\times3$ and may be invertible; $B$ may have full column rank.\n3. One example settles both: $A=(I_3\\;\\;0)$, $B=\\begin{pmatrix}I_3\\\\0\\end{pmatrix}$."
+  },
+  {
+   "id": "la-solvability-07",
+   "skill": "la.solvability",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "A system $Ax=b$ of 4 linear equations in 3 unknowns has $\\operatorname{rank}A=2$ and $\\operatorname{rank}[A\\,|\\,b]=3$. The system has",
+   "figure": null,
+   "options": [
+    {
+     "text": "exactly one solution",
+     "correct": false,
+     "why": "Compared $\\operatorname{rank}[A|b]=3$ with the 3 unknowns. Uniqueness is checked only after consistency, and it uses $\\operatorname{rank}A$.",
+     "trap": "C3"
+    },
+    {
+     "text": "infinitely many solutions",
+     "correct": false,
+     "why": "Saw $\\operatorname{rank}A=2<3$ unknowns (a free variable) but skipped the consistency test.",
+     "trap": "C1"
+    },
+    {
+     "text": "no solution",
+     "correct": true,
+     "why": "$\\operatorname{rank}A\\neq\\operatorname{rank}[A|b]$: elimination produces a row $(0\\;0\\;0\\,|\\,c)$ with $c\\neq0$."
+    },
+    {
+     "text": "one solution or infinitely many, depending on $b$",
+     "correct": false,
+     "why": "The given ranks already include $b$: it adds a pivot, so $b$ is not in the column space of $A$.",
+     "trap": "C1"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Consistent iff $\\operatorname{rank}A=\\operatorname{rank}[A|b]$.\n2. Here $2\\neq3$, so there is no solution.\n3. The number of unknowns matters only for a consistent system (unique iff rank $=n$)."
+  },
+  {
+   "id": "la-solvability-08",
+   "skill": "la.solvability",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "For which value of $c$ does the system $$x+y=3,\\qquad x-y=1,\\qquad 2x+3y=c$$ have a solution?",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 7,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 4,
+     "why": "Assumed the third equation is the sum of the first two ($3+1$); their sum is $2x=4$, not $2x+3y$.",
+     "trap": "C10"
+    },
+    {
+     "value": 8,
+     "why": "Swapped the values: used $x=1,\\ y=2$ instead of $x=2,\\ y=1$.",
+     "trap": "C2"
+    }
+   ],
+   "solution": "1. The first two equations give $x=2$, $y=1$.\n2. The third must hold at the same point: $c=2(2)+3(1)=7$.\n3. For any other $c$, $\\operatorname{rank}[A|b]=3>\\operatorname{rank}A=2$: no solution."
+  },
+  {
+   "id": "la-solvability-09",
+   "skill": "la.solvability",
+   "type": "MSQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $A$ be a real $n\\times n$ matrix. Which of the following conditions guarantee that $Ax=b$ has exactly one solution for every $b\\in\\mathbb{R}^n$?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$A$ has no zero row and no zero column",
+     "correct": false,
+     "why": "Not enough: $\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$ has no zero row or column but rank 1; $b=(1,0)^T$ gives no solution.",
+     "trap": "C1"
+    },
+    {
+     "text": "$Ax=0$ has only the solution $x=0$",
+     "correct": true,
+     "why": "Nullity $0$ means rank $n$; for a square matrix that is invertibility, so $x=A^{-1}b$ is the only solution."
+    },
+    {
+     "text": "$Ax=b$ is consistent for some non-zero $b$",
+     "correct": false,
+     "why": "One solvable $b$ says nothing about the others: $\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}x=(1,1)^T$ is solvable (infinitely many solutions), yet $b=(1,0)^T$ is not.",
+     "trap": "C1"
+    },
+    {
+     "text": "$\\det A\\neq0$",
+     "correct": true,
+     "why": "$A$ is invertible, so $x=A^{-1}b$ exists and is unique for every $b$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "For a square matrix these are equivalent: $\\det A\\neq0$, rank $n$, $N(A)=\\{0\\}$, exactly one solution for every $b$.\nHaving no zero row or column, or one solvable $b$, does not give rank $n$: test with $\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$."
+  },
+  {
+   "id": "la-solvability-10",
+   "skill": "la.solvability",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "For which value of $k$ does the system $$kx+y=1,\\qquad x+ky=1$$ have **no** solution?",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": -1,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 1,
+     "why": "Stopped at $\\det=k^2-1=0$. At $k=1$ both equations are $x+y=1$: consistent, with infinitely many solutions.",
+     "trap": "C1"
+    },
+    {
+     "value": 0,
+     "why": "Picked the value that removes a variable; at $k=0$ the system is $y=1,\\ x=1$, a unique solution.",
+     "trap": "C10"
+    }
+   ],
+   "solution": "1. $\\det\\begin{pmatrix}k&1\\\\1&k\\end{pmatrix}=k^2-1$: trouble only at $k=\\pm1$.\n2. $k=1$: both equations are $x+y=1$, infinitely many solutions.\n3. $k=-1$: $-x+y=1$ and $x-y=1$; adding gives $0=2$. No solution, so $k=-1$."
+  },
+  {
+   "id": "la-solvability-11",
+   "skill": "la.solvability",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Consider the system $$x+y+z=2,\\qquad x+2y+3z=3,\\qquad x+3y+az=b$$ with real parameters $a,b$. Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "For $a=4,\\ b=4$ the system has infinitely many solutions",
+     "correct": false,
+     "why": "Looked only at the right side $b-4=0$. With $a=4$ the last row is $(0,0,-1\\,|\\,0)$: $z=0$ and the solution is unique, $(1,1,0)$.",
+     "trap": "C1"
+    },
+    {
+     "text": "For $a=5,\\ b=6$ the system has no solution",
+     "correct": true,
+     "why": "The last row becomes $(0,0,0\\,|\\,2)$, i.e. $0=2$."
+    },
+    {
+     "text": "For $a=6$ the system is inconsistent for some value of $b$",
+     "correct": false,
+     "why": "For $a\\neq5$ the coefficient matrix has rank 3 (it is invertible), so every right side gives exactly one solution.",
+     "trap": "C1"
+    },
+    {
+     "text": "For $a=5,\\ b=4$ the system has infinitely many solutions",
+     "correct": true,
+     "why": "The last row becomes $(0,0,0\\,|\\,0)$: consistent with rank $2<3$, so $z$ is free."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $R_2-R_1=(0,1,2\\,|\\,1)$, $R_3-R_1=(0,2,a-1\\,|\\,b-2)$.\n2. $R_3-2R_2$: $(0,0,a-5\\,|\\,b-4)$.\n3. $a\\neq5$: unique for every $b$. $a=5,\\ b=4$: infinitely many. $a=5,\\ b\\neq4$: none."
+  },
+  {
+   "id": "la-solvability-12",
+   "skill": "la.solvability",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "$A$ is a real $3\\times4$ matrix and $b\\neq0$. The vectors $u$ and $v$ ($u\\neq v$) are both solutions of $Ax=b$. Which of the following is certainly also a solution of $Ax=b$?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$u+v$",
+     "correct": false,
+     "why": "$A(u+v)=b+b=2b\\neq b$. Solutions of a non-homogeneous system are not closed under addition.",
+     "trap": "C9"
+    },
+    {
+     "text": "$2u-v$",
+     "correct": true,
+     "why": "$A(2u-v)=2b-b=b$: it is $u$ plus the null-space vector $u-v$."
+    },
+    {
+     "text": "$u-v$",
+     "correct": false,
+     "why": "$A(u-v)=b-b=0$: this solves the homogeneous system $Ax=0$, not $Ax=b$.",
+     "trap": "C2"
+    },
+    {
+     "text": "$2u+v$",
+     "correct": false,
+     "why": "$A(2u+v)=2b+b=3b\\neq b$; the coefficients must add up to 1, not 3.",
+     "trap": "C9"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Apply $A$: $A(\\alpha u+\\beta v)=(\\alpha+\\beta)b$.\n2. This equals $b$ only when $\\alpha+\\beta=1$ (because $b\\neq0$): true for $2u-v$ only.\n3. Picture: general solution $=$ particular solution $u$ $+$ null-space vector $t(u-v)$."
+  },
+  {
+   "id": "la-det-props-07",
+   "skill": "la.det-props",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "$A$ and $B$ are $3\\times3$ matrices with $\\det A=2$ and $\\det(AB)=-10$. Find $\\det(B^{-1})$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": -0.2,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": -5,
+     "why": "Stopped at $\\det B=-10/2$; the question asks for the determinant of the inverse.",
+     "trap": "C6"
+    },
+    {
+     "value": -20,
+     "why": "Multiplied $\\det A\\cdot\\det(AB)$ instead of dividing to get $\\det B$.",
+     "trap": "C3"
+    },
+    {
+     "value": -0.05,
+     "why": "Multiplied to get $-20$ and then inverted; $\\det B=\\det(AB)/\\det A=-5$, not $-20$.",
+     "trap": "C3"
+    }
+   ],
+   "solution": "1. $\\det(AB)=\\det A\\cdot\\det B\\Rightarrow\\det B=-10/2=-5$.\n2. $\\det(B^{-1})=1/\\det B=-\\tfrac15=-0.2$."
+  },
+  {
+   "id": "la-det-props-08",
+   "skill": "la.det-props",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "$A$ is a $3\\times3$ matrix with rows $r_1,r_2,r_3$ and $\\det A=7$. Matrix $B$ has rows $r_1,\\ r_2,\\ r_3+2r_1-5r_2$. Then $\\det B=$",
+   "figure": null,
+   "options": [
+    {
+     "text": "$7$",
+     "correct": true,
+     "why": "Adding multiples of other rows to a row leaves the determinant unchanged (done twice here: $+2r_1$, then $-5r_2$)."
+    },
+    {
+     "text": "$-70$",
+     "correct": false,
+     "why": "Multiplied the determinant by the multipliers $2$ and $-5$; adding multiples of other rows is not a scaling.",
+     "trap": "C3"
+    },
+    {
+     "text": "$0$",
+     "correct": false,
+     "why": "Thought the new third row is a combination of the other rows, making $B$ singular; it still contains $r_3$ itself, so the rows stay independent.",
+     "trap": "C10"
+    },
+    {
+     "text": "$-21$",
+     "correct": false,
+     "why": "Multiplied by the sum of the multipliers, $7(2-5)$; row replacement contributes no factor at all.",
+     "trap": "C3"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $r_3\\to r_3+2r_1$: no change.\n2. $r_3\\to r_3-5r_2$: no change.\n3. $\\det B=\\det A=7$. Only swaps and scaling a row change a determinant."
+  },
+  {
+   "id": "la-det-props-09",
+   "skill": "la.det-props",
+   "type": "MSQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "$A$ is a $3\\times3$ matrix with $\\det A=5$. Which of the following changes leave the determinant equal to $5$?",
+   "figure": null,
+   "options": [
+    {
+     "text": "Replacing $R_2$ by $2R_2-R_1$",
+     "correct": false,
+     "why": "This scales $R_2$ by 2 before subtracting $R_1$, so the determinant becomes $10$.",
+     "trap": "C10"
+    },
+    {
+     "text": "Replacing $A$ by $A^T$",
+     "correct": true,
+     "why": "$\\det(A^T)=\\det A$."
+    },
+    {
+     "text": "Swapping $R_1$ and $R_2$, and then swapping $R_2$ and $R_3$",
+     "correct": true,
+     "why": "Each swap multiplies the determinant by $-1$; two swaps give $(-1)^2\\cdot5=5$."
+    },
+    {
+     "text": "Replacing $R_2$ by $R_2-4R_1$",
+     "correct": true,
+     "why": "Row replacement (adding a multiple of another row) does not change the determinant."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Transpose: no change. Row replacement $R_2-4R_1$: no change.\n2. Two swaps: $(-1)(-1)=+1$, no net change.\n3. $R_2\\to2R_2-R_1$ hides a scaling of $R_2$ by 2, so the determinant becomes $10$."
+  },
+  {
+   "id": "la-det-props-10",
+   "skill": "la.det-props",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "$A=[\\,a_1\\;\\;a_2\\;\\;a_3\\,]$ is a $3\\times3$ matrix with columns $a_1,a_2,a_3$ and $\\det A=4$. Let $B=[\\,2a_1\\;\\;a_3\\;\\;a_2+3a_1\\,]$. Then $\\det B=$",
+   "figure": null,
+   "options": [
+    {
+     "text": "$8$",
+     "correct": false,
+     "why": "Forgot that $a_2$ and $a_3$ have exchanged places; a column swap flips the sign.",
+     "trap": "C11"
+    },
+    {
+     "text": "$-24$",
+     "correct": false,
+     "why": "Counted the added $3a_1$ as a factor 3; adding a multiple of another column changes nothing.",
+     "trap": "C3"
+    },
+    {
+     "text": "$-32$",
+     "correct": false,
+     "why": "Used $2^3$ for the factor 2; only one column is scaled, so the factor is $2$.",
+     "trap": "C4"
+    },
+    {
+     "text": "$-8$",
+     "correct": true,
+     "why": "Drop the $3a_1$ part (no change), swap columns 2 and 3 ($\\times(-1)$), take 2 out of column 1 ($\\times2$): $4\\cdot2\\cdot(-1)=-8$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Column rules are the same as row rules, because $\\det A^T=\\det A$.\n2. $\\det[\\,2a_1\\;a_3\\;a_2+3a_1\\,]=\\det[\\,2a_1\\;a_3\\;a_2\\,]$: the $3a_1$ part is a multiple of column 1 and contributes $0$.\n3. $=2\\det[\\,a_1\\;a_3\\;a_2\\,]=-2\\det A=-8$."
+  },
+  {
+   "id": "la-det-props-11",
+   "skill": "la.det-props",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "$A$ is a real $3\\times3$ matrix with $AA^T=4I$ and $\\det A>0$. Find $\\det A$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 8,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 2,
+     "why": "Took $\\det(4I)=4$; for a $3\\times3$ matrix it is $4^3=64$.",
+     "trap": "C4"
+    },
+    {
+     "value": 64,
+     "why": "Found $(\\det A)^2=64$ and forgot the square root.",
+     "trap": "C4"
+    },
+    {
+     "value": 4,
+     "why": "Read the 4 off $4I$ as the determinant of $A$.",
+     "trap": "C10"
+    }
+   ],
+   "solution": "1. Take determinants: $\\det A\\cdot\\det A^T=\\det(4I)$.\n2. $(\\det A)^2=4^3=64$.\n3. $\\det A>0$, so $\\det A=8$."
+  },
+  {
+   "id": "la-det-props-12",
+   "skill": "la.det-props",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "$A$ and $B$ are $4\\times4$ matrices with $\\det A=3$ and $\\det B=-2$. Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\det(2AB)=-48$",
+     "correct": false,
+     "why": "Used $2^3$; for a $4\\times4$ matrix the factor is $2^4$: $16\\cdot3\\cdot(-2)=-96$.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\det(B^{-1}AB)=3$",
+     "correct": true,
+     "why": "$\\tfrac{1}{\\det B}\\cdot\\det A\\cdot\\det B=\\det A$; similar matrices have the same determinant."
+    },
+    {
+     "text": "$\\det(-B)=2$",
+     "correct": false,
+     "why": "$\\det(-B)=(-1)^4\\det B=-2$; the sign flips only when the size is odd.",
+     "trap": "C11"
+    },
+    {
+     "text": "$\\det(A^TB^{-1})=-6$",
+     "correct": false,
+     "why": "Ignored the inverse and multiplied $3\\cdot(-2)$; $\\det(B^{-1})=-\\tfrac12$, so the value is $-\\tfrac32$.",
+     "trap": "C6"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\det(B^{-1}AB)=\\det A=3$.\n2. $\\det(A^TB^{-1})=3\\cdot(-\\tfrac12)=-\\tfrac32$.\n3. Scalars use $c^n$ with $n=4$: $\\det(2AB)=16\\cdot(-6)=-96$ and $\\det(-B)=(+1)(-2)=-2$."
+  },
+  {
+   "id": "la-det-poly-07",
+   "skill": "la.det-poly",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $$A=\\begin{pmatrix}2&1&5\\\\0&-1&3\\\\0&0&1\\end{pmatrix}.$$ Then $\\det(A+2I)$ equals",
+   "figure": null,
+   "options": [
+    {
+     "text": "$6$",
+     "correct": false,
+     "why": "Split the determinant over the sum: $\\det A+\\det(2I)=-2+8$.",
+     "trap": "C9"
+    },
+    {
+     "text": "$12$",
+     "correct": true,
+     "why": "$A$ is triangular with eigenvalues $2,-1,1$; add 2 to each and multiply: $4\\cdot1\\cdot3=12$."
+    },
+    {
+     "text": "$0$",
+     "correct": false,
+     "why": "Plugged the determinant in: $\\det A+2=-2+2$.",
+     "trap": "C10"
+    },
+    {
+     "text": "$8$",
+     "correct": false,
+     "why": "Added the shifted eigenvalues $4+1+3$ (that is the trace of $A+2I$) instead of multiplying.",
+     "trap": "C3"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Triangular: the eigenvalues are the diagonal entries $2,-1,1$.\n2. Eigenvalues of $A+2I$: $4,1,3$.\n3. $\\det(A+2I)=4\\cdot1\\cdot3=12$."
+  },
+  {
+   "id": "la-det-poly-08",
+   "skill": "la.det-poly",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "A $3\\times3$ matrix $A$ has eigenvalues $3,-1,2$. Find $\\det(2A+I)$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": -35,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": -11,
+     "why": "Plugged the determinant in: $2\\det A+1=2(-6)+1$.",
+     "trap": "C10"
+    },
+    {
+     "value": 11,
+     "why": "Added the transformed eigenvalues $7-1+5$ instead of multiplying.",
+     "trap": "C3"
+    },
+    {
+     "value": -47,
+     "why": "Split over the sum: $\\det(2A)+\\det I=-48+1$.",
+     "trap": "C9"
+    },
+    {
+     "value": 35,
+     "why": "Sign slip at $\\lambda=-1$: $2(-1)+1=-1$, not $+1$.",
+     "trap": "C11"
+    }
+   ],
+   "solution": "1. Eigenvalues of $2A+I$: $2\\lambda+1=7,\\,-1,\\,5$.\n2. $\\det(2A+I)=7\\cdot(-1)\\cdot5=-35$."
+  },
+  {
+   "id": "la-det-poly-09",
+   "skill": "la.det-poly",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "A $3\\times3$ matrix $A$ has eigenvalues $1,-2,5$. For which of the following values of $c$ is $\\det(A^2-cI)=0$?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$c=-4$",
+     "correct": false,
+     "why": "Squared $-2$ with the wrong sign; $(-2)^2=+4$, and for $c=-4$ the factors $5,8,29$ are all non-zero.",
+     "trap": "C11"
+    },
+    {
+     "text": "$c=5$",
+     "correct": false,
+     "why": "Used an eigenvalue of $A$ itself. $A^2-5I$ has eigenvalues $-4,-1,20$, none of them zero.",
+     "trap": "C6"
+    },
+    {
+     "text": "$c=-10$",
+     "correct": false,
+     "why": "Used $\\det A=-10$; the determinant of $A$ is not an eigenvalue of $A^2$.",
+     "trap": "C10"
+    },
+    {
+     "text": "$c=25$",
+     "correct": true,
+     "why": "The eigenvalues of $A^2$ are $1,4,25$, and $\\det(A^2-cI)=(1-c)(4-c)(25-c)$ vanishes at $c=25$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Eigenvalues of $A^2$: $1,4,25$.\n2. $\\det(A^2-cI)=(1-c)(4-c)(25-c)$.\n3. It is zero exactly when $c$ is $1$, $4$ or $25$; among the options, $c=25$."
+  },
+  {
+   "id": "la-det-poly-10",
+   "skill": "la.det-poly",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "$A$ is a real $2\\times2$ matrix that is not a scalar multiple of $I$ and satisfies $A^2-A-6I=0$. Then $\\det(A+I)$ equals",
+   "figure": null,
+   "options": [
+    {
+     "text": "$-4$",
+     "correct": true,
+     "why": "Each eigenvalue solves $\\lambda^2-\\lambda-6=0$, so it is $3$ or $-2$; since $A\\neq3I$ and $A\\neq-2I$, both occur. $\\det(A+I)=(3+1)(-2+1)=-4$."
+    },
+    {
+     "text": "$-5$",
+     "correct": false,
+     "why": "Used $\\det A+\\det I=-6+1$; the determinant does not split over a sum.",
+     "trap": "C9"
+    },
+    {
+     "text": "$16$",
+     "correct": false,
+     "why": "Took both eigenvalues as $3$. Then $A+2I$ is invertible and $(A-3I)(A+2I)=0$ forces $A=3I$, which is excluded.",
+     "trap": "C1"
+    },
+    {
+     "text": "It cannot be determined from the given information",
+     "correct": false,
+     "why": "The equation alone allows the eigenvalue pairs $(3,3)$, $(-2,-2)$ and $(3,-2)$, but 'not a scalar multiple of $I$' rules out the first two.",
+     "trap": "C1"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $A^2-A-6I=(A-3I)(A+2I)=0$, so every eigenvalue is $3$ or $-2$.\n2. If both were $3$, $A+2I$ would be invertible and so $A=3I$; similarly both $-2$ gives $A=-2I$. Hence the eigenvalues are $3$ and $-2$.\n3. $\\det(A+I)=(3+1)(-2+1)=-4$."
+  },
+  {
+   "id": "la-det-poly-11",
+   "skill": "la.det-poly",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "The characteristic equation of a $3\\times3$ matrix $A$ is $\\lambda^3-6\\lambda^2+11\\lambda-6=0$. Find $\\det(A+I)$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 24,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": -24,
+     "why": "Put $\\lambda=-1$ into the cubic and stopped; that is $\\det(-I-A)=(-1)^3\\det(A+I)$, so the sign must be flipped.",
+     "trap": "C11"
+    },
+    {
+     "value": 7,
+     "why": "Plugged the determinant in: $\\det A+1=6+1$.",
+     "trap": "C10"
+    },
+    {
+     "value": 0,
+     "why": "Evaluated the cubic at $\\lambda=1$; that gives $\\det(I-A)$, which is $0$ because $1$ is an eigenvalue.",
+     "trap": "C11"
+    },
+    {
+     "value": 9,
+     "why": "Added the shifted eigenvalues $2+3+4$ instead of multiplying.",
+     "trap": "C3"
+    }
+   ],
+   "solution": "1. Factor: $(\\lambda-1)(\\lambda-2)(\\lambda-3)=0$, so the eigenvalues are $1,2,3$.\n2. Eigenvalues of $A+I$: $2,3,4$.\n3. $\\det(A+I)=2\\cdot3\\cdot4=24$."
+  },
+  {
+   "id": "la-det-poly-12",
+   "skill": "la.det-poly",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "A $3\\times3$ matrix $A$ has eigenvalues $-1,2,3$. Which of the following matrices are singular?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$A+2I$",
+     "correct": false,
+     "why": "Sign slip: $A+2I$ is singular only if $-2$ is an eigenvalue. Its eigenvalues are $1,4,5$, so $\\det(A+2I)=20$.",
+     "trap": "C11"
+    },
+    {
+     "text": "$A^2-4I$",
+     "correct": true,
+     "why": "$\\lambda=2$ gives $2^2-4=0$, so one factor of the product is zero."
+    },
+    {
+     "text": "$A+6I$",
+     "correct": false,
+     "why": "Used $\\det A=-6$ as if it were an eigenvalue. The eigenvalues of $A+6I$ are $5,8,9$, all non-zero.",
+     "trap": "C10"
+    },
+    {
+     "text": "$A^2+A$",
+     "correct": true,
+     "why": "$\\lambda=-1$ gives $(-1)^2+(-1)=0$; equivalently $A^2+A=A(A+I)$ and $A+I$ is singular."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $p(A)$ is singular iff $p(\\lambda)=0$ for some eigenvalue $\\lambda$.\n2. $A^2-4I$: $p(2)=0$. $A^2+A$: $p(-1)=0$.\n3. $A+2I$: values $1,4,5$. $A+6I$: values $5,8,9$. Both are invertible."
+  }
+ ]
+}

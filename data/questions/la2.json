@@ -1,0 +1,1287 @@
+{
+ "area": "la",
+ "skills": {},
+ "questions": [
+  {
+   "id": "la-subspace-06",
+   "skill": "la.subspace",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Which of the following subsets of $\\mathbb{R}^2$ is a subspace of $\\mathbb{R}^2$?",
+   "figure": null,
+   "options": [
+    {
+     "text": "The line $\\{(x,y): y=2x+1\\}$",
+     "correct": false,
+     "why": "$(0,0)$ gives $0\\neq1$: the line misses the origin, so it is a shifted (affine) line, not a subspace.",
+     "trap": "C10"
+    },
+    {
+     "text": "The parabola $\\{(x,y): y=x^2\\}$",
+     "correct": false,
+     "why": "Contains $0$, but the condition is not linear: $(1,1)$ is in the set while $2\\cdot(1,1)=(2,2)$ is not ($2\\neq4$).",
+     "trap": "C9"
+    },
+    {
+     "text": "The line $\\{(x,y): y=-3x\\}$",
+     "correct": true,
+     "why": "A line through the origin: it is $\\operatorname{span}\\{(1,-3)\\}$, so it contains $0$ and is closed under $+$ and scaling."
+    },
+    {
+     "text": "The set of points with integer coordinates, $\\{(m,n): m,n\\in\\mathbb{Z}\\}$",
+     "correct": false,
+     "why": "Contains $0$ and is closed under addition, but not under real scalars: $\\tfrac12(1,0)=(\\tfrac12,0)$ is not an integer point.",
+     "trap": "C1"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Zero test: $y=2x+1$ fails at once.\n2. Scaling test: $(1,1)$ is on the parabola but $(2,2)$ is not; $(1,0)$ is an integer point but $\\tfrac12(1,0)$ is not.\n3. $y=-3x$ is the span of $(1,-3)$: a line through the origin, hence a subspace."
+  },
+  {
+   "id": "la-subspace-07",
+   "skill": "la.subspace",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "For a real number $c$, let $$W_c=\\{(x,y,z)\\in\\mathbb{R}^3:\\; x+y+z=c^2-4,\\;\\; x-y=c+2\\}.$$ For which value of $c$ is $W_c$ a subspace of $\\mathbb{R}^3$?",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": -2,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 2,
+     "why": "Solved only $c^2-4=0$ and took the positive root; at $c=2$ the second equation reads $x-y=4$, which the zero vector does not satisfy.",
+     "trap": "C6"
+    },
+    {
+     "value": 0,
+     "why": "Assumed $c=0$ makes the equations homogeneous; at $c=0$ the right sides are $-4$ and $2$.",
+     "trap": "C10"
+    }
+   ],
+   "solution": "1. A solution set of linear equations is a subspace iff it contains $0$, i.e. iff every right side is $0$.\n2. $c^2-4=0\\Rightarrow c=\\pm2$; $c+2=0\\Rightarrow c=-2$.\n3. Both hold only at $c=-2$; then $W_{-2}=\\{x+y+z=0,\\ x=y\\}$ is a null space (a line through the origin)."
+  },
+  {
+   "id": "la-subspace-08",
+   "skill": "la.subspace",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $U$ and $W$ be subspaces of $\\mathbb{R}^n$ ($n\\ge2$). Which of the following sets are subspaces of $\\mathbb{R}^n$ for **every** choice of $U$ and $W$?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$U\\cap W$",
+     "correct": true,
+     "why": "$0$ is in both; if $x,y$ are in both $U$ and $W$, then $x+cy$ is in $U$ and in $W$."
+    },
+    {
+     "text": "$U\\cup W$",
+     "correct": false,
+     "why": "Not closed under addition in general: for $U=$ x-axis and $W=$ y-axis in $\\mathbb{R}^2$, $(1,0)+(0,1)=(1,1)$ is in neither. A union is a subspace only when one subspace contains the other.",
+     "trap": "C2"
+    },
+    {
+     "text": "$U+W=\\{u+w:\\ u\\in U,\\ w\\in W\\}$",
+     "correct": true,
+     "why": "Contains $0=0+0$, and $(u_1+w_1)+c(u_2+w_2)=(u_1+cu_2)+(w_1+cw_2)$ is again of the form $u+w$."
+    },
+    {
+     "text": "$\\{x\\in\\mathbb{R}^n:\\ x\\notin U\\}\\cup\\{0\\}$",
+     "correct": false,
+     "why": "Putting $0$ back does not give closure: with $U=$ x-axis in $\\mathbb{R}^2$, $(1,1)$ and $(1,-1)$ are in the set but their sum $(2,0)$ is a non-zero vector of $U$.",
+     "trap": "C10"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Intersection: each closure test is inherited from $U$ and from $W$.\n2. Sum $U+W$: combine the $U$-parts and the $W$-parts separately.\n3. Union and complement fail the addition test; the two axes of $\\mathbb{R}^2$ give the counter-examples."
+  },
+  {
+   "id": "la-subspace-09",
+   "skill": "la.subspace",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $M_2$ be the vector space of all real $2\\times2$ matrices. Which of the following subsets is a subspace of $M_2$?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\{A:\\ \\operatorname{tr}(A)=0\\}$",
+     "correct": true,
+     "why": "Trace is linear: $\\operatorname{tr}(A+cB)=\\operatorname{tr}A+c\\operatorname{tr}B=0$, and the zero matrix has trace $0$."
+    },
+    {
+     "text": "$\\{A:\\ \\det(A)=0\\}$",
+     "correct": false,
+     "why": "Contains $0$ and is closed under scaling, but not under addition: $\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}+\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix}=I$ has $\\det=1$.",
+     "trap": "C9"
+    },
+    {
+     "text": "$\\{A:\\ A^2=A\\}$",
+     "correct": false,
+     "why": "Contains $0$, but $I$ is in the set and $2I$ is not: $(2I)^2=4I\\neq2I$.",
+     "trap": "C9"
+    },
+    {
+     "text": "$\\{A:\\ \\operatorname{tr}(A)=1\\}$",
+     "correct": false,
+     "why": "The zero matrix has trace $0\\neq1$; this is a shifted (affine) copy of the trace-zero subspace.",
+     "trap": "C10"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. The zero-matrix test removes $\\operatorname{tr}(A)=1$.\n2. $\\det(A)=0$ and $A^2=A$ are non-linear conditions: singular matrices fail addition, idempotent matrices fail scaling.\n3. $\\operatorname{tr}(A)=0$ is one homogeneous linear equation in the four entries, so it defines a subspace (of dimension 3)."
+  },
+  {
+   "id": "la-subspace-10",
+   "skill": "la.subspace",
+   "type": "MSQ",
+   "marks": 1,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $A$ be a real $3\\times3$ matrix. Which of the following sets are subspaces of $\\mathbb{R}^3$ for **every** such $A$?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\{x:\\ x^TAx=0\\}$",
+     "correct": false,
+     "why": "A quadratic condition, not a linear one. For $A=\\operatorname{diag}(1,-1,0)$, $(1,1,0)$ and $(1,-1,0)$ are in the set but their sum $(2,0,0)$ gives $x^TAx=4$.",
+     "trap": "C9"
+    },
+    {
+     "text": "$\\{x:\\ Ax=2x\\}$",
+     "correct": true,
+     "why": "Rewrite as $(A-2I)x=0$: the null space of $A-2I$. If $2$ is not an eigenvalue it is just $\\{0\\}$, which is still a subspace."
+    },
+    {
+     "text": "$\\{Ax:\\ x\\in\\mathbb{R}^3\\}$",
+     "correct": true,
+     "why": "The column space of $A$: $Ax+cAy=A(x+cy)$, and $A0=0$."
+    },
+    {
+     "text": "$\\{x:\\ Ax=A^Tx\\}$",
+     "correct": true,
+     "why": "Rewrite as $(A-A^T)x=0$: a null space."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Move everything to one side: $Ax=2x$ and $Ax=A^Tx$ become $Bx=0$ for a fixed matrix $B$, so they are null spaces.\n2. $\\{Ax\\}$ is the span of the columns of $A$.\n3. $x^TAx=0$ is quadratic in $x$; one counter-example ($A=\\operatorname{diag}(1,-1,0)$) shows it is not always closed under addition."
+  },
+  {
+   "id": "la-subspace-11",
+   "skill": "la.subspace",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $S=\\{(1,0,0),\\,(0,1,0)\\}\\subset\\mathbb{R}^3$. The smallest subspace of $\\mathbb{R}^3$ that contains $S$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$S\\cup\\{(0,0,0)\\}$",
+     "correct": false,
+     "why": "Adding $0$ is not enough: $(1,0,0)+(0,1,0)=(1,1,0)$ and $2(1,0,0)$ must also be included.",
+     "trap": "C10"
+    },
+    {
+     "text": "$\\mathbb{R}^3$",
+     "correct": false,
+     "why": "$\\mathbb{R}^3$ is a subspace containing $S$, but not the smallest: no combination of the two vectors has a non-zero third coordinate, so $(0,0,1)$ is not needed.",
+     "trap": "C1"
+    },
+    {
+     "text": "$S$ itself",
+     "correct": false,
+     "why": "A two-element set is not closed under addition or scaling, and it does not contain $0$.",
+     "trap": "C9"
+    },
+    {
+     "text": "$\\{(x,y,0):\\ x,y\\in\\mathbb{R}\\}$",
+     "correct": true,
+     "why": "The smallest subspace containing a set is its span: all $x(1,0,0)+y(0,1,0)=(x,y,0)$, the $xy$-plane."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Any subspace containing $S$ must contain every linear combination of its vectors.\n2. Those combinations are exactly $\\operatorname{span}(S)=\\{(x,y,0)\\}$, which is itself a subspace.\n3. So the span is the smallest one: a plane through the origin, not the finite set and not all of $\\mathbb{R}^3$."
+  },
+  {
+   "id": "la-independence-05",
+   "skill": "la.independence",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Which of the following sets of vectors in $\\mathbb{R}^3$ is linearly independent?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\{(1,1,0),\\,(0,1,1),\\,(1,2,1)\\}$",
+     "correct": false,
+     "why": "No two are parallel, but $(1,1,0)+(0,1,1)=(1,2,1)$: the third is a combination of the first two (determinant $0$).",
+     "trap": "C10"
+    },
+    {
+     "text": "$\\{(1,2,0),\\,(0,1,3)\\}$",
+     "correct": true,
+     "why": "Two vectors are dependent only if one is a multiple of the other; these are not, so rank $=2=$ number of vectors. An independent set in $\\mathbb{R}^3$ need not have 3 vectors."
+    },
+    {
+     "text": "$\\{(1,2,3),\\,(2,4,6)\\}$",
+     "correct": false,
+     "why": "$(2,4,6)=2(1,2,3)$, so $2v_1-v_2=0$ is a non-trivial dependency.",
+     "trap": "C10"
+    },
+    {
+     "text": "$\\{(1,0,1),\\,(0,1,1),\\,(2,3,5),\\,(1,1,1)\\}$",
+     "correct": false,
+     "why": "Four vectors in $\\mathbb{R}^3$ are always dependent: at most 3 pivots for 4 columns.",
+     "trap": "C8"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. More vectors than the dimension (4 in $\\mathbb{R}^3$) means dependent.\n2. $(2,4,6)=2(1,2,3)$ and $(1,2,1)=(1,1,0)+(0,1,1)$ give dependencies.\n3. $(1,2,0)$ and $(0,1,3)$ are not multiples of each other, so that pair is independent."
+  },
+  {
+   "id": "la-independence-06",
+   "skill": "la.independence",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "The vectors $(k,2,2)^T$, $(2,k,2)^T$ and $(2,2,k)^T$ are linearly dependent for exactly two real values of $k$. Find the sum of these two values.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": -2,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 0,
+     "why": "Counted the double root twice: $2+2+(-4)$. The determinant is $(k-2)^2(k+4)$, so the two values are $2$ and $-4$.",
+     "trap": "C6"
+    },
+    {
+     "value": -4,
+     "why": "Found only $k=-4$ (where the three vectors add to $0$) and missed $k=2$, where all three vectors are equal.",
+     "trap": "C6"
+    },
+    {
+     "value": 2,
+     "why": "Found only $k=2$ (all three vectors equal) and missed $k=-4$.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. Dependent iff $\\det\\begin{pmatrix}k&2&2\\\\2&k&2\\\\2&2&k\\end{pmatrix}=0$.\n2. Add all rows to the first: every entry becomes $k+4$, so $(k+4)$ factors out. Expanding, $\\det=k^3-12k+16=(k-2)^2(k+4)$.\n3. The values are $k=2$ and $k=-4$; their sum is $-2$."
+  },
+  {
+   "id": "la-independence-07",
+   "skill": "la.independence",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $u, v, w$ be vectors in $\\mathbb{R}^3$ and let $A$ be a real $3\\times3$ matrix. Which statements are always true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "If $u, v$ are linearly independent, then $Au, Av$ are linearly independent",
+     "correct": false,
+     "why": "Needs $A$ invertible. For $A=\\begin{pmatrix}1&0&0\\\\0&0&0\\\\0&0&0\\end{pmatrix}$, $u=e_1$, $v=e_2$: $Av=0$, so $Au, Av$ are dependent.",
+     "trap": "C1"
+    },
+    {
+     "text": "If $u, v, w$ are linearly dependent, then at least one of them is a linear combination of the other two",
+     "correct": true,
+     "why": "A non-trivial relation $c_1u+c_2v+c_3w=0$ has some $c_i\\neq0$; divide by it and solve for that vector."
+    },
+    {
+     "text": "If $Au, Av$ are linearly independent, then $u, v$ are linearly independent",
+     "correct": true,
+     "why": "If $c_1u+c_2v=0$, applying $A$ gives $c_1Au+c_2Av=0$, which forces $c_1=c_2=0$. No condition on $A$ is needed."
+    },
+    {
+     "text": "If $u, v, w$ are linearly dependent, then $w$ is a linear combination of $u$ and $v$",
+     "correct": false,
+     "why": "Dependence says *some* vector is a combination of the others, not a chosen one. $u=e_1$, $v=2e_1$, $w=e_2$ are dependent ($2u-v=0$) but $w\\notin\\operatorname{span}\\{u,v\\}$.",
+     "trap": "C1"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. A matrix can destroy independence (it may send a vector to $0$) but cannot create it: a dependency of $u,v$ is carried to a dependency of $Au,Av$.\n2. Dependent means some non-trivial combination is $0$; a vector with a non-zero coefficient can be solved for, but you cannot choose which vector that is.\n3. Counter-examples: $A=\\operatorname{diag}(1,0,0)$ with $e_1,e_2$; and the vectors $e_1,\\,2e_1,\\,e_2$."
+  },
+  {
+   "id": "la-independence-08",
+   "skill": "la.independence",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "The vectors $u=(1,2,1)$, $v=(2,1,3)$ and $w=(1,-4,3)$ are linearly dependent, with $w=a\\,u+b\\,v$. Find $a$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": -3,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 2,
+     "why": "Reported $b$ instead of $a$: the solution is $a=-3$, $b=2$.",
+     "trap": "C2"
+    },
+    {
+     "value": 3,
+     "why": "Sign slip while solving: $a=1-2b=1-4=-3$, not $3$.",
+     "trap": "C11"
+    }
+   ],
+   "solution": "1. Compare coordinates: $a+2b=1$, $2a+b=-4$, $a+3b=3$.\n2. Subtract the first from the third: $b=2$; then $a=1-2b=-3$.\n3. Check the second: $2(-3)+2=-4$ ✓. So $w=-3u+2v$."
+  },
+  {
+   "id": "la-independence-09",
+   "skill": "la.independence",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $u=(1,0,1)$ and $v=(0,1,1)$. For which vector $w$ is $\\{u,v,w\\}$ linearly independent?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$w=(1,1,2)$",
+     "correct": false,
+     "why": "$w=u+v$, so it lies in $\\operatorname{span}\\{u,v\\}$; the determinant is $0$.",
+     "trap": "C10"
+    },
+    {
+     "text": "$w=(2,-1,1)$",
+     "correct": false,
+     "why": "$w=2u-v$: the third coordinate $2+(-1)=1$ matches, so $w$ is in the span.",
+     "trap": "C10"
+    },
+    {
+     "text": "$w=(1,-1,0)$",
+     "correct": false,
+     "why": "$w=u-v$. It is not parallel to $u$ or to $v$, but that is not enough: it is still a combination of them.",
+     "trap": "C1"
+    },
+    {
+     "text": "$w=(1,1,1)$",
+     "correct": true,
+     "why": "$au+bv=(a,b,a+b)$ always has third coordinate $=$ first $+$ second; here $1\\neq1+1$, so $w\\notin\\operatorname{span}\\{u,v\\}$ and the set is independent ($\\det=-1$)."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $u,v$ are independent, so $\\{u,v,w\\}$ is independent iff $w\\notin\\operatorname{span}\\{u,v\\}$.\n2. $\\operatorname{span}\\{u,v\\}=\\{(a,b,a+b)\\}$: the plane $z=x+y$.\n3. $(1,1,2)$, $(2,-1,1)$ and $(1,-1,0)$ satisfy $z=x+y$; $(1,1,1)$ does not."
+  },
+  {
+   "id": "la-independence-10",
+   "skill": "la.independence",
+   "type": "MSQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "$A$ is a real $3\\times3$ matrix with $\\det A=0$. Which statements must be true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "The rows of $A$ are linearly dependent",
+     "correct": true,
+     "why": "$\\det A^T=\\det A=0$, so the rows (the columns of $A^T$) are dependent too; row rank $=$ column rank $<3$."
+    },
+    {
+     "text": "At least two columns of $A$ are scalar multiples of each other",
+     "correct": false,
+     "why": "Dependence can involve all three columns: $(1,0,1),(0,1,1),(1,1,2)$ have $\\det=0$ (third $=$ first $+$ second) but no two are proportional.",
+     "trap": "C10"
+    },
+    {
+     "text": "$Ax=0$ has a non-zero solution",
+     "correct": true,
+     "why": "Dependent columns mean $x_1a_1+x_2a_2+x_3a_3=0$ with some $x_i\\neq0$; that $x$ is a non-zero solution."
+    },
+    {
+     "text": "The columns of $A$ do not span $\\mathbb{R}^3$",
+     "correct": true,
+     "why": "Rank $<3$, so the column space has dimension at most 2."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "For a square matrix: $\\det A=0\\iff$ columns dependent $\\iff$ rows dependent $\\iff$ rank $<n\\iff Ax=0$ has a non-zero solution. Dependence does not require two parallel columns."
+  },
+  {
+   "id": "la-basis-dim-06",
+   "skill": "la.basis-dim",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $W=\\{(x,y,z)\\in\\mathbb{R}^3:\\ x+y+z=0\\}$. Which set is a basis of $W$?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\{(1,-1,0),\\,(-2,2,0)\\}$",
+     "correct": false,
+     "why": "Both lie in $W$, but $(-2,2,0)=-2(1,-1,0)$: they are dependent and span only a line.",
+     "trap": "C1"
+    },
+    {
+     "text": "$\\{(1,0,0),\\,(0,1,0)\\}$",
+     "correct": false,
+     "why": "Independent and the right count, but neither vector is in $W$ ($1+0+0\\neq0$). A basis of $W$ must consist of vectors of $W$.",
+     "trap": "C9"
+    },
+    {
+     "text": "$\\{(1,-1,0),\\,(0,1,-1)\\}$",
+     "correct": true,
+     "why": "Both satisfy $x+y+z=0$, they are not multiples of each other, and $\\dim W=3-1=2$, so two independent vectors of $W$ form a basis."
+    },
+    {
+     "text": "$\\{(1,-1,0),\\,(0,1,-1),\\,(1,0,-1)\\}$",
+     "correct": false,
+     "why": "All three lie in $W$ and they span it, but $\\dim W=2$: three vectors are one too many ($(1,0,-1)$ is the sum of the other two), so the set is not independent.",
+     "trap": "C1"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\dim W=3-1=2$, so a basis has exactly 2 vectors.\n2. They must lie in $W$ (coordinates add to $0$) and be independent.\n3. Only $\\{(1,-1,0),(0,1,-1)\\}$ passes all three checks."
+  },
+  {
+   "id": "la-basis-dim-07",
+   "skill": "la.basis-dim",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $P_3$ be the space of real polynomials of degree at most 3. Find the dimension of $$W=\\{p\\in P_3:\\ p(1)=0 \\text{ and } p(-1)=0\\}.$$",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 2,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 1,
+     "why": "Took $\\dim P_3=3$ (it is $4$: coefficients of $1,x,x^2,x^3$) and computed $3-2$.",
+     "trap": "C6"
+    },
+    {
+     "value": 3,
+     "why": "Subtracted only one of the two independent conditions from $4$.",
+     "trap": "C6"
+    },
+    {
+     "value": 4,
+     "why": "Reported $\\dim P_3$ and ignored the two conditions.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. $\\dim P_3=4$ (basis $1,x,x^2,x^3$).\n2. With $p=a_0+a_1x+a_2x^2+a_3x^3$: $p(1)=a_0+a_1+a_2+a_3=0$ and $p(-1)=a_0-a_1+a_2-a_3=0$, two independent linear conditions.\n3. $\\dim W=4-2=2$. A basis: $x^2-1$ and $x(x^2-1)$."
+  },
+  {
+   "id": "la-basis-dim-08",
+   "skill": "la.basis-dim",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $$A=\\begin{pmatrix}1&2&1&3\\\\2&4&3&7\\\\1&2&2&4\\end{pmatrix}.$$ Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "Columns 1 and 3 of $A$ form a basis of the column space",
+     "correct": true,
+     "why": "Row reduction puts the pivots in columns 1 and 3; these two columns of $A$ are independent and the column space has dimension 2."
+    },
+    {
+     "text": "The null space of $A$ has dimension 1",
+     "correct": false,
+     "why": "Used the number of rows: $3-2$. The null space lives in $\\mathbb{R}^4$, so nullity $=4-2=2$.",
+     "trap": "C2"
+    },
+    {
+     "text": "Columns 1 and 2 of $A$ form a basis of the column space",
+     "correct": false,
+     "why": "Column 2 is $2\\times$ column 1, so the two are dependent. Took the first two columns instead of the pivot columns (1 and 3).",
+     "trap": "C9"
+    },
+    {
+     "text": "Rows 1 and 2 of $A$ form a basis of the row space",
+     "correct": true,
+     "why": "The rank is 2 and rows 1, 2 are not multiples of each other, so they are 2 independent vectors in a 2-dimensional space."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $R_2-2R_1=(0,0,1,1)$ and $R_3-R_1=(0,0,1,1)$: the same row, so the rank is 2 with pivots in columns 1 and 3.\n2. Column space: dimension 2, basis $=$ pivot columns of $A$. Row space: dimension 2, any two independent rows.\n3. Null space: $4-2=2$."
+  },
+  {
+   "id": "la-basis-dim-09",
+   "skill": "la.basis-dim",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Find the dimension of the subspace $$W=\\{(a+b,\\; b+c,\\; a-c):\\ a,b,c\\in\\mathbb{R}\\}$$ of $\\mathbb{R}^3$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 2,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 3,
+     "why": "Counted the three parameters $a,b,c$; the three spanning vectors are dependent.",
+     "trap": "C6"
+    },
+    {
+     "value": 1,
+     "why": "Removed too much: after $(1,1,0)-(1,0,1)=(0,1,-1)$ two independent vectors still remain.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. Split by parameter: $W=\\operatorname{span}\\{(1,0,1),(1,1,0),(0,1,-1)\\}$ (the coefficients of $a$, $b$, $c$).\n2. $(1,1,0)-(1,0,1)=(0,1,-1)$, so the third vector is redundant.\n3. $(1,0,1)$ and $(1,1,0)$ are independent: $\\dim W=2$."
+  },
+  {
+   "id": "la-basis-dim-10",
+   "skill": "la.basis-dim",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "In $\\mathbb{R}^4$ let $$U=\\{x:\\ x_1+x_2+x_3+x_4=0\\},\\qquad W=\\{x:\\ x_1=x_2,\\ x_3=x_4\\}.$$ Then $\\dim(U+W)$ equals",
+   "figure": null,
+   "options": [
+    {
+     "text": "$4$",
+     "correct": true,
+     "why": "$\\dim U=3$, $\\dim W=2$, and $U\\cap W=\\{(a,a,-a,-a)\\}$ has dimension 1, so $\\dim(U+W)=3+2-1=4$."
+    },
+    {
+     "text": "$5$",
+     "correct": false,
+     "why": "Added the dimensions and forgot to subtract $\\dim(U\\cap W)$; a subspace of $\\mathbb{R}^4$ cannot have dimension 5.",
+     "trap": "C8"
+    },
+    {
+     "text": "$3$",
+     "correct": false,
+     "why": "Assumed $W\\subseteq U$, so that $U+W=U$. But $(1,1,0,0)\\in W$ has coordinate sum $2\\neq0$, so it is not in $U$.",
+     "trap": "C1"
+    },
+    {
+     "text": "$2$",
+     "correct": false,
+     "why": "Took the number of equations as the dimension of $U$ ($1$ instead of $4-1=3$): $1+2-1=2$.",
+     "trap": "C2"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\dim U=4-1=3$, $\\dim W=4-2=2$.\n2. $U\\cap W$: $x=(a,a,b,b)$ with $2a+2b=0$, so $x=a(1,1,-1,-1)$: dimension 1.\n3. $\\dim(U+W)=\\dim U+\\dim W-\\dim(U\\cap W)=3+2-1=4$, i.e. $U+W=\\mathbb{R}^4$."
+  },
+  {
+   "id": "la-basis-dim-11",
+   "skill": "la.basis-dim",
+   "type": "MSQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Which statements about subspaces of $\\mathbb{R}^n$ are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "If three vectors span a subspace $W$, then $\\dim W=3$",
+     "correct": false,
+     "why": "Only $\\dim W\\le3$ follows: the three vectors may be dependent, e.g. $(1,0),(0,1),(1,1)$ span $\\mathbb{R}^2$, of dimension 2.",
+     "trap": "C1"
+    },
+    {
+     "text": "The subspace $\\{0\\}$ has dimension 1",
+     "correct": false,
+     "why": "Counted the vector $0$ itself. Any set containing $0$ is dependent, so $\\{0\\}$ has no independent vectors and its dimension is $0$.",
+     "trap": "C6"
+    },
+    {
+     "text": "Any two bases of the same subspace $W$ contain the same number of vectors",
+     "correct": true,
+     "why": "That common number is the definition of $\\dim W$; a basis is not unique, but its size is."
+    },
+    {
+     "text": "If $W$ is a subspace of $\\mathbb{R}^5$ and $W\\neq\\mathbb{R}^5$, then $\\dim W\\le4$",
+     "correct": true,
+     "why": "A 5-dimensional subspace of $\\mathbb{R}^5$ would contain 5 independent vectors, i.e. a basis of $\\mathbb{R}^5$, forcing $W=\\mathbb{R}^5$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "Dimension $=$ size of any basis (the same for every basis). A spanning set only gives an upper bound, $\\{0\\}$ has dimension $0$, and a subspace of full dimension is the whole space."
+  },
+  {
+   "id": "la-special-matrices-06",
+   "skill": "la.special-matrices",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "The matrix $A=\\begin{pmatrix}2&5\\\\-1&4\\end{pmatrix}$ is written as $A=S+K$ with $S$ symmetric and $K$ skew-symmetric. Find the $(1,2)$ entry of $K$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 3,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 2,
+     "why": "Reported the $(1,2)$ entry of the symmetric part $S=\\tfrac12(A+A^T)$: $(5-1)/2$.",
+     "trap": "C2"
+    },
+    {
+     "value": 6,
+     "why": "Computed $A-A^T$ and forgot the factor $\\tfrac12$.",
+     "trap": "C6"
+    },
+    {
+     "value": -3,
+     "why": "Used $\\tfrac12(A^T-A)$, or read the $(2,1)$ entry of $K$.",
+     "trap": "C11"
+    }
+   ],
+   "solution": "1. $S=\\tfrac12(A+A^T)$, $K=\\tfrac12(A-A^T)$.\n2. $A-A^T=\\begin{pmatrix}0&5-(-1)\\\\-1-5&0\\end{pmatrix}=\\begin{pmatrix}0&6\\\\-6&0\\end{pmatrix}$.\n3. $K=\\begin{pmatrix}0&3\\\\-3&0\\end{pmatrix}$, so $K_{12}=3$. Check: $S=\\begin{pmatrix}2&2\\\\2&4\\end{pmatrix}$ and $S+K=A$."
+  },
+  {
+   "id": "la-special-matrices-07",
+   "skill": "la.special-matrices",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Which of the following matrices is nilpotent?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$",
+     "correct": false,
+     "why": "Zero diagonal, but its square is $I$, so every power is this matrix or $I$, never $0$ (eigenvalues $\\pm1$).",
+     "trap": "C10"
+    },
+    {
+     "text": "$\\begin{pmatrix}2&-4\\\\1&-2\\end{pmatrix}$",
+     "correct": true,
+     "why": "Trace $0$ and $\\det=-4+4=0$, so both eigenvalues are $0$; directly, its square is the zero matrix."
+    },
+    {
+     "text": "$\\begin{pmatrix}1&1\\\\0&0\\end{pmatrix}$",
+     "correct": false,
+     "why": "Its square is itself: idempotent, not nilpotent (eigenvalues $1,0$).",
+     "trap": "C2"
+    },
+    {
+     "text": "$\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$",
+     "correct": false,
+     "why": "Skew-symmetric with square $-I$; its powers cycle and never reach $0$ ($\\det=1\\neq0$).",
+     "trap": "C10"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Nilpotent $\\Rightarrow$ all eigenvalues $0$; for a $2\\times2$ matrix this means trace $0$ and $\\det 0$.\n2. Only $\\begin{pmatrix}2&-4\\\\1&-2\\end{pmatrix}$ has both: its square is $\\begin{pmatrix}4-4&-8+8\\\\2-2&-4+4\\end{pmatrix}=0$.\n3. The others square to $I$, to themselves, and to $-I$."
+  },
+  {
+   "id": "la-special-matrices-08",
+   "skill": "la.special-matrices",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $A$ be a real $n\\times n$ matrix with $n\\ge2$. Which statements are always true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "If $A$ is skew-symmetric, then $x^TAx=0$ for every $x\\in\\mathbb{R}^n$",
+     "correct": true,
+     "why": "$x^TAx$ is a number, so it equals its transpose $x^TA^Tx=-x^TAx$; hence it is $0$."
+    },
+    {
+     "text": "If $A$ is skew-symmetric, then $A^3$ is skew-symmetric",
+     "correct": true,
+     "why": "$(A^3)^T=(A^T)^3=(-A)^3=-A^3$. Odd powers stay skew, even powers become symmetric."
+    },
+    {
+     "text": "If $A$ is skew-symmetric, then $A$ is singular",
+     "correct": false,
+     "why": "True only for odd $n$, where $\\det A=(-1)^n\\det A$ forces $0$. For $n=2$: $\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$ has $\\det=1$.",
+     "trap": "C1"
+    },
+    {
+     "text": "If $A^2$ is symmetric, then $A$ is symmetric",
+     "correct": false,
+     "why": "Converse of a true fact. $A=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$ has $A^2=0$ (symmetric) but $A$ is not symmetric; any non-zero skew-symmetric $A$ is another example.",
+     "trap": "C1"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Transpose each expression: $(A^k)^T=(A^T)^k=(-1)^kA^k$ for skew-symmetric $A$.\n2. $x^TAx$ is $1\\times1$: transposing gives $-x^TAx$, so it vanishes.\n3. Skew $\\Rightarrow$ singular needs $n$ odd; a symmetric $A^2$ says nothing about $A$."
+  },
+  {
+   "id": "la-special-matrices-09",
+   "skill": "la.special-matrices",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "$A$ is a real $3\\times3$ matrix with $A^2=A$ and $\\operatorname{tr}(A)=2$. Find $\\det(A+2I)$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 18,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 27,
+     "why": "Took all three eigenvalues as $1$ ($3^3$); trace $2$ means the eigenvalues are $1,1,0$.",
+     "trap": "C6"
+    },
+    {
+     "value": 8,
+     "why": "Used $\\det(A+2I)=\\det A+\\det(2I)=0+8$; a determinant does not split over a sum.",
+     "trap": "C3"
+    },
+    {
+     "value": 12,
+     "why": "Used eigenvalues $1,0,0$ instead of $1,1,0$: $3\\cdot2\\cdot2$. The trace (sum of eigenvalues) is $2$, so two of them are $1$.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. $A^2=A\\Rightarrow$ every eigenvalue is $0$ or $1$.\n2. Trace $=$ sum of eigenvalues $=2\\Rightarrow$ the eigenvalues are $1,1,0$.\n3. $A+2I$ has eigenvalues $3,3,2$, so $\\det(A+2I)=3\\cdot3\\cdot2=18$."
+  },
+  {
+   "id": "la-special-matrices-10",
+   "skill": "la.special-matrices",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "$N$ is a real $3\\times3$ matrix with $N^2\\neq0$ and $N^3=0$. Then $(I-N)^{-1}$ equals",
+   "figure": null,
+   "options": [
+    {
+     "text": "$I+N$",
+     "correct": false,
+     "why": "Stopped the series one term early: $(I-N)(I+N)=I-N^2\\neq I$ because $N^2\\neq0$. This would be right only if $N^2=0$.",
+     "trap": "C6"
+    },
+    {
+     "text": "$I-N+N^2$",
+     "correct": false,
+     "why": "Sign error: this is $(I+N)^{-1}$. Here $(I-N)(I-N+N^2)=I-2N+2N^2\\neq I$.",
+     "trap": "C11"
+    },
+    {
+     "text": "$I-N-N^2$",
+     "correct": false,
+     "why": "Negated every term after $I$; $(I-N)(I-N-N^2)=I-2N\\neq I$.",
+     "trap": "C11"
+    },
+    {
+     "text": "$I+N+N^2$",
+     "correct": true,
+     "why": "$(I-N)(I+N+N^2)=I-N^3=I$: the geometric series stops because $N^3=0$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Like $\\tfrac1{1-x}=1+x+x^2+\\dots$, try $I+N+N^2+\\dots$; the series stops at $N^2$ since $N^3=0$.\n2. Check: $(I-N)(I+N+N^2)=I+N+N^2-N-N^2-N^3=I$.\n3. With alternating signs you get the inverse of $I+N$ instead."
+  },
+  {
+   "id": "la-special-matrices-11",
+   "skill": "la.special-matrices",
+   "type": "MSQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $A$ be a non-zero real $n\\times n$ matrix with $A^2=A$. Which of the following matrices must also be idempotent?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$I+A$",
+     "correct": false,
+     "why": "$(I+A)^2=I+2A+A^2=I+3A\\neq I+A$ since $A\\neq0$. It is $I-A$, not $I+A$, that stays idempotent.",
+     "trap": "C11"
+    },
+    {
+     "text": "$A^T$",
+     "correct": true,
+     "why": "$(A^T)^2=(A^2)^T=A^T$."
+    },
+    {
+     "text": "$-A$",
+     "correct": false,
+     "why": "$(-A)^2=A^2=A\\neq-A$ since $A\\neq0$: the sign disappears on squaring.",
+     "trap": "C4"
+    },
+    {
+     "text": "$I-A$",
+     "correct": true,
+     "why": "$(I-A)^2=I-2A+A^2=I-A$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "Square each candidate and use $A^2=A$: $(I-A)^2=I-A$ and $(A^T)^2=A^T$, but $(I+A)^2=I+3A$ and $(-A)^2=A$."
+  },
+  {
+   "id": "la-block-matrix-06",
+   "skill": "la.block-matrix",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "A matrix is partitioned as $M=\\begin{pmatrix}A&B\\\\C&D\\end{pmatrix}$, where $A$ is $2\\times3$ and $D$ is $4\\times1$. Then",
+   "figure": null,
+   "options": [
+    {
+     "text": "$B$ is $2\\times1$ and $C$ is $4\\times3$",
+     "correct": true,
+     "why": "Blocks in the same block row share the row count; blocks in the same block column share the column count. $B$: rows of $A$, columns of $D$. $C$: rows of $D$, columns of $A$. ($M$ is $6\\times4$.)"
+    },
+    {
+     "text": "$B$ is $3\\times4$ and $C$ is $1\\times2$",
+     "correct": false,
+     "why": "Paired the leftover numbers the wrong way: $B$ sits beside $A$, so it must have $2$ rows, not $3$.",
+     "trap": "C2"
+    },
+    {
+     "text": "$B$ is $2\\times1$ and $C$ is $3\\times4$",
+     "correct": false,
+     "why": "$B$ is right, but $C$ is transposed: $C$ sits beside $D$ (4 rows) and below $A$ (3 columns), so it is $4\\times3$.",
+     "trap": "C11"
+    },
+    {
+     "text": "$B$ is $1\\times2$ and $C$ is $4\\times3$",
+     "correct": false,
+     "why": "$C$ is right, but $B$ is transposed: $B$ has the rows of $A$ (2) and the columns of $D$ (1).",
+     "trap": "C11"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. The top block row has 2 rows, the bottom has 4; the left block column has 3 columns, the right has 1.\n2. $B$ is (top, right) $\\Rightarrow2\\times1$; $C$ is (bottom, left) $\\Rightarrow4\\times3$.\n3. $M$ is $(2+4)\\times(3+1)=6\\times4$."
+  },
+  {
+   "id": "la-block-matrix-07",
+   "skill": "la.block-matrix",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $A=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$, $D=\\begin{pmatrix}2&0\\\\1&3\\end{pmatrix}$ and $M=\\begin{pmatrix}A&0\\\\0&D\\end{pmatrix}$ (a $4\\times4$ matrix). Find $\\operatorname{tr}(M^2)$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 42,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 100,
+     "why": "Squared the trace: $(\\operatorname{tr}M)^2=10^2$. In general $\\operatorname{tr}(M^2)\\neq(\\operatorname{tr}M)^2$.",
+     "trap": "C4"
+    },
+    {
+     "value": 30,
+     "why": "Squared only the diagonal entries: $1+16+4+9$. The diagonal of $A^2$ also uses the off-diagonal entries ($1\\cdot1+2\\cdot3=7$).",
+     "trap": "C10"
+    },
+    {
+     "value": 29,
+     "why": "Used only the block $A^2$ and left out $\\operatorname{tr}(D^2)=13$.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. Block diagonal: $M^2=\\begin{pmatrix}A^2&0\\\\0&D^2\\end{pmatrix}$, so $\\operatorname{tr}(M^2)=\\operatorname{tr}(A^2)+\\operatorname{tr}(D^2)$.\n2. $A^2=\\begin{pmatrix}7&10\\\\15&22\\end{pmatrix}$, trace $29$; $D^2=\\begin{pmatrix}4&0\\\\5&9\\end{pmatrix}$, trace $13$.\n3. $\\operatorname{tr}(M^2)=29+13=42$."
+  },
+  {
+   "id": "la-block-matrix-08",
+   "skill": "la.block-matrix",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "$A$ and $B$ are invertible $n\\times n$ matrices. The inverse of the $2n\\times2n$ matrix $\\begin{pmatrix}0&A\\\\B&0\\end{pmatrix}$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\begin{pmatrix}0&A^{-1}\\\\B^{-1}&0\\end{pmatrix}$",
+     "correct": false,
+     "why": "Inverted each block in place. The product is $\\begin{pmatrix}AB^{-1}&0\\\\0&BA^{-1}\\end{pmatrix}$, which is not $I$ unless $A=B$.",
+     "trap": "C10"
+    },
+    {
+     "text": "$\\begin{pmatrix}A^{-1}&0\\\\0&B^{-1}\\end{pmatrix}$",
+     "correct": false,
+     "why": "That is the inverse of the block-diagonal matrix $\\begin{pmatrix}A&0\\\\0&B\\end{pmatrix}$; here the product has zero diagonal blocks.",
+     "trap": "C2"
+    },
+    {
+     "text": "$\\begin{pmatrix}0&B^{-1}\\\\A^{-1}&0\\end{pmatrix}$",
+     "correct": true,
+     "why": "Block multiply: $\\begin{pmatrix}0&A\\\\B&0\\end{pmatrix}\\begin{pmatrix}0&B^{-1}\\\\A^{-1}&0\\end{pmatrix}=\\begin{pmatrix}AA^{-1}&0\\\\0&BB^{-1}\\end{pmatrix}=I$. The inverse blocks swap places."
+    },
+    {
+     "text": "$\\begin{pmatrix}0&-B^{-1}\\\\-A^{-1}&0\\end{pmatrix}$",
+     "correct": false,
+     "why": "Copied the minus signs of the $2\\times2$ formula $\\tfrac1{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}$; the product is $-I$.",
+     "trap": "C11"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Try $\\begin{pmatrix}0&X\\\\Y&0\\end{pmatrix}$: the product $\\begin{pmatrix}0&A\\\\B&0\\end{pmatrix}\\begin{pmatrix}0&X\\\\Y&0\\end{pmatrix}$ is $\\begin{pmatrix}AY&0\\\\0&BX\\end{pmatrix}$.\n2. For $I$ we need $AY=I$ and $BX=I$, so $Y=A^{-1}$ (bottom-left) and $X=B^{-1}$ (top-right).\n3. Scalar check: $\\begin{pmatrix}0&2\\\\4&0\\end{pmatrix}^{-1}=\\begin{pmatrix}0&1/4\\\\1/2&0\\end{pmatrix}$."
+  },
+  {
+   "id": "la-block-matrix-09",
+   "skill": "la.block-matrix",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Find $$\\det\\begin{pmatrix}0&0&1&2\\\\0&0&3&5\\\\2&1&7&7\\\\4&3&1&9\\end{pmatrix}.$$",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": -2,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 2,
+     "why": "Used the scalar pattern $ad-bc$ on blocks: $0-\\det B\\det C=-(-1)(2)$. Blocks do not follow that formula; the two row swaps give sign $+$.",
+     "trap": "C3"
+    },
+    {
+     "value": 0,
+     "why": "Took $\\det(\\text{top-left})\\cdot\\det(\\text{bottom-right})=0\\cdot56$; that rule needs the zero block **off** the diagonal.",
+     "trap": "C1"
+    }
+   ],
+   "solution": "1. Write $M=\\begin{pmatrix}0&B\\\\C&D\\end{pmatrix}$ with $B=\\begin{pmatrix}1&2\\\\3&5\\end{pmatrix}$, $C=\\begin{pmatrix}2&1\\\\4&3\\end{pmatrix}$.\n2. Swap $R_1\\leftrightarrow R_3$ and $R_2\\leftrightarrow R_4$ (two swaps, sign $(-1)^2=+1$) to get the block upper-triangular matrix $\\begin{pmatrix}C&D\\\\0&B\\end{pmatrix}$.\n3. $\\det M=\\det C\\cdot\\det B=(6-4)(5-6)=2\\cdot(-1)=-2$."
+  },
+  {
+   "id": "la-block-matrix-10",
+   "skill": "la.block-matrix",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $M=\\begin{pmatrix}A&B\\\\0&D\\end{pmatrix}$, where $A$ is $p\\times p$, $D$ is $q\\times q$ and $B$ is $p\\times q$. Then $M^2$ equals",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\begin{pmatrix}A^2&B^2\\\\0&D^2\\end{pmatrix}$",
+     "correct": false,
+     "why": "Squared block by block. $B^2$ is not even defined when $p\\neq q$; the top-right block mixes $A$, $B$ and $D$.",
+     "trap": "C10"
+    },
+    {
+     "text": "$\\begin{pmatrix}A^2&AB+BD\\\\0&D^2\\end{pmatrix}$",
+     "correct": true,
+     "why": "Row-times-column on blocks: top-right $=A\\cdot B+B\\cdot D$, with the order kept."
+    },
+    {
+     "text": "$\\begin{pmatrix}A^2&AB+DB\\\\0&D^2\\end{pmatrix}$",
+     "correct": false,
+     "why": "Order swapped in the second term: it is $BD$ ($p\\times q$ times $q\\times q$). $DB$ is not defined when $p\\neq q$.",
+     "trap": "C11"
+    },
+    {
+     "text": "$\\begin{pmatrix}A^2&2AB\\\\0&D^2\\end{pmatrix}$",
+     "correct": false,
+     "why": "Treated the blocks like the scalar case $\\begin{pmatrix}1&b\\\\0&1\\end{pmatrix}^2$; $BD=AB$ holds only in special cases such as $A=I_p$, $D=I_q$.",
+     "trap": "C9"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "$$\\begin{pmatrix}A&B\\\\0&D\\end{pmatrix}\\begin{pmatrix}A&B\\\\0&D\\end{pmatrix}=\\begin{pmatrix}A\\cdot A+B\\cdot0&A\\cdot B+B\\cdot D\\\\0\\cdot A+D\\cdot0&0\\cdot B+D\\cdot D\\end{pmatrix}=\\begin{pmatrix}A^2&AB+BD\\\\0&D^2\\end{pmatrix}.$$ Every product keeps its left factor on the left; $AB$ and $BD$ are both $p\\times q$."
+  },
+  {
+   "id": "la-block-matrix-11",
+   "skill": "la.block-matrix",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $A,B,C,D$ be real $n\\times n$ matrices with $n\\ge2$, and $M=\\begin{pmatrix}A&B\\\\C&D\\end{pmatrix}$. Which statements are always true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\det M=\\det A\\,\\det D-\\det B\\,\\det C$",
+     "correct": false,
+     "why": "The $ad-bc$ rule is for scalar entries only. With $A=D=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}$ and $B=C=\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix}$ the formula gives $0$, but $M$ is a permutation matrix with $\\det M=-1$.",
+     "trap": "C3"
+    },
+    {
+     "text": "$M^T=\\begin{pmatrix}A^T&B^T\\\\C^T&D^T\\end{pmatrix}$",
+     "correct": false,
+     "why": "Transposed each block but left it in place. Transposing also swaps the off-diagonal positions: $M^T=\\begin{pmatrix}A^T&C^T\\\\B^T&D^T\\end{pmatrix}$.",
+     "trap": "C10"
+    },
+    {
+     "text": "If $B=0$ and $C=0$, then $M^2=\\begin{pmatrix}A^2&0\\\\0&D^2\\end{pmatrix}$",
+     "correct": true,
+     "why": "Block multiply: every cross term contains a zero block, leaving $A\\cdot A$ and $D\\cdot D$."
+    },
+    {
+     "text": "If $C=0$ and $A$ is invertible, then $M$ is invertible",
+     "correct": false,
+     "why": "Missing condition: $\\det M=\\det A\\det D$, so $D$ must be invertible too. $A=I$, $D=0$ gives $n$ zero rows.",
+     "trap": "C1"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Block products work like scalar products with the order kept, so a block-diagonal matrix squares block by block.\n2. Transpose: flip the block layout **and** transpose each block.\n3. Determinant: only block-triangular matrices have a simple rule, $\\det\\begin{pmatrix}A&B\\\\0&D\\end{pmatrix}=\\det A\\det D$; it shows that both $A$ and $D$ must be invertible."
+  },
+  {
+   "id": "la-transpose-inverse-06",
+   "skill": "la.transpose-inverse",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "For invertible $n\\times n$ matrices $A$ and $B$, the matrix $(A^{-1}B)^{-1}$ equals",
+   "figure": null,
+   "options": [
+    {
+     "text": "$AB^{-1}$",
+     "correct": false,
+     "why": "Inverted each factor but did not reverse the order.",
+     "trap": "C11"
+    },
+    {
+     "text": "$B^{-1}A^{-1}$",
+     "correct": false,
+     "why": "Reversed the order but forgot to invert $A^{-1}$ back to $A$; this is $(AB)^{-1}$.",
+     "trap": "C6"
+    },
+    {
+     "text": "$A^{-1}B^{-1}$",
+     "correct": false,
+     "why": "Inverted only $B$ and kept the order; this is $(BA)^{-1}$.",
+     "trap": "C6"
+    },
+    {
+     "text": "$B^{-1}A$",
+     "correct": true,
+     "why": "$(XY)^{-1}=Y^{-1}X^{-1}$ with $X=A^{-1}$, $Y=B$: $B^{-1}(A^{-1})^{-1}=B^{-1}A$. Check: $A^{-1}B\\cdot B^{-1}A=I$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Reverse the order and invert each factor: $(A^{-1}B)^{-1}=B^{-1}(A^{-1})^{-1}$.\n2. $(A^{-1})^{-1}=A$, so the result is $B^{-1}A$.\n3. Check: $(A^{-1}B)(B^{-1}A)=A^{-1}A=I$."
+  },
+  {
+   "id": "la-transpose-inverse-07",
+   "skill": "la.transpose-inverse",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "$A$ and $B$ are $2\\times2$ matrices with $A^{-1}=\\begin{pmatrix}2&1\\\\5&3\\end{pmatrix}$ and $B^{-1}=\\begin{pmatrix}1&0\\\\3&1\\end{pmatrix}$. Find the $(2,2)$ entry of $(A^TB)^{-1}$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 18,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 3,
+     "why": "Did not reverse the order: computed $(A^{-1})^TB^{-1}$ instead of $B^{-1}(A^{-1})^T$.",
+     "trap": "C11"
+    },
+    {
+     "value": 6,
+     "why": "Dropped the transpose: computed $B^{-1}A^{-1}=(AB)^{-1}$.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. $(A^TB)^{-1}=B^{-1}(A^T)^{-1}=B^{-1}(A^{-1})^T$.\n2. $(A^{-1})^T=\\begin{pmatrix}2&5\\\\1&3\\end{pmatrix}$.\n3. $\\begin{pmatrix}1&0\\\\3&1\\end{pmatrix}\\begin{pmatrix}2&5\\\\1&3\\end{pmatrix}=\\begin{pmatrix}2&5\\\\7&18\\end{pmatrix}$, so the $(2,2)$ entry is $3\\cdot5+1\\cdot3=18$."
+  },
+  {
+   "id": "la-transpose-inverse-08",
+   "skill": "la.transpose-inverse",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $A$ and $B$ be real $n\\times n$ matrices. Which statements are true for all such $A$ and $B$?",
+   "figure": null,
+   "options": [
+    {
+     "text": "If $AB=I$, then $BA=I$",
+     "correct": true,
+     "why": "$\\det A\\det B=1$, so $A$ is invertible; multiplying $AB=I$ on the left by $A^{-1}$ gives $B=A^{-1}$, hence $BA=I$. (This needs square matrices.)"
+    },
+    {
+     "text": "If $A$ and $B$ are invertible, then $A+B$ is invertible",
+     "correct": false,
+     "why": "Invertibility does not pass to sums: $B=-A$ gives $A+B=0$.",
+     "trap": "C1"
+    },
+    {
+     "text": "If $A$ and $B$ are invertible, then $(ABA^{-1})^{-1}=A^{-1}B^{-1}A$",
+     "correct": false,
+     "why": "Inverted each factor without reversing the order. Reversing gives $(A^{-1})^{-1}B^{-1}A^{-1}=AB^{-1}A^{-1}$; the two differ, e.g. for $A=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$, $B=\\begin{pmatrix}1&0\\\\1&2\\end{pmatrix}$.",
+     "trap": "C11"
+    },
+    {
+     "text": "If $AB$ is invertible, then $A$ and $B$ are both invertible",
+     "correct": true,
+     "why": "$\\det(AB)=\\det A\\det B\\neq0$ forces both determinants to be non-zero."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. For square matrices a one-sided inverse is two-sided, and $\\det(AB)=\\det A\\det B$ links the invertibility of a product to its factors.\n2. Sums have no such rule: $A+(-A)=0$.\n3. $(XYZ)^{-1}=Z^{-1}Y^{-1}X^{-1}$, so $(ABA^{-1})^{-1}=AB^{-1}A^{-1}$."
+  },
+  {
+   "id": "la-transpose-inverse-09",
+   "skill": "la.transpose-inverse",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $A=\\begin{pmatrix}3&1\\\\4&2\\end{pmatrix}$. Find the $(1,2)$ entry of $(A^T)^{-1}$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": -2,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": -0.5,
+     "why": "Forgot the transpose: this is the $(1,2)$ entry of $A^{-1}$.",
+     "trap": "C6"
+    },
+    {
+     "value": -4,
+     "why": "Forgot to divide by $\\det A=2$.",
+     "trap": "C6"
+    },
+    {
+     "value": 2,
+     "why": "Sign slip: the off-diagonal entries change sign in the $2\\times2$ inverse formula.",
+     "trap": "C11"
+    },
+    {
+     "value": 0.25,
+     "why": "Took the reciprocal of the entry $4$ of $A^T$; an inverse is not taken entry by entry.",
+     "trap": "C10"
+    }
+   ],
+   "solution": "1. $\\det A=3\\cdot2-1\\cdot4=2$, so $A^{-1}=\\tfrac12\\begin{pmatrix}2&-1\\\\-4&3\\end{pmatrix}$.\n2. $(A^T)^{-1}=(A^{-1})^T=\\tfrac12\\begin{pmatrix}2&-4\\\\-1&3\\end{pmatrix}$.\n3. The $(1,2)$ entry is $-4/2=-2$."
+  },
+  {
+   "id": "la-transpose-inverse-10",
+   "skill": "la.transpose-inverse",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "$A$, $B$ and $C$ are invertible $n\\times n$ matrices and the matrix $X$ satisfies $A\\,X^T B=C$. Then $X$ equals",
+   "figure": null,
+   "options": [
+    {
+     "text": "$A^{-1}CB^{-1}$",
+     "correct": false,
+     "why": "Stopped one step early: this is $X^T$, not $X$.",
+     "trap": "C6"
+    },
+    {
+     "text": "$(B^{-1})^TC^T(A^{-1})^T$",
+     "correct": true,
+     "why": "$X^T=A^{-1}CB^{-1}$; transposing reverses the order: $X=(B^{-1})^TC^T(A^{-1})^T$."
+    },
+    {
+     "text": "$(A^{-1})^TC^T(B^{-1})^T$",
+     "correct": false,
+     "why": "Transposed each factor of $A^{-1}CB^{-1}$ but did not reverse the order.",
+     "trap": "C11"
+    },
+    {
+     "text": "$B^{-1}C^TA^{-1}$",
+     "correct": false,
+     "why": "Reversed the order but transposed only $C$; $(A^{-1})^T\\neq A^{-1}$ unless $A$ is symmetric.",
+     "trap": "C6"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Multiply by $A^{-1}$ on the left and by $B^{-1}$ on the right: $X^T=A^{-1}CB^{-1}$.\n2. Transpose, using $(PQR)^T=R^TQ^TP^T$: $X=(B^{-1})^TC^T(A^{-1})^T$.\n3. Check: $AX^TB=A\\cdot A^{-1}CB^{-1}\\cdot B=C$."
+  },
+  {
+   "id": "la-transpose-inverse-11",
+   "skill": "la.transpose-inverse",
+   "type": "MSQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $A$ be a real $m\\times n$ matrix with $m\\neq n$. Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$AA^T=A^TA$",
+     "correct": false,
+     "why": "$AA^T$ is $m\\times m$ and $A^TA$ is $n\\times n$: different sizes, so they cannot be equal.",
+     "trap": "C9"
+    },
+    {
+     "text": "$A^TA$ and $AA^T$ are both symmetric",
+     "correct": true,
+     "why": "$(A^TA)^T=A^T(A^T)^T=A^TA$, and in the same way $(AA^T)^T=AA^T$. No condition on the shape is needed."
+    },
+    {
+     "text": "$(Ax)^T=x^TA^T$ for every $x\\in\\mathbb{R}^n$",
+     "correct": true,
+     "why": "The product rule $(XY)^T=Y^TX^T$ holds for all compatible sizes, here $m\\times n$ times $n\\times1$."
+    },
+    {
+     "text": "If $A^TA$ is invertible, then $(A^TA)^{-1}=A^{-1}(A^T)^{-1}$",
+     "correct": false,
+     "why": "$(XY)^{-1}=Y^{-1}X^{-1}$ needs $X$ and $Y$ themselves to be invertible. A non-square $A$ has no inverse, even when $A^TA$ is invertible (e.g. $A=\\begin{pmatrix}1\\\\1\\end{pmatrix}$, $A^TA=(2)$).",
+     "trap": "C1"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "Transpose rules work for every shape: $(XY)^T=Y^TX^T$, so $A^TA$ and $AA^T$ are symmetric (of sizes $n\\times n$ and $m\\times m$). Inverse rules need square invertible factors, so $(A^TA)^{-1}$ cannot be split when $A$ is not square."
+  }
+ ]
+}

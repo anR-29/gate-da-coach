@@ -1,0 +1,212 @@
+{
+ "ps-union-overlap-06": [
+  "Yahan union nahi, overlap ('both') poocha hai. Aur 80 mein se 7 ghar kisi bhi circle mein nahi hain — to union 80 nahi hai.",
+  "Formula ko ulta karo: $|S\\cap C|=|S|+|C|-|S\\cup C|$, jahan $|S\\cup C|=80-(\\text{neither})$.",
+  "$|S\\cup C|=80-7=73$ aur $52+45=97$. Ab ghatao. Trap: 97 mein se seedha 80 ghatana — 'neither' wale 7 ghar union ka hissa nahi hain."
+ ],
+ "ps-union-overlap-07": [
+  "'Exactly one' matlab sirf $A$ ya sirf $B$ — jo emails dono filters se flag hue wo nahi ginne. Ye 'at least one' (union) se chhota hota hai.",
+  "$P(\\text{exactly one})=P(A)+P(B)-2P(A\\cap B)=0.55+0.30-2\\times0.20$. Overlap dono circles se hatana hai, isliye 2 baar.",
+  "Sirf $A$ $=0.55-0.20=0.35$. Ab sirf $B$ nikalo aur dono jodo. Trap: overlap ek hi baar ghatana — wo union 0.65 deta hai, jisme 'both' wale shaamil hain."
+ ],
+ "ps-union-overlap-08": [
+  "'By 9 or by 12, but not by both' = exactly ek se divisible. Jo numbers dono se divisible hain unhe poori tarah hatana hai, sirf double-count theek nahi karna.",
+  "Count $=\\lfloor360/9\\rfloor+\\lfloor360/12\\rfloor-2\\times(\\text{dono se divisible})$; dono se divisible = lcm$(9,12)$ ke multiples.",
+  "$\\lfloor360/9\\rfloor=40$, $\\lfloor360/12\\rfloor=30$, lcm$(9,12)=36$. Ab $\\lfloor360/36\\rfloor$ nikal ke 2 baar ghatao. Trap: $9\\times12=108$ lena, ya overlap sirf ek baar ghatana."
+ ],
+ "ps-union-overlap-09": [
+  "'Each completed at least one' ka matlab union $=60$ pata hai. Ab inclusion–exclusion mein sirf triple overlap unknown bacha.",
+  "$60=(34+30+26)-(12+10+14)+x$, jahan $x$ = teeno modules karne wale trainees.",
+  "Singles ka sum $=90$, pairwise ka sum $=36$, to $60=90-36+x$. Ab $x$ nikalo. Trap: pairwise overlaps bhool ke $90-60$ kar dena."
+ ],
+ "ps-union-overlap-10": [
+  "'15% failed both' = neither. Isse pehle union (kam se kam ek pass) nikalta hai, phir overlap — saare options usi pe tike hain.",
+  "$P(M\\cup P)=1-0.15$, phir $P(M\\cap P)=0.70+0.60-P(M\\cup P)$. 'Maths only' $=P(M)-P(M\\cap P)$; 'exactly one' $=$ union $-$ overlap.",
+  "Union $=0.85$. Ab overlap nikalo aur har option us se check karo. Trap: union ko 100% maan lena, ya 'at least one' ko 'exactly one' samajhna."
+ ],
+ "ps-union-overlap-11": [
+  "'Heart or face card' ek union hai. Dhyan do: hearts ke J, Q, K dono groups mein aate hain.",
+  "$P=\\dfrac{|H|+|F|-|H\\cap F|}{52}$, jahan $|H|=13$ aur $|F|=12$ (4 suits × 3 face cards).",
+  "$|H\\cap F|=3$ (heart ke J, Q, K). Ab $13+12$ mein se ise ek baar ghatao aur 52 se divide karo. Trap: overlap bilkul na ghatana, ya do baar ghata dena."
+ ],
+ "ps-sampling-no-replace-05": [
+  "Order fixed hai: pehle mango, phir orange. Aur 'without replacement' — pehli candy nikalne ke baad jar mein 9 bachti hain.",
+  "Sequential route: $P(M_1)\\cdot P(O_2\\mid M_1)=\\frac{4}{10}\\times\\frac{\\text{bache hue oranges}}{9}$.",
+  "$P(M_1)=\\frac4{10}$. Mango nikla hai, to oranges abhi bhi 6 hain. Trap: dono orders gin lena (combinations route) — yahan sirf mango-then-orange chahiye."
+ ],
+ "ps-sampling-no-replace-06": [
+  "Pehli chip dekhi nahi gayi — wo defective bhi ho sakti hai, good bhi. Dono cases ke sequential products alag banao aur jodo.",
+  "$P(D_2)=P(D_1)P(D_2\\mid D_1)+P(G_1)P(D_2\\mid G_1)=\\frac3{12}\\cdot\\frac2{11}+\\frac9{12}\\cdot\\frac3{11}$.",
+  "Pehla term $=\\frac{6}{132}$. Doosra term nikal ke jodo. Trap: sirf $\\frac2{11}$ ya $\\frac3{11}$ likh dena — wo pehli chip ko known maan leta hai."
+ ],
+ "ps-sampling-no-replace-07": [
+  "'All different colours' = ek red, ek green, ek blue — kisi bhi order mein. Order ka zikr nahi hai, to combinations route seedha hai.",
+  "$P=\\dfrac{\\binom31\\binom41\\binom51}{\\binom{12}3}$: upar unordered, neeche bhi unordered.",
+  "Upar $3\\cdot4\\cdot5=60$. Ab $\\binom{12}3$ nikal ke divide karo. Trap: sequential $\\frac3{12}\\cdot\\frac4{11}\\cdot\\frac5{10}$ pe ruk jaana — wo sirf ek order (R, G, B) hai; orders 6 hain."
+ ],
+ "ps-sampling-no-replace-08": [
+  "'Same colour' teen tarah se ho sakta hai: dono black, dono white, ya dono grey. Teeno cases alag hain (overlap nahi), to jodenge.",
+  "Unordered route: $P=\\dfrac{\\binom42+\\binom32+\\binom22}{\\binom92}$.",
+  "$\\binom42=6$ aur $\\binom92=36$. Baaki do colours ke pairs gin ke jodo. Trap: upar $4\\cdot3$ (ordered) aur neeche $\\binom92$ (unordered) mix karna."
+ ],
+ "ps-sampling-no-replace-09": [
+  "Do sahi routes hain: ordered (sequential fractions) ya unordered (combinations). Har option mein dekho — upar-neeche same type hain ya nahi, aur dono orders gine gaye ya nahi.",
+  "Ordered total $=12\\cdot11=132$, unordered total $=\\binom{12}2=66$. Favourable: unordered pairs $5\\cdot7=35$, ordered $2\\times35=70$. Dono ordered ya dono unordered rakho.",
+  "$\\frac5{12}\\cdot\\frac7{11}=\\frac{35}{132}$ sirf 'red phir blue' order hai — ordered favourable 70 hone chahiye. Baaki options ki value bhi aise hi nikalo. Trap: unordered 35 ko ordered 132 se divide karna."
+ ],
+ "ps-sampling-no-replace-10": [
+  "'Kept aside' = without replacement. 'Opens on the third try' ka matlab: pehli do keys fail, teesri sahi.",
+  "Sequential fractions: $P=P(F_1)\\cdot P(F_2\\mid F_1)\\cdot P(\\text{open}_3\\mid F_1F_2)$ — har try ke baad bunch ek key chhota hota hai (8, 7, 6).",
+  "Pehli try fail: $\\frac78$; doosri fail: $\\frac67$ (7 keys bachi, 6 galat). Ab teesri factor laga ke multiply karo. Trap: $(7/8)^2\\cdot\\frac18$ — wo keys wapas rakhna maan leta hai."
+ ],
+ "ps-hypergeometric-05": [
+  "Questions repeat nahi hote (without replacement), aur 'exactly one hard' ka matlab baaki 2 easy — 12 mein se 7 easy hain.",
+  "Hypergeometric: $P=\\dfrac{\\binom51\\binom72}{\\binom{12}3}$. Check: neeche $1+2=3$, upar $5+7=12$.",
+  "$\\binom72=21$, to upar $5\\cdot21=105$. Ab $\\binom{12}3$ nikal ke divide karo. Trap: easy wala factor $\\binom72$ chhod dena, ya binomial $3\\cdot\\frac5{12}(\\frac7{12})^2$ lagana."
+ ],
+ "ps-hypergeometric-06": [
+  "'Neither cracked' = dono eggs 9 achhe eggs mein se aaye, yaani cracked ki ginti $k=0$. Bina replacement hai, to $(9/12)^2$ nahi chalega.",
+  "$P=\\dfrac{\\binom30\\binom92}{\\binom{12}2}$, aur $\\binom30=1$. Check: neeche $0+2=2$, upar $3+9=12$.",
+  "$\\binom92=36$. Ab $\\binom{12}2$ nikal ke divide karo. Trap: result ko 1 se ghata dena — wo 'at least one cracked' ban jaata hai."
+ ],
+ "ps-hypergeometric-07": [
+  "'At most one faulty' = 0 faulty ya 1 faulty. Dono hypergeometric terms nikal ke jodne hain; lot fixed hai aur replacement nahi.",
+  "$P(X\\le1)=\\dfrac{\\binom50\\binom{11}3+\\binom51\\binom{11}2}{\\binom{16}3}$; yahan 11 = good chips.",
+  "$\\binom{16}3=560$ aur $\\binom{11}3=165$. Ab $5\\cdot\\binom{11}2$ nikal ke jodo aur divide karo. Trap: sirf 'exactly one' wala term le lena."
+ ],
+ "ps-hypergeometric-08": [
+  "3 logon ke panel mein 'majority' = 2 ya 3 engineers. Do alag hypergeometric cases hain, dono jodne hain.",
+  "$P=\\dfrac{\\binom52\\binom41+\\binom53\\binom40}{\\binom93}$. Har term mein neeche ke numbers ka sum 3, upar ka 9.",
+  "$\\binom93=84$ aur $\\binom52\\binom41=10\\cdot4=40$. Ab 3 engineers wala term jodo. Trap: sirf 'exactly 2' pe ruk jaana, ya binomial $p=5/9$ lagana."
+ ],
+ "ps-hypergeometric-09": [
+  "Sample bina replacement ka hai, to $X$ hypergeometric hai ($N=10$, $K=3$, $n=4$) — binomial nahi. Aur lot mein defectives sirf 3 hain.",
+  "$P(X=k)=\\dfrac{\\binom3k\\binom7{4-k}}{\\binom{10}4}$, $\\binom{10}4=210$. Har option ko isi form se milao: neeche ke numbers ka sum 4 hona chahiye.",
+  "$k=0$: $\\binom74=35$, to $P(X=0)=35/210$ — ise $(0.7)^4=0.2401$ se compare karo. Baaki options bhi aise hi check karo. Trap: denominator $\\binom{10}4$ hi rehta hai, $k$ kuch bhi ho."
+ ],
+ "ps-hypergeometric-10": [
+  "Expression ko ulta padhna hai: har $\\binom{\\cdot}{\\cdot}$ batata hai kis group mein se kitne chune. Lot mein 6 defective aur $15-6=9$ good hain.",
+  "Hypergeometric form: $\\binom Kk\\binom{N-K}{n-k}/\\binom Nn$. Yahan $\\binom62$ defectives wala factor hai, $\\binom93$ good wala; sample size = neeche ke numbers ka sum.",
+  "$\\binom62$: 6 defectives mein se 2 chune. Ab $\\binom93$ aur $\\binom{15}5$ se sample size nikalo. Trap: $\\binom93$ ke 3 ko defectives ki ginti samajh lena."
+ ],
+ "ps-at-least-one-05": [
+  "'At least one detects' ke bahut cases hain. Uska ulta ek hi case hai: teeno sensors miss kar dein. Dhyan do: teeno ki probabilities alag hain.",
+  "$P(\\ge1)=1-(1-0.5)(1-0.6)(1-0.8)$; sensors independent hain, to 'none' ek product hai.",
+  "Miss probabilities: $0.5$, $0.4$, $0.2$. Inka product nikalo aur 1 se ghatao. Trap: $0.5\\times0.6\\times0.8$ — wo 'teeno detect' hai, complement nahi."
+ ],
+ "ps-at-least-one-06": [
+  "'At least one junior' = 1, 2 ya 3 juniors. Complement lo: team mein koi junior nahi, yaani teeno seniors.",
+  "$P(\\ge1\\text{ junior})=1-\\dfrac{\\binom73}{\\binom{12}3}$. Log bina replacement chune jaate hain, to 'none' counts ka ratio hai, $(7/12)^3$ nahi.",
+  "$\\binom73=35$. Ab $\\binom{12}3$ nikalo, ratio lo aur 1 se ghatao. Trap: ratio pe hi ruk jaana — wo 'no junior' hai."
+ ],
+ "ps-at-least-one-07": [
+  "Do 'at least one' ek saath hain. Complement socho: condition kab fail hoti hai? Jab ek bhi head nahi, ya ek bhi tail nahi.",
+  "$P=1-P(\\text{all tails})-P(\\text{all heads})$; 5 tosses ke $2^5=32$ ordered outcomes hain, aur ye dono cases overlap nahi karte.",
+  "$P(\\text{all tails})=\\frac1{32}$. 'All heads' ka bhi nikal ke dono ghatao. Trap: sirf ek hi case ghatana, ya $\\frac{31}{32}\\cdot\\frac{31}{32}$ multiply karna."
+ ],
+ "ps-at-least-one-08": [
+  "Yahan direction ulta hai: 'at least one' ki probability di hai, single alarm ki nikalni hai. Complement se equation banao.",
+  "$1-(1-p)^2=0.84$, jahan $p$ = ek alarm ke bajne ki probability aur $(1-p)^2$ = dono chup.",
+  "$(1-p)^2=1-0.84=0.16$. Ab square root lo — wo $1-p$ dega, $p$ nahi. Trap: $0.84/2$ kar dena."
+ ],
+ "ps-at-least-one-09": [
+  "Har option mein 'at least' hai, par complement har baar alag hai: 'at least one click' ka ulta 'no click'; 'at least one non-click' ka ulta 'sab click'.",
+  "$P(\\text{no click})=0.8^3$, $P(\\text{all click})=0.2^3$, $P(\\text{exactly one})=3(0.2)(0.8)^2$. 'At least two' $=1-P(0)-P(1)$.",
+  "$0.8^3=0.512$; isse 'at least one click' wale dono options judge karo. Baaki ke liye $0.2^3$ aur $P(1)$ nikalo. Trap: $3\\times0.2$ jodna — overlapping cases double count hote hain."
+ ],
+ "ps-at-least-one-10": [
+  "'At least one bit flipped' ka complement dhundo: 'koi bit flip nahi hua'. 'Saare bits flip hue' iska complement nahi hai.",
+  "$P(\\ge1)=1-P(\\text{none})$; bits independent hain, to $P(\\text{none flipped})$ = ek bit ke na flip hone ki probability ki 5th power.",
+  "Ek bit na flip ho: $1-0.1=0.9$. Ab 'none' banao aur complement lo; phir options se milao. Trap: $(0.1)^5$ ko 'none' samajhna — wo 'all flipped' hai."
+ ],
+ "ps-ordered-outcomes-05": [
+  "Do dice ke 36 ordered pairs equally likely hain. 'Same number' wale pairs 6×6 grid ke diagonal par hote hain.",
+  "$P=\\dfrac{\\#\\{(a,b):a=b\\}}{36}$. Pehle die ki har value $a$ ke liye doosre die ki kitni values match karti hain?",
+  "(1,1) ek outcome hai, (2,2) doosra — aise saare likh ke gino aur 36 se divide karo. Trap: sirf ek double (jaise (3,3)) ginna, ya 21 unordered pairs ko equally likely maan lena."
+ ],
+ "ps-ordered-outcomes-06": [
+  "Do coins alag-alag hain: pehla H aur doosra T (HT), ya pehla T aur doosra H (TH) — ye do alag outcomes hain.",
+  "Sample space: $2^2=4$ ordered outcomes — HH, HT, TH, TT. $P=\\dfrac{\\#\\text{outcomes with exactly one H}}{4}$.",
+  "HH mein 2 heads hain, TT mein 0. Baaki outcomes mein heads gino. Trap: '0, 1, 2 heads' ko teen equally likely cases maan lena."
+ ],
+ "ps-ordered-outcomes-07": [
+  "'One die shows 2 and the other 5' — ye nahi bataya ki kaunsa die 2 dikhaye. To kitne ordered pairs fit hote hain?",
+  "$P=\\dfrac{\\#\\{(a,b):\\{a,b\\}=\\{2,5\\}\\}}{36}$; 36 ordered pairs equally likely hain.",
+  "(2,5) ek outcome hai. Ab dice ki jagah badal ke doosra outcome likho aur 36 se divide karo. Trap: {2,5} ko ek hi outcome ginna."
+ ],
+ "ps-ordered-outcomes-08": [
+  "Teen dice ke $6^3=216$ ordered triples equally likely hain. (1,1,3) aur (1,3,1) alag outcomes hain.",
+  "$P=\\dfrac{\\#\\{(a,b,c):a+b+c=5\\}}{216}$. Pehle wo number-sets dhundo jinka sum 5 hai, phir har set ke orders gino.",
+  "Sum 5 ke sets: {1,1,3} aur {1,2,2}. {1,1,3} ke orders: (1,1,3), (1,3,1), (3,1,1). Doosre set ke bhi gino. Trap: sirf 2 sets gin ke $2/216$ kar dena."
+ ],
+ "ps-ordered-outcomes-09": [
+  "3 tosses ke $2^3=8$ ordered sequences equally likely hain. Har option mein dekho: wo ek specific sequence ki baat kar raha hai ya kai sequences ke group ki.",
+  "Rule: $P(\\text{event})=\\dfrac{\\#\\text{sequences in the event}}{8}$. Ek specific sequence $=\\frac18$; '$k$ heads' mein $\\binom3k$ sequences hote hain.",
+  "Exactly one head: HTT, THT, TTH — 3 sequences. Ab 'exactly two heads' ke sequences likho aur har option compare karo. Trap: 0, 1, 2, 3 heads ko equally likely maan lena."
+ ],
+ "ps-ordered-outcomes-10": [
+  "36 ordered pairs (red, blue) teen groups mein bat-te hain: red bada, blue bada, ya dono barabar. 'Strictly larger' mein barabar wale nahi aate.",
+  "$P(\\text{red}>\\text{blue})=\\dfrac{36-\\#\\text{ties}}{2\\times36}$, kyunki symmetry se 'red bada' aur 'blue bada' ke outcomes barabar hain.",
+  "Ties: (1,1), …, (6,6) — 6 outcomes, to 30 bache. Inhe do barabar hisson mein baanto. Trap: seedha $\\frac12$ likhna (ties bhool gaye), ya ties ko bhi gin lena."
+ ],
+ "ps-given-restrict-05": [
+  "'Given that the number is a multiple of 4' — ab sample space 20 tickets nahi, sirf 4 ke multiples hain.",
+  "$P(>10\\mid\\text{multiple of 4})=\\dfrac{\\#(\\text{multiple of 4 aur}>10)}{\\#(\\text{multiples of 4})}$.",
+  "1 se 20 tak 4 ke multiples likho: 4, 8, 12, 16, 20. Ab inme 10 se bade gino. Trap: 20 se divide karna, ya '10 se bade' numbers ko denominator bana dena."
+ ],
+ "ps-given-restrict-06": [
+  "$P(A\\mid B)=0.35$ ka matlab: $B$ ke andar ka 35% hissa $A$ mein bhi hai. Poocha hai poore space mein $A\\cap B$ ka hissa.",
+  "$P(A\\mid B)=\\dfrac{P(A\\cap B)}{P(B)}$ ko ulta karo: $P(A\\cap B)=P(A\\mid B)\\times P(B)$.",
+  "$P(B)=0.4$ hai aur uska 35% chahiye, to multiply karo. Trap: $0.35/0.4$ divide kar dena, ya 0.35 ko hi joint probability likh dena."
+ ],
+ "ps-given-restrict-07": [
+  "'Picked from those who know SQL' — ab universe sirf SQL jaanne wale hain, 50 employees nahi. Ye $P(\\text{Python}\\mid\\text{SQL})$ hai.",
+  "$P(\\text{Python}\\mid\\text{SQL})=\\dfrac{\\#(\\text{Python aur SQL dono})}{\\#(\\text{SQL})}$.",
+  "Numerator $=8$ (dono jaante hain). Denominator ke liye 'given' wala group lo. Trap: 28 se divide karna — wo ulta conditional $P(\\text{SQL}\\mid\\text{Python})$ hai; 50 se divide karna joint hai."
+ ],
+ "ps-given-restrict-08": [
+  "'Given different numbers' — sample space se 6 doubles hat gaye. Numerator mein bhi sirf wahi sum-6 outcomes aayenge jo is nayi space mein hain.",
+  "$P(\\text{sum}=6\\mid\\text{different})=\\dfrac{\\#(\\text{sum 6 aur different})}{\\#(\\text{different})}$, aur $\\#(\\text{different})=36-6$.",
+  "Sum 6 ke outcomes: (1,5), (2,4), (3,3), (4,2), (5,1). Inme se jo condition todta hai use hatao, phir 30 se divide karo. Trap: 36 se divide karna."
+ ],
+ "ps-given-restrict-09": [
+  "Har option mein dekho ki bar ke baad ('given') kaunsa event hai — wahi denominator banega: $B$, $A$ ya $B^c$.",
+  "$P(X\\mid Y)=P(X\\cap Y)/P(Y)$. Yahan $P(A\\cap B)=0.3$, $P(A^c\\cap B)=0.4-0.3$, $P(A\\cap B^c)=0.5-0.3$ aur $P(B^c)=0.6$.",
+  "$P(A\\mid B)=0.3/0.4$. Ab baaki teeno ke liye sahi numerator aur denominator lagao. Trap: $1-P(A\\mid B)$ se $P(A^c\\mid B)$ milta hai, $P(A\\mid B^c)$ nahi."
+ ],
+ "ps-given-restrict-10": [
+  "'Given at least one red' — ye nahi bataya ki kaunsi ball red hai. Restricted space = wo saare pairs jinme kam se kam ek red hai.",
+  "$P(\\text{both red}\\mid\\ge1\\text{ red})=\\dfrac{\\#(\\text{both-red pairs})}{\\#(\\text{pairs with}\\ge1\\text{ red})}$; total pairs $\\binom52=10$.",
+  "Sirf ek pair (blue, blue) condition todta hai, to given space mein $10-1=9$ pairs hain. Ab both-red pairs $\\binom32$ gino. Trap: 'pehli ball red hai' maan ke $2/4$ kar dena."
+ ],
+ "ps-independence-06": [
+  "Keyword 'independent' hai — iska matlab overlap ek product hai. Yahan overlap diya hai aur ek factor missing hai.",
+  "$P(A\\cap B)=P(A)\\,P(B)$, yaani $0.1=0.4\\times P(B)$.",
+  "Equation ko $P(B)$ ke liye solve karo: dono taraf $0.4$ se divide. Trap: $0.4-0.1$ ghatana ya $0.4\\times0.1$ multiply karna."
+ ],
+ "ps-independence-07": [
+  "Do alag tests hain. Mutually exclusive: overlap zero hai ya nahi. Independent: overlap exactly $P(A)P(B)$ hai ya nahi.",
+  "Exclusive $\\iff P(A\\cap B)=0$. Independent $\\iff P(A\\cap B)=P(A)P(B)$; yahan $P(A)P(B)=0.5\\times0.2$.",
+  "$0.5\\times0.2=0.1$ — ise diye hue $P(A\\cap B)$ se compare karo, aur dekho overlap zero hai ya nahi. Trap: 'overlap hai to dependent' sochna."
+ ],
+ "ps-independence-08": [
+  "Independent events overlap karte hain, to union mein seedha $P(A)+P(B)$ nahi chalega. Overlap $=P(A)P(B)$ rakh ke equation banao.",
+  "$P(B)=b$ maano: $0.8=0.5+b-0.5\\,b$.",
+  "Simplify: $0.8-0.5=b(1-0.5)$, yaani $0.3=0.5\\,b$. Ab $b$ nikalo. Trap: yahin $b=0.3$ likh dena — wo mutually exclusive wala formula hai."
+ ],
+ "ps-independence-09": [
+  "Independence ka test: $P(A\\cap B)=P(A)P(B)$, ya $P(B\\mid A)=P(B)$. Dono setups (ball wapas rakhi / nahi rakhi) alag-alag check karo.",
+  "Bina replacement: $P(B\\mid A)=\\frac24$ (4 balls bachi, 2 red), aur $P(B)=P(A)P(B\\mid A)+P(A^c)P(B\\mid A^c)=\\frac35\\cdot\\frac24+\\frac25\\cdot\\frac34$.",
+  "Bina replacement $P(A\\cap B)=\\frac35\\cdot\\frac24=\\frac3{10}$. Ab $P(B)$ nikal ke $P(A)P(B)$ se compare karo. Trap: $\\frac35\\cdot\\frac35$ ko bina replacement wale case mein laga dena."
+ ],
+ "ps-independence-10": [
+  "Har option ke liye ek hi test: $P(A\\cap B)=P(A)P(B)$? Dhyan do: ek option mein $B$ aur $A$ saath ho hi nahi sakte, aur ek mein $B$ poora $A$ ke andar hai.",
+  "$P(A)=\\frac{18}{36}=\\frac12$. Har $B$ ke liye 36 ordered pairs mein $P(B)$ aur $P(A\\cap B)$ gino, phir $\\frac12P(B)$ se compare karo.",
+  "Sum 8: $P(B)=\\frac5{36}$; first die even wale (2,6), (4,4), (6,2), to $P(A\\cap B)=\\frac3{36}$, jabki $\\frac12\\cdot\\frac5{36}=\\frac5{72}$. Baaki teeno aise hi check karo. Trap: disjoint ko independent samajhna."
+ ],
+ "ps-independence-11": [
+  "'$A$ occurs but $B$ does not' $=A\\cap B^c$: $A$ ka wo hissa jo $B$ ke bahar hai. Independent events overlap karte hain, to ye poora $A$ nahi hai.",
+  "$P(A\\cap B^c)=P(A)-P(A\\cap B)$, aur independence se $P(A\\cap B)=0.6\\times0.3$. Shortcut: $A$ aur $B^c$ bhi independent hain.",
+  "$P(A\\cap B)=0.6\\times0.3=0.18$. Ab ise $P(A)$ se ghatao. Trap: $P(A)-P(B)$ kar dena, ya exclusive maan ke poora $0.6$ likh dena."
+ ]
+}

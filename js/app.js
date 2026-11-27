@@ -1,12 +1,12 @@
-import { cfg, setCfg, onChange, sync, syncState, testConnection, exportJson, importJson } from './store.js?v=202611272346';
+import { cfg, setCfg, onChange, sync, syncState, testConnection, exportJson, importJson } from './store.js?v=202611280011';
 import {
   content, loadContent, derive, dueCards, planStatus, newSession, loadSession, saveSession, nextItem, submit,
   endSession, sessionCounts, targets, timeUp, skillStats, today, addDays, INTERVALS, MASTERED_AFTER, HOLD_DAYS, TRAP_CLASSES,
   TARGET, target72, focusSkills, dayStatus, PARTS, getOrder, setOrder, sessionAttempts, natHint, topicShort, dayCarry, grade, dataUrl, partHasItem,
   reviewLeft, reviewBudgetMin, REVIEW_MIN, REVIEW_MIN_BACKLOG, BACKLOG, isLeech, LEECH_FAILS, RELEARN_PER_DAY,
-} from './engine.js?v=202611272346';
-import { md, typeset, esc, fmtDate, pct } from './render.js?v=202611272346';
-import { loadMock, startMock, showExam, viewMockResult, mockShare, MOCK_MIN } from './mock.js?v=202611272346';
+} from './engine.js?v=202611280011';
+import { md, typeset, esc, fmtDate, pct } from './render.js?v=202611280011';
+import { loadMock, startMock, showExam, viewMockResult, mockShare, MOCK_MIN } from './mock.js?v=202611280011';
 
 const main = document.getElementById('main');
 const IDLE_MS = 5 * 60000;
@@ -839,6 +839,10 @@ function renderFeedback() {
       : '';
   const theory = (f.showTheory || !f.correct || f.conf === 'Guess') && skill.theory
     ? `<p><a href="${lessonHref(q, skill)}" target="_blank" rel="noopener">📖 Samjho: ${esc(skill.title)} — detailed lesson (naya tab)</a></p>` : '';
+  // after a miss, a Guess or a hint: the one lesson step this question needs, with its picture,
+  // right here (opened straight away on the second miss of a skill)
+  const pieceBox = !learning && (!f.correct || f.conf === 'Guess' || current.hints) && skill.theory
+    ? `<details class="pic" id="piecebox" ${f.showTheory ? 'open' : ''}><summary>📘 Is sawaal ka theory tukda — picture ke saath</summary><div class="learnstep" id="learnstep"><p class="muted">Theory ka tukda aa raha hai…</p></div></details>` : '';
   const fb = document.getElementById('fb');
   fb.innerHTML = learning ? `
     ${verdict}
@@ -850,8 +854,18 @@ function renderFeedback() {
     ${stuck}
     ${detail}
     <details ${f.correct ? '' : 'open'}><summary>Solution</summary><div class="sol">${md(q.solution)}</div></details>
-    ${next}${theory}`;
+    ${pieceBox}${next}${theory}`;
   typeset(fb);
+  const pb = document.getElementById('piecebox');
+  if (pb) {
+    const load = () => {
+      if (!pb.open || pb.dataset.done) return;
+      pb.dataset.done = '1';
+      showLessonPiece(q, skill);
+    };
+    pb.addEventListener('toggle', load);
+    load();
+  }
   fb.querySelectorAll('#stuck [data-why]').forEach((b) => {
     b.onclick = () => {
       f.stuck = b.dataset.why;
@@ -1251,7 +1265,7 @@ function viewSteps(id, text, days) {
       body = `<div class="eyebrow">Shuruaat · ${n} chhote steps · har step: pehle ek sawaal, phir theory ka tukda</div>
         <h1>${esc(L.title)}</h1>
         <div class="prose lesson">${elsHtml(why)}</div>
-        ${pic.length ? `<details class="pic"><summary>🖼️ Picture se samjho (1–2 min)</summary><div class="prose lesson">${elsHtml(pic)}</div></details>` : ''}
+        ${pic.length ? `<details class="pic" open><summary>🖼️ Picture se samjho (1–2 min)</summary><div class="prose lesson">${elsHtml(pic)}</div></details>` : ''}
         <div class="actions"><button class="primary" id="snext">Step 1 shuru karo →</button></div>
         <p class="muted small">Har step me pehle bina theory ke try karo — galat hona theek hai, wahi yaad rehta hai. Poora lesson ek saath padhna ho toh "Poora lesson" tab.</p>`;
     } else if (k > n) {
@@ -1892,7 +1906,7 @@ setInterval(() => {
 // ---------- boot ----------
 
 async function boot() {
-  const store = await import('./store.js?v=202611272346');
+  const store = await import('./store.js?v=202611280011');
   window.__store = store;
   main.innerHTML = '<section class="card"><p class="muted">Loading…</p></section>';
   await loadContent();

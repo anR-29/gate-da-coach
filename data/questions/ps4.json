@@ -1,0 +1,1393 @@
+{
+ "area": "ps",
+ "skills": {},
+ "questions": [
+  {
+   "id": "ps-pdf-cdf-05",
+   "skill": "ps.pdf-cdf",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X$ has CDF $F(x)=\\dfrac{x^2}{9}$ for $0\\le x\\le3$ ($F=0$ for $x<0$, $F=1$ for $x>3$). $P(1<X\\le2)$ equals",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\frac49$",
+     "correct": false,
+     "why": "Gave $F(2)=P(X\\le2)$ alone; $F(1)=\\frac19$ must be subtracted.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\frac29$",
+     "correct": false,
+     "why": "Differentiated to $f(x)=\\frac{2x}{9}$ and subtracted density values $f(2)-f(1)$; with the CDF given, use $F(2)-F(1)$.",
+     "trap": "C9"
+    },
+    {
+     "text": "$\\frac13$",
+     "correct": true,
+     "why": "$F(2)-F(1)=\\frac49-\\frac19=\\frac13$."
+    },
+    {
+     "text": "$\\frac59$",
+     "correct": false,
+     "why": "Computed $1-F(2)=P(X>2)$, the wrong side of 2.",
+     "trap": "C11"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. The CDF is given, so no integration is needed.\n2. $P(1<X\\le2)=F(2)-F(1)=\\frac49-\\frac19=\\frac13$."
+  },
+  {
+   "id": "ps-pdf-cdf-06",
+   "skill": "ps.pdf-cdf",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A PDF is piecewise constant: $f(x)=c$ for $0\\le x<1$, $f(x)=2c$ for $1\\le x\\le3$, and zero elsewhere. Find $P(0.5<X<2)$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.5,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": 0.8333,
+     "why": "Fixed $c$ by adding the heights, $c+2c=1$, so $c=\\frac13$; the areas $c\\cdot1+2c\\cdot2=5c$ must add to 1.",
+     "trap": "C9"
+    },
+    {
+     "value": 0.3,
+     "why": "Used the height $c=0.2$ on all of $(0.5,2)$; from 1 to 2 the height is $2c$.",
+     "trap": "C5"
+    },
+    {
+     "value": 0.6,
+     "why": "Used the height $2c=0.4$ on all of $(0.5,2)$; from 0.5 to 1 the height is $c$.",
+     "trap": "C5"
+    },
+    {
+     "value": 2.5,
+     "why": "Skipped normalisation ($c=1$): $0.5+2=2.5$, which cannot be a probability.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. Total area: $c\\cdot1+2c\\cdot2=5c=1\\Rightarrow c=0.2$.\n2. Split at 1: $P(0.5<X<1)=0.5c=0.1$ and $P(1\\le X<2)=1\\cdot2c=0.4$.\n3. $P(0.5<X<2)=0.1+0.4=0.5$."
+  },
+  {
+   "id": "ps-pdf-cdf-07",
+   "skill": "ps.pdf-cdf",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X$ has CDF $F(x)=1-\\dfrac{1}{x^2}$ for $x\\ge1$ (and $F(x)=0$ for $x<1$). For $x\\ge1$, the PDF of $X$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\dfrac{1}{x^2}$",
+     "correct": false,
+     "why": "That is $1-F(x)=P(X>x)$, the survival function, not the derivative of $F$.",
+     "trap": "C3"
+    },
+    {
+     "text": "$\\dfrac{2}{x^3}$",
+     "correct": true,
+     "why": "$f=F'=\\frac{d}{dx}\\left(1-x^{-2}\\right)=2x^{-3}$; it is non-negative and $\\int_1^\\infty2x^{-3}dx=1$."
+    },
+    {
+     "text": "$-\\dfrac{2}{x^3}$",
+     "correct": false,
+     "why": "Sign slip: $\\frac{d}{dx}x^{-2}=-2x^{-3}$, and the minus in front of it makes the result positive. A density is never negative.",
+     "trap": "C11"
+    },
+    {
+     "text": "$x+\\dfrac1x$",
+     "correct": false,
+     "why": "Integrated $F$ instead of differentiating; the PDF is the slope of the CDF.",
+     "trap": "C2"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $f(x)=F'(x)=\\frac{d}{dx}\\left(1-x^{-2}\\right)=2x^{-3}$ for $x\\ge1$.\n2. Check: $\\int_1^\\infty\\frac{2}{x^3}dx=\\left[-x^{-2}\\right]_1^\\infty=1$."
+  },
+  {
+   "id": "ps-pdf-cdf-08",
+   "skill": "ps.pdf-cdf",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X$ has PDF $f(x)=6x(1-x)$ for $0\\le x\\le1$ (zero elsewhere). Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$P(X=0.5)=1.5$",
+     "correct": false,
+     "why": "$1.5=f(0.5)$ is a density value (it even exceeds 1); for a continuous $X$, $P(X=0.5)=0$.",
+     "trap": "C9"
+    },
+    {
+     "text": "$F(x)=3x^2-2x^3$ for $0\\le x\\le1$",
+     "correct": true,
+     "why": "$\\int_0^x6t(1-t)\\,dt=3x^2-2x^3$, and $F(1)=1$."
+    },
+    {
+     "text": "$P(X\\le0.25)=0.25$",
+     "correct": false,
+     "why": "Used the length 0.25 as if $X$ were uniform; $F(0.25)=3(0.0625)-2(0.015625)=0.15625$.",
+     "trap": "C3"
+    },
+    {
+     "text": "$P(0.25<X<0.75)=0.6875$",
+     "correct": true,
+     "why": "$F(0.75)-F(0.25)=0.84375-0.15625=0.6875$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $F(x)=\\int_0^x(6t-6t^2)\\,dt=3x^2-2x^3$ on $[0,1]$.\n2. $F(0.25)=0.15625$ and $F(0.75)=0.84375$, so $P(0.25<X<0.75)=0.6875$.\n3. A point has probability 0; $f(0.5)=1.5$ is only a density value."
+  },
+  {
+   "id": "ps-pdf-cdf-09",
+   "skill": "ps.pdf-cdf",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$f(x)=\\dfrac{2x}{25}$ for $0\\le x\\le c$ (zero elsewhere) is a PDF. Find $c$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 5,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 12.5,
+     "why": "Set the peak height $f(c)=\\frac{2c}{25}$ equal to 1; the area must be 1, not the height.",
+     "trap": "C9"
+    },
+    {
+     "value": 3.5355,
+     "why": "Integrated $x$ to $x^2$ without the factor $\\frac12$: $\\frac{2c^2}{25}=1$.",
+     "trap": "C3"
+    },
+    {
+     "value": 25,
+     "why": "Stopped at $c^2=25$ without taking the square root.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. $\\int_0^c\\frac{2x}{25}dx=\\frac{c^2}{25}=1$.\n2. $c^2=25\\Rightarrow c=5$ (positive root)."
+  },
+  {
+   "id": "ps-pdf-cdf-10",
+   "skill": "ps.pdf-cdf",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$f(x)=\\dfrac{k}{x}$ for $1\\le x\\le e^2$ (zero elsewhere) is a PDF. $P(X>e)$ is closest to",
+   "figure": null,
+   "options": [
+    {
+     "text": "0.731",
+     "correct": false,
+     "why": "Used a length ratio $\\frac{e^2-e}{e^2-1}$ as if $X$ were uniform; the density $\\frac kx$ is not flat.",
+     "trap": "C3"
+    },
+    {
+     "text": "1.000",
+     "correct": false,
+     "why": "Skipped normalisation ($k=1$): $\\int_e^{e^2}\\frac{dx}{x}=1$. Total area 1 needs $k=\\frac12$.",
+     "trap": "C6"
+    },
+    {
+     "text": "0.184",
+     "correct": false,
+     "why": "Gave the density value $f(e)=\\frac{1}{2e}$; a probability is an area.",
+     "trap": "C9"
+    },
+    {
+     "text": "0.500",
+     "correct": true,
+     "why": "$k\\ln(e^2)=2k=1\\Rightarrow k=\\frac12$; $P(X>e)=\\frac12\\left(\\ln e^2-\\ln e\\right)=\\frac12$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\int_1^{e^2}\\frac kx\\,dx=k\\ln(e^2)=2k=1\\Rightarrow k=\\frac12$.\n2. $P(X>e)=\\frac12\\int_e^{e^2}\\frac{dx}{x}=\\frac12(2-1)=0.5$."
+  },
+  {
+   "id": "ps-median-cdf-05",
+   "skill": "ps.median-cdf",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X$ has CDF $F(x)=\\sqrt{x}$ for $0\\le x\\le1$. The median of $X$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "0.7071",
+     "correct": false,
+     "why": "Evaluated $F(0.5)=\\sqrt{0.5}$ instead of solving $F(m)=0.5$.",
+     "trap": "C2"
+    },
+    {
+     "text": "0.5",
+     "correct": false,
+     "why": "Took the midpoint of the support; the density $\\frac{1}{2\\sqrt x}$ is not symmetric (it piles up near 0).",
+     "trap": "C10"
+    },
+    {
+     "text": "0.3333",
+     "correct": false,
+     "why": "Gave the mean $\\int_0^1x\\cdot\\frac{1}{2\\sqrt x}\\,dx=\\frac13$.",
+     "trap": "C3"
+    },
+    {
+     "text": "0.25",
+     "correct": true,
+     "why": "$\\sqrt m=0.5\\Rightarrow m=0.25$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. The CDF is given: solve $F(m)=0.5$.\n2. $\\sqrt m=0.5\\Rightarrow m=0.25$."
+  },
+  {
+   "id": "ps-median-cdf-06",
+   "skill": "ps.median-cdf",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A continuous random variable $X$ takes values in $[0,8]$. Some values of its CDF are $F(0.5)=0.08$, $F(3)=0.5$, $F(4)=0.62$ and $F(8)=1$. The median of $X$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "3",
+     "correct": true,
+     "why": "$F(3)=0.5$: exactly half the probability lies at or below 3."
+    },
+    {
+     "text": "0.08",
+     "correct": false,
+     "why": "That is $F(0.5)$, the CDF evaluated at $x=0.5$; the median is the $x$ at which the CDF equals 0.5.",
+     "trap": "C2"
+    },
+    {
+     "text": "4",
+     "correct": false,
+     "why": "Took the midpoint of the support; $F(4)=0.62\\ne0.5$, so the density is not symmetric.",
+     "trap": "C10"
+    },
+    {
+     "text": "0.5",
+     "correct": false,
+     "why": "0.5 is the probability level, not the point: the median is the value $m$ with $F(m)=0.5$.",
+     "trap": "C10"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. The median $m$ satisfies $F(m)=0.5$.\n2. From the given values, $F(3)=0.5$, so $m=3$."
+  },
+  {
+   "id": "ps-median-cdf-07",
+   "skill": "ps.median-cdf",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X$ has CDF $F(x)=\\dfrac{x^2}{25}$ for $0\\le x\\le5$. Find the value $c$ for which $P(X\\le c)=0.36$ (the 36th percentile).",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 3,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 0.0052,
+     "why": "Evaluated $F(0.36)=0.36^2/25$ instead of solving $F(c)=0.36$.",
+     "trap": "C2"
+    },
+    {
+     "value": 1.8,
+     "why": "Took 36% of the range, $0.36\\times5$; that works only for a uniform density.",
+     "trap": "C3"
+    },
+    {
+     "value": 9,
+     "why": "Stopped at $c^2=9$ without taking the square root.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. Solve $F(c)=0.36$: $\\frac{c^2}{25}=0.36$.\n2. $c^2=9\\Rightarrow c=3$."
+  },
+  {
+   "id": "ps-median-cdf-08",
+   "skill": "ps.median-cdf",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X$ has PDF $f(x)=\\dfrac{3}{x^4}$ for $x\\ge1$ (zero elsewhere). The median of $X$ is closest to",
+   "figure": null,
+   "options": [
+    {
+     "text": "1.500",
+     "correct": false,
+     "why": "Gave the mean $\\int_1^\\infty x\\cdot\\frac{3}{x^4}dx=\\frac32$; the density is right-skewed, so the median is smaller.",
+     "trap": "C3"
+    },
+    {
+     "text": "1.260",
+     "correct": true,
+     "why": "$F(x)=1-x^{-3}$; $1-m^{-3}=0.5\\Rightarrow m^3=2\\Rightarrow m=2^{1/3}\\approx1.260$."
+    },
+    {
+     "text": "2.000",
+     "correct": false,
+     "why": "Stopped at $m^3=2$ without taking the cube root.",
+     "trap": "C6"
+    },
+    {
+     "text": "1.565",
+     "correct": false,
+     "why": "Set the density $f(m)=\\frac{3}{m^4}$ equal to 0.5; the median condition is on the CDF, $F(m)=0.5$.",
+     "trap": "C9"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $F(x)=\\int_1^x3t^{-4}dt=1-x^{-3}$ for $x\\ge1$.\n2. $F(m)=0.5\\Rightarrow m^{-3}=0.5\\Rightarrow m^3=2$.\n3. $m=2^{1/3}\\approx1.260$."
+  },
+  {
+   "id": "ps-median-cdf-09",
+   "skill": "ps.median-cdf",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X$ has PDF $f(x)=\\dfrac{3x^2}{8}$ for $0\\le x\\le2$ (zero elsewhere), with median $m$. Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$m^3=4$",
+     "correct": true,
+     "why": "$F(x)=\\frac{x^3}{8}$; $F(m)=0.5$ gives $m^3=4$, so $m\\approx1.587$."
+    },
+    {
+     "text": "$m=F(0.5)=\\frac{1}{64}$",
+     "correct": false,
+     "why": "That evaluates the CDF at $x=0.5$; the median is the $x$ at which the CDF equals 0.5.",
+     "trap": "C2"
+    },
+    {
+     "text": "The median is larger than the mean",
+     "correct": true,
+     "why": "Mean $=\\int_0^2\\frac{3x^3}{8}dx=1.5<1.587$; the density is left-skewed, so mean $<$ median."
+    },
+    {
+     "text": "The 25th percentile is $m/2$",
+     "correct": false,
+     "why": "Percentiles do not scale linearly: $F(x)=0.25$ gives $x=2^{1/3}\\approx1.260$, while $m/2\\approx0.794$ has $F=0.0625$.",
+     "trap": "C3"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $F(x)=\\frac{x^3}{8}$ on $[0,2]$; $F(m)=0.5\\Rightarrow m^3=4$, $m\\approx1.587$.\n2. Mean $=\\int_0^2x\\cdot\\frac{3x^2}{8}dx=\\frac{3}{8}\\cdot\\frac{16}{4}=1.5<m$.\n3. 25th percentile: $x^3=2$, $x\\approx1.260\\ne m/2\\approx0.794$."
+  },
+  {
+   "id": "ps-median-cdf-10",
+   "skill": "ps.median-cdf",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$f(x)=\\dfrac{2(3-x)}{9}$ for $0\\le x\\le3$ (zero elsewhere). Find the median of $X$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.8787,
+    "tol": 0.002
+   },
+   "traps": [
+    {
+     "value": 1,
+     "why": "Gave the mean $\\int_0^3x\\cdot\\frac{2(3-x)}{9}dx=1$; the density is right-skewed, so the median is smaller.",
+     "trap": "C3"
+    },
+    {
+     "value": 1.5,
+     "why": "Took the midpoint of $[0,3]$; the density decreases, so the median lies to the left.",
+     "trap": "C10"
+    },
+    {
+     "value": 2.1213,
+     "why": "Solved $(3-m)^2=4.5$ but reported $3-m=\\sqrt{4.5}$ instead of $m$.",
+     "trap": "C6"
+    },
+    {
+     "value": 0.3056,
+     "why": "Evaluated $F(0.5)=1-\\frac{2.5^2}{9}$ instead of solving $F(m)=0.5$.",
+     "trap": "C2"
+    }
+   ],
+   "solution": "1. $F(x)=\\int_0^x\\frac{2(3-t)}{9}dt=1-\\frac{(3-x)^2}{9}$.\n2. $F(m)=0.5\\Rightarrow(3-m)^2=4.5\\Rightarrow3-m=\\sqrt{4.5}\\approx2.1213$ (the root with $m\\le3$).\n3. $m\\approx0.8787$."
+  },
+  {
+   "id": "ps-uniform-conditional-05",
+   "skill": "ps.uniform-conditional",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X\\sim U(0,10)$. Find $P(X>6\\mid 2<X<8)$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.3333,
+    "tol": 0.002
+   },
+   "traps": [
+    {
+     "value": 0.4,
+     "why": "Gave the unconditional $P(X>6)=4/10$; the range must be restricted to $(2,8)$.",
+     "trap": "C7"
+    },
+    {
+     "value": 0.2,
+     "why": "Gave the joint $P(6<X<8)=2/10$ without dividing by $P(2<X<8)=6/10$.",
+     "trap": "C6"
+    },
+    {
+     "value": 0.6667,
+     "why": "Counted all of $(6,10)$ (length 4) over the restricted length 6; only $(6,8)$ lies inside the condition.",
+     "trap": "C5"
+    }
+   ],
+   "solution": "1. Given $2<X<8$: $X\\sim U(2,8)$, length 6.\n2. Favourable part: $(6,8)$, length 2.\n3. $P=\\frac26\\approx0.3333$."
+  },
+  {
+   "id": "ps-uniform-conditional-06",
+   "skill": "ps.uniform-conditional",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "The delay (in minutes) of a train is uniform on $[0,24]$. It is known that today's delay was less than 18 minutes. The probability that the delay was more than 6 minutes is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\frac34$",
+     "correct": false,
+     "why": "Unconditional $P(X>6)=18/24$; the information $X<18$ was not used.",
+     "trap": "C7"
+    },
+    {
+     "text": "$\\frac12$",
+     "correct": false,
+     "why": "Kept the denominator 24: that is the joint $P(6<X<18)$; divide by the restricted length 18.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\frac23$",
+     "correct": true,
+     "why": "Given $X<18$, $X\\sim U(0,18)$; $P(6<X<18)=12/18$."
+    },
+    {
+     "text": "$\\frac13$",
+     "correct": false,
+     "why": "Used the other piece $(0,6)$: $6/18$ is $P(X<6\\mid X<18)$.",
+     "trap": "C11"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Given $X<18$: restricted range $(0,18)$, length 18.\n2. Favourable part $(6,18)$, length 12: $12/18=2/3$."
+  },
+  {
+   "id": "ps-uniform-conditional-07",
+   "skill": "ps.uniform-conditional",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X\\sim U(0,10)$. Given that $X$ does **not** lie in the interval $(3,7)$, the probability that $X>8$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\frac13$",
+     "correct": true,
+     "why": "The allowed set is $(0,3]\\cup[7,10)$, total length 6; $X>8$ covers length 2: $2/6$."
+    },
+    {
+     "text": "$\\frac15$",
+     "correct": false,
+     "why": "Unconditional $P(X>8)=2/10$; the denominator was not restricted to the allowed set.",
+     "trap": "C7"
+    },
+    {
+     "text": "$\\frac23$",
+     "correct": false,
+     "why": "Used only the upper piece $[7,10)$ as the restricted range and forgot the piece $(0,3]$.",
+     "trap": "C5"
+    },
+    {
+     "text": "$\\frac27$",
+     "correct": false,
+     "why": "Took the restricted length as $10-3=7$; the excluded interval $(3,7)$ has length 4, so length 6 remains.",
+     "trap": "C6"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Allowed set: $(0,3]\\cup[7,10)$, total length $3+3=6$.\n2. Favourable part: $(8,10)$, length 2, which lies inside the allowed set.\n3. $P=2/6=1/3$."
+  },
+  {
+   "id": "ps-uniform-conditional-08",
+   "skill": "ps.uniform-conditional",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X\\sim U(4,20)$. Find the value $c$ for which $P(X>c\\mid X>8)=0.25$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 17,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 16,
+     "why": "Solved the unconditional $P(X>c)=\\frac{20-c}{16}=0.25$; given $X>8$ the length is 12.",
+     "trap": "C7"
+    },
+    {
+     "value": 11,
+     "why": "Solved $P(X<c\\mid X>8)=\\frac{c-8}{12}=0.25$: measured from the wrong end.",
+     "trap": "C11"
+    },
+    {
+     "value": 15,
+     "why": "Took $c$ as 75% of the upper end, $0.75\\times20$: a ratio of cut-offs, not of lengths.",
+     "trap": "C3"
+    }
+   ],
+   "solution": "1. Given $X>8$: $X\\sim U(8,20)$, length 12.\n2. $\\frac{20-c}{12}=0.25\\Rightarrow20-c=3\\Rightarrow c=17$."
+  },
+  {
+   "id": "ps-uniform-conditional-09",
+   "skill": "ps.uniform-conditional",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X\\sim U(0,8)$. Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$P(X>6\\mid X>2)=P(X>4)$",
+     "correct": false,
+     "why": "That is the memoryless property, which holds for the exponential, not the uniform: the left side is $\\frac26=\\frac13$, the right side is $\\frac48=\\frac12$.",
+     "trap": "C9"
+    },
+    {
+     "text": "Given $X>2$, $X$ is uniform on $(2,8)$",
+     "correct": true,
+     "why": "Conditioning a uniform variable on a sub-interval keeps the density flat on that sub-interval."
+    },
+    {
+     "text": "$P(X>6\\mid X>2)=\\frac13$",
+     "correct": true,
+     "why": "Lengths: $(6,8)$ over $(2,8)$ gives $\\frac26$."
+    },
+    {
+     "text": "$P(X>2\\mid X>6)=\\frac13$",
+     "correct": false,
+     "why": "Condition and event are swapped: if $X>6$ then $X>2$ is certain, so this probability is 1.",
+     "trap": "C7"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Given $X>2$: $X\\sim U(2,8)$, length 6, so $P(X>6\\mid X>2)=\\frac26=\\frac13$.\n2. $P(X>4)=\\frac48=\\frac12\\ne\\frac13$: the uniform is not memoryless.\n3. $P(X>2\\mid X>6)=1$ because $(6,8)\\subset(2,8)$."
+  },
+  {
+   "id": "ps-uniform-conditional-10",
+   "skill": "ps.uniform-conditional",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A spinner stops at an angle $\\theta$ that is uniform on $[0^\\circ,360^\\circ)$. Given that it stopped in the upper half ($0^\\circ<\\theta<180^\\circ$), the probability that $45^\\circ<\\theta<90^\\circ$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\frac18$",
+     "correct": false,
+     "why": "Unconditional $45/360$; the denominator was not restricted to the upper half.",
+     "trap": "C7"
+    },
+    {
+     "text": "$\\frac12$",
+     "correct": false,
+     "why": "Divided cut-offs ($45/90$ or $90/180$) instead of lengths.",
+     "trap": "C3"
+    },
+    {
+     "text": "$\\frac13$",
+     "correct": false,
+     "why": "Took the restricted range as $(45^\\circ,180^\\circ)$, length 135; the condition allows all of $(0^\\circ,180^\\circ)$.",
+     "trap": "C5"
+    },
+    {
+     "text": "$\\frac14$",
+     "correct": true,
+     "why": "Given the upper half, $\\theta\\sim U(0^\\circ,180^\\circ)$; the arc from $45^\\circ$ to $90^\\circ$ has length 45: $45/180$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Restricted range: $(0^\\circ,180^\\circ)$, length 180.\n2. Favourable arc: $90-45=45$ degrees, so $P=45/180=1/4$."
+  },
+  {
+   "id": "ps-exponential-06",
+   "skill": "ps.exponential",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "The time between two calls at a help desk is exponential with mean 4 minutes. The probability that the next call comes within 2 minutes is closest to",
+   "figure": null,
+   "options": [
+    {
+     "text": "0.607",
+     "correct": false,
+     "why": "Gave $e^{-0.5}=P(X>2)$, the chance of no call in 2 minutes; 'within' needs $1-e^{-0.5}$.",
+     "trap": "C11"
+    },
+    {
+     "text": "0.393",
+     "correct": true,
+     "why": "$\\lambda=\\frac14$; $P(X\\le2)=1-e^{-2/4}=1-e^{-0.5}\\approx0.393$."
+    },
+    {
+     "text": "0.500",
+     "correct": false,
+     "why": "Used a uniform-style ratio $2/4$; the exponential CDF is $1-e^{-\\lambda t}$.",
+     "trap": "C3"
+    },
+    {
+     "text": "1.000",
+     "correct": false,
+     "why": "Used $\\lambda=4$ (the mean): $1-e^{-8}\\approx1$; the rate is $\\frac14$.",
+     "trap": "C4"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\lambda=1/\\text{mean}=\\frac14$ per minute.\n2. $P(X\\le2)=1-e^{-\\lambda\\cdot2}=1-e^{-0.5}\\approx0.393$."
+  },
+  {
+   "id": "ps-exponential-07",
+   "skill": "ps.exponential",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Customers reach a counter so that the time $X$ to the next arrival is exponential with rate $\\lambda=3$ per hour. Find $E[X]$ in **minutes**.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 20,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 3,
+     "why": "Gave the rate; the mean is $1/\\lambda$.",
+     "trap": "C4"
+    },
+    {
+     "value": 180,
+     "why": "Read 3 as the mean in hours (3 h = 180 min); 3 per hour is the rate, so the mean is $\\frac13$ h.",
+     "trap": "C4"
+    },
+    {
+     "value": 0.3333,
+     "why": "Left the mean $\\frac13$ in hours; the question asks for minutes.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. Mean $=1/\\lambda=\\frac13$ hour.\n2. $\\frac13\\times60=20$ minutes."
+  },
+  {
+   "id": "ps-exponential-08",
+   "skill": "ps.exponential",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A server's time to failure is exponential with mean 8 days. It has already run 6 days without failing. The expected **additional** time until it fails is",
+   "figure": null,
+   "options": [
+    {
+     "text": "2 days",
+     "correct": false,
+     "why": "Subtracted the elapsed time, $8-6$; an exponential lifetime does not age, so the 6 days already run do not reduce what remains.",
+     "trap": "C9"
+    },
+    {
+     "text": "14 days",
+     "correct": false,
+     "why": "$8+6=14$ is the expected **total** lifetime given survival to day 6, not the additional time.",
+     "trap": "C6"
+    },
+    {
+     "text": "8 days",
+     "correct": true,
+     "why": "Memoryless: given $X>6$, the remaining time $X-6$ is again exponential with mean 8."
+    },
+    {
+     "text": "3.78 days",
+     "correct": false,
+     "why": "Multiplied the mean by $P(X>6)=e^{-0.75}$; survival to day 6 is already given, so no such factor applies.",
+     "trap": "C7"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Memoryless: $P(X>6+t\\mid X>6)=P(X>t)=e^{-t/8}$.\n2. So the remaining time is exponential with the same rate $\\frac18$; its mean is 8 days."
+  },
+  {
+   "id": "ps-exponential-09",
+   "skill": "ps.exponential",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "The waiting time for a bus is exponential with mean 10 minutes. You have already waited 7 minutes and no bus has come. Find the probability that a bus comes within the next 4 minutes.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.3297,
+    "tol": 0.002
+   },
+   "traps": [
+    {
+     "value": 0.6703,
+     "why": "Gave $e^{-0.4}$, the probability of **no** bus in the next 4 minutes.",
+     "trap": "C11"
+    },
+    {
+     "value": 0.1637,
+     "why": "Gave the joint $P(7<X<11)=e^{-0.7}-e^{-1.1}$ without dividing by $P(X>7)$.",
+     "trap": "C6"
+    },
+    {
+     "value": 0.6671,
+     "why": "Gave the unconditional $P(X<11)=1-e^{-1.1}$; the 7 minutes already waited were not conditioned on.",
+     "trap": "C7"
+    }
+   ],
+   "solution": "1. $\\lambda=\\frac1{10}$. Memoryless: restart the clock at minute 7.\n2. $P(X\\le11\\mid X>7)=P(X\\le4)=1-e^{-0.4}\\approx0.3297$.\n3. Check: $\\frac{e^{-0.7}-e^{-1.1}}{e^{-0.7}}=1-e^{-0.4}$."
+  },
+  {
+   "id": "ps-exponential-10",
+   "skill": "ps.exponential",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A device has two independent components whose lifetimes are exponential with means 2 years and 3 years. The device fails as soon as **either** component fails. Find the probability that the device works for more than 1 year.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.4346,
+    "tol": 0.002
+   },
+   "traps": [
+    {
+     "value": 0.8187,
+     "why": "Added the means to get rate $\\frac{1}{2+3}$; for the minimum the **rates** add: $\\frac12+\\frac13=\\frac56$.",
+     "trap": "C4"
+    },
+    {
+     "value": 0.8885,
+     "why": "Computed $P(\\text{at least one component survives})=1-(1-e^{-1/2})(1-e^{-1/3})$; the device needs both alive.",
+     "trap": "C2"
+    },
+    {
+     "value": 0.0067,
+     "why": "Used the means as rates: $e^{-(2+3)}$.",
+     "trap": "C4"
+    }
+   ],
+   "solution": "1. Rates: $\\frac12$ and $\\frac13$. The device works past $t$ only if both components do: $P(\\min>t)=e^{-t/2}\\,e^{-t/3}=e^{-5t/6}$.\n2. So the minimum of independent exponentials is exponential with rate $\\frac12+\\frac13=\\frac56$.\n3. $P(\\min>1)=e^{-5/6}\\approx0.4346$."
+  },
+  {
+   "id": "ps-exponential-11",
+   "skill": "ps.exponential",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Three customers start service at the same moment at three independent counters. Each service time is exponential with mean 6 minutes. The expected time until the **first** of them finishes is",
+   "figure": null,
+   "options": [
+    {
+     "text": "6 minutes",
+     "correct": false,
+     "why": "Assumed the minimum has the same mean as one service time; with three running, the first finish comes sooner.",
+     "trap": "C9"
+    },
+    {
+     "text": "0.5 minutes",
+     "correct": false,
+     "why": "0.5 per minute is the combined **rate** $3\\times\\frac16$; the mean is its reciprocal.",
+     "trap": "C4"
+    },
+    {
+     "text": "18 minutes",
+     "correct": false,
+     "why": "Added the three means; that is the expected **total** of the three service times, not the minimum.",
+     "trap": "C2"
+    },
+    {
+     "text": "2 minutes",
+     "correct": true,
+     "why": "$P(\\min>t)=\\left(e^{-t/6}\\right)^3=e^{-t/2}$: exponential with rate $\\frac12$, so the mean is 2."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. All three must still be busy at time $t$: $P(\\min>t)=\\left(e^{-t/6}\\right)^3=e^{-t/2}$.\n2. The minimum is exponential with rate $3\\times\\frac16=\\frac12$ per minute.\n3. Mean $=1/\\text{rate}=2$ minutes."
+  },
+  {
+   "id": "ps-exponential-12",
+   "skill": "ps.exponential",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X$ is exponential with rate $\\lambda=\\ln2$ and $N=\\lfloor X\\rfloor$. Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$P(N=0)=\\frac12$",
+     "correct": true,
+     "why": "$P(0\\le X<1)=1-e^{-\\ln2}=1-\\frac12$."
+    },
+    {
+     "text": "$E[N]=E[X]$",
+     "correct": false,
+     "why": "$N\\le X$ always, because the fractional part is dropped: $E[N]=\\frac{q}{1-q}=1$ with $q=e^{-\\lambda}=\\frac12$, but $E[X]=\\frac{1}{\\ln2}\\approx1.443$.",
+     "trap": "C1"
+    },
+    {
+     "text": "$P(N=2)=\\frac18$",
+     "correct": true,
+     "why": "$P(2\\le X<3)=q^2(1-q)=\\frac14\\cdot\\frac12$ with $q=e^{-\\lambda}=\\frac12$."
+    },
+    {
+     "text": "$P(N\\ge3)=\\frac1{16}$",
+     "correct": false,
+     "why": "$N\\ge3$ means $X\\ge3$: $e^{-3\\ln2}=\\frac18$. The value $\\frac1{16}$ carries an extra factor $(1-q)$; it is $P(N=3)$.",
+     "trap": "C6"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $q=e^{-\\lambda}=\\frac12$, so $N$ is geometric on $\\{0,1,2,\\dots\\}$: $P(N=k)=q^k(1-q)=\\left(\\frac12\\right)^{k+1}$.\n2. $P(N=0)=\\frac12$, $P(N=2)=\\frac18$, $P(N\\ge3)=P(X\\ge3)=q^3=\\frac18$.\n3. $E[N]=\\frac{q}{1-q}=1<E[X]=\\frac{1}{\\ln2}\\approx1.443$."
+  },
+  {
+   "id": "ps-exponential-13",
+   "skill": "ps.exponential",
+   "type": "MSQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$T$ is exponential with mean 4 hours. Which of the following are equal to $P(T>3)$?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$P(T>3\\mid T>1)$",
+     "correct": false,
+     "why": "Given $T>1$, only 2 more hours are needed: this equals $P(T>2)=e^{-0.5}$, which is larger than $P(T>3)$.",
+     "trap": "C7"
+    },
+    {
+     "text": "$1-e^{-0.75}$",
+     "correct": false,
+     "why": "That is the CDF $P(T\\le3)$; the tail is $P(T>3)=e^{-3/4}$ with $\\lambda=\\frac14$.",
+     "trap": "C11"
+    },
+    {
+     "text": "$P(T>8\\mid T>5)$",
+     "correct": true,
+     "why": "Memoryless: $P(T>5+3\\mid T>5)=P(T>3)$."
+    },
+    {
+     "text": "$e^{-12}$",
+     "correct": false,
+     "why": "Used $\\lambda=4$ (the mean) instead of $\\lambda=\\frac14$.",
+     "trap": "C4"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\lambda=\\frac14$: $P(T>3)=e^{-3/4}=e^{-0.75}$.\n2. Memoryless: $P(T>s+t\\mid T>s)=P(T>t)$. So $P(T>8\\mid T>5)=P(T>3)$, while $P(T>3\\mid T>1)=P(T>2)$."
+  },
+  {
+   "id": "ps-standardize-06",
+   "skill": "ps.standardize",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X\\sim N(72,36)$ (variance 36). The $z$-score of the value $x=63$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$-0.25$",
+     "correct": false,
+     "why": "Divided by the variance 36 instead of $\\sigma=6$.",
+     "trap": "C4"
+    },
+    {
+     "text": "$1.5$",
+     "correct": false,
+     "why": "Computed $(\\mu-x)/\\sigma$; 63 is below the mean, so $z$ is negative.",
+     "trap": "C11"
+    },
+    {
+     "text": "$-9$",
+     "correct": false,
+     "why": "Gave the raw deviation $63-72$ without dividing by $\\sigma$.",
+     "trap": "C6"
+    },
+    {
+     "text": "$-1.5$",
+     "correct": true,
+     "why": "$\\sigma=\\sqrt{36}=6$ and $z=(63-72)/6=-1.5$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\sigma=\\sqrt{36}=6$.\n2. $z=\\frac{x-\\mu}{\\sigma}=\\frac{63-72}{6}=-1.5$."
+  },
+  {
+   "id": "ps-standardize-07",
+   "skill": "ps.standardize",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X\\sim N(4,9)$ (variance 9) and $Y=5-2X$. Find the standard deviation of $Y$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 6,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 36,
+     "why": "Gave $\\mathrm{Var}(Y)=(-2)^2\\cdot9$; the SD is its square root.",
+     "trap": "C4"
+    },
+    {
+     "value": -6,
+     "why": "Multiplied $\\sigma$ by $a=-2$; the SD scales by $|a|$ and is never negative.",
+     "trap": "C11"
+    },
+    {
+     "value": 18,
+     "why": "Scaled the variance by $|a|=2$ instead of $a^2=4$.",
+     "trap": "C4"
+    },
+    {
+     "value": 3,
+     "why": "Left the SD of $X$ unchanged; the shift 5 has no effect, but the factor $-2$ does.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. $\\mathrm{Var}(Y)=(-2)^2\\,\\mathrm{Var}(X)=4\\times9=36$; the shift 5 does not matter.\n2. $\\mathrm{SD}(Y)=\\sqrt{36}=6$ (equivalently $|-2|\\times3$)."
+  },
+  {
+   "id": "ps-standardize-08",
+   "skill": "ps.standardize",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Exam scores are $X\\sim N(60,64)$ (variance 64). The top 15.87% of candidates get a distinction. Given $\\Phi(1)=0.8413$, the cut-off score for a distinction is",
+   "figure": null,
+   "options": [
+    {
+     "text": "52",
+     "correct": false,
+     "why": "Went one SD **below** the mean: 52 cuts off the bottom 15.87%.",
+     "trap": "C11"
+    },
+    {
+     "text": "68",
+     "correct": true,
+     "why": "$P(X>c)=0.1587\\Rightarrow\\Phi\\!\\left(\\frac{c-60}{8}\\right)=0.8413\\Rightarrow\\frac{c-60}{8}=1$, so $c=68$."
+    },
+    {
+     "text": "124",
+     "correct": false,
+     "why": "Added the variance 64 instead of $\\sigma=8$.",
+     "trap": "C4"
+    },
+    {
+     "text": "66.73",
+     "correct": false,
+     "why": "Used the probability 0.8413 as the $z$-value: $60+0.8413\\times8$; the $z$-value is 1.",
+     "trap": "C10"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Top 15.87% means $P(X>c)=0.1587$, i.e. $P(X<c)=0.8413=\\Phi(1)$, so $z=1$.\n2. $\\sigma=\\sqrt{64}=8$.\n3. $c=\\mu+z\\sigma=60+8=68$."
+  },
+  {
+   "id": "ps-standardize-09",
+   "skill": "ps.standardize",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X\\sim N(3,4)$ (variance 4) and $Y=2X+1$. Find $P(Y>11)$. Use $\\Phi(0.5)=0.6915$, $\\Phi(1)=0.8413$, $\\Phi(2)=0.9772$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.1587,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": 0.8413,
+     "why": "Gave $\\Phi(1)=P(Y<11)$, the wrong tail.",
+     "trap": "C11"
+    },
+    {
+     "value": 0.0228,
+     "why": "Kept the SD of $Y$ at 2, giving $z=(11-7)/2=2$; $Y=2X+1$ has SD $2\\times2=4$.",
+     "trap": "C4"
+    },
+    {
+     "value": 0.3085,
+     "why": "Divided by the variance 4 of $X$ instead of its SD: $z=(5-3)/4=0.5$.",
+     "trap": "C4"
+    }
+   ],
+   "solution": "1. $E[Y]=2(3)+1=7$ and $\\mathrm{Var}(Y)=2^2\\times4=16$, so $\\sigma_Y=4$.\n2. $z=(11-7)/4=1$.\n3. $P(Y>11)=1-\\Phi(1)=0.1587$. (Same as $P(X>5)$ with $z=(5-3)/2=1$.)"
+  },
+  {
+   "id": "ps-standardize-10",
+   "skill": "ps.standardize",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X\\sim N(10,4)$ (variance 4). Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\dfrac{X-10}{4}\\sim N(0,1)$",
+     "correct": false,
+     "why": "Divided by the variance; $\\sigma=2$, so $(X-10)/2$ is standard normal and $(X-10)/4$ has variance $\\frac14$.",
+     "trap": "C4"
+    },
+    {
+     "text": "$P(X<8)=P(X>12)$",
+     "correct": true,
+     "why": "8 and 12 are both one SD from the mean, on opposite sides, and the normal curve is symmetric about 10."
+    },
+    {
+     "text": "$E[X^2]=104$",
+     "correct": true,
+     "why": "$E[X^2]=\\mathrm{Var}(X)+(E[X])^2=4+100$."
+    },
+    {
+     "text": "$3X+2\\sim N(32,36)$",
+     "correct": true,
+     "why": "Mean $3(10)+2=32$, variance $3^2\\times4=36$; a linear function of a normal is normal."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\sigma=2$: the standardised variable is $(X-10)/2$, not $(X-10)/4$.\n2. Symmetry about 10: $P(X<8)=P(X>12)=1-\\Phi(1)$.\n3. $E[X^2]=4+10^2=104$; $3X+2\\sim N(3\\cdot10+2,\\ 9\\cdot4)=N(32,36)$."
+  },
+  {
+   "id": "ps-standardize-11",
+   "skill": "ps.standardize",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X\\sim N(40,100)$ (variance 100) and $Z\\sim N(0,1)$. Which probability equals $P(Z>1.5)$?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$P(X>55)$",
+     "correct": true,
+     "why": "$x=\\mu+z\\sigma=40+1.5\\times10=55$, with the same tail direction."
+    },
+    {
+     "text": "$P(X>190)$",
+     "correct": false,
+     "why": "Scaled $z$ by the variance: $40+1.5\\times100$.",
+     "trap": "C4"
+    },
+    {
+     "text": "$P(X>41.5)$",
+     "correct": false,
+     "why": "Added $z$ to the mean without multiplying by $\\sigma=10$.",
+     "trap": "C6"
+    },
+    {
+     "text": "$P(X<55)$",
+     "correct": false,
+     "why": "Right value but wrong tail: this is $\\Phi(1.5)$, not $1-\\Phi(1.5)$.",
+     "trap": "C11"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\sigma=\\sqrt{100}=10$, and $Z>1.5\\iff X>\\mu+1.5\\sigma$.\n2. $\\mu+1.5\\sigma=40+15=55$, so $P(Z>1.5)=P(X>55)$."
+  },
+  {
+   "id": "ps-chi-square-05",
+   "skill": "ps.chi-square",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$Z_1,\\dots,Z_6$ are iid $N(0,1)$ and $Q=Z_1^2+\\dots+Z_6^2$. Find the standard deviation of $Q$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 3.4641,
+    "tol": 0.003
+   },
+   "traps": [
+    {
+     "value": 12,
+     "why": "Gave the variance $2k=12$; the SD is its square root.",
+     "trap": "C4"
+    },
+    {
+     "value": 6,
+     "why": "Gave the mean $k=6$.",
+     "trap": "C3"
+    },
+    {
+     "value": 2.4495,
+     "why": "Took the variance as $k=6$ (that is the mean) and rooted it; the variance is $2k=12$.",
+     "trap": "C3"
+    }
+   ],
+   "solution": "1. $Q\\sim\\chi^2_6$, so $\\mathrm{Var}(Q)=2k=12$.\n2. $\\mathrm{SD}(Q)=\\sqrt{12}\\approx3.4641$."
+  },
+  {
+   "id": "ps-chi-square-06",
+   "skill": "ps.chi-square",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$U\\sim\\chi^2_3$ and $W\\sim\\chi^2_5$ are independent. The distribution of $U+W$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\chi^2_{15}$",
+     "correct": false,
+     "why": "Multiplied the degrees of freedom; for independent chi-squares they add.",
+     "trap": "C3"
+    },
+    {
+     "text": "$\\chi^2_8$",
+     "correct": true,
+     "why": "$U+W$ is a sum of $3+5$ independent squared standard normals."
+    },
+    {
+     "text": "$N(8,16)$",
+     "correct": false,
+     "why": "The mean 8 and variance 16 are right, but a sum of squares is non-negative and skewed, not normal.",
+     "trap": "C10"
+    },
+    {
+     "text": "$\\chi^2_4$",
+     "correct": false,
+     "why": "Averaged the degrees of freedom; they add.",
+     "trap": "C3"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $U$ is a sum of 3 squared standard normals and $W$ of 5 more, all independent.\n2. So $U+W\\sim\\chi^2_{3+5}=\\chi^2_8$."
+  },
+  {
+   "id": "ps-chi-square-07",
+   "skill": "ps.chi-square",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$Z_1,Z_2$ are iid $N(0,1)$ and $V=Z_1^2+Z_2^2$. Find $E[V^2]$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 8,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 4,
+     "why": "Squared the mean, $(E[V])^2=4$; $E[V^2]=\\mathrm{Var}(V)+(E[V])^2$ also needs the variance $2k=4$.",
+     "trap": "C4"
+    },
+    {
+     "value": 6,
+     "why": "Added only $E[Z_1^4]+E[Z_2^4]=3+3$ and dropped the cross term $2E[Z_1^2]E[Z_2^2]=2$.",
+     "trap": "C6"
+    },
+    {
+     "value": 2,
+     "why": "Gave $E[V]=2$, the mean of $\\chi^2_2$.",
+     "trap": "C3"
+    }
+   ],
+   "solution": "1. $V\\sim\\chi^2_2$: $E[V]=2$, $\\mathrm{Var}(V)=4$.\n2. $E[V^2]=\\mathrm{Var}(V)+(E[V])^2=4+4=8$.\n3. Check by expanding: $E[Z_1^4]+E[Z_2^4]+2E[Z_1^2]E[Z_2^2]=3+3+2=8$."
+  },
+  {
+   "id": "ps-chi-square-08",
+   "skill": "ps.chi-square",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$Z_0,Z_1,Z_2,Z_3$ are iid $N(0,1)$. Which ratio has a $t$ distribution with 3 degrees of freedom?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\dfrac{Z_0}{\\sqrt{Z_1^2+Z_2^2+Z_3^2}}$",
+     "correct": false,
+     "why": "The chi-square in the denominator is not divided by its degrees of freedom 3.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\dfrac{Z_1}{\\sqrt{(Z_1^2+Z_2^2+Z_3^2)/3}}$",
+     "correct": false,
+     "why": "$Z_1$ also appears in the denominator, so numerator and denominator are not independent.",
+     "trap": "C7"
+    },
+    {
+     "text": "$\\dfrac{Z_0}{\\sqrt{(Z_1^2+Z_2^2+Z_3^2)/3}}$",
+     "correct": true,
+     "why": "$Z_0\\sim N(0,1)$ is independent of $V=Z_1^2+Z_2^2+Z_3^2\\sim\\chi^2_3$, and $t_3=Z_0/\\sqrt{V/3}$."
+    },
+    {
+     "text": "$\\dfrac{Z_0}{(Z_1^2+Z_2^2+Z_3^2)/3}$",
+     "correct": false,
+     "why": "The square root is missing: $t_k=Z/\\sqrt{V/k}$.",
+     "trap": "C3"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $t_k=\\dfrac{Z}{\\sqrt{V/k}}$ with $Z\\sim N(0,1)$ and $V\\sim\\chi^2_k$ independent.\n2. $V=Z_1^2+Z_2^2+Z_3^2\\sim\\chi^2_3$ is independent of $Z_0$, so $Z_0/\\sqrt{V/3}\\sim t_3$."
+  },
+  {
+   "id": "ps-chi-square-09",
+   "skill": "ps.chi-square",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X_1,\\dots,X_4$ are iid $N(5,9)$ (variance 9) with sample mean $\\bar X$. Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\dfrac19\\sum_{i=1}^4(X_i-5)^2\\sim\\chi^2_4$",
+     "correct": true,
+     "why": "Each $(X_i-5)/3$ is standard normal, and its square is $(X_i-5)^2/9$."
+    },
+    {
+     "text": "$\\dfrac13\\sum_{i=1}^4(X_i-5)^2\\sim\\chi^2_4$",
+     "correct": false,
+     "why": "Divided the squares by $\\sigma=3$; squaring $(X_i-5)/3$ gives the divisor $\\sigma^2=9$.",
+     "trap": "C4"
+    },
+    {
+     "text": "$\\dfrac19\\sum_{i=1}^4X_i^2\\sim\\chi^2_4$",
+     "correct": false,
+     "why": "The $X_i$ are not centred: $X_i/3$ has mean $\\frac53\\ne0$, so its square is not $\\chi^2_1$.",
+     "trap": "C1"
+    },
+    {
+     "text": "$\\dfrac19\\sum_{i=1}^4(X_i-\\bar X)^2\\sim\\chi^2_3$",
+     "correct": true,
+     "why": "This is $(n-1)s^2/\\sigma^2$ with $n=4$: centring at $\\bar X$ instead of $\\mu$ costs one degree of freedom."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Standardise first: $(X_i-5)/3\\sim N(0,1)$, so $\\sum(X_i-5)^2/9\\sim\\chi^2_4$.\n2. Dividing by 3 or skipping the centring does not give squared standard normals.\n3. With $\\bar X$ in place of $\\mu$: $\\sum(X_i-\\bar X)^2/\\sigma^2=(n-1)s^2/\\sigma^2\\sim\\chi^2_{n-1}=\\chi^2_3$."
+  },
+  {
+   "id": "ps-chi-square-10",
+   "skill": "ps.chi-square",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$V\\sim\\chi^2_k$ has variance 18. The mean of $V$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "9",
+     "correct": true,
+     "why": "$2k=18\\Rightarrow k=9$, and the mean of $\\chi^2_k$ is $k$."
+    },
+    {
+     "text": "18",
+     "correct": false,
+     "why": "Assumed mean = variance (true for Poisson); for chi-square the variance is twice the mean.",
+     "trap": "C3"
+    },
+    {
+     "text": "36",
+     "correct": false,
+     "why": "Doubled instead of halving: variance $=2k$, so $k=18/2$.",
+     "trap": "C11"
+    },
+    {
+     "text": "4.243",
+     "correct": false,
+     "why": "Gave the SD $\\sqrt{18}$.",
+     "trap": "C4"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Variance of $\\chi^2_k$ is $2k=18$, so $k=9$.\n2. Mean $=k=9$."
+  }
+ ]
+}

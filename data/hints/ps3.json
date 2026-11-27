@@ -1,0 +1,212 @@
+{
+ "ps-total-prob-05": [
+  "Do raaste hain: bus (70%) aur metro (30%), har ek ka apna late chance. Poochha 'on time' hai, 'late' nahi — direction pe dhyan do.",
+  "$P(\\text{on time})=0.7\\times P(\\text{on time}\\mid\\text{bus})+0.3\\times P(\\text{on time}\\mid\\text{metro})$, jahan on-time rates $0.8$ aur $0.9$ hain.",
+  "Bus branch: $0.7\\times0.8=0.56$. Ab metro branch nikal ke jodo. Trap: 0.8 aur 0.9 ka seedha average lena, ya $P(\\text{late})$ pe ruk jaana."
+ ],
+ "ps-total-prob-06": [
+  "'Never drops' ka matlab wired path pe delivery probability 1 hai. Do branches hain — wired (60%) aur wireless (40%) — aur dono se packet deliver ho sakta hai.",
+  "$P(\\text{delivered})=0.6\\times1+0.4\\times(1-0.25)$.",
+  "Wireless branch: $0.4\\times0.75=0.3$. Isme wired branch jodna mat bhoolo. Trap: sirf wireless branch dena, ya 1 aur 0.75 ka plain average lena."
+ ],
+ "ps-total-prob-07": [
+  "Priors seedhe nahi diye — parcels ki ginti (1200 aur 800) se nikalne hain. Damage rates 5% aur 2.5% ko inhi shares se weight karna hai.",
+  "$P(X)=\\frac{1200}{2000}=0.6$, $P(Y)=0.4$. Phir $P(D)=0.6(0.05)+0.4(0.025)$.",
+  "X ki branch: $0.6\\times0.05=0.03$. Ab Y ki branch nikal ke jodo. Trap: 5% aur 2.5% ka plain average lena — shares barabar nahi hain."
+ ],
+ "ps-total-prob-08": [
+  "Yahan total $P(\\text{timeout})=0.034$ pehle se diya hai aur ek branch ka rate missing hai. Total probability ka equation ulta solve karna hai.",
+  "$0.034=0.6(0.02)+0.4\\,x$, jahan $x=P(\\text{timeout}\\mid S2)$.",
+  "S1 ki branch $=0.6\\times0.02=0.012$, to $0.4x=0.034-0.012$. Ab $x$ nikalo. Trap: $0.4$ se divide karna bhool jaana, ya servers ko 50/50 maan lena."
+ ],
+ "ps-total-prob-09": [
+  "Pehli chip kya nikli, ye nahi bataya. To pehle draw ke do cases (defective / good) pe partition karo aur doosre draw ki probability dono cases se jodo.",
+  "$P(D_2)=\\frac{4}{12}\\cdot\\frac{3}{11}+\\frac{8}{12}\\cdot\\frac{4}{11}$ — pehli chip defective thi to 11 me 3 defective bache, good thi to 4.",
+  "Pehli branch: $\\frac{4}{12}\\cdot\\frac{3}{11}=\\frac{12}{132}$. Doosri branch nikal ke jodo aur simplify karo. Trap: sirf ek case maan lena ($\\frac{3}{11}$ ya $\\frac{4}{11}$)."
+ ],
+ "ps-total-prob-10": [
+  "Har statement $P(E)$ ke baare me hai, jo $P(H)$ pe depend karta hai. $P(E)$ ek weighted average hai: 0.8 aur 0.3 ka, weights $P(H)$ aur $1-P(H)$.",
+  "$P(E)=0.8\\,p+0.3\\,(1-p)$, $p=P(H)$. Har option me ye formula lagao; yaad rakho $0<p<1$.",
+  "$p=0.4$: pehli term $0.8(0.4)=0.32$; doosri term jod ke option se milao. Trap: alag hypotheses ke likelihoods ($0.8$, $0.3$) ka sum 1 hona zaroori nahi."
+ ],
+ "ps-bayes-06": [
+  "Evidence 'answered correctly' hai aur poochha 'knew' hai — ye reverse conditional $P(\\text{knew}\\mid\\text{correct})$ hai. Correct do tarah se ho sakta hai: jaan kar ya tukke se.",
+  "$P(\\text{knew}\\mid\\text{correct})=\\dfrac{0.5\\times1}{0.5\\times1+0.5\\times\\frac15}$.",
+  "Guess branch: $0.5\\times0.2=0.1$, to denominator $0.5+0.1$. Ab ratio nikalo. Trap: denominator pe hi ruk jaana, ya guess branch ko numerator me rakhna."
+ ],
+ "ps-bayes-07": [
+  "Heads dikhna evidence hai. Two-headed coin hamesha heads deta hai, fair coin aadhi baar — to heads dekh kar two-headed ka chance prior $\\frac12$ se badhna chahiye.",
+  "$P(\\text{two-headed}\\mid H)=\\dfrac{\\frac12\\times1}{\\frac12\\times1+\\frac12\\times\\frac12}$.",
+  "Denominator: $\\frac12+\\frac14=\\frac34$. Ab numerator $\\frac12$ ko isse divide karo. Trap: prior $\\frac12$ hi de dena, ya fair coin ki branch upar rakh dena."
+ ],
+ "ps-bayes-08": [
+  "Evidence yahan negative test hai, positive nahi. To branches $P(-\\mid D)$ aur $P(-\\mid D^c)$ chahiye — inhe sensitivity aur specificity se nikaalo.",
+  "$P(-\\mid D)=1-0.8=0.2$, $P(-\\mid D^c)=0.9$. $P(D\\mid-)=\\dfrac{0.1\\times0.2}{0.1\\times0.2+0.9\\times0.9}$.",
+  "Numerator $=0.02$, healthy branch $=0.81$. Ab divide karo. Trap: $P(-\\mid D)=0.2$ ko hi final maan lena, ya positive-test wali branches use karna."
+ ],
+ "ps-bayes-09": [
+  "Evidence ek nahi, do wrong readings hain. Dono hypotheses (faulty / good) ke liye 'dono wrong' ka likelihood chahiye. Prior sirf 0.1 hai, par evidence strong hai.",
+  "Independent readings: $P(WW\\mid F)=0.5^2$, $P(WW\\mid G)=0.05^2$. $P(F\\mid WW)=\\dfrac{0.1(0.25)}{0.1(0.25)+0.9(0.0025)}$.",
+  "Numerator $=0.025$, good branch $=0.00225$. Ab ratio nikalo. Trap: sirf ek reading ka likelihood (0.5 aur 0.05) use karna — square karna zaroori hai."
+ ],
+ "ps-bayes-10": [
+  "Late parcel evidence hai; har courier ka posterior chahiye. Sabse bada share X ka hai par sabse bada late rate Y ka — isliye branch weights compare karo.",
+  "Branch weights: $0.5(0.04)$, $0.3(0.10)$, $0.2(0.05)$. Posterior = apni branch ÷ teeno ka sum.",
+  "Weights $0.02,\\ 0.03,\\ 0.01$; sum $0.06$. Ab har posterior nikal ke options se milao. Trap: rates ko bina shares ke use karna, ya prior ko hi posterior maan lena."
+ ],
+ "ps-bayes-11": [
+  "Coin fair hai to dono bags ka prior $\\frac12$. Statements me kahin $P(\\text{red})$ (total probability) hai, kahin $P(\\text{bag}\\mid\\text{red})$ (Bayes) — dono alag cheezein hain.",
+  "$P(\\text{red})=\\frac12\\cdot\\frac34+\\frac12\\cdot\\frac14$; $P(\\text{Bag 1}\\mid\\text{red})=\\dfrac{\\frac12\\cdot\\frac34}{P(\\text{red})}$.",
+  "Bag 1 ki branch $=\\frac38$, Bag 2 ki $=\\frac18$. Inse $P(\\text{red})$ aur dono posteriors nikal ke har option check karo. Trap: 'bags equally likely' se posterior bhi $0.5$ maan lena."
+ ],
+ "ps-pmf-moments-05": [
+  "Probabilities me $k$ unknown hai. Pehle chaaron probabilities ka sum 1 karke $k$ nikalo — $P(X=0)=0.1$ ko bhi ginna hai, chahe wo $E[X]$ me kuch na jode.",
+  "$0.1+k+2k+0.3=1$ se $k$. Phir $E[X]=0(0.1)+1(k)+2(2k)+3(0.3)$.",
+  "$3k=0.6$, to $k=0.2$ aur probabilities $0.1,0.2,0.4,0.3$. Ab $E[X]$ jodo. Trap: values ka plain average lena, ya $x^2$ se weight kar dena."
+ ],
+ "ps-pmf-moments-06": [
+  "'Otherwise' wali probability khud nikalni hai, aur loss ko negative value ($-5$) likhna hai. Expected gain = har value × uski probability, sab ka sum.",
+  "$P(\\text{lose})=1-0.2-0.3=0.5$. $E=10(0.2)+4(0.3)+(-5)(0.5)$.",
+  "Pehli do terms: $2+1.2=3.2$. Ab loss wali term sign ke saath jodo. Trap: $-5$ ko $+5$ le lena, ya 10, 4, $-5$ ka plain average."
+ ],
+ "ps-pmf-moments-07": [
+  "Pehle $k$ chahiye: $\\frac kx$ ko $x=1,2,4$ pe jod ke 1 karo. Variance ke liye $E[X]$ aur $E[X^2]$ dono lagenge.",
+  "$k(1+\\frac12+\\frac14)=1$. $E[X]=\\sum x\\cdot\\frac kx=3k$, $E[X^2]=\\sum x^2\\cdot\\frac kx=k(1+2+4)$. $\\mathrm{Var}=E[X^2]-(E[X])^2$.",
+  "$k=\\frac47$, to $E[X]=\\frac{12}{7}$ aur $E[X^2]=4$. Ab $(E[X])^2$ ghatao. Trap: $E[X^2]$ ko hi variance maan lena, ya mean ko square karna bhool jaana."
+ ],
+ "ps-pmf-moments-08": [
+  "Diya hua $F$ cumulative hai: $F(2)=0.9$ ka matlab $P(X\\le2)$, $P(X=2)$ nahi. $E[X]$ ke liye pehle PMF nikalna padega.",
+  "$P(X=x)=F(x)-F(x-1)$: $P(0)=0.2$, $P(1)=0.5-0.2$, $P(2)=0.9-0.5$, $P(3)=1-0.9$.",
+  "PMF: $0.2,\\ 0.3,\\ 0.4,\\ 0.1$ (sum 1). Ab $\\sum x\\,p(x)$ nikalo. Trap: CDF values ($0.5, 0.9, 1$) ko seedha probabilities ki tarah use karna."
+ ],
+ "ps-pmf-moments-09": [
+  "$a$ unknown hai, par $E[X]=2.1$ diya hai — isse pehle $a$ niklega. Phir $E[X^2]$ me har value ka square leke weight karna hai, mean ka square nahi.",
+  "$1(0.5)+2(0.3)+a(0.2)=2.1$ se $a$. Phir $E[X^2]=1(0.5)+4(0.3)+a^2(0.2)$.",
+  "$0.2a=2.1-1.1=1$, to $a=5$. Ab $E[X^2]$ ki teeno terms jodo. Trap: $(E[X])^2=4.41$ de dena, ya aage badh ke variance nikal dena."
+ ],
+ "ps-pmf-moments-10": [
+  "Valid PMF ki do shartein hain aur dono chahiye: har $p(x)\\ge0$, aur $x=1,2,3$ pe sum exactly 1. Har option me teeno values daal ke dono check karo.",
+  "Option-wise teen numbers likho, jaise $\\frac{x}{6}$ ke liye $\\frac16,\\frac26,\\frac36$. Phir sign aur sum dekho. Kisi point pe $p(x)=0$ hona allowed hai.",
+  "$\\frac{5-2x}{3}$: values $1,\\ \\frac13,\\ -\\frac13$ — pehle sum dekho, phir sign. Baaki options bhi aise hi. Trap: sirf sum check karke negative probability miss kar dena."
+ ],
+ "ps-var-linear-06": [
+  "Yahan direction ulti hai: $\\mathrm{Var}(2X+3)$ diya hai aur $\\mathrm{Var}(X)$ nikalna hai. Socho $+3$ ka variance pe kya asar hota hai, aur 2 ka kya.",
+  "$\\mathrm{Var}(2X+3)=2^2\\,\\mathrm{Var}(X)$, to $4\\,\\mathrm{Var}(X)=20$.",
+  "Shift $+3$ gayab ho jaata hai; bacha $4\\,\\mathrm{Var}(X)=20$. Ab divide karo. Trap: 2 se divide karna ($a^2$ ki jagah $a$), ya pehle 3 ghata dena."
+ ],
+ "ps-var-linear-07": [
+  "$Y=\\frac X4+10$ me $a=\\frac14$ aur $b=10$. Variance poochha hai — mean 60 ki zaroorat nahi, aur $+10$ spread nahi badalta.",
+  "$\\mathrm{Var}(Y)=\\left(\\frac14\\right)^2\\mathrm{Var}(X)=\\frac{64}{16}$.",
+  "$a^2=\\frac1{16}$ hai, $\\frac14$ nahi. Ab $64$ ko $16$ se divide karo. Trap: 4 se divide karna, shift 10 jod dena, ya SD de dena."
+ ],
+ "ps-var-linear-08": [
+  "Variance seedha nahi diya — PMF se nikalna hai. Phir $10-5X$ me $a=-5$, $b=10$: variance pe sirf $a^2$ ka asar hota hai.",
+  "$E[X]=1(0.3)+2(0.2)$, $E[X^2]=1(0.3)+4(0.2)$, $\\mathrm{Var}(X)=E[X^2]-(E[X])^2$, phir $\\mathrm{Var}(10-5X)=25\\,\\mathrm{Var}(X)$.",
+  "$E[X]=0.7$, $E[X^2]=1.1$, to $\\mathrm{Var}(X)=1.1-0.49$. Ab 25 se guna karo. Trap: $E[X^2]$ ko hi variance maan lena, ya $-5$ / $5$ se guna karna."
+ ],
+ "ps-var-linear-09": [
+  "$E[Y^2]$ poochha hai, $\\mathrm{Var}(Y)$ nahi. Par dono jude hain: $E[Y^2]=\\mathrm{Var}(Y)+(E[Y])^2$. To pehle $Y$ ka mean aur variance chahiye.",
+  "$E[Y]=2(2)-1$, $\\mathrm{Var}(Y)=2^2\\times3$, phir $E[Y^2]=\\mathrm{Var}(Y)+(E[Y])^2$.",
+  "$E[Y]=3$ aur $\\mathrm{Var}(Y)=12$. Ab dono ko formula me daalo. Trap: $(E[Y])^2$ pe ruk jaana, ya $\\mathrm{Var}(Y)=2\\times3$ lena ($a^2$ bhoolna)."
+ ],
+ "ps-var-linear-10": [
+  "Do unknowns $a$, $b$ hain aur do conditions. SD se $a$ milega (shift ka SD pe asar nahi), phir mean se $b$.",
+  "$\\mathrm{SD}(Y)=a\\cdot\\mathrm{SD}(X)$: $10=4a$. Phir $E[Y]=aE[X]+b$: $50=12a+b$.",
+  "$a=\\frac{10}{4}=2.5$. Ab $50=12(2.5)+b$ se $b$ nikalo. Trap: SD ki jagah variance 16 se $a$ nikalna, ya seedha $b=50-12$ kar dena."
+ ],
+ "ps-var-linear-11": [
+  "Har option me $aX+b$ ka $a$ aur $b$ pehchano. Variance pe shift ka asar nahi; scale ka asar $a^2$ se, aur SD pe $|a|$ se.",
+  "$\\mathrm{Var}(aX+b)=a^2\\,\\mathrm{Var}(X)$, $\\mathrm{SD}(aX+b)=|a|\\,\\mathrm{SD}(X)$. $-X$ me $a=-1$; $X+5$ me $a=1$; $2X$ me $a=2$; $1-3X$ me $a=-3$.",
+  "$-X$: $a^2=(-1)^2=1$, to variance wahi rehta hai. Baaki teen bhi aise hi check karo. Trap: variance ko $a$ se guna karna, $a^2$ ki jagah."
+ ],
+ "ps-model-select-06": [
+  "Attempts ki ginti pehle se fixed nahi — pehla success aane tak chalte hain. Ye 'pehle success ka wait' wala model hai, 'fixed $n$ me kitne success' wala nahi.",
+  "Geometric($p$): $P(X=k)=(1-p)^{k-1}p$, mean $=\\frac1p$. Yahan $p=0.25$.",
+  "Mean ke liye $\\frac{1}{0.25}$ nikalo. Trap: mean ko $p$ hi likh dena, ya failures wala $\\frac{1-p}{p}$ dena — $X$ me success wala attempt bhi gina hai."
+ ],
+ "ps-model-select-07": [
+  "40 bulbs fixed hain, har ek independently defective, same probability 0.05 — ye binomial hai. 'Exact' poochha hai, approximation nahi.",
+  "Binomial($n,p$): mean $=np$, variance $=np(1-p)$, with $n=40$, $p=0.05$.",
+  "Mean $=40\\times0.05=2$. Ab variance ke liye $(1-p)=0.95$ se guna karo. Trap: Poisson ki tarah variance = mean maan lena, ya $n(1-p)$ likh dena."
+ ],
+ "ps-model-select-08": [
+  "'First sale on the third call' ka matlab: call 1 aur 2 pe sale nahi, call 3 pe sale. Sale ki position fixed hai — ye geometric pattern hai.",
+  "$P(X=3)=(1-p)^{2}\\,p$ with $p=0.2$.",
+  "$0.8^2=0.64$. Ab $0.2$ se guna karo. Trap: 3 se guna karna (wo 'teen me se koi ek call' hai), ya $1-0.8^3$ ('3 calls ke andar') nikal dena."
+ ],
+ "ps-model-select-09": [
+  "Binomial ke dono formulas me $n$ hai: mean $=np$, variance $=np(1-p)$. Dono ka ratio lene se $n$ cancel ho jaata hai.",
+  "$\\dfrac{\\text{variance}}{\\text{mean}}=1-p=\\dfrac{2.4}{6}$. Phir $n=\\dfrac{\\text{mean}}{p}$.",
+  "$1-p=0.4$, to $p=0.6$. Ab $n=6/p$ nikalo. Trap: $0.4$ ko hi $p$ maan lena — ratio $1-p$ deta hai, $p$ nahi."
+ ],
+ "ps-model-select-10": [
+  "Ek hi box, do tareeke: with replacement me har draw pe $p=0.3$ same rehta hai; without replacement me badalta hai. Aur box me sirf 3 defective hain.",
+  "With replacement → Binomial(4, 0.3). Without → hypergeometric: $P(X=k)=\\binom3k\\binom7{4-k}/\\binom{10}4$, jahan $k\\le3$.",
+  "Without replacement $P(X=0)=\\binom74/\\binom{10}4=\\frac{35}{210}$ — simplify karke option se milao. Trap: bina replacement ke bhi binomial maan lena, ya $X=4$ ko possible samajhna."
+ ],
+ "ps-model-select-11": [
+  "Binomial ki checklist yaad karo: kya fixed hona chahiye, throws ka aapas me kya rishta ho, aur $p$ pe shart uski value ki hai ya uske constant rehne ki?",
+  "Binomial($n,p$): $n$ pehle se fixed, trials independent, har trial pe same $p$. $p$ koi bhi value $0\\le p\\le1$ ho sakti hai.",
+  "'$p$ must equal 0.5' wala option: Binomial(10, 0.8) bhi ek valid binomial hai — to socho ye shart zaroori hai ya nahi. Baaki options checklist se milao."
+ ],
+ "ps-tail-direction-06": [
+  "$X$ sirf whole numbers leta hai aur $P(X\\ge3)$ me 3 included hai. Har option ke liye likho ki usme $X$ ki kaun si values bachti hain.",
+  "'$X\\ge3$' ka complement '$X\\le2$' hai, to $P(X\\ge3)=1-P(X\\le2)$. Integers ke liye $X>k$ aur $X\\ge k+1$ same set hain.",
+  "$1-P(X\\le3)$ check karo: isme $X=4,5,\\dots$ bachte hain, 3 nahi. Baaki options ki values bhi aise hi list karo. Trap: complement ko $k$ pe rokna, $k-1$ pe nahi."
+ ],
+ "ps-tail-direction-07": [
+  "'Fewer than 2 heads' me 2 included nahi hai — sirf 0 ya 1 head. Heads ki ginti $X\\sim$ Binomial(5, 0.5) hai.",
+  "$P(X\\le1)=P(X=0)+P(X=1)=\\dfrac{\\binom50+\\binom51}{2^5}$.",
+  "$\\binom50=1$, $\\binom51=5$, aur $2^5=32$. Ab jod ke divide karo. Trap: $X=2$ ko bhi shaamil kar lena, ya ulta $P(X\\ge2)$ nikal dena."
+ ],
+ "ps-tail-direction-08": [
+  "$P(X\\ge4)$ poochha hai aur do cumulative values di hain. Socho '$X\\ge4$' ka complement kaun sa event hai: $X\\le3$ ya $X\\le4$?",
+  "$P(X\\ge k)=1-P(X\\le k-1)$; yahan $k=4$, to $P(X\\ge4)=1-P(X\\le3)$.",
+  "$P(X\\le4)=0.85$ yahan kaam ka nahi — complement 3 pe rukta hai. Ab $1-P(X\\le3)$ nikalo. Trap: $1-0.85$ karna, ya $0.85-0.65$ (sirf $X=4$) dena."
+ ],
+ "ps-tail-direction-09": [
+  "'At least 1' matlab $X\\ge1$, 'fewer than 3' matlab $X\\le2$. To event sirf $X=1$ ya $X=2$ hai — 0 aur 3 dono bahar.",
+  "Poisson(1): $P(X=k)=\\dfrac{e^{-1}}{k!}$. Chahiye $P(X=1)+P(X=2)=e^{-1}\\left(1+\\frac12\\right)$.",
+  "$e^{-1}\\approx0.368$. Ab $1.5$ se guna karo. Trap: $X=3$ bhi jod dena, $X=0$ shaamil kar lena, ya sirf 'at least 1' nikal ke ruk jaana."
+ ],
+ "ps-tail-direction-10": [
+  "'At most one component fails' — failures 0 ya 1. Failures ginna aasaan hai: $F\\sim$ Binomial(4, 0.1). Chahiye $P(F\\le1)$, uska complement nahi.",
+  "$P(F\\le1)=P(F=0)+P(F=1)=0.9^4+\\binom41(0.1)(0.9)^3$.",
+  "$0.9^4=0.6561$. Ab ek-failure wali term $4(0.1)(0.729)$ nikal ke jodo. Trap: sirf 'no failure' dena, sirf 'exactly one' dena, ya $1-$ kar dena."
+ ],
+ "ps-tail-direction-11": [
+  "'More than 3 attempts needed' ka matlab: pehle 3 attempts me success nahi aaya. Chauthe attempt pe kya hua, usse matlab nahi.",
+  "$P(X>3)=P(\\text{pehle 3 fail})=(1-p)^3$ with $p=0.3$.",
+  "$0.7^2=0.49$; ek baar aur $0.7$ se guna karo. Trap: $0.7^4$ lena ('more than 4'), $\\times0.3$ lagana ('exactly 4'), ya $1-0.7^3$ dena (ulti direction)."
+ ],
+ "ps-poisson-rate-05": [
+  "Rate 'per hour' me hai aur interval 'seconds' me. Pehle dono ko same unit me lao; expected count = rate × interval.",
+  "$180$ per hour $=\\frac{180}{3600}$ per second $=0.05$ per second. $\\lambda=0.05\\times30$.",
+  "Ya minute me socho: $180/60=3$ per minute, aur 30 seconds aadha minute hai. Ab scale karo. Trap: 30 seconds ko 0.5 hour maan lena, ya per-minute rate pe hi ruk jaana."
+ ],
+ "ps-poisson-rate-06": [
+  "Do independent Poisson sources hain, aur interval 1 ghanta nahi, 2 ghante hai. Pehle combined rate, phir interval se scale.",
+  "Independent Poissons ke rates judte hain: $2+3$ per hour. Phir $\\lambda=(2+3)\\times2$.",
+  "Combined rate $5$ per hour hai; ab 2 hours ke liye guna karo. Trap: rates ko aapas me guna karna, ya 2-hour scaling bhool jaana."
+ ],
+ "ps-poisson-rate-07": [
+  "Rate per week diya hai par sawaal 2 weeks ka hai — pehle $\\lambda$ ko interval ke hisaab se scale karo. 'Exactly 2' matlab sirf $P(X=2)$.",
+  "$\\lambda=1.5\\times2=3$. $P(X=2)=\\dfrac{e^{-3}\\,3^2}{2!}$.",
+  "$e^{-3}\\approx0.0498$ aur $\\frac{3^2}{2!}=4.5$. Ab guna karo. Trap: $\\lambda=1.5$ hi rakhna, $2!$ bhoolna, ya $P(0)+P(1)+P(2)$ jod dena."
+ ],
+ "ps-poisson-rate-08": [
+  "Rate seedha nahi diya: 200 misprints 400 pages me bante hain. Ek page ka average nikalo — wahi us page ka $\\lambda$ hai.",
+  "$\\lambda=\\frac{200}{400}$ per page, aur $P(\\text{no misprint})=e^{-\\lambda}$.",
+  "$\\lambda=0.5$, to $e^{-0.5}=1/\\sqrt e$ evaluate karo ($\\sqrt e\\approx1.649$). Trap: ratio ulta lena ($400/200=2$), ya 'at least one' / 'exactly one' nikal dena."
+ ],
+ "ps-poisson-rate-09": [
+  "$n=2000$ bada, $p=0.0015$ chhota — Binomial ko Poisson se approximate karna hai. Poochha 'no part defective' hai, yaani $X=0$.",
+  "$\\lambda=np=2000\\times0.0015$, aur Poisson PMF $P(X=k)=\\dfrac{e^{-\\lambda}\\lambda^k}{k!}$.",
+  "$\\lambda=2000\\times0.0015=3$. Ab PMF me $k=0$ daalo. Trap: $\\lambda$ ki jagah $p$ rakhna, ya 'at least one' / 'exactly one' wale forms se confuse hona."
+ ],
+ "ps-poisson-rate-10": [
+  "Rate 4 per hour hai, par har option ka interval alag hai (30 min, 2 hours, 15 min, 3 hours). Har option ke liye apna $\\lambda$ nikalna hai.",
+  "$\\lambda=4\\times(\\text{hours})$. Poisson me mean = variance = $\\lambda$, SD $=\\sqrt\\lambda$, aur $P(\\text{none})=e^{-\\lambda}$.",
+  "30 minutes: $\\lambda=4\\times0.5=2$ — isse pehla option check karo. Baaki intervals ke $\\lambda$ bhi nikalo. Trap: har interval pe $\\lambda=4$ hi rakhna, ya SD ki jagah variance likh dena."
+ ]
+}

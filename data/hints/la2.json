@@ -1,0 +1,182 @@
+{
+ "la-subspace-06": [
+  "Chaaron sets $\\mathbb{R}^2$ ki pictures hain: do lines, ek parabola, integer points. Subspace ko origin se guzarna hai aur jodne aur kisi bhi real scalar se multiply karne pe band rehna hai.",
+  "Teen test: $0$ andar?, $u+v$ andar?, $cu$ andar har real $c$ ke liye? $y=2x+1$ mein $(0,0)$ daalo; parabola aur integer points pe scaling test lagao.",
+  "Integer points: $(1,0)$ andar hai; $c=\\tfrac12$ se multiply karo, kya coordinates integer bache? Parabola pe $(1,1)$ ko $2$ se multiply karo. Trap: sirf $0$ aur addition check karke ruk jaana."
+ ],
+ "la-subspace-07": [
+  "$W_c$ do linear equations se bana hai, par dono ke right side mein $c$ hai. Subspace ke liye zero vector ko dono equations satisfy karni hongi.",
+  "$(0,0,0)$ daalo: pehli equation se $0=c^2-4$, doosri se $0=c+2$. Dono ek saath sach honi chahiye.",
+  "$c^2-4=0$ ke do roots hain, $c=2$ aur $c=-2$. Ab har root ko doosri equation mein check karo. Trap: sirf pehli equation solve karke positive root likh dena."
+ ],
+ "la-subspace-08": [
+  "'Every choice of $U$ and $W$' likha hai, to ek bhi counter-example statement ko gira deta hai. Sabse simple test case: $\\mathbb{R}^2$ mein $U$ = x-axis, $W$ = y-axis.",
+  "Har set pe: $0$ andar?, aur $x,y$ andar hon to $x+cy$ andar? $U\\cap W$ aur $U+W$ ke liye ye algebra se likho; union aur complement pe axes wala example lagao.",
+  "Union test: $(1,0)\\in U$, $(0,1)\\in W$; inka sum $(1,1)$ kis axis pe hai? Complement wale set mein $(1,1)$ aur $(1,-1)$ jodo. Trap: '$0$ wapas daal diya to subspace' sochna."
+ ],
+ "la-subspace-09": [
+  "Yahan 'vectors' $2\\times2$ matrices hain aur zero vector zero matrix hai. Dekho kaunsi condition entries mein linear hai (trace) aur kaunsi nahi ($\\det$, $A^2=A$).",
+  "Rule: $L(A)=0$ with $L$ linear to subspace. $\\operatorname{tr}(A+cB)=\\operatorname{tr}A+c\\operatorname{tr}B$ hota hai, par $\\det(A+B)\\neq\\det A+\\det B$ aur $(cA)^2=c^2A^2$.",
+  "$\\det=0$ wale set mein $\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}$ aur $\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix}$ jodo, sum ka det nikalo. $A^2=A$ ke liye $I$ aur $2I$ dekho. Trap: zero matrix andar hai, bas itna dekh ke tick karna."
+ ],
+ "la-subspace-10": [
+  "'For every $A$' poocha hai. Har condition ko dekho: kya use $Bx=0$ (kisi fixed matrix $B$ ke saath) likh sakte ho, ya wo $x$ mein quadratic hai?",
+  "$Ax=2x\\iff(A-2I)x=0$ aur $Ax=A^Tx\\iff(A-A^T)x=0$: ye null space ke form hain. $\\{Ax\\}$ columns ka span hai. $x^TAx$ mein $x$ do baar aata hai.",
+  "$x^TAx=0$ ko $A=\\operatorname{diag}(1,-1,0)$ pe test karo: $(1,1,0)$ aur $(1,-1,0)$ dono pe value $0$ hai; ab inke sum $(2,0,0)$ pe nikalo. Trap: '$=0$ hai to subspace' maan lena."
+ ],
+ "la-subspace-11": [
+  "'Smallest subspace containing $S$' poocha hai. $S$ mein sirf do vectors hain; subspace ko unke saare sums aur multiples bhi rakhne padenge.",
+  "Rule: kisi set ko contain karne wala sabse chhota subspace uska span hota hai. Yahan $\\operatorname{span}(S)=\\{x(1,0,0)+y(0,1,0)\\}$.",
+  "$x(1,0,0)+y(0,1,0)$ ko ek vector mein likho aur teesra coordinate dekho. Trap: $S$ mein bas $0$ jod dena, ya seedha poora $\\mathbb{R}^3$ bol dena."
+ ],
+ "la-independence-05": [
+  "Har set mein do cheezein dekho: kitne vectors hain ($\\mathbb{R}^3$ mein 3 se zyada?) aur kya koi vector baakiyon ka multiple ya sum hai.",
+  "Independent $\\iff$ rank $=$ vectors ki ginti. Do vectors: dependent sirf tab jab ek doosre ka multiple ho. Teen vectors: $3\\times3$ det $\\neq0$ chahiye.",
+  "$(2,4,6)$ ko $(1,2,3)$ se compare karo. Phir $(1,1,0)+(0,1,1)$ jod ke dekho kya milta hai. Trap: 'koi do parallel nahi' ko independence samajhna."
+ ],
+ "la-independence-06": [
+  "Teen vectors $\\mathbb{R}^3$ mein hain, to dependent tab jab $3\\times3$ determinant zero ho. Yahan det $k$ ka cubic hai, par sirf do alag roots hain; ek root repeat hota hai.",
+  "$\\det\\begin{pmatrix}k&2&2\\\\2&k&2\\\\2&2&k\\end{pmatrix}=0$ solve karna hai. Shortcut: teeno rows jodo aur dekho har entry kya banti hai; wahi common factor ek root dega.",
+  "Rows ka sum $(k+4)(1,1,1)$ hai, to ek factor mil gaya. Doosra root dhoondo: $k$ ki kis value pe teeno vectors bilkul same ho jaate hain? Trap: repeated root ko sum mein do baar gin lena."
+ ],
+ "la-independence-07": [
+  "Do jodi statements hain; har jodi mein ek doosre ka ulta (converse) jaisa hai. Socho: matrix $A$ independence tod sakta hai ya bana sakta hai? Dependent hona kis vector ke baare mein kuch kehta hai?",
+  "Dependent $\\iff$ koi non-trivial $c_1u+c_2v+c_3w=0$. Agar $c_1u+c_2v=0$ to $A$ lagane pe $c_1Au+c_2Av=0$ bhi hoga. Ulti direction ke liye singular $A$ try karo.",
+  "Test: $A=\\operatorname{diag}(1,0,0)$, $u=e_1$, $v=e_2$; $Av$ nikalo. Doosra test: $u=e_1$, $v=2e_1$, $w=e_2$ dependent hain; kya $w$ baaki do se banta hai? Trap: 'koi ek vector' ko 'yahi wala vector' samajhna."
+ ],
+ "la-independence-08": [
+  "$w=au+bv$ diya hai, to teeno coordinates pe alag-alag equation banegi. Unknowns do hain ($a,b$), equations teen; dependent hone ki wajah se teeno consistent hongi.",
+  "Coordinates compare karo: $a+2b=1$, $2a+b=-4$, $a+3b=3$. Koi do equations solve karo, teesri se check karo.",
+  "Teesri mein se pehli ghatao: $(a+3b)-(a+2b)=3-1$, isse $b$ milta hai. Ab $a=1-2b$ nikalo. Trap: $b$ ki value ko $a$ ki jagah likh dena, ya sign slip."
+ ],
+ "la-independence-09": [
+  "$u,v$ pehle se independent hain. To sawal bas ye hai: kaunsa $w$ in dono ke span (ek plane) se bahar hai?",
+  "$au+bv=(a,\\,b,\\,a+b)$. Yaani span ke har vector mein teesra coordinate $=$ pehla $+$ doosra. Har option pe ye check lagao.",
+  "$(1,1,2)$: $1+1=2$, to ye span ke andar hai ($u+v$). Baaki teen options pe yahi check karo. Trap: $w$ na $u$ ke parallel hai na $v$ ke, itna dekh ke independent maan lena."
+ ],
+ "la-independence-10": [
+  "$3\\times3$ matrix ka $\\det=0$ hai. Square matrix mein ye columns, rows, rank aur $Ax=0$ sabke baare mein ek saath kuch kehta hai. Par 'two columns multiples' alag, zyada strong claim hai.",
+  "$\\det A=0\\iff$ columns dependent $\\iff$ rows dependent ($\\det A^T=\\det A$) $\\iff$ rank $<3\\iff Ax=0$ ka non-zero solution.",
+  "Columns $(1,0,1),(0,1,1),(1,1,2)$ lo: teesra $=$ pehla $+$ doosra, to $\\det=0$. Kya inme koi do ek doosre ke multiple hain? Trap: dependence ko sirf 'parallel columns' samajhna."
+ ],
+ "la-basis-dim-06": [
+  "Basis ke liye teen cheezein chahiye: vectors $W$ ke andar hon, independent hon, aur ginti $\\dim W$ ke barabar ho. Har galat option inme se kisi ek pe fail hota hai.",
+  "$W$ ek equation se bana hai, to $\\dim W=3-1=2$. Har vector pe $x+y+z=0$ check karo, phir dekho vectors ek doosre ke multiple ya sum to nahi.",
+  "$(1,0,0)$: $1+0+0\\neq0$, to ye $W$ mein hai hi nahi. $(-2,2,0)$ ko $(1,-1,0)$ se compare karo. Trap: teen vectors wala set span karta hai, par basis mein extra vector nahi chalta."
+ ],
+ "la-basis-dim-07": [
+  "$P_3$ mein degree $\\le3$ ke polynomials hain; pehle gino aise polynomial mein kitne coefficients hote hain. Phir dekho do conditions $p(1)=0$, $p(-1)=0$ kitni freedom khaati hain.",
+  "$\\dim W=\\dim P_3-(\\text{independent conditions})$. $p=a_0+a_1x+a_2x^2+a_3x^3$ likho: $p(1)=a_0+a_1+a_2+a_3$, $p(-1)=a_0-a_1+a_2-a_3$.",
+  "$\\dim P_3=4$ hai (basis $1,x,x^2,x^3$), 3 nahi. Check karo dono equations ek doosre ki multiple to nahi, phir ghatao. Trap: $\\dim P_3$ ko 3 maan lena."
+ ],
+ "la-basis-dim-08": [
+  "Sab statements rank pe tike hain. Dhyan do: column 2 column 1 ka double hai, aur rows mein bhi koi relation chhupa ho sakta hai.",
+  "Row reduce: $R_2-2R_1$ aur $R_3-R_1$ nikalo. Pivot columns (original $A$ ke) column space ka basis dete hain; nullity $=4-\\text{rank}$, columns ki ginti se.",
+  "$R_2-2R_1=(0,0,1,1)$. Ab $R_3-R_1$ nikalo aur compare karo; pivots kin columns mein aaye? Trap: basis ke liye pehle do columns utha lena, ya nullity mein rows ki ginti (3) use karna."
+ ],
+ "la-basis-dim-09": [
+  "$W$ parameters $a,b,c$ se likha hai. Teen parameters dekh ke dimension 3 mat bol do; pehle dekho ye kin vectors ka span hai.",
+  "$a,b,c$ ke coefficients alag karo: $(a+b,\\,b+c,\\,a-c)=a(1,0,1)+b(1,1,0)+c(0,1,-1)$. Ab in teen vectors ka rank chahiye.",
+  "$(1,1,0)-(1,0,1)$ nikalo aur teesre vector se compare karo. Phir gino kitne vectors sach mein independent bache. Trap: parameters ki ginti ko hi dimension maan lena."
+ ],
+ "la-basis-dim-10": [
+  "$\\dim(U+W)$ poocha hai, aur $U$, $W$ equations se diye hain. Seedha dimensions jodna galat hoga agar dono subspaces overlap karte hain.",
+  "$\\dim(U+W)=\\dim U+\\dim W-\\dim(U\\cap W)$. Yahan $\\dim U=4-1$, $\\dim W=4-2$. $U\\cap W$ ke liye teeno equations ek saath lagao.",
+  "$W$ ka vector $(a,a,b,b)$ jaisa hai. Ise $U$ ki equation mein daalo: $2a+2b=0$; ab intersection mein kitne free parameters bache? Trap: intersection ghatana bhool jaana."
+ ],
+ "la-basis-dim-11": [
+  "Chaar chhote statements hain; har ek mein ek word pe dhyan do: 'span' (independent nahi bola), 'same number', '$\\{0\\}$', aur '$W\\neq\\mathbb{R}^5$'.",
+  "Dimension = kisi bhi basis ka size (har basis mein same). Spanning set se sirf $\\dim W\\le$ vectors ki ginti milta hai. Zero vector wala koi bhi set dependent hota hai.",
+  "$(1,0),(0,1),(1,1)$ teen vectors hain jo $\\mathbb{R}^2$ span karte hain; uska dimension kya hai? Phir socho $\\{0\\}$ ke basis mein kitne vectors ho sakte hain. Trap: spanning vectors ki ginti ko dimension bol dena."
+ ],
+ "la-special-matrices-06": [
+  "Har square matrix ek symmetric aur ek skew-symmetric part ka sum hota hai, aur ye split unique hai. Yahan sirf skew part $K$ ki ek entry chahiye.",
+  "$S=\\tfrac12(A+A^T)$, $K=\\tfrac12(A-A^T)$. Yahan $A^T=\\begin{pmatrix}2&-1\\\\5&4\\end{pmatrix}$.",
+  "$A-A^T$ ki $(1,2)$ entry $=5-(-1)$. Ab $\\tfrac12$ lagana mat bhoolo. Trap: $S$ ki entry (plus wala formula) report kar dena, ya $\\tfrac12$ chhod dena."
+ ],
+ "la-special-matrices-07": [
+  "Nilpotent matlab koi power zero matrix ban jaaye. Zero diagonal ya zero trace dekh ke mat ruk jao; har matrix ka square nikaalo ya eigenvalues socho.",
+  "Nilpotent ke saare eigenvalues $0$ hote hain. $2\\times2$ ke liye iska matlab: trace $=0$ aur $\\det=0$, dono ek saath.",
+  "$\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$: trace $0$ hai par $\\det=-1$, aur square $I$ aata hai. Baaki teen ka trace aur det check karo. Trap: idempotent ($A^2=A$) ko nilpotent samajhna."
+ ],
+ "la-special-matrices-08": [
+  "Teen statements skew-symmetric ($A^T=-A$) ke baare mein hain aur ek converse hai. '$n\\ge2$' pe dhyan do: jo baat sirf odd $n$ pe sach hai wo 'always' nahi hai.",
+  "Har expression ka transpose lo: $(A^3)^T=(A^T)^3$; aur $x^TAx$ ek number hai, to apne transpose $x^TA^Tx$ ke barabar hai. Singular wale claim ke liye $\\det A=(-1)^n\\det A$ dekho.",
+  "$n=2$ pe $\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$ ka det nikalo. Converse ke liye $\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$ ka square dekho. Trap: $3\\times3$ wala result (det $=0$) har $n$ pe laga dena."
+ ],
+ "la-special-matrices-09": [
+  "$A^2=A$ se eigenvalues sirf do values le sakte hain, aur trace bata deta hai kaunsi kitni baar. $\\det(A+2I)$ ke liye $A$ ki entries ki zaroorat nahi.",
+  "Idempotent ke eigenvalues $0$ ya $1$; unka sum $=\\operatorname{tr}A=2$. Phir $A+2I$ ke eigenvalues $\\lambda+2$ hote hain aur det unka product hai.",
+  "Teen eigenvalues mein se do $1$ aur ek $0$ hai. Har ek mein $2$ jodo, phir multiply karo. Trap: $\\det(A+2I)$ ko $\\det A+\\det(2I)$ likh dena, ya teeno eigenvalues $1$ maan lena."
+ ],
+ "la-special-matrices-10": [
+  "$N^3=0$ par $N^2\\neq0$. Scalar formula $\\tfrac1{1-x}=1+x+x^2+\\dots$ yaad karo; matrix mein ye series ek jagah ruk jaati hai.",
+  "Har candidate ko $(I-N)$ se multiply karke check karo ki $I$ aata hai ya nahi. $N^3$ wale terms zero ho jaate hain, par $N^2$ wale nahi.",
+  "$(I-N)(I+N)=I-N^2$, jo $I$ nahi hai kyunki $N^2\\neq0$. Ab ek term aur wale options pe yahi product nikalo. Trap: alternating signs wali series $(I+N)^{-1}$ ke liye hoti hai."
+ ],
+ "la-special-matrices-11": [
+  "$A^2=A$ diya hai aur $A\\neq0$. Har candidate matrix ka square nikaalo aur dekho wahi matrix wapas aata hai ya nahi.",
+  "$(I\\pm A)^2=I\\pm2A+A^2$ mein $A^2=A$ daalo. $(A^T)^2=(A^2)^T$ aur $(-A)^2=A^2$ use karo.",
+  "$(I+A)^2=I+2A+A=I+3A$; ye $I+A$ ke barabar tabhi hoga jab $A=0$. Ab $I-A$ ke liye yahi karo. Trap: $(-A)^2$ mein sign gayab ho jaata hai."
+ ],
+ "la-block-matrix-06": [
+  "Block matrix mein ek hi block-row ke blocks ki rows barabar hoti hain, aur ek hi block-column ke blocks ke columns barabar. $A$ top-left hai, $D$ bottom-right.",
+  "$B$ top-right hai: rows $A$ wali, columns $D$ wale. $C$ bottom-left hai: rows $D$ wali, columns $A$ wale. $A$ $2\\times3$ aur $D$ $4\\times1$ daalo.",
+  "$B$ ki rows $=A$ ki rows $=2$. Ab $B$ ke columns $D$ se lo, aur $C$ ke liye ulta karo. Trap: rows aur columns ulat dena (transposed size likh dena)."
+ ],
+ "la-block-matrix-07": [
+  "$M$ block diagonal hai (off-diagonal blocks zero). Aise matrix ka square block-by-block hota hai, to poori $4\\times4$ multiplication ki zaroorat nahi.",
+  "$M^2=\\begin{pmatrix}A^2&0\\\\0&D^2\\end{pmatrix}$, to $\\operatorname{tr}(M^2)=\\operatorname{tr}(A^2)+\\operatorname{tr}(D^2)$. Sirf $A^2$ aur $D^2$ ki diagonal entries chahiye.",
+  "$A^2$ ki $(1,1)$ entry $=1\\cdot1+2\\cdot3=7$, aur $(2,2)$ entry $=3\\cdot2+4\\cdot4$. $D^2$ ke liye bhi yahi karo aur jodo. Trap: $(\\operatorname{tr}M)^2$ nikal dena, ya sirf diagonal entries square karna."
+ ],
+ "la-block-matrix-08": [
+  "Blocks anti-diagonal pe hain (diagonal pe zero). Inverse guess karke block multiplication se check karo: product mein diagonal blocks $I$ aur baaki $0$ aane chahiye.",
+  "Maan lo inverse $\\begin{pmatrix}0&X\\\\Y&0\\end{pmatrix}$ hai. Product: $\\begin{pmatrix}0&A\\\\B&0\\end{pmatrix}\\begin{pmatrix}0&X\\\\Y&0\\end{pmatrix}=\\begin{pmatrix}AY&0\\\\0&BX\\end{pmatrix}$.",
+  "$AY=I$ se $Y$ nikalo aur $BX=I$ se $X$; dhyan do $Y$ bottom-left mein baitha hai. Trap: har block ko apni jagah pe hi invert kar dena, ya $2\\times2$ formula ke minus sign chipka dena."
+ ],
+ "la-block-matrix-09": [
+  "Top-left $2\\times2$ block poora zero hai. Ye block-triangular jaisa dikhta hai, par zero block diagonal pe hai; pehle rows swap karke use neeche-left mein le jao.",
+  "$R_1\\leftrightarrow R_3$ aur $R_2\\leftrightarrow R_4$ karo: matrix $\\begin{pmatrix}C&D\\\\0&B\\end{pmatrix}$ ban jaata hai. Har swap det ka sign palatta hai; phir $\\det=\\det C\\cdot\\det B$.",
+  "Do swaps hue, to sign $(-1)^2=+1$. $\\det C=2\\cdot3-1\\cdot4$; ab $\\det B$ nikalo aur multiply karo. Trap: blocks pe $ad-bc$ wala formula laga dena, ya top-left zero dekh ke det $0$ bol dena."
+ ],
+ "la-block-matrix-10": [
+  "$M^2=M\\cdot M$ ko blocks mein multiply karna hai, bilkul $2\\times2$ matrix ki tarah. Bas blocks commute nahi karte, aur sizes ($p\\times p$, $p\\times q$, $q\\times q$) match hone chahiye.",
+  "Top-right block $=$ (pehli block-row) $\\cdot$ (doosra block-column) $=A\\cdot B+B\\cdot D$. Order wahi rakho jo likha hai.",
+  "Size check: $AB$ hai $(p\\times p)(p\\times q)$, theek. $DB$ hota $(q\\times q)(p\\times q)$: kya ye defined hai jab $p\\neq q$? Trap: blocks ko scalars ki tarah $2AB$ ya $B^2$ kar dena."
+ ],
+ "la-block-matrix-11": [
+  "Chaaron statements blocks ko scalars ki tarah treat karte hain. '$n\\ge2$' aur 'always' pe dhyan do: scalar rule blocks pe tabhi chalta hai jab order aur position ka khayal rakha jaye.",
+  "Transpose: $M^T$ mein blocks ki position bhi badalti hai (top-right mein $C^T$ aata hai). Det: sirf block-triangular case mein $\\det M=\\det A\\det D$.",
+  "$C=0$, $A=I$, $D=0$ lo: $\\det A\\cdot\\det D$ kitna hua? $ad-bc$ wale claim ko $A=D=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}$, $B=C=\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix}$ pe test karo. Trap: 'ek block invertible to poora $M$ invertible'."
+ ],
+ "la-transpose-inverse-06": [
+  "Product ka inverse lena hai, aur pehla factor khud ek inverse ($A^{-1}$) hai. Do cheezein hongi: order ulta, aur inverse ka inverse.",
+  "$(XY)^{-1}=Y^{-1}X^{-1}$. Yahan $X=A^{-1}$, $Y=B$, to $(A^{-1}B)^{-1}=B^{-1}(A^{-1})^{-1}$.",
+  "$(A^{-1})^{-1}$ simplify karo. Phir apne result ko $A^{-1}B$ se multiply karke dekho $I$ aata hai ya nahi. Trap: order ulta karna bhool jaana, ya $A^{-1}$ ko waise hi chhod dena."
+ ],
+ "la-transpose-inverse-07": [
+  "$A$ aur $B$ nikalne ki zaroorat nahi; unke inverses diye hain. $(A^TB)^{-1}$ ko sirf $A^{-1}$ aur $B^{-1}$ mein likho: order ulta hoga aur ek transpose bachega.",
+  "$(A^TB)^{-1}=B^{-1}(A^T)^{-1}=B^{-1}(A^{-1})^T$. Yahan $(A^{-1})^T=\\begin{pmatrix}2&5\\\\1&3\\end{pmatrix}$.",
+  "$(2,2)$ entry $=$ ($B^{-1}$ ki row 2) $\\cdot$ ($(A^{-1})^T$ ka column 2) $=(3,1)\\cdot(5,3)$. Trap: order ulta na karna, ya transpose bhool ke $B^{-1}A^{-1}$ nikal dena."
+ ],
+ "la-transpose-inverse-08": [
+  "Square matrices ke baare mein chaar 'if–then' claims hain. Dekho kaunse products ke baare mein hain (jahan $\\det(AB)=\\det A\\det B$ kaam aata hai) aur kaunsa sum ke baare mein.",
+  "$\\det(AB)=\\det A\\cdot\\det B$ se product wale claims jaancho. Teen factors ke liye $(XYZ)^{-1}=Z^{-1}Y^{-1}X^{-1}$; ise $X=A$, $Y=B$, $Z=A^{-1}$ pe lagao.",
+  "Sum wale claim mein $B=-A$ daalo: $A+B$ kya bana? Phir $(ABA^{-1})^{-1}$ ko rule se likho aur option se compare karo. Trap: har factor invert karna par order ulta na karna."
+ ],
+ "la-transpose-inverse-09": [
+  "Do operations hain: transpose aur inverse. Inka order koi farak nahi daalta, to pehle $A^{-1}$ nikalo, phir transpose lo. Entry $(1,2)$ maangi hai, $(2,1)$ nahi.",
+  "$(A^T)^{-1}=(A^{-1})^T$. $2\\times2$ formula: $A^{-1}=\\dfrac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}$, yahan $ad-bc=3\\cdot2-1\\cdot4$.",
+  "$A^{-1}=\\tfrac12\\begin{pmatrix}2&-1\\\\-4&3\\end{pmatrix}$. Ab transpose lo: $(1,2)$ jagah pe $A^{-1}$ ki $(2,1)$ entry aayegi. Trap: transpose bhool jaana, ya $\\det$ se divide na karna."
+ ],
+ "la-transpose-inverse-10": [
+  "$X$ beech mein phansa hai aur upar se transpose bhi laga hai. Pehle $X^T$ ko akela karo (sahi side se inverse multiply karke), phir transpose hatao.",
+  "$AX^TB=C$ ko left se $A^{-1}$ aur right se $B^{-1}$ se multiply karo: $X^T=A^{-1}CB^{-1}$. Phir $(PQR)^T=R^TQ^TP^T$ lagao.",
+  "$X=(A^{-1}CB^{-1})^T$: teen factors ka transpose hai; order ulta hota hai aur har factor pe transpose lagta hai. Trap: $X^T$ pe hi ruk jaana, ya order ulta na karna."
+ ],
+ "la-transpose-inverse-11": [
+  "$A$ square nahi hai ($m\\neq n$). Transpose har shape ke matrix ka hota hai, par inverse sirf square matrix ka. Har statement mein sizes likh ke dekho.",
+  "$A^TA$ ka size $n\\times n$, $AA^T$ ka $m\\times m$. $(XY)^T=Y^TX^T$ har compatible size pe chalta hai; $(XY)^{-1}=Y^{-1}X^{-1}$ ke liye $X,Y$ dono khud invertible hone chahiye.",
+  "$(A^TA)^T=A^T(A^T)^T$ simplify karo. Phir $A=\\begin{pmatrix}1\\\\1\\end{pmatrix}$ lo: $A^TA=(2)$ invertible hai, par kya $A^{-1}$ exist karta hai? Trap: square-matrix wala inverse rule non-square pe laga dena."
+ ]
+}

@@ -1,0 +1,192 @@
+{
+ "ps-pdf-cdf-05": [
+  "Yahan PDF nahi, seedha CDF $F$ diya hai. Interval $(1,2]$ ki probability chahiye — integrate karne ki zaroorat nahi.",
+  "$P(1<X\\le2)=F(2)-F(1)$, with $F(x)=\\frac{x^2}{9}$.",
+  "$F(2)=\\frac49$. Ab $F(1)$ nikal ke ghatao. Trap: sirf $F(2)$ pe ruk jaana, ya density values $f(2)-f(1)$ ghatana."
+ ],
+ "ps-pdf-cdf-06": [
+  "Density do tukdon mein hai aur interval $(0.5,2)$ dono tukdon ko cover karta hai. Pehle $c$ chahiye — total **area** 1 se, heights ke sum se nahi.",
+  "Area: $c\\cdot1+2c\\cdot2=1$. Phir $P(0.5<X<2)=c\\,(1-0.5)+2c\\,(2-1)$.",
+  "$5c=1$ se $c=0.2$. Ab dono rectangles ka area nikal ke jodo. Trap: poore interval pe ek hi height ($c$ ya $2c$) laga dena."
+ ],
+ "ps-pdf-cdf-07": [
+  "CDF diya hai, PDF chahiye. CDF se PDF jaane ke liye kaunsa operation lagta hai — integrate ya differentiate?",
+  "$f(x)=F'(x)=\\frac{d}{dx}\\left(1-x^{-2}\\right)$ for $x\\ge1$.",
+  "$\\frac{d}{dx}x^{-2}=-2x^{-3}$, aur uske aage pehle se ek minus hai — sign dhyan se combine karo. Trap: $1-F(x)$ ko PDF samajhna; density kabhi negative nahi hoti."
+ ],
+ "ps-pdf-cdf-08": [
+  "Chaar statements mein teen cheezein mix hain: point probability, CDF ka formula, aur interval probabilities. $f$ flat nahi hai, to sirf length se probability nahi milegi.",
+  "$F(x)=\\int_0^x6t(1-t)\\,dt$ khud nikalo; interval prob $=F(b)-F(a)$; continuous $X$ ke liye $P(X=a)=0$.",
+  "$\\int_0^x(6t-6t^2)\\,dt$ mein $6t\\to3t^2$ aur $6t^2\\to2t^3$. Isse $F(0.25)$ aur $F(0.75)$ nikal ke options se milao. Trap: $f(0.5)=1.5$ density hai, probability nahi."
+ ],
+ "ps-pdf-cdf-09": [
+  "Yahan constant nahi, support ka upper end $c$ unknown hai. Shart wahi hai: $0$ se $c$ tak total area 1.",
+  "$\\int_0^c\\frac{2x}{25}\\,dx=1$, yaani $\\frac{2}{25}\\cdot\\frac{c^2}{2}=1$.",
+  "Simplify: $\\frac{c^2}{25}=1$. Ab positive root lo. Trap: peak $f(c)=\\frac{2c}{25}$ ko 1 rakhna, ya integral ka $\\frac12$ factor bhoolna."
+ ],
+ "ps-pdf-cdf-10": [
+  "Do kaam: pehle $k$ (area 1 se), phir $e$ se $e^2$ tak ka area. $\\frac1x$ ka integral $\\ln x$ hai, isliye limits $1,e,e^2$ sundar hain.",
+  "$\\int_1^{e^2}\\frac kx\\,dx=k\\ln(e^2)=1$; phir $P(X>e)=k\\left(\\ln e^2-\\ln e\\right)$.",
+  "$\\ln(e^2)=2$, to $k=\\frac12$. Ab $\\ln e^2-\\ln e$ nikal ke $k$ se multiply karo. Trap: $k=1$ chhod dena, ya length ratio (uniform jaisa) lagana."
+ ],
+ "ps-median-cdf-05": [
+  "CDF seedha diya hai. Median wo $m$ hai jahan $F(m)=0.5$ — $F$ mein $0.5$ daalna nahi hai.",
+  "$\\sqrt{m}=0.5$ ko $m$ ke liye solve karo.",
+  "Dono side square karo. Trap: $F(0.5)=\\sqrt{0.5}\\approx0.7071$ likh dena, ya midpoint lena — density $0$ ke paas zyada hai, to median chhota hoga."
+ ],
+ "ps-median-cdf-06": [
+  "Formula nahi, sirf CDF ki kuch values hain. Median ki definition socho: kis $x$ pe CDF ki **value** 0.5 hoti hai?",
+  "Median $m$: $F(m)=0.5$. Di hui values mein dekho kaunsa $x$ ye equation satisfy karta hai.",
+  "$F(4)=0.62\\ne0.5$, to midpoint 4 median nahi hai. Baaki values check karo. Trap: $F(0.5)=0.08$ dena — wo $x=0.5$ pe CDF hai, median nahi."
+ ],
+ "ps-median-cdf-07": [
+  "Median wala hi idea, bas level 0.5 ki jagah 0.36 hai: wo $c$ dhoondo jahan CDF 0.36 ho.",
+  "$F(c)=\\frac{c^2}{25}=0.36$ solve karo.",
+  "$c^2=0.36\\times25=9$. Ab positive root lo. Trap: $F(0.36)$ evaluate karna, ya range ka 36% ($0.36\\times5$) lena — wo sirf uniform mein chalta hai."
+ ],
+ "ps-median-cdf-08": [
+  "Support $x\\ge1$ se shuru hota hai aur tail lambi hai. Median ke liye pehle CDF banao, phir $F(m)=0.5$ — density ko 0.5 ke barabar nahi rakhna.",
+  "$F(x)=\\int_1^x\\frac{3}{t^4}\\,dt=1-\\frac{1}{x^3}$; phir $1-\\frac{1}{m^3}=0.5$.",
+  "$\\frac{1}{m^3}=0.5$, yaani $m^3=2$. Ab cube root lo. Trap: $m^3$ pe ruk jaana, ya mean $\\int_1^\\infty x\\cdot\\frac{3}{x^4}dx$ de dena."
+ ],
+ "ps-median-cdf-09": [
+  "Pehle CDF banao, phir har statement check karo: median ki equation, mean se comparison, aur percentile. Median $F(m)=0.5$ se aata hai, $F(0.5)$ se nahi.",
+  "$F(x)=\\frac{x^3}{8}$ on $[0,2]$. Median: $F(m)=0.5$; 25th percentile: $F(x)=0.25$; mean $=\\int_0^2x\\cdot\\frac{3x^2}{8}\\,dx$.",
+  "Mean $=\\frac38\\cdot\\frac{2^4}{4}=1.5$. Ab $\\frac{m^3}{8}=0.5$ se $m$ nikal ke compare karo. Percentile ke liye $\\frac{x^3}{8}=0.25$ solve karke $m/2$ se milao."
+ ],
+ "ps-median-cdf-10": [
+  "Density ghat rahi hai ($x=0$ pe sabse oonchi), to median midpoint 1.5 se left mein hoga. $F$ banao aur $F(m)=0.5$ solve karo.",
+  "$F(x)=\\int_0^x\\frac{2(3-t)}{9}\\,dt=1-\\frac{(3-x)^2}{9}$; phir $1-\\frac{(3-m)^2}{9}=0.5$.",
+  "$(3-m)^2=4.5$, to $3-m=\\sqrt{4.5}\\approx2.1213$. Ab $m$ nikalo. Trap: $\\sqrt{4.5}$ ko hi median likh dena, ya mean de dena."
+ ],
+ "ps-uniform-conditional-05": [
+  "Condition do-tarfa hai: $2<X<8$. Ab $X$ sirf is interval mein uniform hai; $X>6$ ka wahi hissa gino jo iske andar hai.",
+  "$P(X>6\\mid2<X<8)=\\dfrac{\\text{length}(6,8)}{\\text{length}(2,8)}$.",
+  "Restricted interval $(2,8)$ ki length $=6$. Ab $(6,8)$ ki length se divide karo. Trap: $(6,10)$ poora gin lena, ya joint $2/10$ pe ruk jaana."
+ ],
+ "ps-uniform-conditional-06": [
+  "'Delay 18 se kam tha' condition hai — ab delay sirf $[0,18)$ mein uniform hai. Is nayi range mein 'more than 6' wala hissa dekho.",
+  "$P(X>6\\mid X<18)=\\dfrac{\\text{length}(6,18)}{\\text{length}(0,18)}$.",
+  "Denominator $=18$ (24 nahi). Ab $(6,18)$ ki length nikal ke divide karo. Trap: denominator 24 rakhna, ya $(0,6)$ wala hissa le lena."
+ ],
+ "ps-uniform-conditional-07": [
+  "Condition 'not in $(3,7)$' se allowed set do alag tukdon ka banta hai. Naya sample space dono tukdon ki total length hai.",
+  "Allowed set $=(0,3]\\cup[7,10)$. $P=\\dfrac{\\text{length}(8,10)}{\\text{length}(0,3]+\\text{length}[7,10)}$.",
+  "Allowed length $=3+3$. Ab $(8,10)$ ki length isse divide karo. Trap: sirf upper tukda $[7,10)$ ko denominator maanna, ya denominator 10 hi rakhna."
+ ],
+ "ps-uniform-conditional-08": [
+  "Ulta sawaal: probability di hai, cut-off $c$ nikalna hai. Given $X>8$ ke baad $X$ sirf $(8,20)$ pe uniform hai.",
+  "$P(X>c\\mid X>8)=\\dfrac{20-c}{20-8}=0.25$.",
+  "Denominator $=12$, to $20-c=0.25\\times12$. Ab $c$ nikalo. Trap: denominator 16 (poori range) lena, ya $c$ ko neeche wale end 8 se naapna."
+ ],
+ "ps-uniform-conditional-09": [
+  "Uniform mein 'given' ka matlab nayi chhoti range. Har statement mein dekho: condition kaunsi hai, event kaunsa hai, aur kya memoryless jaisa claim ho raha hai.",
+  "$P(X\\in A\\mid X\\in B)=\\dfrac{\\text{length}(A\\cap B)}{\\text{length}(B)}$. Memoryless property sirf exponential ki hai.",
+  "$P(X>6\\mid X>2)$: lengths $(6,8)$ aur $(2,8)$ lo, aur $P(X>4)=\\frac48$ se compare karo. $P(X>2\\mid X>6)$ mein socho: $X>6$ ho to $X>2$ kitna pakka hai?"
+ ],
+ "ps-uniform-conditional-10": [
+  "'Upper half mein ruka' condition hai: ab $\\theta$ sirf $(0^\\circ,180^\\circ)$ mein uniform hai. Angles ko lengths ki tarah treat karo.",
+  "$P=\\dfrac{\\text{length}(45^\\circ,90^\\circ)}{\\text{length}(0^\\circ,180^\\circ)}$.",
+  "Favourable arc $=90-45=45^\\circ$. Ab ise restricted range $180^\\circ$ se divide karo. Trap: $360^\\circ$ se divide karna, ya cut-offs $45/90$ divide karna."
+ ],
+ "ps-exponential-06": [
+  "'Mean 4 minutes' se rate $\\lambda=\\frac14$ per minute hai. 'Within 2 minutes' ka matlab $P(X\\le2)$ — CDF, tail nahi.",
+  "$P(X\\le t)=1-e^{-\\lambda t}$ with $\\lambda=\\frac14$, $t=2$.",
+  "Exponent $\\lambda t=\\frac24=0.5$, aur $e^{-0.5}\\approx0.607$. Ab ise 1 se ghatao. Trap: $e^{-0.5}$ pe ruk jaana (wo 'no call' hai), ya $2/4$ ko probability maan lena."
+ ],
+ "ps-exponential-07": [
+  "Yahan mean nahi, rate diya hai: 3 arrivals per hour. Mean waiting time rate ka ulta hota hai, aur jawab minutes mein chahiye.",
+  "$E[X]=\\frac{1}{\\lambda}=\\frac13$ hour.",
+  "$\\frac13$ hour ko minutes mein badlo ($\\times60$). Trap: 3 ko hi mean maan lena, ya mean ko hours mein chhod dena."
+ ],
+ "ps-exponential-08": [
+  "Server 6 din chal chuka hai — exponential lifetime ke liye kya purani age se bacha hua time badalta hai? 'Additional' word pe dhyan do.",
+  "Memoryless: given $X>6$, bacha hua time $X-6$ phir se exponential hai, usi rate $\\lambda=\\frac18$ ke saath.",
+  "To $E[X-6\\mid X>6]=\\frac1\\lambda$ — ise nikalo. Trap: $8-6$ ghatana (exponential 'budha' nahi hota), ya $8+6$ dena — wo total lifetime hai, additional nahi."
+ ],
+ "ps-exponential-09": [
+  "7 minute wait ho chuka hai — exponential memoryless hai, to clock restart karo. Phir 'within next 4 minutes' ek CDF wali probability hai, tail nahi.",
+  "$P(X\\le7+4\\mid X>7)=P(X\\le4)=1-e^{-4\\lambda}$ with $\\lambda=\\frac1{10}$.",
+  "Exponent $=4/10=0.4$, $e^{-0.4}\\approx0.6703$. Ab 1 se ghatao. Trap: $e^{-0.4}$ dena (bus nahi aayi), ya $P(7<X<11)$ ko $P(X>7)$ se divide na karna."
+ ],
+ "ps-exponential-10": [
+  "Device tab tak chalta hai jab tak **dono** components chal rahe hain — yaani device ki life dono lifetimes ka minimum hai. Independent events ki probabilities multiply hoti hain.",
+  "Rates $\\frac12$ aur $\\frac13$. $P(\\min>1)=P(X_1>1)\\,P(X_2>1)=e^{-1/2}\\cdot e^{-1/3}$.",
+  "Exponents jodo: $\\frac12+\\frac13=\\frac56$, to $e^{-5/6}$ nikalna hai. Trap: means jodna ($\\frac{1}{2+3}$) — minimum mein rates judte hain, means nahi."
+ ],
+ "ps-exponential-11": [
+  "'First to finish' = teen service times ka minimum. Teen counters saath chal rahe hain, to pehla finish akele counter ke mean se jaldi aayega.",
+  "$P(\\min>t)=\\left(e^{-t/6}\\right)^3=e^{-3t/6}$ — minimum bhi exponential hai, rate $3\\times\\frac16$.",
+  "Combined rate $=\\frac12$ per minute. Ab mean $=1/\\text{rate}$ nikalo. Trap: rate ko hi time likh dena, ya teeno means jod dena (wo total service time hai)."
+ ],
+ "ps-exponential-12": [
+  "$\\lambda=\\ln2$ isliye chuna hai ki $e^{-\\lambda}=\\frac12$ ban jaaye. $N=\\lfloor X\\rfloor=k$ ka matlab $k\\le X<k+1$; $N\\ge k$ ka matlab $X\\ge k$.",
+  "$q=e^{-\\lambda}=\\frac12$: $P(N=k)=q^k(1-q)$, $P(N\\ge k)=q^k$, $E[N]=\\frac{q}{1-q}$, $E[X]=\\frac1\\lambda$.",
+  "$P(N=2)=\\left(\\frac12\\right)^2\\cdot\\frac12$ — option se milao. Phir $P(N\\ge3)=q^3$ aur $E[N]$ vs $\\frac{1}{\\ln2}\\approx1.443$ check karo. Trap: $P(N\\ge3)$ mein extra $(1-q)$ lagana."
+ ],
+ "ps-exponential-13": [
+  "Pehle $P(T>3)$ ko formula se likho (mean 4 se rate nikalo). Conditional options mein dekho 'given' ke baad kitne **extra** hours chahiye.",
+  "$\\lambda=\\frac14$, $P(T>t)=e^{-t/4}$. Memoryless: $P(T>s+t\\mid T>s)=P(T>t)$.",
+  "$P(T>3\\mid T>1)$ mein $s=1$, to extra time $t=3-1=2$ — ye $P(T>2)$ hai. Isi tarah $P(T>8\\mid T>5)$ ka extra time nikalo. Trap: $\\lambda=4$ lena."
+ ],
+ "ps-standardize-06": [
+  "$N(72,36)$ mein 36 variance hai, SD nahi. Aur 63 mean se neeche hai, to $z$ ka sign socho.",
+  "$z=\\dfrac{x-\\mu}{\\sigma}=\\dfrac{63-72}{\\sqrt{36}}$.",
+  "Numerator $=63-72=-9$, $\\sigma=6$. Ab divide karo. Trap: 36 se divide karna, ya sign ulta kar dena."
+ ],
+ "ps-standardize-07": [
+  "$Y=5-2X$ linear transformation hai. Shift 5 spread ko nahi badalta; factor $-2$ badalta hai. Aur SD poocha hai, variance nahi.",
+  "$\\mathrm{Var}(aX+b)=a^2\\,\\mathrm{Var}(X)$, to $\\mathrm{SD}(Y)=|a|\\,\\sigma_X$ with $a=-2$, $\\sigma_X=\\sqrt9$.",
+  "$\\mathrm{Var}(Y)=(-2)^2\\times9=36$. Ab iska square root lo. Trap: variance ko hi SD likh dena, ya negative SD dena — SD kabhi negative nahi hota."
+ ],
+ "ps-standardize-08": [
+  "Ulta sawaal: probability di hai, score nikalna hai. 'Top 15.87%' right tail hai, to cut-off mean ke upar hoga. 64 variance hai.",
+  "$P(X>c)=0.1587\\Rightarrow\\Phi\\!\\left(\\frac{c-60}{\\sigma}\\right)=0.8413$, to $\\frac{c-60}{\\sigma}=1$ with $\\sigma=\\sqrt{64}$.",
+  "$\\sigma=8$ aur $z=1$. Ab $c=\\mu+z\\sigma$ mein daalo. Trap: 64 jodna (variance), ya mean se neeche jaana — wo bottom 15.87% hai."
+ ],
+ "ps-standardize-09": [
+  "Pehle $Y=2X+1$ ka mean aur SD nikalo (ya $Y>11$ ko $X$ ki condition mein badlo). $N(3,4)$ mein 4 variance hai, aur $P(Y>11)$ right tail hai.",
+  "$E[Y]=2(3)+1$, $\\mathrm{Var}(Y)=2^2\\times4$; $z=\\dfrac{11-E[Y]}{\\sigma_Y}$; $P(Y>11)=1-\\Phi(z)$.",
+  "$E[Y]=7$, $\\mathrm{Var}(Y)=16$, to $\\sigma_Y=4$. Ab $z$ nikal ke sahi $\\Phi$ value chuno. Trap: $\\sigma_Y=2$ hi rakhna, ya $\\Phi(z)$ (left tail) dena."
+ ],
+ "ps-standardize-10": [
+  "$N(10,4)$: mean 10, variance 4, to $\\sigma=2$. Har statement mein check karo ki SD use hua ya variance, aur symmetry kahan lagti hai.",
+  "Rules: $Z=\\frac{X-\\mu}{\\sigma}$; $aX+b\\sim N(a\\mu+b,\\,a^2\\sigma^2)$; $E[X^2]=\\mathrm{Var}(X)+(E[X])^2$; normal $\\mu$ ke around symmetric hai.",
+  "8 aur 12 dono mean se $1\\sigma$ door hain — symmetry se compare karo. $3X+2$ ke liye $3(10)+2$ aur $3^2\\times4$ nikalo. Trap: standardise karte waqt variance se divide karna."
+ ],
+ "ps-standardize-11": [
+  "Ulta direction: $z$-value di hai, usse $X$ ki value banani hai. 100 variance hai, to $\\sigma=10$. Tail ki direction ($>$) same rehni chahiye.",
+  "$x=\\mu+z\\sigma=40+1.5\\times\\sigma$, aur $P(Z>1.5)=P(X>x)$.",
+  "$1.5\\times10=15$ — ise mean mein jodo aur sahi tail wala option chuno. Trap: $1.5\\times100$ (variance) lena, ya sirf $40+1.5$ karna."
+ ],
+ "ps-chi-square-05": [
+  "$Q$ 6 independent squared standard normals ka sum hai — ye kaunsa distribution hai? Aur dhyan do: SD poocha hai, mean ya variance nahi.",
+  "$Q\\sim\\chi^2_6$: mean $k$, variance $2k$ with $k=6$; SD $=\\sqrt{\\text{variance}}$.",
+  "Variance $=2\\times6=12$. Ab square root lo. Trap: variance ko $k=6$ maan lena (wo mean hai), ya 12 hi likh dena."
+ ],
+ "ps-chi-square-06": [
+  "Dono chi-square independent hain. Socho har ek kitne squared standard normals ka sum hai, aur jodne par total kitne ho jaate hain.",
+  "$\\chi^2_a+\\chi^2_b\\sim\\chi^2_{a+b}$ (independent) — degrees of freedom add hote hain, multiply ya average nahi.",
+  "$U$ mein 3 aur $W$ mein 5 squared normals hain; total gino. Trap: mean 8, variance 16 sahi hai par sum of squares normal nahi hota — wo non-negative aur skewed hai."
+ ],
+ "ps-chi-square-07": [
+  "$V\\sim\\chi^2_2$ hai. $E[V^2]$ second moment hai — ye $(E[V])^2$ nahi hai; variance bhi chahiye.",
+  "$E[V^2]=\\mathrm{Var}(V)+(E[V])^2$, with $E[V]=k$, $\\mathrm{Var}(V)=2k$, $k=2$.",
+  "$E[V]=2$ aur $\\mathrm{Var}(V)=4$. Ab formula mein daalo. Trap: sirf $(E[V])^2$ dena, ya expand karke cross term $2E[Z_1^2]E[Z_2^2]$ bhoolna."
+ ],
+ "ps-chi-square-08": [
+  "$t$ ratio ke teen ingredients check karo: upar standard normal, neeche chi-square ko df se divide karke square root, aur upar-neeche independent.",
+  "$t_k=\\dfrac{Z}{\\sqrt{V/k}}$ with $V\\sim\\chi^2_k$ independent of $Z$. Yahan $V=Z_1^2+Z_2^2+Z_3^2\\sim\\chi^2_3$, $k=3$.",
+  "Har option mein dekho: $/3$ hai? square root hai? numerator wala $Z$ denominator mein to nahi? Trap: $Z_1$ upar aur neeche dono jagah ho to independence toot jaati hai."
+ ],
+ "ps-chi-square-09": [
+  "$X_i$ standard normal nahi hain (mean 5, variance 9). Chi-square ke liye pehle standardise karo, phir square. $\\bar X$ se centre karne par df ka kya hota hai?",
+  "$\\left(\\frac{X_i-5}{3}\\right)^2=\\frac{(X_i-5)^2}{9}\\sim\\chi^2_1$; aur $\\frac{(n-1)s^2}{\\sigma^2}=\\frac{\\sum(X_i-\\bar X)^2}{\\sigma^2}\\sim\\chi^2_{n-1}$.",
+  "Divisor check karo: square ke baad $\\sigma^2=9$ aata hai, $\\sigma=3$ nahi. Phir $n=4$ ke liye $n-1$ nikalo. Trap: bina mean ghataye $X_i^2$ lena — $X_i/3$ ka mean 0 nahi hai."
+ ],
+ "ps-chi-square-10": [
+  "Ulta sawaal: variance diya hai, mean chahiye. Chi-square mein mean aur variance dono $k$ se bante hain, par barabar nahi hote.",
+  "$\\chi^2_k$: mean $=k$, variance $=2k$. Yahan $2k=18$.",
+  "$2k=18$ se $k$ nikalo — wahi mean hai. Trap: mean = variance maan lena (wo Poisson mein hota hai), ya 18 ko double kar dena."
+ ]
+}

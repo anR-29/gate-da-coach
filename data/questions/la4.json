@@ -1,0 +1,1191 @@
+{
+ "area": "la",
+ "skills": {},
+ "questions": [
+  {
+   "id": "la-eig-trace-det-06",
+   "skill": "la.eig-trace-det",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "A $3\\times3$ matrix $A$ has the eigenvalue $3$ with algebraic multiplicity 2 and the eigenvalue $-2$ with algebraic multiplicity 1. Then $(\\operatorname{tr}A,\\ \\det A)$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$(4,\\,-18)$",
+     "correct": true,
+     "why": "Trace $=3+3-2=4$ and $\\det=3\\cdot3\\cdot(-2)=-18$."
+    },
+    {
+     "text": "$(1,\\,-6)$",
+     "correct": false,
+     "why": "Counted the repeated eigenvalue $3$ only once: $3-2$ and $3\\cdot(-2)$. Each eigenvalue enters as many times as its algebraic multiplicity.",
+     "trap": "C6"
+    },
+    {
+     "text": "$(-18,\\,4)$",
+     "correct": false,
+     "why": "Swapped the two rules: the trace is the sum and the determinant is the product.",
+     "trap": "C2"
+    },
+    {
+     "text": "$(4,\\,18)$",
+     "correct": false,
+     "why": "Dropped the sign of $-2$ in the product.",
+     "trap": "C11"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. List the eigenvalues with multiplicity: $3,3,-2$.\n2. $\\operatorname{tr}A=3+3-2=4$.\n3. $\\det A=3\\cdot3\\cdot(-2)=-18$."
+  },
+  {
+   "id": "la-eig-trace-det-07",
+   "skill": "la.eig-trace-det",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "A $3\\times3$ matrix $A$ has diagonal entries $3$, $4$ and $x$. Its eigenvalues are $2$, $3$ and $7$. Find $x$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 5,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 3.5,
+     "why": "Set the product of the diagonal entries equal to $\\det A$: $12x=42$. That works only for triangular matrices; the trace rule works for every matrix.",
+     "trap": "C3"
+    },
+    {
+     "value": 12,
+     "why": "Reported the trace $2+3+7$ instead of solving $3+4+x=12$.",
+     "trap": "C6"
+    },
+    {
+     "value": 7,
+     "why": "Matched the diagonal $3$ with the eigenvalue $3$ and took the largest eigenvalue as $x$. Diagonal entries are eigenvalues only for triangular matrices.",
+     "trap": "C10"
+    }
+   ],
+   "solution": "1. Sum of the diagonal entries $=$ trace $=$ sum of the eigenvalues.\n2. $3+4+x=2+3+7=12\\Rightarrow x=5$."
+  },
+  {
+   "id": "la-eig-trace-det-08",
+   "skill": "la.eig-trace-det",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Exactly one of the following lists is the set of eigenvalues of $A=\\begin{pmatrix}1&2&0\\\\2&1&0\\\\0&0&4\\end{pmatrix}$. Which one?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$1,\\ 1,\\ 4$",
+     "correct": false,
+     "why": "These are the diagonal entries; $A$ is not triangular. Their product $4\\neq\\det A=-12$.",
+     "trap": "C10"
+    },
+    {
+     "text": "$-3,\\ 1,\\ 4$",
+     "correct": false,
+     "why": "The product $-12$ matches $\\det A$, but the sum $2\\neq\\operatorname{tr}A=6$: a sign slip in the $2\\times2$ block, whose eigenvalues are $3,-1$.",
+     "trap": "C11"
+    },
+    {
+     "text": "$3,\\ -1,\\ 4$",
+     "correct": true,
+     "why": "Sum $6=\\operatorname{tr}A$ and product $-12=\\det A$. The block $\\begin{pmatrix}1&2\\\\2&1\\end{pmatrix}$ gives $3,-1$ and the last row gives $4$."
+    },
+    {
+     "text": "$1,\\ 2,\\ 3$",
+     "correct": false,
+     "why": "The sum $6$ matches the trace, but the product $6\\neq\\det A=-12$. Both conditions must hold.",
+     "trap": "C6"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\operatorname{tr}A=1+1+4=6$ and $\\det A=4\\,(1\\cdot1-2\\cdot2)=-12$.\n2. Test each list: sum must be $6$ and product must be $-12$. Only $3,-1,4$ passes both.\n3. Confirm: the $2\\times2$ block has $\\lambda^2-2\\lambda-3=0\\Rightarrow\\lambda=3,-1$."
+  },
+  {
+   "id": "la-eig-trace-det-09",
+   "skill": "la.eig-trace-det",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "The matrix $A=\\begin{pmatrix}k&6\\\\2&3\\end{pmatrix}$ is singular. Find its non-zero eigenvalue.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 7,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 4,
+     "why": "Stopped at $k=4$. The question asks for the eigenvalue, which is $\\operatorname{tr}A-0=k+3$.",
+     "trap": "C6"
+    },
+    {
+     "value": -1,
+     "why": "Sign slip in the determinant: $3k+12=0$ gives $k=-4$ and trace $-1$. The determinant is $3k-12$.",
+     "trap": "C11"
+    },
+    {
+     "value": 3,
+     "why": "Read the diagonal entry $3$ as an eigenvalue; $A$ is not triangular.",
+     "trap": "C10"
+    }
+   ],
+   "solution": "1. Singular: $\\det A=3k-12=0\\Rightarrow k=4$, so $0$ is an eigenvalue.\n2. The eigenvalues add up to the trace: $0+\\lambda=4+3\\Rightarrow\\lambda=7$.\n3. Check: product $0\\cdot7=0=\\det A$."
+  },
+  {
+   "id": "la-eig-trace-det-10",
+   "skill": "la.eig-trace-det",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $A$ be a real $n\\times n$ matrix with $n\\ge2$. Which statements are true for every such $A$?",
+   "figure": null,
+   "options": [
+    {
+     "text": "If $\\operatorname{tr}A=0$, then $0$ is an eigenvalue of $A$",
+     "correct": false,
+     "why": "Mixed up sum and product: trace $0$ only says the eigenvalues add up to $0$. $\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$ has trace $0$ and eigenvalues $1,-1$.",
+     "trap": "C2"
+    },
+    {
+     "text": "If $\\det A=0$, then $0$ is an eigenvalue of $A$",
+     "correct": true,
+     "why": "The determinant is the product of the eigenvalues, so a zero product needs a zero factor (equivalently $\\det(A-0I)=0$)."
+    },
+    {
+     "text": "Every diagonal entry of $A$ is an eigenvalue of $A$",
+     "correct": false,
+     "why": "True only for triangular matrices. $\\begin{pmatrix}1&2\\\\3&2\\end{pmatrix}$ has eigenvalues $4,-1$, not $1,2$.",
+     "trap": "C10"
+    },
+    {
+     "text": "$A^T$ has the same trace, determinant and eigenvalues as $A$",
+     "correct": true,
+     "why": "$\\det(A^T-\\lambda I)=\\det(A-\\lambda I)$, so the characteristic polynomial is the same, and with it the eigenvalues, their sum and their product."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Sum of eigenvalues $=$ trace, product $=$ determinant. A zero product forces a zero eigenvalue; a zero sum does not.\n2. Diagonal entries are eigenvalues only for triangular matrices.\n3. $A$ and $A^T$ have the same characteristic polynomial."
+  },
+  {
+   "id": "la-eig-trace-det-11",
+   "skill": "la.eig-trace-det",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "$U$ is a $4\\times4$ upper triangular matrix with diagonal entries $2,\\,-1,\\,3,\\,d$ and $\\det U=-24$. Then $\\operatorname{tr}U$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$4$",
+     "correct": false,
+     "why": "Stopped at $d=4$; the trace adds all four diagonal entries.",
+     "trap": "C6"
+    },
+    {
+     "text": "$0$",
+     "correct": false,
+     "why": "Sign slip: $2\\cdot(-1)\\cdot3=-6$, so $d=-24/(-6)=+4$, not $-4$.",
+     "trap": "C11"
+    },
+    {
+     "text": "not determined, because the entries above the diagonal are unknown",
+     "correct": false,
+     "why": "For a triangular matrix the eigenvalues are the diagonal entries, so the determinant and the trace do not depend on the entries above the diagonal.",
+     "trap": "C9"
+    },
+    {
+     "text": "$8$",
+     "correct": true,
+     "why": "Triangular: the eigenvalues are the diagonal entries, so $-6d=-24$, $d=4$, and the trace is $2-1+3+4=8$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Triangular: $\\det U$ is the product of the diagonal entries, $2\\cdot(-1)\\cdot3\\cdot d=-6d=-24\\Rightarrow d=4$.\n2. $\\operatorname{tr}U=2-1+3+4=8$."
+  },
+  {
+   "id": "la-eig-transform-06",
+   "skill": "la.eig-transform",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "A $3\\times3$ matrix $A$ has eigenvalues $-1,\\,2,\\,5$. The eigenvalues of $A+3I$ are",
+   "figure": null,
+   "options": [
+    {
+     "text": "$-3,\\ 6,\\ 15$",
+     "correct": false,
+     "why": "Multiplied by 3: these are the eigenvalues of $3A$, not of $A+3I$.",
+     "trap": "C3"
+    },
+    {
+     "text": "$-4,\\ -1,\\ 2$",
+     "correct": false,
+     "why": "Subtracted 3: these belong to $A-3I$.",
+     "trap": "C11"
+    },
+    {
+     "text": "$2,\\ 2,\\ 5$",
+     "correct": false,
+     "why": "Added 3 to only one eigenvalue ($-1\\to2$). The shift moves every eigenvalue.",
+     "trap": "C6"
+    },
+    {
+     "text": "$2,\\ 5,\\ 8$",
+     "correct": true,
+     "why": "$(A+3I)v=Av+3v=(\\lambda+3)v$, so each eigenvalue goes up by 3."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Rule for a shift: $A+cI$ has eigenvalues $\\lambda+c$ with the same eigenvectors.\n2. $-1+3=2$, $2+3=5$, $5+3=8$."
+  },
+  {
+   "id": "la-eig-transform-07",
+   "skill": "la.eig-transform",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "A $3\\times3$ matrix $A$ has eigenvalues $-1,\\,1,\\,3$. Find $\\det(A^3)$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": -27,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 27,
+     "why": "Sign slip: used $(-1)^3=+1$.",
+     "trap": "C11"
+    },
+    {
+     "value": -9,
+     "why": "Multiplied instead of taking the power: $3\\cdot\\det A$.",
+     "trap": "C3"
+    },
+    {
+     "value": -3,
+     "why": "Gave $\\det A$ and forgot the power.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. $A^3$ has eigenvalues $\\lambda^3$: $-1,\\,1,\\,27$.\n2. $\\det(A^3)=(-1)\\cdot1\\cdot27=-27$ (also $(\\det A)^3=(-3)^3$)."
+  },
+  {
+   "id": "la-eig-transform-08",
+   "skill": "la.eig-transform",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "A $2\\times2$ matrix $A$ has eigenvalues $2$ and $5$. Which of these matrices has eigenvalues $4$ and $10$?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$A^2$",
+     "correct": false,
+     "why": "Squaring gives $4$ and $25$. Only the first value matches.",
+     "trap": "C3"
+    },
+    {
+     "text": "$A+2I$",
+     "correct": false,
+     "why": "Adding $2I$ gives $4$ and $7$. Only the first value matches; test both eigenvalues.",
+     "trap": "C6"
+    },
+    {
+     "text": "$2A$",
+     "correct": true,
+     "why": "$(2A)v=2\\lambda v$: $2\\cdot2=4$ and $2\\cdot5=10$."
+    },
+    {
+     "text": "$A+5I$",
+     "correct": false,
+     "why": "Adding $5I$ gives $7$ and $10$. Only the second value matches.",
+     "trap": "C6"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "Apply each rule to both eigenvalues: $A^2\\to4,25$; $A+2I\\to4,7$; $2A\\to4,10$; $A+5I\\to7,10$. Only $2A$ gives both $4$ and $10$."
+  },
+  {
+   "id": "la-eig-transform-09",
+   "skill": "la.eig-transform",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "A $3\\times3$ matrix $A$ has eigenvalues $2,\\,4,\\,5$. Find the largest eigenvalue of $A^{-1}$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.5,
+    "tol": 0.01
+   },
+   "traps": [
+    {
+     "value": 0.2,
+     "why": "Inverted only the largest eigenvalue of $A$. For positive $\\lambda$, $1/\\lambda$ reverses the order, so the largest comes from the smallest $\\lambda$.",
+     "trap": "C11"
+    },
+    {
+     "value": 5,
+     "why": "Gave the largest eigenvalue of $A$ and forgot the inverse.",
+     "trap": "C6"
+    },
+    {
+     "value": 2,
+     "why": "Picked the right eigenvalue of $A$ (the smallest) but did not invert it.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. $A^{-1}$ has eigenvalues $1/\\lambda$: $\\tfrac12,\\tfrac14,\\tfrac15$.\n2. The largest is $\\tfrac12=0.5$, coming from the smallest $\\lambda$."
+  },
+  {
+   "id": "la-eig-transform-10",
+   "skill": "la.eig-transform",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "A $3\\times3$ matrix $A$ has eigenvalues $1,\\,-1,\\,2$. Let $B=A^2-3A+I$. Find $\\det B$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 5,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 3,
+     "why": "Added the transformed eigenvalues, $-1+5-1$: that is $\\operatorname{tr}B$, not $\\det B$.",
+     "trap": "C2"
+    },
+    {
+     "value": 11,
+     "why": "Put $\\det A=-2$ into the polynomial: $4+6+1$. The polynomial acts on each eigenvalue, not on the determinant.",
+     "trap": "C9"
+    },
+    {
+     "value": -5,
+     "why": "Sign slip in the product: $p(1)=p(2)=-1$, and two negatives multiply to $+$.",
+     "trap": "C11"
+    },
+    {
+     "value": -1,
+     "why": "Sign slip in $p(-1)$: $-3\\cdot(-1)=+3$, so $p(-1)=1+3+1=5$, not $-1$.",
+     "trap": "C11"
+    }
+   ],
+   "solution": "1. $B=p(A)$ with $p(\\lambda)=\\lambda^2-3\\lambda+1$, so $B$ has eigenvalues $p(\\lambda_i)$.\n2. $p(1)=-1$, $p(-1)=5$, $p(2)=-1$.\n3. $\\det B=(-1)\\cdot5\\cdot(-1)=5$."
+  },
+  {
+   "id": "la-eig-transform-11",
+   "skill": "la.eig-transform",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "A $3\\times3$ matrix $A$ has eigenvalues $2,\\,-1,\\,3$. Which of the following matrices are singular (not invertible)?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$A^2-4I$",
+     "correct": true,
+     "why": "Eigenvalues $\\lambda^2-4$: $0,-3,5$. The $0$ (from $\\lambda=2$) makes it singular."
+    },
+    {
+     "text": "$A+I$",
+     "correct": true,
+     "why": "Eigenvalues $\\lambda+1$: $3,0,4$. The $0$ (from $\\lambda=-1$) makes it singular."
+    },
+    {
+     "text": "$A+3I$",
+     "correct": false,
+     "why": "Its eigenvalues are $5,2,6$, none zero. Sign mix-up: $3$ being an eigenvalue makes $A-3I$ singular, not $A+3I$.",
+     "trap": "C11"
+    },
+    {
+     "text": "$A^2+I$",
+     "correct": false,
+     "why": "Eigenvalues $\\lambda^2+1$: $5,2,10$, none zero. Using $-1+1=0$ forgets to square $-1$ first.",
+     "trap": "C4"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "A matrix is singular exactly when $0$ is one of its eigenvalues. Transform all three eigenvalues for each option:\n- $A^2-4I$: $0,-3,5$ (singular).\n- $A+I$: $3,0,4$ (singular).\n- $A+3I$: $5,2,6$ (invertible).\n- $A^2+I$: $5,2,10$ (invertible)."
+  },
+  {
+   "id": "la-eig-transform-12",
+   "skill": "la.eig-transform",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "$A$ is a real $2\\times2$ matrix and $A^2$ has eigenvalues $4$ and $9$. Which statement must be true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\lvert\\det A\\rvert=6$",
+     "correct": true,
+     "why": "$(\\det A)^2=\\det(A^2)=4\\cdot9=36$, so $\\det A=\\pm6$."
+    },
+    {
+     "text": "The eigenvalues of $A$ are $2$ and $3$",
+     "correct": false,
+     "why": "Took only the positive square roots. $A=\\begin{pmatrix}2&0\\\\0&-3\\end{pmatrix}$ also gives $A^2$ the eigenvalues $4,9$.",
+     "trap": "C1"
+    },
+    {
+     "text": "$\\operatorname{tr}A=5$",
+     "correct": false,
+     "why": "Assumes the eigenvalues are $2,3$; with $2,-3$ the trace is $-1$.",
+     "trap": "C1"
+    },
+    {
+     "text": "$\\det A=6$",
+     "correct": false,
+     "why": "The sign is not fixed: eigenvalues $2,-3$ give $\\det A=-6$.",
+     "trap": "C11"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. If $\\mu$ is an eigenvalue of $A$, then $\\mu^2$ is an eigenvalue of $A^2$. So one eigenvalue of $A$ is $\\pm2$ and the other is $\\pm3$.\n2. The signs are free: $\\begin{pmatrix}2&0\\\\0&-3\\end{pmatrix}$ has trace $-1$ and determinant $-6$.\n3. In every case $(\\det A)^2=36$, so $\\lvert\\det A\\rvert=6$."
+  },
+  {
+   "id": "la-eig-transform-13",
+   "skill": "la.eig-transform",
+   "type": "MSQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "A $2\\times2$ matrix $A$ has eigenvalues $2$ and $-4$. Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\det(A^{-1})=-\\tfrac18$",
+     "correct": true,
+     "why": "Product of the eigenvalues of $A^{-1}$: $\\tfrac12\\cdot\\left(-\\tfrac14\\right)$; also $1/\\det A=1/(-8)$."
+    },
+    {
+     "text": "$\\operatorname{tr}(A^{-1})=-\\tfrac12$",
+     "correct": false,
+     "why": "Inverted the trace of $A$: $1/(2-4)$. Invert each eigenvalue first: $\\tfrac12-\\tfrac14=\\tfrac14$.",
+     "trap": "C3"
+    },
+    {
+     "text": "$A$ is invertible",
+     "correct": true,
+     "why": "No eigenvalue is $0$, so $\\det A=-8\\neq0$."
+    },
+    {
+     "text": "$A^{-1}$ has eigenvalues $\\tfrac12$ and $-\\tfrac14$",
+     "correct": true,
+     "why": "$Av=\\lambda v\\Rightarrow A^{-1}v=\\tfrac1\\lambda v$ for $\\lambda\\neq0$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\det A=2\\cdot(-4)=-8\\neq0$, so $A^{-1}$ exists.\n2. $A^{-1}$ has eigenvalues $\\tfrac12$ and $-\\tfrac14$.\n3. $\\operatorname{tr}(A^{-1})=\\tfrac12-\\tfrac14=\\tfrac14$ and $\\det(A^{-1})=-\\tfrac18$."
+  },
+  {
+   "id": "la-rank-one-06",
+   "skill": "la.rank-one",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "The eigenvalues of $A=\\begin{pmatrix}2&4&6\\\\1&2&3\\\\3&6&9\\end{pmatrix}$ are",
+   "figure": null,
+   "options": [
+    {
+     "text": "$2,\\ 2,\\ 9$",
+     "correct": false,
+     "why": "Read the diagonal entries; $A$ is not triangular.",
+     "trap": "C10"
+    },
+    {
+     "text": "$14,\\ 0,\\ 0$",
+     "correct": false,
+     "why": "Used $u^Tu$ (or $v^Tv$) $=14$ instead of $v^Tu=13$. The trace check $2+2+9=13$ rules it out.",
+     "trap": "C2"
+    },
+    {
+     "text": "$13,\\ 0,\\ 0$",
+     "correct": true,
+     "why": "Every row is a multiple of $(1,2,3)$, so $A=uv^T$ with $u=(2,1,3)^T$, $v=(1,2,3)^T$: eigenvalues $v^Tu=13$ and $0,0$. Check: trace $=13$."
+    },
+    {
+     "text": "$0,\\ 0,\\ 0$",
+     "correct": false,
+     "why": "$\\det A=0$ only says that $0$ is an eigenvalue. All three are $0$ only when $v^Tu=0$; here the trace is $13$.",
+     "trap": "C1"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Rows are $2,1,3$ times $(1,2,3)$: rank 1, $A=uv^T$ with $u=(2,1,3)^T$, $v=(1,2,3)^T$.\n2. Eigenvalues: $v^Tu=2+2+9=13$ and $0$ twice.\n3. Check: $\\operatorname{tr}A=2+2+9=13$."
+  },
+  {
+   "id": "la-rank-one-07",
+   "skill": "la.rank-one",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $u=(1,2,k)^T$, $v=(3,-1,1)^T$ and $A=uv^T$. The non-zero eigenvalue of $A$ is $7$. Find $k$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 6,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 2,
+     "why": "Sign slip in the middle term: used $3+2+k=7$. The term is $(-1)\\cdot2=-2$.",
+     "trap": "C11"
+    },
+    {
+     "value": 4,
+     "why": "Left out the middle term $(-1)\\cdot2$ of $v^Tu$ and solved $3+k=7$.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. The non-zero eigenvalue of $uv^T$ is $v^Tu=3\\cdot1+(-1)\\cdot2+1\\cdot k=1+k$.\n2. $1+k=7\\Rightarrow k=6$.\n3. Check: $\\operatorname{tr}A=3-2+6=7$."
+  },
+  {
+   "id": "la-rank-one-08",
+   "skill": "la.rank-one",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $u=(2,-1,2)^T$ and $P=\\dfrac19\\,uu^T$. Which statement is correct?",
+   "figure": null,
+   "options": [
+    {
+     "text": "The eigenvalues of $P$ are $9,0,0$",
+     "correct": false,
+     "why": "Those are the eigenvalues of $uu^T$ ($u^Tu=9$). The factor $\\tfrac19$ scales every eigenvalue.",
+     "trap": "C6"
+    },
+    {
+     "text": "The eigenvalues of $P$ are $1,0,0$, and $P^2=P$",
+     "correct": true,
+     "why": "$uu^T$ has eigenvalues $u^Tu=9,0,0$; dividing by 9 gives $1,0,0$. $P^2=\\tfrac1{81}u(u^Tu)u^T=\\tfrac19uu^T=P$."
+    },
+    {
+     "text": "The eigenvalues of $P$ are $\\tfrac19,0,0$",
+     "correct": false,
+     "why": "Treated $u$ as a unit vector (eigenvalue $1$ for $uu^T$) and then divided by 9. Here $u^Tu=9$.",
+     "trap": "C4"
+    },
+    {
+     "text": "The eigenvalues of $P$ are $1,1,1$, because $P^2=P$",
+     "correct": false,
+     "why": "$P^2=P$ only forces each eigenvalue to be $0$ or $1$. $P$ has rank 1, so only one eigenvalue is non-zero; also $\\operatorname{tr}P=1$, not $3$.",
+     "trap": "C1"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $u^Tu=4+1+4=9$, so $uu^T$ has eigenvalues $9,0,0$.\n2. $P=\\tfrac19uu^T$ scales them to $1,0,0$.\n3. $P^2=\\tfrac1{81}u(u^Tu)u^T=\\tfrac9{81}uu^T=P$. Check: $\\operatorname{tr}P=\\tfrac{4+1+4}{9}=1$."
+  },
+  {
+   "id": "la-rank-one-09",
+   "skill": "la.rank-one",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "$M$ is the $4\\times4$ matrix with every diagonal entry $5$ and every off-diagonal entry $2$. Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\det M=33$",
+     "correct": false,
+     "why": "Multiplied each distinct eigenvalue once ($11\\cdot3$). The eigenvalue $3$ occurs three times: $\\det M=11\\cdot3^3=297$.",
+     "trap": "C6"
+    },
+    {
+     "text": "The eigenvalue $3$ has geometric multiplicity 1, because $\\operatorname{rank}(M-3I)=1$",
+     "correct": false,
+     "why": "Took GM $=$ rank. GM $=n-\\operatorname{rank}(M-3I)=4-1=3$.",
+     "trap": "C2"
+    },
+    {
+     "text": "The eigenvalues of $M$ are $11,3,3,3$",
+     "correct": true,
+     "why": "$M=3I+2J$ with $J$ the all-ones matrix (eigenvalues $4,0,0,0$): $3+2\\cdot4=11$ once and $3+0=3$ three times."
+    },
+    {
+     "text": "$5$ is an eigenvalue of $M$",
+     "correct": false,
+     "why": "Diagonal entry of a non-triangular matrix; $M-5I$ has eigenvalues $6,-2,-2,-2$, so $\\det(M-5I)=-48\\neq0$.",
+     "trap": "C10"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $M=3I+2J$, where $J=\\mathbf{1}\\mathbf{1}^T$ has eigenvalues $4,0,0,0$.\n2. Eigenvalues of $M$: $3+2\\cdot4=11$ and $3$ (three times). Check: trace $=20=11+9$.\n3. $\\det M=11\\cdot27=297$; $M-3I=2J$ has rank 1, so GM$(3)=4-1=3$."
+  },
+  {
+   "id": "la-rank-one-10",
+   "skill": "la.rank-one",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $x=(1,-1,1,1)^T$. Find $\\det(3I_4-xx^T)$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": -27,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 81,
+     "why": "Ignored $xx^T$: $\\det(3I)=3^4$.",
+     "trap": "C6"
+    },
+    {
+     "value": 1,
+     "why": "Changed all four eigenvalues to $3-4=-1$. Only one of them moves; the other three stay $3-0=3$.",
+     "trap": "C1"
+    },
+    {
+     "value": -1,
+     "why": "Reported only the eigenvalue $3-x^Tx$ and did not multiply by $3^3$.",
+     "trap": "C6"
+    },
+    {
+     "value": 27,
+     "why": "Lost the sign of $3-4=-1$.",
+     "trap": "C11"
+    }
+   ],
+   "solution": "1. $xx^T$ has eigenvalues $x^Tx=4$ and $0,0,0$.\n2. $3I-xx^T$ has eigenvalues $3-4=-1$ and $3,3,3$.\n3. $\\det=(-1)\\cdot3^3=-27$."
+  },
+  {
+   "id": "la-rank-one-11",
+   "skill": "la.rank-one",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $u,v\\in\\mathbb{R}^5$ with $v^Tu=3$, and let $A=uv^T$. The algebraic multiplicity of the eigenvalue $0$ of $A$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$4$",
+     "correct": true,
+     "why": "$uv^T$ has the eigenvalue $v^Tu=3$ once and $0$ the other $n-1=4$ times."
+    },
+    {
+     "text": "$1$",
+     "correct": false,
+     "why": "That is $\\operatorname{rank}A$. The eigenvalue $0$ fills the remaining $5-1$ places.",
+     "trap": "C2"
+    },
+    {
+     "text": "$3$",
+     "correct": false,
+     "why": "$3$ is the value of the non-zero eigenvalue $v^Tu$, not a count.",
+     "trap": "C10"
+    },
+    {
+     "text": "$5$",
+     "correct": false,
+     "why": "All five are $0$ only when $v^Tu=0$. Here $v^Tu=3$ is a non-zero eigenvalue.",
+     "trap": "C1"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $Au=u(v^Tu)=3u$, so $3$ is an eigenvalue.\n2. $\\operatorname{rank}A=1$, so the null space has dimension $5-1=4$: the eigenvalue $0$ occurs at least 4 times, and one of the five places is taken by $3$.\n3. Eigenvalues: $3,0,0,0,0$. The eigenvalue $0$ has multiplicity $4$."
+  },
+  {
+   "id": "la-rank-gm-07",
+   "skill": "la.rank-gm",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "$A=\\begin{pmatrix}4&1&2\\\\3&2&3\\\\1&-1&3\\end{pmatrix}$ has eigenvalues $2,\\,2,\\,5$. Find the geometric multiplicity of $\\lambda=2$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 1,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 2,
+     "why": "Either assumed GM $=$ AM, or reported $\\operatorname{rank}(A-2I)=2$. GM $=n-\\operatorname{rank}(A-2I)=3-2$.",
+     "trap": "C2"
+    },
+    {
+     "value": 0,
+     "why": "Counted the three non-zero rows of $A-2I$ as rank 3 without reducing. Row 2 $=$ row 1 $+$ row 3, so the rank is 2.",
+     "trap": "C6"
+    },
+    {
+     "value": 3,
+     "why": "Reported the number of non-zero rows of $A-2I$ as GM. Reduce first (rank 2), then GM $=3-2$.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. $A-2I=\\begin{pmatrix}2&1&2\\\\3&0&3\\\\1&-1&1\\end{pmatrix}$.\n2. Row 2 $=$ row 1 $+$ row 3, and rows 1 and 3 are not multiples: rank 2.\n3. GM $=3-2=1$, less than AM $=2$, so $A$ is not diagonalizable."
+  },
+  {
+   "id": "la-rank-gm-08",
+   "skill": "la.rank-gm",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "$A$ is a $6\\times6$ matrix with the eigenvalue $3$. Row reducing $A-3I$ leaves exactly $4$ pivots. The maximum number of linearly independent eigenvectors of $A$ for $\\lambda=3$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$2$",
+     "correct": true,
+     "why": "GM $=n-\\operatorname{rank}(A-3I)=6-4=2$: two free variables in $(A-3I)x=0$."
+    },
+    {
+     "text": "$4$",
+     "correct": false,
+     "why": "That is the number of pivots, i.e. $\\operatorname{rank}(A-3I)$. GM is $n-\\operatorname{rank}$, not the rank.",
+     "trap": "C2"
+    },
+    {
+     "text": "$6$",
+     "correct": false,
+     "why": "That would need $A-3I=0$ (rank 0). Here the rank is 4.",
+     "trap": "C1"
+    },
+    {
+     "text": "$1$",
+     "correct": false,
+     "why": "Assumed every eigenvalue has just one eigenvector direction. The count is $6-4$.",
+     "trap": "C1"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Pivots $=\\operatorname{rank}(A-3I)=4$.\n2. Independent eigenvectors $=$ GM $=n-\\operatorname{rank}=6-4=2$ (the free variables)."
+  },
+  {
+   "id": "la-rank-gm-09",
+   "skill": "la.rank-gm",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "$5$ is an eigenvalue of a $4\\times4$ matrix $A$, and $$A-5I=\\begin{pmatrix}1&2&0&1\\\\0&0&0&0\\\\2&4&0&2\\\\0&0&0&0\\end{pmatrix}.$$ Find the geometric multiplicity of $\\lambda=5$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 3,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 1,
+     "why": "Reported $\\operatorname{rank}(A-5I)=1$. GM is $n-\\operatorname{rank}=4-1$.",
+     "trap": "C2"
+    },
+    {
+     "value": 2,
+     "why": "Counted the two non-zero rows as rank 2 without reducing. Row 3 $=2\\times$ row 1, so the rank is 1.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. $R_3-2R_1$ gives a zero row, so only one pivot remains: $\\operatorname{rank}(A-5I)=1$.\n2. GM $=4-1=3$."
+  },
+  {
+   "id": "la-rank-gm-10",
+   "skill": "la.rank-gm",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "For which real values of $a$ is $A=\\begin{pmatrix}3&a&1\\\\0&3&0\\\\0&0&5\\end{pmatrix}$ diagonalizable?",
+   "figure": null,
+   "options": [
+    {
+     "text": "For every real $a$",
+     "correct": false,
+     "why": "Assumed GM $=$ AM for the repeated eigenvalue $3$. For $a\\neq0$, $A-3I$ has rank 2, so GM $=1<2$.",
+     "trap": "C1"
+    },
+    {
+     "text": "For no real $a$",
+     "correct": false,
+     "why": "At $a=0$ counted the rows $(0,0,1)$ and $(0,0,2)$ of $A-3I$ as rank 2 without reducing. They are multiples, so the rank is 1 and GM $=2$.",
+     "trap": "C6"
+    },
+    {
+     "text": "Only for $a=0$",
+     "correct": true,
+     "why": "$A-3I=\\begin{pmatrix}0&a&1\\\\0&0&0\\\\0&0&2\\end{pmatrix}$ has rank 1 only when $a=0$; then GM$(3)=3-1=2=$ AM."
+    },
+    {
+     "text": "Only for $a\\neq0$",
+     "correct": false,
+     "why": "Took GM $=\\operatorname{rank}(A-3I)$: for $a\\neq0$ the rank is 2, but GM is $3-2=1$.",
+     "trap": "C2"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Triangular: eigenvalues $3,3,5$. Only $\\lambda=3$ (AM 2) can cause trouble.\n2. $A-3I=\\begin{pmatrix}0&a&1\\\\0&0&0\\\\0&0&2\\end{pmatrix}$. If $a\\neq0$: rows $(0,a,1)$ and $(0,0,2)$ are independent, rank 2, GM $=1$.\n3. If $a=0$: rows $(0,0,1)$ and $(0,0,2)$ are multiples, rank 1, GM $=2=$ AM. Diagonalizable only for $a=0$."
+  },
+  {
+   "id": "la-rank-gm-11",
+   "skill": "la.rank-gm",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "For which of the following matrices does the eigenvalue $4$ have geometric multiplicity exactly $2$?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\begin{pmatrix}4&0&1\\\\0&4&0\\\\0&0&4\\end{pmatrix}$",
+     "correct": true,
+     "why": "$A-4I$ has the single non-zero row $(0,0,1)$: rank 1, GM $=3-1=2$ (AM is 3)."
+    },
+    {
+     "text": "$\\begin{pmatrix}4&1&0\\\\0&4&0\\\\0&0&7\\end{pmatrix}$",
+     "correct": false,
+     "why": "$A-4I$ has the independent rows $(0,1,0)$ and $(0,0,3)$: rank 2, GM $=3-2=1$. Choosing it means GM was taken as the rank (or as AM).",
+     "trap": "C2"
+    },
+    {
+     "text": "$\\begin{pmatrix}4&1&0\\\\0&4&1\\\\0&0&4\\end{pmatrix}$",
+     "correct": false,
+     "why": "$A-4I$ has rows $(0,1,0)$ and $(0,0,1)$: rank 2, so GM $=3-2=1$. The rank is 2, the GM is not.",
+     "trap": "C2"
+    },
+    {
+     "text": "$\\begin{pmatrix}4&0&0\\\\0&4&2\\\\0&0&7\\end{pmatrix}$",
+     "correct": true,
+     "why": "$A-4I$ has rows $(0,0,2)$ and $(0,0,3)$, which are multiples: rank 1, GM $=3-1=2$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "GM $=3-\\operatorname{rank}(A-4I)$, so GM $=2$ needs rank 1.\n- First: one non-zero row $(0,0,1)$, rank 1, GM 2.\n- Second: rows $(0,1,0),(0,0,3)$, rank 2, GM 1.\n- Third: rows $(0,1,0),(0,0,1)$, rank 2, GM 1.\n- Fourth: rows $(0,0,2),(0,0,3)$ are multiples, rank 1, GM 2."
+  },
+  {
+   "id": "la-rank-gm-12",
+   "skill": "la.rank-gm",
+   "type": "MSQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "$\\lambda$ is an eigenvalue of an $n\\times n$ matrix $A$, with algebraic multiplicity AM and geometric multiplicity GM. Which statements are always true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "GM $=\\operatorname{rank}(A-\\lambda I)$",
+     "correct": false,
+     "why": "GM is $n-\\operatorname{rank}(A-\\lambda I)$. For $A=I_2$, $\\lambda=1$: the rank is $0$ but GM is $2$.",
+     "trap": "C2"
+    },
+    {
+     "text": "GM $\\le$ AM",
+     "correct": true,
+     "why": "The eigenspace never has more dimensions than the multiplicity of $\\lambda$ as a root."
+    },
+    {
+     "text": "GM $=$ the number of free variables in $(A-\\lambda I)x=0$",
+     "correct": true,
+     "why": "GM is the dimension of the null space of $A-\\lambda I$: $n$ minus the number of pivots."
+    },
+    {
+     "text": "GM $\\ge1$",
+     "correct": true,
+     "why": "$\\det(A-\\lambda I)=0$, so $(A-\\lambda I)x=0$ has a non-zero solution."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "GM $=\\dim\\operatorname{null}(A-\\lambda I)=n-\\operatorname{rank}(A-\\lambda I)$ (the free variables), and $1\\le$ GM $\\le$ AM. The rank itself is the number of pivots, not the GM."
+  },
+  {
+   "id": "la-rank-gm-13",
+   "skill": "la.rank-gm",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "$A$ is a real symmetric $4\\times4$ matrix with characteristic polynomial $(\\lambda-2)^3(\\lambda+1)$. Then $\\operatorname{rank}(A-2I)$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$3$",
+     "correct": false,
+     "why": "That is the GM (and AM) of $\\lambda=2$. The rank is $n-$ GM $=4-3$.",
+     "trap": "C2"
+    },
+    {
+     "text": "$4$",
+     "correct": false,
+     "why": "$2$ is an eigenvalue, so $A-2I$ is singular and cannot have full rank.",
+     "trap": "C9"
+    },
+    {
+     "text": "not determined by the given information",
+     "correct": false,
+     "why": "For a general matrix GM could be 1, 2 or 3, but a real symmetric matrix is diagonalizable, which fixes GM $=$ AM $=3$.",
+     "trap": "C1"
+    },
+    {
+     "text": "$1$",
+     "correct": true,
+     "why": "Symmetric $\\Rightarrow$ diagonalizable $\\Rightarrow$ GM$(2)=$ AM $=3$, so $\\operatorname{rank}(A-2I)=4-3=1$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Real symmetric matrices are diagonalizable, so GM $=$ AM for every eigenvalue: GM$(2)=3$.\n2. GM $=n-\\operatorname{rank}(A-2I)\\Rightarrow\\operatorname{rank}(A-2I)=4-3=1$."
+  },
+  {
+   "id": "la-eigvec-check-06",
+   "skill": "la.eigvec-check",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "$v=(2,1,-1)^T$ is an eigenvector of $A=\\begin{pmatrix}1&2&-2\\\\1&1&0\\\\0&1&4\\end{pmatrix}$. Find the corresponding eigenvalue.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 3,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 6,
+     "why": "Reported the first entry of $Av=(6,3,-3)^T$. The eigenvalue is the ratio $6/2$.",
+     "trap": "C6"
+    },
+    {
+     "value": 1,
+     "why": "Read a diagonal entry as the eigenvalue; $A$ is not triangular.",
+     "trap": "C10"
+    },
+    {
+     "value": -3,
+     "why": "Reported the last entry of $Av$ instead of the ratio $(-3)/(-1)$.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. $Av=(2+2+2,\\ 2+1+0,\\ 0+1-4)^T=(6,3,-3)^T$.\n2. $(6,3,-3)^T=3\\,(2,1,-1)^T$, so $\\lambda=3$."
+  },
+  {
+   "id": "la-eigvec-check-07",
+   "skill": "la.eigvec-check",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Every column of a $3\\times3$ matrix $A$ sums to $5$. Which statement must be true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$(1,1,1)^T$ is an eigenvector of $A$",
+     "correct": false,
+     "why": "That needs equal row sums. For $\\begin{pmatrix}1&2&0\\\\4&3&0\\\\0&0&5\\end{pmatrix}$ (column sums 5), $A(1,1,1)^T=(3,7,5)^T$.",
+     "trap": "C2"
+    },
+    {
+     "text": "Every row of $A$ sums to $5$",
+     "correct": false,
+     "why": "Column sums do not fix row sums: $\\begin{pmatrix}1&2&0\\\\4&3&0\\\\0&0&5\\end{pmatrix}$ has row sums $3,7,5$.",
+     "trap": "C1"
+    },
+    {
+     "text": "$5$ is an eigenvalue of $A$",
+     "correct": true,
+     "why": "The rows of $A^T$ sum to $5$, so $A^T\\mathbf{1}=5\\cdot\\mathbf{1}$; $A$ and $A^T$ have the same eigenvalues."
+    },
+    {
+     "text": "$5$ is an eigenvalue of $A^T$ but need not be an eigenvalue of $A$",
+     "correct": false,
+     "why": "$A$ and $A^T$ have the same characteristic polynomial, so they share every eigenvalue. Only the eigenvectors can differ.",
+     "trap": "C9"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Column sums of $A$ are row sums of $A^T$: $A^T\\mathbf{1}=5\\cdot\\mathbf{1}$, so $5$ is an eigenvalue of $A^T$.\n2. $\\det(A^T-\\lambda I)=\\det(A-\\lambda I)$, so $5$ is an eigenvalue of $A$ too.\n3. The eigenvector $\\mathbf{1}$ belongs to $A^T$, not necessarily to $A$."
+  },
+  {
+   "id": "la-eigvec-check-08",
+   "skill": "la.eigvec-check",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $Av=\\lambda v$ and $Aw=\\mu w$ with $v\\neq0$ and $w\\neq0$. Which statements are always true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$-3v$ is an eigenvector of $A$ with eigenvalue $-3\\lambda$",
+     "correct": false,
+     "why": "Scaled the eigenvalue along with the vector. $-3\\lambda$ is the eigenvalue of the matrix $-3A$; for $A=I$, $-3v$ still has eigenvalue $1$.",
+     "trap": "C4"
+    },
+    {
+     "text": "$-3v$ is an eigenvector of $A$ with eigenvalue $\\lambda$",
+     "correct": true,
+     "why": "$A(-3v)=-3Av=\\lambda(-3v)$: scaling the vector keeps the eigenvalue."
+    },
+    {
+     "text": "If $\\mu=\\lambda$ and $v+w\\neq0$, then $v+w$ is an eigenvector of $A$ with eigenvalue $\\lambda$",
+     "correct": true,
+     "why": "$A(v+w)=\\lambda v+\\lambda w=\\lambda(v+w)$: the eigenspace of $\\lambda$ is closed under addition."
+    },
+    {
+     "text": "If $\\mu\\neq\\lambda$, then $v+w$ is an eigenvector of $A$ with eigenvalue $\\lambda+\\mu$",
+     "correct": false,
+     "why": "$A(v+w)=\\lambda v+\\mu w$, which is not a multiple of $v+w$ when $\\lambda\\neq\\mu$. For $A=\\begin{pmatrix}1&0\\\\0&2\\end{pmatrix}$: $A(1,1)^T=(1,2)^T$.",
+     "trap": "C9"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $A(cv)=cAv=\\lambda(cv)$: any non-zero multiple of $v$ is an eigenvector with the same $\\lambda$.\n2. $A(v+w)=\\lambda v+\\mu w$. This equals $\\lambda(v+w)$ when $\\mu=\\lambda$ (and $v+w\\neq0$ keeps it a valid eigenvector).\n3. When $\\mu\\neq\\lambda$, $v$ and $w$ are independent and $\\lambda v+\\mu w$ is not a multiple of $v+w$."
+  },
+  {
+   "id": "la-eigvec-check-09",
+   "skill": "la.eigvec-check",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Which of the following vectors is NOT an eigenvector of $A=\\begin{pmatrix}2&1&1\\\\0&3&1\\\\0&0&4\\end{pmatrix}$?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$(1,1,1)^T$",
+     "correct": false,
+     "why": "It is an eigenvector: every row sums to $4$, so $A(1,1,1)^T=(4,4,4)^T$. Picking it means the row sums were not checked.",
+     "trap": "C9"
+    },
+    {
+     "text": "$(0,0,1)^T$",
+     "correct": true,
+     "why": "$A(0,0,1)^T=(1,1,4)^T$ (the third column), not a multiple of $(0,0,1)^T$. For an upper triangular matrix only $(1,0,0)^T$ is guaranteed."
+    },
+    {
+     "text": "$(2,2,0)^T$",
+     "correct": false,
+     "why": "It is an eigenvector: $A(2,2,0)^T=(6,6,0)^T=3(2,2,0)^T$. A multiple of the eigenvector $(1,1,0)^T$ still counts.",
+     "trap": "C9"
+    },
+    {
+     "text": "$(1,0,0)^T$",
+     "correct": false,
+     "why": "It is an eigenvector: $A(1,0,0)^T=(2,0,0)^T$, the first column. Zeros in a vector do not disqualify it.",
+     "trap": "C10"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "Compute $Av$ for each vector:\n- $(1,1,1)^T\\to(4,4,4)^T$: eigenvalue 4.\n- $(0,0,1)^T\\to(1,1,4)^T$: not a multiple.\n- $(2,2,0)^T\\to(6,6,0)^T$: eigenvalue 3.\n- $(1,0,0)^T\\to(2,0,0)^T$: eigenvalue 2."
+  },
+  {
+   "id": "la-eigvec-check-10",
+   "skill": "la.eigvec-check",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "$(x,\\,y,\\,3)^T$ is an eigenvector of $A=\\begin{pmatrix}4&1&1\\\\0&3&2\\\\0&0&5\\end{pmatrix}$ for the eigenvalue $5$. Find $x$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 6,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 3,
+     "why": "Dropped $y$ from the first equation $-x+y+z=0$ and took $x=z$.",
+     "trap": "C6"
+    },
+    {
+     "value": 0,
+     "why": "Sign slip in $-2y+2z=0$: used $y=-3$, which gives $x=y+z=0$.",
+     "trap": "C11"
+    }
+   ],
+   "solution": "1. $(A-5I)v=0$ with $A-5I=\\begin{pmatrix}-1&1&1\\\\0&-2&2\\\\0&0&0\\end{pmatrix}$ and $z=3$.\n2. Row 2: $-2y+6=0\\Rightarrow y=3$.\n3. Row 1: $-x+3+3=0\\Rightarrow x=6$. Check: $A(6,3,3)^T=(30,15,15)^T=5(6,3,3)^T$."
+  },
+  {
+   "id": "la-eigvec-check-11",
+   "skill": "la.eigvec-check",
+   "type": "MSQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $A=\\begin{pmatrix}5&2\\\\3&4\\end{pmatrix}$. Which of the following are eigenvectors of $A$?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$(3,3)^T$",
+     "correct": true,
+     "why": "Both rows sum to 7: $A(3,3)^T=(21,21)^T=7(3,3)^T$."
+    },
+    {
+     "text": "$(0,0)^T$",
+     "correct": false,
+     "why": "$A\\,0=0$ holds for every matrix and every $\\lambda$, so the zero vector is excluded by definition ($v\\neq0$).",
+     "trap": "C5"
+    },
+    {
+     "text": "$(2,-3)^T$",
+     "correct": true,
+     "why": "$A(2,-3)^T=(4,-6)^T=2(2,-3)^T$."
+    },
+    {
+     "text": "$(3,-2)^T$",
+     "correct": false,
+     "why": "Components swapped: $A(3,-2)^T=(11,1)^T$, not a multiple of $(3,-2)^T$.",
+     "trap": "C2"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Row sums are $7$: $(1,1)^T$ and its multiple $(3,3)^T$ are eigenvectors for $\\lambda=7$.\n2. Trace $9$ gives the other eigenvalue $2$; $A-2I=\\begin{pmatrix}3&2\\\\3&2\\end{pmatrix}$, so $3x+2y=0$: $(2,-3)^T$.\n3. $(3,-2)^T$ fails ($Av=(11,1)^T$) and the zero vector is never an eigenvector."
+  }
+ ]
+}

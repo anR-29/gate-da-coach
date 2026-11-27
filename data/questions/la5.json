@@ -1,0 +1,1350 @@
+{
+ "area": "la",
+ "skills": {},
+ "questions": [
+  {
+   "id": "la-projection-06",
+   "skill": "la.projection",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "The orthogonal projection of $v=(2,1)^T$ onto the line through the origin along $a=(3,4)^T$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$(6,\\,8)^T$",
+     "correct": false,
+     "why": "Divided $a^Tv=10$ by $\\lVert a\\rVert=5$ instead of $a^Ta=25$. The unit vector $a/\\lVert a\\rVert$ is needed twice: once for the shadow length, once for the direction.",
+     "trap": "C4"
+    },
+    {
+     "text": "$(30,\\,40)^T$",
+     "correct": false,
+     "why": "Used $(a^Tv)\\,a$ with $a$ itself instead of the unit vector: never divided by $a^Ta=25$.",
+     "trap": "C6"
+    },
+    {
+     "text": "$(1.2,\\,1.6)^T$",
+     "correct": true,
+     "why": "$\\dfrac{a^Tv}{a^Ta}\\,a=\\dfrac{10}{25}(3,4)^T$; the error $v-p=(0.8,-0.6)^T$ is perpendicular to $a$."
+    },
+    {
+     "text": "$(4,\\,2)^T$",
+     "correct": false,
+     "why": "Projected $a$ onto $v$ instead: $\\dfrac{a^Tv}{v^Tv}\\,v=\\dfrac{10}{5}(2,1)^T$. The answer must lie along $a$.",
+     "trap": "C2"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $a^Tv=6+4=10$ and $a^Ta=9+16=25$.\n2. $p=\\dfrac{a^Tv}{a^Ta}\\,a=\\dfrac{10}{25}(3,4)^T=(1.2,\\,1.6)^T$.\n3. Check: $v-p=(0.8,-0.6)^T$ and $a^T(v-p)=2.4-2.4=0$."
+  },
+  {
+   "id": "la-projection-07",
+   "skill": "la.projection",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Find the distance of the point $v=(5,2,4)^T$ from the line through the origin along $a=(2,2,1)^T$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 3,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 9,
+     "why": "Gave $\\lVert v-p\\rVert^2=1+4+4$; the distance is its square root.",
+     "trap": "C4"
+    },
+    {
+     "value": 6,
+     "why": "Gave $\\lVert p\\rVert$, the length of the projection $p=(4,4,2)^T$, not the distance $\\lVert v-p\\rVert$ from the line.",
+     "trap": "C2"
+    },
+    {
+     "value": 12.369,
+     "why": "Divided $a^Tv=18$ by $\\lVert a\\rVert=3$ instead of $a^Ta=9$: $p=(12,12,6)^T$, $v-p=(-7,-10,-2)^T$, length $\\sqrt{153}$.",
+     "trap": "C4"
+    }
+   ],
+   "solution": "1. $a^Tv=10+4+4=18$, $a^Ta=4+4+1=9$, so $p=\\dfrac{18}{9}a=(4,4,2)^T$.\n2. $v-p=(1,-2,2)^T$ (check: $a^T(v-p)=2-4+2=0$).\n3. Distance $=\\lVert v-p\\rVert=\\sqrt{1+4+4}=3$."
+  },
+  {
+   "id": "la-projection-08",
+   "skill": "la.projection",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $P=\\dfrac15\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$, the projection matrix onto the line through $(1,2)^T$. Then $P^{10}$ equals",
+   "figure": null,
+   "options": [
+    {
+     "text": "the zero matrix",
+     "correct": false,
+     "why": "Thought each projection shrinks the vector further. After the first projection the vector is already on the line and stays there.",
+     "trap": "C9"
+    },
+    {
+     "text": "$\\dfrac1{5^{10}}\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$",
+     "correct": false,
+     "why": "Raised only the scalar $\\tfrac15$ to the 10th power. The matrix part multiplies too: $\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}^2=5\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$, which cancels one $\\tfrac15$ each time.",
+     "trap": "C6"
+    },
+    {
+     "text": "$I$",
+     "correct": false,
+     "why": "$M^2=I$ is the property of a reflection, not of a projection. A projection satisfies $P^2=P$.",
+     "trap": "C2"
+    },
+    {
+     "text": "$P$",
+     "correct": true,
+     "why": "$P^2=P$, so every higher power is again $P$: projecting an already projected vector changes nothing."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}^2=\\begin{pmatrix}5&10\\\\10&20\\end{pmatrix}$, so $P^2=\\dfrac1{25}\\begin{pmatrix}5&10\\\\10&20\\end{pmatrix}=P$.\n2. Then $P^3=P^2P=P\\cdot P=P$, and so on: $P^{10}=P$."
+  },
+  {
+   "id": "la-projection-09",
+   "skill": "la.projection",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $a=(1,2,3,4)^T$ and $P=\\dfrac{aa^T}{a^Ta}$, the projection matrix onto the line through $a$. Find the sum of the four eigenvalues of $P$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 1,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 30,
+     "why": "Used $aa^T$ without dividing by $a^Ta=30$: its eigenvalues are $30,0,0,0$.",
+     "trap": "C6"
+    },
+    {
+     "value": 4,
+     "why": "Took all four eigenvalues as $1$. Only the direction $a$ is kept; the three perpendicular directions are sent to $0$.",
+     "trap": "C8"
+    },
+    {
+     "value": 3,
+     "why": "Swapped the counts: eigenvalue $1$ occurs once (the line), eigenvalue $0$ three times.",
+     "trap": "C2"
+    }
+   ],
+   "solution": "1. $Pa=\\dfrac{a\\,(a^Ta)}{a^Ta}=a$: eigenvalue $1$, once (the line).\n2. Every $w\\perp a$ gives $Pw=0$: eigenvalue $0$, three times.\n3. Sum $=1+0+0+0=1$. Same as $\\operatorname{tr}P=\\dfrac{a^Ta}{a^Ta}=1=\\operatorname{rank}P$."
+  },
+  {
+   "id": "la-projection-10",
+   "skill": "la.projection",
+   "type": "MSQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $P$ be the orthogonal projection of $\\mathbb{R}^2$ onto the line through $a=(1,2)^T$. Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$P=\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$",
+     "correct": false,
+     "why": "That is only $aa^T$. Divide by $a^Ta=5$: $P=\\tfrac15\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$, whose trace is $1$.",
+     "trap": "C6"
+    },
+    {
+     "text": "$P\\,(2,-1)^T=(0,0)^T$",
+     "correct": true,
+     "why": "$(2,-1)^T$ is perpendicular to $a$ ($2-2=0$), so its projection is zero: eigenvalue $0$."
+    },
+    {
+     "text": "$P\\,(1,2)^T=(1,2)^T$",
+     "correct": true,
+     "why": "A vector already on the line is not changed: eigenvalue $1$."
+    },
+    {
+     "text": "$P$ is invertible",
+     "correct": false,
+     "why": "$P$ sends the non-zero vector $(2,-1)^T$ to zero, so it has eigenvalue $0$ and $\\det P=0$.",
+     "trap": "C8"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $P=\\dfrac{aa^T}{a^Ta}=\\dfrac15\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$.\n2. On the line: $Pa=a$ (eigenvalue $1$). Perpendicular to it: $P(2,-1)^T=0$ (eigenvalue $0$).\n3. Eigenvalue $0$ means $\\det P=0$: not invertible."
+  },
+  {
+   "id": "la-projection-11",
+   "skill": "la.projection",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $b=(4,1,1)^T$. The orthogonal projection of $b$ onto the plane $2x-y+2z=0$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$(2,2,-1)^T$",
+     "correct": true,
+     "why": "$b-\\dfrac{n^Tb}{n^Tn}\\,n=b-n$, and it lies on the plane: $2(2)-2+2(-1)=0$."
+    },
+    {
+     "text": "$(2,-1,2)^T$",
+     "correct": false,
+     "why": "That is the projection onto the normal line $n=(2,-1,2)^T$. The projection onto the plane is $b$ minus this part.",
+     "trap": "C2"
+    },
+    {
+     "text": "$(-2,4,-5)^T$",
+     "correct": false,
+     "why": "Divided $n^Tb=9$ by $\\lVert n\\rVert=3$ instead of $n^Tn=9$, so $3n$ was subtracted.",
+     "trap": "C4"
+    },
+    {
+     "text": "$(-14,10,-17)^T$",
+     "correct": false,
+     "why": "Subtracted $(n^Tb)\\,n=9n$ without dividing by $n^Tn=9$.",
+     "trap": "C6"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Normal of the plane: $n=(2,-1,2)^T$, $n^Tn=9$, $n^Tb=8-1+2=9$.\n2. Part of $b$ along the normal: $\\dfrac{9}{9}n=(2,-1,2)^T$.\n3. Projection onto the plane $=b-n=(2,2,-1)^T$. Check: $2(2)-2+2(-1)=0$."
+  },
+  {
+   "id": "la-projection-12",
+   "skill": "la.projection",
+   "type": "NAT",
+   "marks": 1,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "$P$ is an orthogonal projection matrix ($P^2=P=P^T$) and $x$ is a vector with $\\lVert x\\rVert=13$ and $\\lVert Px\\rVert=5$. Find $\\lVert x-Px\\rVert$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 12,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 8,
+     "why": "Subtracted the lengths, $13-5$. $Px$ and $x-Px$ are perpendicular, so the squares are related (Pythagoras), not the lengths.",
+     "trap": "C3"
+    },
+    {
+     "value": 144,
+     "why": "Gave $\\lVert x-Px\\rVert^2=169-25$ and forgot the square root.",
+     "trap": "C4"
+    },
+    {
+     "value": 13.928,
+     "why": "Added the squares, $\\sqrt{169+25}$. The hypotenuse is $x$, not $x-Px$.",
+     "trap": "C11"
+    }
+   ],
+   "solution": "1. $x=Px+(x-Px)$ and the two parts are perpendicular: $(Px)^T(x-Px)=x^TP(I-P)x=0$.\n2. Pythagoras: $\\lVert x-Px\\rVert^2=13^2-5^2=144$.\n3. $\\lVert x-Px\\rVert=12$."
+  },
+  {
+   "id": "la-projection-13",
+   "skill": "la.projection",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "$P$ is the orthogonal projection matrix onto a subspace $S$ of $\\mathbb{R}^n$, where $S\\neq\\{0\\}$ and $S\\neq\\mathbb{R}^n$. Let $R=2P-I$. Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$R$ is an orthogonal matrix",
+     "correct": true,
+     "why": "$R^TR=(2P-I)^2=4P^2-4P+I=I$, using $P^2=P=P^T$. $R$ is the reflection across $S$."
+    },
+    {
+     "text": "$P$ is an orthogonal matrix",
+     "correct": false,
+     "why": "Name mix-up. An orthogonal matrix needs $P^TP=I$, but $P^TP=P^2=P\\neq I$; $P$ is singular, e.g. $\\operatorname{diag}(1,0)$.",
+     "trap": "C10"
+    },
+    {
+     "text": "$I-P$ is the orthogonal projection matrix onto $S^\\perp$",
+     "correct": true,
+     "why": "$(I-P)^2=I-2P+P^2=I-P$, it is symmetric, and it keeps exactly the part of $x$ perpendicular to $S$."
+    },
+    {
+     "text": "$Rx=x$ for every $x$ in $S$",
+     "correct": true,
+     "why": "For $x\\in S$, $Px=x$, so $Rx=2x-x=x$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Projection: $P^2=P=P^T$, and $Px=x$ on $S$, $Px=0$ on $S^\\perp$.\n2. $R=2P-I$ keeps $S$ ($Rx=x$) and flips $S^\\perp$ ($Rx=-x$): $R^TR=4P^2-4P+I=I$, so $R$ is orthogonal.\n3. $P$ itself is not: $P^TP=P\\neq I$ because $S\\neq\\mathbb{R}^n$. $I-P$ projects onto $S^\\perp$."
+  },
+  {
+   "id": "la-orthogonal-06",
+   "skill": "la.orthogonal",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Which of the following matrices is orthogonal?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$",
+     "correct": false,
+     "why": "The columns are perpendicular, but each has length $\\sqrt2$, so $Q^TQ=2I$. Orthogonal means ortho**normal** columns.",
+     "trap": "C1"
+    },
+    {
+     "text": "$\\dfrac1{\\sqrt2}\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$",
+     "correct": true,
+     "why": "Columns $\\tfrac1{\\sqrt2}(1,1)^T$ and $\\tfrac1{\\sqrt2}(1,-1)^T$ have length $1$ and dot product $0$, so $Q^TQ=I$."
+    },
+    {
+     "text": "$\\dfrac12\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$",
+     "correct": false,
+     "why": "Divided by $\\lVert\\text{column}\\rVert^2=2$ instead of $\\lVert\\text{column}\\rVert=\\sqrt2$: the columns now have length $\\tfrac1{\\sqrt2}$ and $Q^TQ=\\tfrac12I$.",
+     "trap": "C4"
+    },
+    {
+     "text": "$\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$",
+     "correct": false,
+     "why": "$\\det=1$ is necessary, not sufficient. The columns have dot product $1$ and the second column has length $\\sqrt2$.",
+     "trap": "C1"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Test: $Q^TQ=I$, i.e. columns of length $1$ that are mutually perpendicular.\n2. $(1,1)^T$ and $(1,-1)^T$ are perpendicular with length $\\sqrt2$, so the scale must be $\\tfrac1{\\sqrt2}$.\n3. $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ fails both tests even though its determinant is $1$."
+  },
+  {
+   "id": "la-orthogonal-07",
+   "skill": "la.orthogonal",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "$Q$ is a real $3\\times3$ orthogonal matrix and $x=(2,3,6)^T$. Find $\\lVert Qx\\rVert$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 7,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 49,
+     "why": "Gave $\\lVert x\\rVert^2=4+9+36$ and forgot the square root.",
+     "trap": "C4"
+    },
+    {
+     "value": 11,
+     "why": "Added the components $2+3+6$; the length is $\\sqrt{2^2+3^2+6^2}$.",
+     "trap": "C3"
+    }
+   ],
+   "solution": "1. $\\lVert Qx\\rVert^2=x^TQ^TQx=x^Tx$, so $Q$ does not change the length.\n2. $\\lVert Qx\\rVert=\\lVert x\\rVert=\\sqrt{4+9+36}=7$."
+  },
+  {
+   "id": "la-orthogonal-08",
+   "skill": "la.orthogonal",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $Q=\\dfrac1{13}\\begin{pmatrix}5&-12\\\\12&5\\end{pmatrix}$ and $b=(13,26)^T$. If $Qx=b$, find the first component of $x$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 29,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": -19,
+     "why": "Multiplied by $Q$ instead of $Q^T$: $Qb=(-19,22)^T$. The inverse of an orthogonal matrix is its transpose.",
+     "trap": "C2"
+    },
+    {
+     "value": -2,
+     "why": "Gave the second component of $x=(29,-2)^T$.",
+     "trap": "C6"
+    },
+    {
+     "value": 377,
+     "why": "Forgot the factor $\\tfrac1{13}$: $5\\cdot13+12\\cdot26$.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. Columns of $Q$ are orthonormal ($25+144=169$, dot product $0$), so $Q^{-1}=Q^T$.\n2. $x=Q^Tb=\\dfrac1{13}\\begin{pmatrix}5&12\\\\-12&5\\end{pmatrix}\\begin{pmatrix}13\\\\26\\end{pmatrix}=\\begin{pmatrix}5+24\\\\-12+10\\end{pmatrix}=\\begin{pmatrix}29\\\\-2\\end{pmatrix}$.\n3. First component $29$. Check: $\\lVert x\\rVert^2=845=\\lVert b\\rVert^2$."
+  },
+  {
+   "id": "la-orthogonal-09",
+   "skill": "la.orthogonal",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Which of the following can be the set of eigenvalues of a real $3\\times3$ orthogonal matrix?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\{2,\\ \\tfrac12,\\ 1\\}$",
+     "correct": false,
+     "why": "The product is $1$, so $\\det=1$ fits, but every eigenvalue must itself have $|\\lambda|=1$; $\\lambda=2$ would double the length of its eigenvector.",
+     "trap": "C1"
+    },
+    {
+     "text": "$\\{1,\\ -1,\\ 0\\}$",
+     "correct": false,
+     "why": "Eigenvalue $0$ makes the matrix singular, but $\\det Q=\\pm1$.",
+     "trap": "C8"
+    },
+    {
+     "text": "$\\{1,\\ 1+i,\\ 1-i\\}$",
+     "correct": false,
+     "why": "A conjugate pair, but $|1\\pm i|=\\sqrt2\\neq1$.",
+     "trap": "C4"
+    },
+    {
+     "text": "$\\{1,\\ i,\\ -i\\}$",
+     "correct": true,
+     "why": "All have $|\\lambda|=1$ and the complex ones form a conjugate pair: rotation by $90^\\circ$ about an axis, $\\begin{pmatrix}0&-1&0\\\\1&0&0\\\\0&0&1\\end{pmatrix}$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\lVert Qv\\rVert=\\lVert v\\rVert$ forces $|\\lambda|=1$ for every eigenvalue.\n2. Check moduli: $|2|=2$, $|0|=0$, $|1\\pm i|=\\sqrt2$ all fail; $|1|=|i|=|-i|=1$ passes.\n3. $\\{1,i,-i\\}$ is realised by a $90^\\circ$ rotation about the $z$-axis."
+  },
+  {
+   "id": "la-orthogonal-10",
+   "skill": "la.orthogonal",
+   "type": "MSQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "$Q$ is a real orthogonal $n\\times n$ matrix ($n\\ge2$) and $x,y\\in\\mathbb{R}^n$. Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$Qx=x$ for every $x$",
+     "correct": false,
+     "why": "The length is preserved, not the vector itself. Rotation by $90^\\circ$ sends $(1,0)^T$ to $(0,1)^T$.",
+     "trap": "C1"
+    },
+    {
+     "text": "$(Qx)^T(Qy)=x^Ty$",
+     "correct": true,
+     "why": "$(Qx)^T(Qy)=x^TQ^TQy=x^Ty$: dot products, and so angles, are preserved."
+    },
+    {
+     "text": "The rows of $Q$ are orthonormal",
+     "correct": true,
+     "why": "$Q^T=Q^{-1}$ gives $QQ^T=I$ as well, so the rows are orthonormal just like the columns."
+    },
+    {
+     "text": "$\\lVert Qx+Qy\\rVert=\\lVert x\\rVert+\\lVert y\\rVert$",
+     "correct": false,
+     "why": "$\\lVert Q(x+y)\\rVert=\\lVert x+y\\rVert$, which is not $\\lVert x\\rVert+\\lVert y\\rVert$ in general: $x=e_1$, $y=e_2$ gives $\\sqrt2\\neq2$.",
+     "trap": "C3"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $Q^TQ=I$ preserves dot products: $(Qx)^T(Qy)=x^Ty$, hence lengths and angles.\n2. $QQ^T=I$ also holds, so rows are orthonormal.\n3. Preserving length does not mean $Qx=x$, and $\\lVert x+y\\rVert\\neq\\lVert x\\rVert+\\lVert y\\rVert$ in general."
+  },
+  {
+   "id": "la-orthogonal-11",
+   "skill": "la.orthogonal",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "$Q$ is a real $3\\times3$ orthogonal matrix with $\\det Q=-1$. Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$-1$ is an eigenvalue of $Q$",
+     "correct": true,
+     "why": "Real eigenvalues are $\\pm1$; complex ones come in conjugate pairs with product $|\\lambda|^2=1$. A product of $-1$ over three eigenvalues forces a real eigenvalue $-1$."
+    },
+    {
+     "text": "$Q^2=I$",
+     "correct": false,
+     "why": "Assumed every orthogonal matrix with $\\det=-1$ is a pure reflection. $Q=\\begin{pmatrix}0&-1&0\\\\1&0&0\\\\0&0&-1\\end{pmatrix}$ has $\\det=-1$ but $Q^2=\\operatorname{diag}(-1,-1,1)$.",
+     "trap": "C1"
+    },
+    {
+     "text": "All eigenvalues of $Q$ are real",
+     "correct": false,
+     "why": "$Q=\\begin{pmatrix}0&-1&0\\\\1&0&0\\\\0&0&-1\\end{pmatrix}$ has eigenvalues $i,-i,-1$. Only $|\\lambda|=1$ is guaranteed.",
+     "trap": "C1"
+    },
+    {
+     "text": "$\\det(Q^{-1})=-1$",
+     "correct": true,
+     "why": "$\\det(Q^{-1})=1/\\det Q=-1$ (also $Q^{-1}=Q^T$ has the same determinant as $Q$)."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\det Q=$ product of the three eigenvalues $=-1$, each with $|\\lambda|=1$.\n2. Either all three are real ($\\pm1$, an odd number of $-1$), or one is real and the other two are a pair $\\lambda,\\bar\\lambda$ with product $1$; in both cases $-1$ is an eigenvalue.\n3. Counter-example for the false ones: $\\begin{pmatrix}0&-1&0\\\\1&0&0\\\\0&0&-1\\end{pmatrix}$ (eigenvalues $\\pm i,-1$; square $\\neq I$)."
+  },
+  {
+   "id": "la-definiteness-06",
+   "skill": "la.definiteness",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "The quadratic form $Q(x,y,z)=2x^2-y^2+5z^2+6xy-8xz+10yz$ is written as $\\mathbf{x}^TA\\mathbf{x}$ with $A$ symmetric and $\\mathbf{x}=(x,y,z)^T$. Find the entry $a_{13}$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": -4,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": -8,
+     "why": "Put the full $xz$ coefficient off the diagonal. It is shared by $a_{13}$ and $a_{31}$, so each gets half.",
+     "trap": "C4"
+    },
+    {
+     "value": 4,
+     "why": "Dropped the minus sign of the $-8xz$ term.",
+     "trap": "C11"
+    },
+    {
+     "value": 5,
+     "why": "Read off $a_{33}$ (the $z^2$ coefficient) or $a_{23}$; $a_{13}$ comes from the $xz$ term.",
+     "trap": "C10"
+    }
+   ],
+   "solution": "1. In $\\mathbf{x}^TA\\mathbf{x}$ the $xz$ term is $(a_{13}+a_{31})xz=2a_{13}xz$.\n2. $2a_{13}=-8\\Rightarrow a_{13}=-4$.\n3. Full matrix: $A=\\begin{pmatrix}2&3&-4\\\\3&-1&5\\\\-4&5&5\\end{pmatrix}$."
+  },
+  {
+   "id": "la-definiteness-07",
+   "skill": "la.definiteness",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "The quadratic form $Q(x,y)=-2x^2+4xy-3y^2$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "negative definite",
+     "correct": true,
+     "why": "Matrix $\\begin{pmatrix}-2&2\\\\2&-3\\end{pmatrix}$: $\\det=6-4=2>0$ and $a_{11}<0$, so both eigenvalues are negative. Indeed $Q=-2(x-y)^2-y^2$."
+    },
+    {
+     "text": "positive definite",
+     "correct": false,
+     "why": "Looked only at $\\det=2>0$. That says both eigenvalues have the same sign; $a_{11}=-2<0$ makes them negative ($Q(1,0)=-2$).",
+     "trap": "C11"
+    },
+    {
+     "text": "indefinite",
+     "correct": false,
+     "why": "Did not halve the cross term: $\\begin{pmatrix}-2&4\\\\4&-3\\end{pmatrix}$ has $\\det=-10$. The correct off-diagonal entry is $2$.",
+     "trap": "C4"
+    },
+    {
+     "text": "negative semidefinite but not negative definite",
+     "correct": false,
+     "why": "That needs $\\det=0$. Here $\\det=2>0$, so $Q=0$ only at the origin.",
+     "trap": "C5"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Symmetric matrix: $\\begin{pmatrix}-2&2\\\\2&-3\\end{pmatrix}$ ($4xy$ split as $2+2$).\n2. $\\det=6-4=2>0$: eigenvalues have the same sign. Trace $=-5<0$: both negative.\n3. Negative definite. Check: $Q=-2(x-y)^2-y^2<0$ for $(x,y)\\neq(0,0)$."
+  },
+  {
+   "id": "la-definiteness-08",
+   "skill": "la.definiteness",
+   "type": "MSQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Which statements about real symmetric matrices are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "If every entry of $A$ is positive, then $A$ is positive definite",
+     "correct": false,
+     "why": "$\\begin{pmatrix}2&3\\\\3&2\\end{pmatrix}$ has $\\det=-5$, eigenvalues $5$ and $-1$: indefinite.",
+     "trap": "C1"
+    },
+    {
+     "text": "If $A$ is positive definite, then every diagonal entry of $A$ is positive",
+     "correct": true,
+     "why": "$a_{ii}=e_i^TAe_i>0$, because $x^TAx>0$ for every $x\\neq0$."
+    },
+    {
+     "text": "$B^TB$ is positive definite for every real $3\\times2$ matrix $B$",
+     "correct": false,
+     "why": "Only positive semidefinite in general. If both columns are $(1,1,1)^T$, $B^TB=\\begin{pmatrix}3&3\\\\3&3\\end{pmatrix}$ is singular; PD needs independent columns.",
+     "trap": "C1"
+    },
+    {
+     "text": "If $A$ is positive definite, then $A^{-1}$ exists and is positive definite",
+     "correct": true,
+     "why": "All eigenvalues of $A$ are $>0$, so none is $0$, and $A^{-1}$ (also symmetric) has eigenvalues $1/\\lambda>0$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. PD means $x^TAx>0$ for all $x\\neq0$, i.e. all eigenvalues $>0$.\n2. So $a_{ii}=e_i^TAe_i>0$ and $A^{-1}$ has eigenvalues $1/\\lambda>0$.\n3. Positive entries are not enough ($\\det$ can be negative), and $B^TB$ is PD only when the columns of $B$ are independent."
+  },
+  {
+   "id": "la-definiteness-09",
+   "skill": "la.definiteness",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "For how many integer values of $c$ is the quadratic form $Q(x,y)=x^2+c\\,xy+9y^2$ positive definite?",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 11,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 5,
+     "why": "Did not halve the cross term: used $\\begin{pmatrix}1&c\\\\c&9\\end{pmatrix}$, giving $c^2<9$.",
+     "trap": "C4"
+    },
+    {
+     "value": 13,
+     "why": "Counted $c=\\pm6$ too. There $\\det=0$ and $Q=(x\\pm3y)^2$ is only positive semidefinite.",
+     "trap": "C5"
+    },
+    {
+     "value": 6,
+     "why": "Counted only $c=0,1,\\dots,5$ and forgot the negative values $-5,\\dots,-1$.",
+     "trap": "C11"
+    }
+   ],
+   "solution": "1. Matrix $\\begin{pmatrix}1&c/2\\\\c/2&9\\end{pmatrix}$.\n2. PD $\\iff1>0$ and $\\det=9-\\dfrac{c^2}{4}>0\\iff c^2<36\\iff|c|<6$.\n3. Integers $-5,-4,\\dots,5$: $11$ values."
+  },
+  {
+   "id": "la-definiteness-10",
+   "skill": "la.definiteness",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $A=\\begin{pmatrix}1&3\\\\3&1\\end{pmatrix}$ and let $c$ be a real number. The matrix $A+cI$ is positive definite exactly when",
+   "figure": null,
+   "options": [
+    {
+     "text": "$c>-1$",
+     "correct": false,
+     "why": "Only made the diagonal entries $1+c$ positive. That is necessary, not sufficient: $c=0$ gives $A$ itself, with $\\det=-8$.",
+     "trap": "C1"
+    },
+    {
+     "text": "$c\\ge2$",
+     "correct": false,
+     "why": "At $c=2$ the smallest eigenvalue is exactly $0$: $\\begin{pmatrix}3&3\\\\3&3\\end{pmatrix}$ is only positive semidefinite.",
+     "trap": "C5"
+    },
+    {
+     "text": "$c>2$",
+     "correct": true,
+     "why": "Eigenvalues of $A$ are $4$ and $-2$; $A+cI$ has $4+c$ and $-2+c$, both positive iff $c>2$."
+    },
+    {
+     "text": "$c>-2$",
+     "correct": false,
+     "why": "Sign slip: the smallest eigenvalue is $-2$, so the condition is $-2+c>0$, i.e. $c>2$.",
+     "trap": "C11"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Eigenvalues of $A$: $1+3=4$ and $1-3=-2$.\n2. Adding $cI$ shifts each eigenvalue by $c$: $4+c$ and $-2+c$.\n3. PD needs both $>0$: $c>2$. Check by minors: $1+c>0$ and $(1+c)^2-9>0$."
+  },
+  {
+   "id": "la-definiteness-11",
+   "skill": "la.definiteness",
+   "type": "MSQ",
+   "marks": 1,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Which of the following matrices are positive semidefinite?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\begin{pmatrix}1&-1\\\\-1&1\\end{pmatrix}$",
+     "correct": true,
+     "why": "$x^TAx=(x_1-x_2)^2\\ge0$; eigenvalues $2$ and $0$. Negative off-diagonal entries do not matter."
+    },
+    {
+     "text": "$\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$",
+     "correct": false,
+     "why": "Non-negative entries do not help: $\\det=-1$, eigenvalues $1$ and $-1$; $x=(1,-1)^T$ gives $x^TAx=-2$.",
+     "trap": "C10"
+    },
+    {
+     "text": "$\\begin{pmatrix}4&2\\\\2&1\\end{pmatrix}$",
+     "correct": true,
+     "why": "$x^TAx=(2x_1+x_2)^2\\ge0$; eigenvalues $5$ and $0$."
+    },
+    {
+     "text": "$\\begin{pmatrix}0&0\\\\0&-1\\end{pmatrix}$",
+     "correct": false,
+     "why": "Both leading minors are $0$, but leading minors $\\ge0$ do not prove PSD: $x=(0,1)^T$ gives $-1$. Eigenvalues $0$ and $-1$.",
+     "trap": "C1"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. PSD $\\iff$ all eigenvalues $\\ge0$. For $2\\times2$: $\\det\\ge0$ **and** trace $\\ge0$.\n2. $\\begin{pmatrix}4&2\\\\2&1\\end{pmatrix}$: $\\det0$, trace $5$. $\\begin{pmatrix}1&-1\\\\-1&1\\end{pmatrix}$: $\\det0$, trace $2$. Both PSD.\n3. $\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$: $\\det=-1$ (indefinite). $\\begin{pmatrix}0&0\\\\0&-1\\end{pmatrix}$: trace $-1$ (eigenvalue $-1$)."
+  },
+  {
+   "id": "la-rayleigh-06",
+   "skill": "la.rayleigh",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "$A$ is a real symmetric $3\\times3$ matrix with eigenvalues $2,3,7$. Which value can $x^TAx$ **not** take for a unit vector $x$?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$1.5$",
+     "correct": true,
+     "why": "$x^TAx\\ge\\lambda_{\\min}=2$ for every unit $x$, so $1.5$ is impossible."
+    },
+    {
+     "text": "$7$",
+     "correct": false,
+     "why": "Thought the upper bound is strict. $\\lambda_{\\max}=7$ is attained at its unit eigenvector.",
+     "trap": "C5"
+    },
+    {
+     "text": "$5$",
+     "correct": false,
+     "why": "Thought only eigenvalues can occur. On unit vectors $x^TAx$ is a weighted average of $2,3,7$ and takes every value in $[2,7]$.",
+     "trap": "C1"
+    },
+    {
+     "text": "$2$",
+     "correct": false,
+     "why": "Thought the lower bound is strict. $\\lambda_{\\min}=2$ is attained at its unit eigenvector.",
+     "trap": "C5"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. With orthonormal eigenvectors, $x=c_1v_1+c_2v_2+c_3v_3$, $c_1^2+c_2^2+c_3^2=1$, and $x^TAx=2c_1^2+3c_2^2+7c_3^2$.\n2. This is a weighted average of $2,3,7$: every value in $[2,7]$ occurs, nothing outside.\n3. $1.5<\\lambda_{\\min}=2$, so it cannot occur."
+  },
+  {
+   "id": "la-rayleigh-07",
+   "skill": "la.rayleigh",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $A=\\begin{pmatrix}4&1\\\\1&2\\end{pmatrix}$ and $x=(1,2)^T$. Find the Rayleigh quotient $R(x)=\\dfrac{x^TAx}{x^Tx}$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 3.2,
+    "tol": 0.01
+   },
+   "traps": [
+    {
+     "value": 16,
+     "why": "Gave $x^TAx$ and did not divide by $x^Tx=5$; $x$ is not a unit vector.",
+     "trap": "C4"
+    },
+    {
+     "value": 7.155,
+     "why": "Divided by $\\lVert x\\rVert=\\sqrt5$ instead of $\\lVert x\\rVert^2=5$.",
+     "trap": "C4"
+    },
+    {
+     "value": 4.414,
+     "why": "Gave $\\lambda_{\\max}=3+\\sqrt2$, the maximum of $R$. The question asks for $R$ at the given $x$.",
+     "trap": "C3"
+    }
+   ],
+   "solution": "1. $Ax=(4+2,\\ 1+4)^T=(6,5)^T$.\n2. $x^TAx=1\\cdot6+2\\cdot5=16$ and $x^Tx=1+4=5$.\n3. $R(x)=16/5=3.2$, which lies between $\\lambda_{\\min}=3-\\sqrt2$ and $\\lambda_{\\max}=3+\\sqrt2$."
+  },
+  {
+   "id": "la-rayleigh-08",
+   "skill": "la.rayleigh",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $A=\\begin{pmatrix}5&2&0\\\\2&5&0\\\\0&0&4\\end{pmatrix}$. Find the maximum of $x^TAx$ over unit vectors $x\\in\\mathbb{R}^3$ that are orthogonal to $(1,1,0)^T$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 4,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 7,
+     "why": "Ignored the constraint: $\\lambda_{\\max}=7$ belongs to the eigenvector $(1,1,0)^T$, which is exactly the excluded direction.",
+     "trap": "C6"
+    },
+    {
+     "value": 5,
+     "why": "Took the largest diagonal entry; $e_1$ and $e_2$ are not orthogonal to $(1,1,0)^T$.",
+     "trap": "C10"
+    },
+    {
+     "value": 3,
+     "why": "Took the other eigenvalue of the $2\\times2$ block, $5-2$, and forgot the direction $(0,0,1)^T$ with eigenvalue $4$.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. Eigenpairs: $7\\leftrightarrow(1,1,0)^T$, $3\\leftrightarrow(1,-1,0)^T$, $4\\leftrightarrow(0,0,1)^T$.\n2. $x\\perp(1,1,0)^T$ means $x=c_2\\tfrac1{\\sqrt2}(1,-1,0)^T+c_3(0,0,1)^T$ with $c_2^2+c_3^2=1$, so $x^TAx=3c_2^2+4c_3^2$.\n3. Maximum $=4$, at $x=(0,0,1)^T$."
+  },
+  {
+   "id": "la-rayleigh-09",
+   "skill": "la.rayleigh",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Let $A=\\begin{pmatrix}1&4\\\\0&1\\end{pmatrix}$ (not symmetric). The maximum of $x^TAx$ over unit vectors $x\\in\\mathbb{R}^2$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$1$",
+     "correct": false,
+     "why": "Used the eigenvalues of the triangular $A$ (both $1$). The rule $\\max=\\lambda_{\\max}$ applies to the **symmetric** matrix of the form.",
+     "trap": "C9"
+    },
+    {
+     "text": "$3$",
+     "correct": true,
+     "why": "$x^TAx=x_1^2+4x_1x_2+x_2^2$ has symmetric matrix $\\begin{pmatrix}1&2\\\\2&1\\end{pmatrix}$ with eigenvalues $3$ and $-1$."
+    },
+    {
+     "text": "$5$",
+     "correct": false,
+     "why": "Put the full cross coefficient $4$ on both sides: $\\begin{pmatrix}1&4\\\\4&1\\end{pmatrix}$ has $\\lambda_{\\max}=5$. The cross term must be halved.",
+     "trap": "C4"
+    },
+    {
+     "text": "$6$",
+     "correct": false,
+     "why": "Plugged in $x=(1,1)^T$, which has $\\lVert x\\rVert^2=2$, not $1$. Dividing by $2$ gives $3$.",
+     "trap": "C4"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $x^TAx=x_1^2+4x_1x_2+x_2^2$.\n2. Symmetric matrix of this form: $\\tfrac12(A+A^T)=\\begin{pmatrix}1&2\\\\2&1\\end{pmatrix}$, eigenvalues $1\\pm2$.\n3. Maximum on the unit circle $=\\lambda_{\\max}=3$, at $x=\\tfrac1{\\sqrt2}(1,1)^T$."
+  },
+  {
+   "id": "la-rayleigh-10",
+   "skill": "la.rayleigh",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Consider $f(x,y)=4x^2+4xy+y^2$ on the unit circle $x^2+y^2=1$. Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "The maximum of $f$ is attained at $(x,y)=(2,1)$",
+     "correct": false,
+     "why": "Right direction, but $(2,1)$ is not on the unit circle ($f=25$ there). The maximiser is $\\tfrac1{\\sqrt5}(2,1)$.",
+     "trap": "C4"
+    },
+    {
+     "text": "$f(x,y)>0$ at every point of the unit circle",
+     "correct": false,
+     "why": "The matrix $\\begin{pmatrix}4&2\\\\2&1\\end{pmatrix}$ has $\\det=0$, so $\\lambda_{\\min}=0$: $f=0$ at $\\tfrac1{\\sqrt5}(1,-2)$. The form is only positive semidefinite.",
+     "trap": "C5"
+    },
+    {
+     "text": "The maximum of $f$ is $5$",
+     "correct": true,
+     "why": "Matrix $\\begin{pmatrix}4&2\\\\2&1\\end{pmatrix}$: trace $5$, $\\det0$, eigenvalues $5$ and $0$; the maximum is $\\lambda_{\\max}=5$."
+    },
+    {
+     "text": "The maximum of $f$ is $\\dfrac{5+\\sqrt{73}}{2}$",
+     "correct": false,
+     "why": "Did not halve the cross term: $\\begin{pmatrix}4&4\\\\4&1\\end{pmatrix}$ has $\\lambda^2-5\\lambda-12=0$. The off-diagonal entry is $2$.",
+     "trap": "C4"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Symmetric matrix: $\\begin{pmatrix}4&2\\\\2&1\\end{pmatrix}$; trace $5$, $\\det=0$, eigenvalues $5$ and $0$.\n2. Maximum $5$ at the unit eigenvector $\\tfrac1{\\sqrt5}(2,1)$; minimum $0$ at $\\tfrac1{\\sqrt5}(1,-2)$.\n3. Check: $f=(2x+y)^2$, and $(2\\cdot2+1)^2/5=5$."
+  },
+  {
+   "id": "la-rayleigh-11",
+   "skill": "la.rayleigh",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "A two-feature data set has covariance matrix $S=\\begin{pmatrix}4&2\\\\2&7\\end{pmatrix}$. The variance of the data along a unit direction $w$ is $w^TSw$. The largest possible variance along any unit direction is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$7$",
+     "correct": false,
+     "why": "Largest diagonal entry: that is the variance along $e_2$ only. A tilted direction does better.",
+     "trap": "C10"
+    },
+    {
+     "text": "$11$",
+     "correct": false,
+     "why": "That is the trace, the total variance $\\lambda_1+\\lambda_2$, not the variance along one direction.",
+     "trap": "C3"
+    },
+    {
+     "text": "$3$",
+     "correct": false,
+     "why": "That is $\\lambda_{\\min}$, the smallest variance along any direction.",
+     "trap": "C2"
+    },
+    {
+     "text": "$8$",
+     "correct": true,
+     "why": "$\\lambda^2-11\\lambda+24=0$ gives $\\lambda=8,3$; the maximum of $w^TSw$ over unit $w$ is $\\lambda_{\\max}=8$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\max_{\\lVert w\\rVert=1}w^TSw=\\lambda_{\\max}(S)$.\n2. Trace $11$, $\\det=28-4=24$: $\\lambda^2-11\\lambda+24=(\\lambda-8)(\\lambda-3)$.\n3. Largest variance $=8$ (the first principal direction); the smallest is $3$."
+  },
+  {
+   "id": "la-lu-07",
+   "skill": "la.lu",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "$A=LU$ with $L=\\begin{pmatrix}1&0&0\\\\4&1&0\\\\-2&5&1\\end{pmatrix}$ and $U=\\begin{pmatrix}3&1&2\\\\0&-2&7\\\\0&0&5\\end{pmatrix}$. Find $\\det A$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": -30,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 30,
+     "why": "Dropped the minus sign of the pivot $u_{22}=-2$.",
+     "trap": "C11"
+    },
+    {
+     "value": 6,
+     "why": "Added the diagonal of $U$ ($3-2+5$, the trace) instead of multiplying it.",
+     "trap": "C3"
+    },
+    {
+     "value": 1,
+     "why": "Gave $\\det L$, which is always $1$ for a unit lower triangular $L$; $\\det A=\\det L\\cdot\\det U$.",
+     "trap": "C2"
+    }
+   ],
+   "solution": "1. $\\det A=\\det L\\cdot\\det U$, both triangular.\n2. $\\det L=1\\cdot1\\cdot1=1$ and $\\det U=3\\cdot(-2)\\cdot5=-30$.\n3. $\\det A=-30$. No need to multiply out $A$."
+  },
+  {
+   "id": "la-lu-08",
+   "skill": "la.lu",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "In the factorization $A=LU$ ($L$ unit lower triangular, $U$ upper triangular) of $A=\\begin{pmatrix}4&2\\\\-6&1\\end{pmatrix}$, the entry $l_{21}$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$-6$",
+     "correct": false,
+     "why": "Copied $a_{21}$ without dividing by the pivot $a_{11}=4$.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\tfrac32$",
+     "correct": false,
+     "why": "Sign slip: $L$ stores the multiplier itself, $a_{21}/a_{11}=-6/4$. The row operation is $R_2-(-\\tfrac32)R_1$.",
+     "trap": "C11"
+    },
+    {
+     "text": "$-\\tfrac23$",
+     "correct": false,
+     "why": "Inverted the ratio: used pivot/entry $=4/(-6)$ instead of entry/pivot.",
+     "trap": "C2"
+    },
+    {
+     "text": "$-\\tfrac32$",
+     "correct": true,
+     "why": "$l_{21}=a_{21}/a_{11}=-6/4=-\\tfrac32$; then $u_{22}=1-(-\\tfrac32)(2)=4$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $l_{21}=\\dfrac{a_{21}}{a_{11}}=\\dfrac{-6}{4}=-\\dfrac32$.\n2. $R_2-(-\\tfrac32)R_1=(0,\\ 1+3)=(0,4)$, so $U=\\begin{pmatrix}4&2\\\\0&4\\end{pmatrix}$.\n3. Check: $l_{21}u_{11}=-\\tfrac32\\cdot4=-6=a_{21}$ and $l_{21}u_{12}+u_{22}=-3+4=1=a_{22}$."
+  },
+  {
+   "id": "la-lu-09",
+   "skill": "la.lu",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "In the Doolittle factorization $A=LU$ ($L$ unit lower triangular) of $$A=\\begin{pmatrix}1&2&1\\\\3&8&5\\\\2&10&9\\end{pmatrix},$$ the multiplier $l_{32}$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\tfrac54$",
+     "correct": false,
+     "why": "Used the original entries, $a_{32}/a_{22}=10/8$. After column 1 is cleared the rows are $(0,2,2)$ and $(0,6,7)$.",
+     "trap": "C6"
+    },
+    {
+     "text": "$3$",
+     "correct": true,
+     "why": "After column 1: $R_2=(0,2,2)$ and $R_3=(0,6,7)$, so $l_{32}=6/2=3$."
+    },
+    {
+     "text": "$2$",
+     "correct": false,
+     "why": "That is $l_{31}=a_{31}/a_{11}$, the multiplier for column 1.",
+     "trap": "C2"
+    },
+    {
+     "text": "$-3$",
+     "correct": false,
+     "why": "Stored the negative of the multiplier; $L$ holds $+$(entry)/(pivot).",
+     "trap": "C11"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Column 1: $l_{21}=3$, $l_{31}=2$. $R_2-3R_1=(0,2,2)$, $R_3-2R_1=(0,6,7)$.\n2. Column 2: $l_{32}=6/2=3$, and $R_3-3R_2=(0,0,1)$.\n3. $U=\\begin{pmatrix}1&2&1\\\\0&2&2\\\\0&0&1\\end{pmatrix}$; check $\\det A=1\\cdot2\\cdot1=2$."
+  },
+  {
+   "id": "la-lu-10",
+   "skill": "la.lu",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Solve $Ax=b$ where $A=LU$ with $L=\\begin{pmatrix}1&0&0\\\\3&1&0\\\\-2&1&1\\end{pmatrix}$, $U=\\begin{pmatrix}1&2&1\\\\0&1&-2\\\\0&0&2\\end{pmatrix}$ and $b=(4,16,-6)^T$. Find $x_1$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 1,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": -13,
+     "why": "Skipped the forward step and solved $Ux=b$ directly: $x_3=-3$, $x_2=10$, $x_1=-13$.",
+     "trap": "C6"
+    },
+    {
+     "value": 4,
+     "why": "Stopped after forward substitution and gave $y_1$ from $Ly=b$; the back substitution $Ux=y$ is still to be done.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. Forward, $Ly=b$: $y_1=4$; $y_2=16-3\\cdot4=4$; $y_3=-6+2\\cdot4-4=-2$.\n2. Back, $Ux=y$: $2x_3=-2\\Rightarrow x_3=-1$; $x_2-2x_3=4\\Rightarrow x_2=2$; $x_1+2x_2+x_3=4\\Rightarrow x_1=1$.\n3. $x=(1,2,-1)^T$, so $x_1=1$."
+  },
+  {
+   "id": "la-lu-11",
+   "skill": "la.lu",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "For which value of $k$ does $A=\\begin{pmatrix}1&2&1\\\\2&k&3\\\\1&3&4\\end{pmatrix}$ have **no** factorization $A=LU$ ($L$ unit lower triangular, $U$ upper triangular) without row exchanges?",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 4,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 4.333,
+     "why": "Solved $\\det A=3k-13=0$. Singular is not the obstacle: at $k=\\tfrac{13}{3}$ the pivots are $1,\\tfrac13,0$ and $LU$ exists.",
+     "trap": "C1"
+    },
+    {
+     "value": 0,
+     "why": "Looked for a zero on the diagonal of $A$. The second pivot is $k-4$, not $k$.",
+     "trap": "C10"
+    }
+   ],
+   "solution": "1. Clear column 1: $R_2-2R_1=(0,\\ k-4,\\ 1)$ and $R_3-R_1=(0,\\ 1,\\ 3)$.\n2. The second pivot is $k-4$ and the entry below it is $1\\neq0$.\n3. If $k=4$ the pivot is $0$ with a non-zero entry below: elimination needs a row exchange, so no $LU$. For every other $k$ it goes through."
+  },
+  {
+   "id": "la-lu-12",
+   "skill": "la.lu",
+   "type": "MSQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "$A=LU$ with $L=\\begin{pmatrix}1&0\\\\-2&1\\end{pmatrix}$ and $U=\\begin{pmatrix}3&1\\\\0&4\\end{pmatrix}$. Which statements about $A$ are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$a_{22}=4$",
+     "correct": false,
+     "why": "Copied $u_{22}$. $a_{22}=l_{21}u_{12}+u_{22}=(-2)(1)+4=2$.",
+     "trap": "C6"
+    },
+    {
+     "text": "The first row of $A$ is $(3,\\ 1)$",
+     "correct": true,
+     "why": "Row 1 of $L$ is $(1,0)$, so row 1 of $A$ equals row 1 of $U$."
+    },
+    {
+     "text": "$a_{21}=-6$",
+     "correct": true,
+     "why": "$a_{21}=l_{21}u_{11}=(-2)(3)$: multiplier times pivot."
+    },
+    {
+     "text": "$\\det A=12$",
+     "correct": true,
+     "why": "$\\det L=1$ and $\\det U=3\\cdot4$. Check: $3\\cdot2-1\\cdot(-6)=12$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $A=LU=\\begin{pmatrix}3&1\\\\(-2)(3)&(-2)(1)+4\\end{pmatrix}=\\begin{pmatrix}3&1\\\\-6&2\\end{pmatrix}$.\n2. Row 1 of $A$ = row 1 of $U$; $a_{21}=l_{21}u_{11}$; $a_{22}=l_{21}u_{12}+u_{22}$.\n3. $\\det A=u_{11}u_{22}=12$."
+  },
+  {
+   "id": "la-svd-07",
+   "skill": "la.svd",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "The singular values of $A=\\begin{pmatrix}0&-4\\\\3&0\\end{pmatrix}$ are",
+   "figure": null,
+   "options": [
+    {
+     "text": "$16$ and $9$",
+     "correct": false,
+     "why": "These are the eigenvalues of $A^TA=\\operatorname{diag}(9,16)$; the singular values are their square roots.",
+     "trap": "C4"
+    },
+    {
+     "text": "$4$ and $3$",
+     "correct": true,
+     "why": "$A^TA=\\begin{pmatrix}9&0\\\\0&16\\end{pmatrix}$, so $\\sigma_1=\\sqrt{16}=4$ and $\\sigma_2=\\sqrt9=3$."
+    },
+    {
+     "text": "$-4$ and $3$",
+     "correct": false,
+     "why": "Read the entries with their signs. Singular values are never negative.",
+     "trap": "C11"
+    },
+    {
+     "text": "$\\sqrt{12}$ and $\\sqrt{12}$",
+     "correct": false,
+     "why": "Took $|\\lambda|$ of the eigenvalues $\\pm i\\sqrt{12}$ of $A$. $\\sigma=|\\lambda|$ holds for symmetric matrices; this $A$ is not symmetric.",
+     "trap": "C2"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $A^TA=\\begin{pmatrix}0&3\\\\-4&0\\end{pmatrix}\\begin{pmatrix}0&-4\\\\3&0\\end{pmatrix}=\\begin{pmatrix}9&0\\\\0&16\\end{pmatrix}$.\n2. $\\sigma_i=\\sqrt{\\lambda_i(A^TA)}$: $\\sigma_1=4$, $\\sigma_2=3$.\n3. Check: $\\sigma_1\\sigma_2=12=|\\det A|$."
+  },
+  {
+   "id": "la-svd-08",
+   "skill": "la.svd",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "A real $3\\times3$ matrix $A$ has singular values $4$, $3$ and $0.5$. Find $|\\det A|$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 6,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 7.5,
+     "why": "Added the singular values. The determinant goes with their product.",
+     "trap": "C3"
+    },
+    {
+     "value": 36,
+     "why": "Multiplied the squares $16\\cdot9\\cdot0.25$: that is $\\det(A^TA)=(\\det A)^2$.",
+     "trap": "C4"
+    }
+   ],
+   "solution": "1. $A=U\\Sigma V^T$ with $U,V$ orthogonal, so $|\\det U|=|\\det V|=1$.\n2. $|\\det A|=\\sigma_1\\sigma_2\\sigma_3=4\\cdot3\\cdot0.5=6$."
+  },
+  {
+   "id": "la-svd-09",
+   "skill": "la.svd",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "Find the largest singular value of $A=\\begin{pmatrix}1&2&0\\\\0&2&1\\end{pmatrix}$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 3,
+    "tol": 0.01
+   },
+   "traps": [
+    {
+     "value": 9,
+     "why": "Gave $\\lambda_{\\max}(AA^T)$ and forgot the square root.",
+     "trap": "C4"
+    },
+    {
+     "value": 2.236,
+     "why": "Took the length of a row, $\\sqrt{1+4}$. Row norms are singular values only when the rows are orthogonal; here their dot product is $4$.",
+     "trap": "C10"
+    },
+    {
+     "value": 2.828,
+     "why": "Took the largest column length, $\\sqrt{4+4}$. Column norms are singular values only when the columns are orthogonal.",
+     "trap": "C10"
+    }
+   ],
+   "solution": "1. $A$ is $2\\times3$, so use the smaller matrix $AA^T=\\begin{pmatrix}5&4\\\\4&5\\end{pmatrix}$ (same non-zero eigenvalues as $A^TA$).\n2. Eigenvalues: $5+4=9$ and $5-4=1$.\n3. $\\sigma_1=\\sqrt9=3$ (and $\\sigma_2=1$). Check: $\\sigma_1^2+\\sigma_2^2=10=\\sum a_{ij}^2$."
+  },
+  {
+   "id": "la-svd-10",
+   "skill": "la.svd",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "A real $2\\times2$ matrix $A$ has $\\det A=-6$ and $\\sum_{i,j}a_{ij}^2=13$. Its singular values are",
+   "figure": null,
+   "options": [
+    {
+     "text": "$9$ and $4$",
+     "correct": false,
+     "why": "Solved $s^2-13s+36=0$ for $s=\\sigma^2$ and forgot to take square roots.",
+     "trap": "C4"
+    },
+    {
+     "text": "$6$ and $1$",
+     "correct": false,
+     "why": "Matches the product $\\sigma_1\\sigma_2=6$ only; but $36+1\\neq13$. Both conditions are needed.",
+     "trap": "C6"
+    },
+    {
+     "text": "$3$ and $2$",
+     "correct": true,
+     "why": "$\\sigma_1\\sigma_2=|\\det A|=6$ and $\\sigma_1^2+\\sigma_2^2=\\sum a_{ij}^2=13$; e.g. $A=\\operatorname{diag}(3,-2)$."
+    },
+    {
+     "text": "$3$ and $-2$",
+     "correct": false,
+     "why": "Kept the sign of $\\det A$. Singular values are $\\ge0$; only $|\\det A|$ equals $\\sigma_1\\sigma_2$.",
+     "trap": "C11"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\sigma_1\\sigma_2=|\\det A|=6$ and $\\sigma_1^2+\\sigma_2^2=\\lVert A\\rVert_F^2=13$.\n2. So $\\sigma_1^2,\\sigma_2^2$ have sum $13$ and product $36$: they are $9$ and $4$.\n3. $\\sigma_1=3$, $\\sigma_2=2$."
+  },
+  {
+   "id": "la-svd-11",
+   "skill": "la.svd",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern",
+   "stem": "A real $3\\times3$ matrix $A$ has singular values $4,2,1$. Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$A^{-1}$ exists and has singular values $1,\\tfrac12,\\tfrac14$",
+     "correct": true,
+     "why": "No singular value is $0$, so $A$ is invertible, and $A^{-1}=V\\Sigma^{-1}U^T$ has singular values $1/\\sigma_i$."
+    },
+    {
+     "text": "$\\lVert Ax\\rVert\\ge\\lVert x\\rVert$ for every $x\\in\\mathbb{R}^3$",
+     "correct": true,
+     "why": "$\\lVert Ax\\rVert^2=x^TA^TAx\\ge\\lambda_{\\min}(A^TA)\\lVert x\\rVert^2=1\\cdot\\lVert x\\rVert^2$: the smallest stretch factor is $\\sigma_{\\min}=1$."
+    },
+    {
+     "text": "$\\det A=8$",
+     "correct": false,
+     "why": "Only $|\\det A|=4\\cdot2\\cdot1=8$ is fixed. $\\operatorname{diag}(4,2,-1)$ has these singular values and $\\det=-8$.",
+     "trap": "C11"
+    },
+    {
+     "text": "The eigenvalues of $A$ are $4,2,1$",
+     "correct": false,
+     "why": "True only for symmetric PSD $A$. $\\begin{pmatrix}0&-4&0\\\\2&0&0\\\\0&0&1\\end{pmatrix}$ has singular values $4,2,1$ but eigenvalues $\\pm i\\sqrt8$ and $1$.",
+     "trap": "C2"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. All $\\sigma_i>0$: rank 3, invertible; $A^{-1}=V\\Sigma^{-1}U^T$ gives singular values $\\tfrac14,\\tfrac12,1$.\n2. $\\sigma_{\\min}\\lVert x\\rVert\\le\\lVert Ax\\rVert\\le\\sigma_{\\max}\\lVert x\\rVert$, so $\\lVert Ax\\rVert\\ge\\lVert x\\rVert$.\n3. Singular values fix $|\\det A|=8$ but not its sign, and they are not the eigenvalues unless $A$ is symmetric PSD."
+  },
+  {
+   "id": "la-svd-12",
+   "skill": "la.svd",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern",
+   "stem": "$Q$ is a real $3\\times3$ orthogonal matrix. The singular values of $Q$ are",
+   "figure": null,
+   "options": [
+    {
+     "text": "$1,\\ 1,\\ 1$",
+     "correct": true,
+     "why": "$Q^TQ=I$ has eigenvalues $1,1,1$; their square roots are $1,1,1$. $Q$ stretches no direction."
+    },
+    {
+     "text": "$1,\\ 1,\\ -1$ if $\\det Q=-1$",
+     "correct": false,
+     "why": "Mixed up with eigenvalues and the sign of the determinant. Singular values are never negative.",
+     "trap": "C11"
+    },
+    {
+     "text": "$1,\\ 0,\\ 0$",
+     "correct": false,
+     "why": "That is a rank-one projection. An orthogonal matrix has rank $3$, so no singular value is $0$.",
+     "trap": "C2"
+    },
+    {
+     "text": "not fixed: they depend on the angle of rotation",
+     "correct": false,
+     "why": "The eigenvalues depend on the angle; the singular values do not, because $Q^TQ=I$ for every orthogonal $Q$.",
+     "trap": "C1"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\sigma_i=\\sqrt{\\lambda_i(Q^TQ)}$ and $Q^TQ=I_3$.\n2. So $\\sigma_1=\\sigma_2=\\sigma_3=1$, for every orthogonal $Q$ (rotation or reflection)."
+  }
+ ]
+}

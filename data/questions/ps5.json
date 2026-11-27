@@ -1,0 +1,1534 @@
+{
+ "area": "ps",
+ "skills": {},
+ "questions": [
+  {
+   "id": "ps-joint-pmf-06",
+   "skill": "ps.joint-pmf",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "The joint PMF of $X,Y$ is\n\n| | $Y=1$ | $Y=2$ | $Y=3$ |\n|---|---|---|---|\n| $X=0$ | 0.10 | 0.25 | 0.05 |\n| $X=1$ | 0.20 | $k$ | 0.15 |\n\n$P(X=1)$ equals",
+   "figure": null,
+   "options": [
+    {
+     "text": "0.35",
+     "correct": false,
+     "why": "Added only the known cells $0.20+0.15$ of the row and left out $k$.",
+     "trap": "C6"
+    },
+    {
+     "text": "0.60",
+     "correct": true,
+     "why": "All six cells sum to 1, so $k=0.25$; row sum $0.20+0.25+0.15$."
+    },
+    {
+     "text": "0.25",
+     "correct": false,
+     "why": "Found $k=1-0.75$ and stopped; $k$ is one cell, not the row total.",
+     "trap": "C6"
+    },
+    {
+     "text": "0.50",
+     "correct": false,
+     "why": "Summed the $Y=2$ column ($0.25+k$), which is $P(Y=2)$.",
+     "trap": "C2"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. The five known cells total $0.75$, so $k=0.25$.\n2. $P(X=1)=0.20+0.25+0.15=0.60$."
+  },
+  {
+   "id": "ps-joint-pmf-07",
+   "skill": "ps.joint-pmf",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$p(x,y)=\\dfrac{xy}{18}$ for $x\\in\\{1,2\\}$, $y\\in\\{1,2,3\\}$. Find $P(Y>X)$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.6111,
+    "tol": 0.002
+   },
+   "traps": [
+    {
+     "value": 0.5,
+     "why": "Counted 3 favourable cells out of 6; the cells are not equally likely.",
+     "trap": "C6"
+    },
+    {
+     "value": 0.8889,
+     "why": "Included the ties $(1,1)$ and $(2,2)$; the event $Y>X$ is strict.",
+     "trap": "C5"
+    },
+    {
+     "value": 0.1111,
+     "why": "Reversed the event: only the cell $(2,1)$ has $X>Y$.",
+     "trap": "C11"
+    }
+   ],
+   "solution": "1. Cells with $y>x$: $(1,2),(1,3),(2,3)$.\n2. $P=\\dfrac{2+3+6}{18}=\\dfrac{11}{18}\\approx0.611$."
+  },
+  {
+   "id": "ps-joint-pmf-08",
+   "skill": "ps.joint-pmf",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X$ and $Y$ take values in $\\{0,1\\}$ with $P(X=0)=0.3$, $P(Y=1\\mid X=0)=0.6$ and $P(Y=1\\mid X=1)=0.2$. $P(X=0\\mid Y=1)$ equals",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\frac{9}{16}$",
+     "correct": true,
+     "why": "Joint cells $p(0,1)=0.18$ and $p(1,1)=0.14$, so $0.18/0.32$."
+    },
+    {
+     "text": "0.18",
+     "correct": false,
+     "why": "Stopped at the joint cell $p(0,1)=0.3\\times0.6$ without dividing by $P(Y=1)$.",
+     "trap": "C6"
+    },
+    {
+     "text": "0.6",
+     "correct": false,
+     "why": "Took $P(X=0\\mid Y=1)$ to be the given $P(Y=1\\mid X=0)$; the conditional must be inverted.",
+     "trap": "C7"
+    },
+    {
+     "text": "0.32",
+     "correct": false,
+     "why": "That is the marginal $P(Y=1)=0.18+0.14$, only the denominator.",
+     "trap": "C6"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $p(0,1)=0.3(0.6)=0.18$, $p(1,1)=0.7(0.2)=0.14$.\n2. $P(Y=1)=0.32$.\n3. $P(X=0\\mid Y=1)=0.18/0.32=9/16$."
+  },
+  {
+   "id": "ps-joint-pmf-09",
+   "skill": "ps.joint-pmf",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "The joint PMF of $X,Y$ is\n\n| | $Y=0$ | $Y=1$ | $Y=2$ |\n|---|---|---|---|\n| $X=1$ | 0.05 | 0.25 | 0.10 |\n| $X=2$ | 0.25 | 0.05 | 0.30 |\n\nFind $P(X=2\\mid Y\\ge1)$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.5,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": 0.35,
+     "why": "Gave the joint $P(X=2,\\,Y\\ge1)=0.05+0.30$ without dividing by $P(Y\\ge1)$.",
+     "trap": "C6"
+    },
+    {
+     "value": 0.5833,
+     "why": "Divided by $P(X=2)=0.6$; that gives $P(Y\\ge1\\mid X=2)$.",
+     "trap": "C7"
+    },
+    {
+     "value": 0.75,
+     "why": "Used only the $Y=2$ column ($0.30/0.40$); the condition covers both $Y=1$ and $Y=2$.",
+     "trap": "C5"
+    },
+    {
+     "value": 0.6,
+     "why": "Ignored the condition and gave $P(X=2)$.",
+     "trap": "C7"
+    }
+   ],
+   "solution": "1. $P(Y\\ge1)=0.25+0.05+0.10+0.30=0.70$.\n2. $P(X=2,\\,Y\\ge1)=0.05+0.30=0.35$.\n3. Ratio $=0.35/0.70=\\frac12$."
+  },
+  {
+   "id": "ps-joint-pmf-10",
+   "skill": "ps.joint-pmf",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "The joint PMF of $X,Y$ is\n\n| | $Y=0$ | $Y=1$ | $Y=2$ |\n|---|---|---|---|\n| $X=0$ | 0.12 | 0.08 | 0.20 |\n| $X=1$ | 0.18 | 0.32 | 0.10 |\n\nWhich statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$X$ and $Y$ are independent, because $p(0,0)=P(X=0)\\,P(Y=0)$",
+     "correct": false,
+     "why": "One matching cell is not enough: $p(0,1)=0.08$ but $P(X=0)P(Y=1)=0.16$. Independence needs every cell to factor.",
+     "trap": "C1"
+    },
+    {
+     "text": "$P(X=1\\mid Y=1)=0.8$",
+     "correct": true,
+     "why": "$0.32/0.40=0.8$."
+    },
+    {
+     "text": "$P(Y=2\\mid X=0)=0.2$",
+     "correct": false,
+     "why": "That is the joint cell; the conditional is $0.20/0.40=0.5$.",
+     "trap": "C6"
+    },
+    {
+     "text": "$P(Y=1)=0.40$",
+     "correct": true,
+     "why": "Column sum $0.08+0.32$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Marginals: $P(X=0)=0.4$, $P(X=1)=0.6$; $P(Y=0),P(Y=1),P(Y=2)=0.30,0.40,0.30$.\n2. Cell $(0,1)$: $0.08\\ne0.4\\times0.40$, so $X,Y$ are dependent even though cell $(0,0)$ factors.\n3. Conditionals: divide the cell by the marginal of the given variable."
+  },
+  {
+   "id": "ps-joint-pmf-11",
+   "skill": "ps.joint-pmf",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$(X,Y)$ is equally likely to be any pair of integers $(x,y)$ with $1\\le x\\le y\\le4$; every other pair has probability 0. $P(X=2)$ equals",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\frac14$",
+     "correct": false,
+     "why": "Assumed $X$ is uniform on $\\{1,2,3,4\\}$; the support $x\\le y$ gives small $x$ more pairs.",
+     "trap": "C5"
+    },
+    {
+     "text": "$\\frac{3}{16}$",
+     "correct": false,
+     "why": "Used $1/16$ per pair as if all 16 pairs were allowed; only the 10 pairs with $x\\le y$ are.",
+     "trap": "C5"
+    },
+    {
+     "text": "$\\frac15$",
+     "correct": false,
+     "why": "Counted the pairs with $y=2$; that is $P(Y=2)=2/10$.",
+     "trap": "C2"
+    },
+    {
+     "text": "$\\frac{3}{10}$",
+     "correct": true,
+     "why": "10 allowed pairs, each $1/10$; those with $x=2$ are $(2,2),(2,3),(2,4)$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Allowed pairs: $4+3+2+1=10$, so each has probability $1/10$.\n2. $X=2$ goes with $y\\in\\{2,3,4\\}$: three pairs, so $P(X=2)=3/10$."
+  },
+  {
+   "id": "ps-uniform-area-06",
+   "skill": "ps.uniform-area",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X,Y$ are iid $U(0,1)$. $P(\\max(X,Y)\\le0.7)$ equals",
+   "figure": null,
+   "options": [
+    {
+     "text": "0.49",
+     "correct": true,
+     "why": "Both must be $\\le0.7$: the square $[0,0.7]^2$ has area $0.7^2$."
+    },
+    {
+     "text": "0.91",
+     "correct": false,
+     "why": "That is $P(\\min(X,Y)\\le0.7)=1-0.3^2$: at least one value below 0.7, not both.",
+     "trap": "C2"
+    },
+    {
+     "text": "0.70",
+     "correct": false,
+     "why": "Used one variable only; the max needs both $X\\le0.7$ and $Y\\le0.7$.",
+     "trap": "C6"
+    },
+    {
+     "text": "0.245",
+     "correct": false,
+     "why": "Halved the square as if the region were a triangle.",
+     "trap": "C3"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\max(X,Y)\\le0.7\\iff X\\le0.7$ and $Y\\le0.7$.\n2. Region: square of side 0.7, area $0.49$; total area 1."
+  },
+  {
+   "id": "ps-uniform-area-07",
+   "skill": "ps.uniform-area",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X,Y$ are iid $U(0,1)$. Find $P(0.5\\le X+Y\\le1.5)$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.75,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": 0.5,
+     "why": "Treated $X+Y$ as uniform on $(0,2)$: $(1.5-0.5)/2$. The sum has a triangular density.",
+     "trap": "C9"
+    },
+    {
+     "value": 0.875,
+     "why": "Removed only one corner triangle; both $X+Y<0.5$ and $X+Y>1.5$ lie outside.",
+     "trap": "C6"
+    },
+    {
+     "value": 0.25,
+     "why": "Gave the area of the two excluded corners, i.e. the complement.",
+     "trap": "C11"
+    }
+   ],
+   "solution": "1. Outside the band: triangle $x+y<0.5$ at $(0,0)$ and triangle $x+y>1.5$ at $(1,1)$, each with legs 0.5 and area $0.125$.\n2. $P=1-2(0.125)=0.75$."
+  },
+  {
+   "id": "ps-uniform-area-08",
+   "skill": "ps.uniform-area",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X,Y$ are iid $U(0,1)$. $P(Y\\le X^2)$ equals",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\frac12$",
+     "correct": false,
+     "why": "Assumed symmetry as for $Y\\le X$; the curve $y=x^2$ lies below the diagonal.",
+     "trap": "C10"
+    },
+    {
+     "text": "$\\frac14$",
+     "correct": false,
+     "why": "Plugged in the mean, $P(Y\\le0.5^2)$; the whole area under the curve is needed, not one point.",
+     "trap": "C3"
+    },
+    {
+     "text": "$\\frac13$",
+     "correct": true,
+     "why": "Area under $y=x^2$ on $[0,1]$: $\\int_0^1x^2\\,dx$."
+    },
+    {
+     "text": "$\\frac23$",
+     "correct": false,
+     "why": "Reversed region: that is the area above the curve, $P(Y>X^2)$.",
+     "trap": "C11"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Favourable region: under the curve $y=x^2$ inside the unit square.\n2. Area $=\\int_0^1x^2\\,dx=\\frac13$; total area 1."
+  },
+  {
+   "id": "ps-uniform-area-09",
+   "skill": "ps.uniform-area",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X\\sim U(0,3)$ and $Y\\sim U(0,2)$ are independent. Find $P(X+Y\\le2)$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.3333,
+    "tol": 0.002
+   },
+   "traps": [
+    {
+     "value": 0.6667,
+     "why": "Forgot the $\\frac12$ in the triangle area: $4/6$.",
+     "trap": "C3"
+    },
+    {
+     "value": 0.5,
+     "why": "Divided the triangle area 2 by 4, as if the sample space were the square $[0,2]^2$; the rectangle has area 6.",
+     "trap": "C5"
+    },
+    {
+     "value": 0.2222,
+     "why": "Divided by 9, as if both variables were $U(0,3)$.",
+     "trap": "C5"
+    }
+   ],
+   "solution": "1. Rectangle $[0,3]\\times[0,2]$, area 6.\n2. $x+y\\le2$: triangle with vertices $(0,0),(2,0),(0,2)$, area $\\frac12(2)(2)=2$.\n3. $P=2/6=1/3$."
+  },
+  {
+   "id": "ps-uniform-area-10",
+   "skill": "ps.uniform-area",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X,Y$ are iid $U(0,1)$. Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$P(X=Y)>0$",
+     "correct": false,
+     "why": "The diagonal is a line with zero area, so $P(X=Y)=0$ for continuous variables.",
+     "trap": "C5"
+    },
+    {
+     "text": "$P(X+Y>1)=P(X>Y)$",
+     "correct": true,
+     "why": "Each region is one half of the unit square (cut along a diagonal), so both equal $\\frac12$."
+    },
+    {
+     "text": "$P(|X-Y|\\le0.5)=0.5$",
+     "correct": false,
+     "why": "Took the half-width as the probability; outside the band are two triangles with legs 0.5, so $P=1-0.25=0.75$.",
+     "trap": "C3"
+    },
+    {
+     "text": "$P(X>0.5,\\ Y>0.5)=0.5$",
+     "correct": false,
+     "why": "Used only one of the two conditions; both must hold, so the region is the corner square of area $0.5^2=0.25$.",
+     "trap": "C6"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Each diagonal splits the square into halves: $P(X>Y)=P(X+Y>1)=\\frac12$.\n2. A line has zero area: $P(X=Y)=0$.\n3. $|X-Y|\\le0.5$: $1-2\\cdot\\frac{0.5^2}{2}=0.75$.\n4. Both above 0.5: corner square of area $0.5^2=0.25$, not 0.5."
+  },
+  {
+   "id": "ps-uniform-area-11",
+   "skill": "ps.uniform-area",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X,Y$ are iid $U(0,1)$ and $P(X+Y\\le c)=0.08$ for some $0<c<1$. Then $c$ equals",
+   "figure": null,
+   "options": [
+    {
+     "text": "0.16",
+     "correct": false,
+     "why": "Treated $X+Y$ as uniform on $(0,2)$: $c/2=0.08$.",
+     "trap": "C9"
+    },
+    {
+     "text": "0.08",
+     "correct": false,
+     "why": "Took the probability as the cut-off itself, as if $X+Y$ were $U(0,1)$.",
+     "trap": "C9"
+    },
+    {
+     "text": "0.283",
+     "correct": false,
+     "why": "Forgot the $\\frac12$ in the triangle area and solved $c^2=0.08$.",
+     "trap": "C3"
+    },
+    {
+     "text": "0.40",
+     "correct": true,
+     "why": "Triangle with legs $c$: $c^2/2=0.08$, so $c^2=0.16$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. For $c<1$ the region is a right triangle with legs $c$: area $c^2/2$.\n2. $c^2/2=0.08\\Rightarrow c^2=0.16\\Rightarrow c=0.4$."
+  },
+  {
+   "id": "ps-total-expectation-05",
+   "skill": "ps.total-expectation",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "In a class, 40% of the students are girls. The mean score of the whole class is 62 and the mean score of the boys is 56. The mean score of the girls is",
+   "figure": null,
+   "options": [
+    {
+     "text": "68",
+     "correct": false,
+     "why": "Treated the class mean as the simple average of the two group means: $(g+56)/2=62$.",
+     "trap": "C7"
+    },
+    {
+     "text": "71",
+     "correct": true,
+     "why": "$0.4g+0.6(56)=62\\Rightarrow0.4g=28.4$."
+    },
+    {
+     "text": "66",
+     "correct": false,
+     "why": "Swapped the weights: $0.6g+0.4(56)=62$.",
+     "trap": "C2"
+    },
+    {
+     "text": "59",
+     "correct": false,
+     "why": "Averaged 62 and 56. The class mean lies between the two group means, so the girls' mean must be above 62.",
+     "trap": "C3"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $62=0.4\\,g+0.6(56)=0.4g+33.6$.\n2. $g=28.4/0.4=71$."
+  },
+  {
+   "id": "ps-total-expectation-06",
+   "skill": "ps.total-expectation",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A game uses a fair die. If a roll shows 1, 2, 3 or 4, you win that many rupees and the game ends. If it shows 5 or 6, you win 3 rupees and roll again under the same rules. Find the expected total winnings (in rupees).",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 4,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": 2.6667,
+     "why": "Averaged the payout of a single roll, $(1+2+3+4+3+3)/6$, and ignored the winnings from the re-rolls.",
+     "trap": "C6"
+    },
+    {
+     "value": 2.5,
+     "why": "Dropped the 3 rupees collected before re-rolling: solved $E=\\frac{10}{6}+\\frac13E$ (or averaged 1 to 4 only).",
+     "trap": "C6"
+    },
+    {
+     "value": 3.5,
+     "why": "Gave the mean of a plain die roll; the payouts for 5 and 6 are different here.",
+     "trap": "C10"
+    }
+   ],
+   "solution": "1. Condition on the first roll: $E=\\frac16(1+2+3+4)+\\frac26(3+E)$.\n2. $E=\\frac53+1+\\frac E3\\Rightarrow\\frac23E=\\frac83$.\n3. $E=4$."
+  },
+  {
+   "id": "ps-total-expectation-07",
+   "skill": "ps.total-expectation",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A network has $N$ devices, where $N$ is 1, 2 or 3 with probabilities 0.5, 0.3 and 0.2. Given $N=n$, the expected setup time is $n^2$ hours. The expected setup time is",
+   "figure": null,
+   "options": [
+    {
+     "text": "2.89 hours",
+     "correct": false,
+     "why": "Squared the mean: $(E[N])^2=1.7^2$. The rule needs $E[N^2]$, the average of the squares.",
+     "trap": "C3"
+    },
+    {
+     "text": "1.7 hours",
+     "correct": false,
+     "why": "Gave $E[N]$ and never applied the conditional mean $n^2$.",
+     "trap": "C6"
+    },
+    {
+     "text": "3.5 hours",
+     "correct": true,
+     "why": "$0.5(1)+0.3(4)+0.2(9)$."
+    },
+    {
+     "text": "4.67 hours",
+     "correct": false,
+     "why": "Unweighted average $(1+4+9)/3$; the probabilities 0.5, 0.3, 0.2 were ignored.",
+     "trap": "C7"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $E[T]=\\sum_nE[T\\mid N=n]\\,P(N=n)=0.5(1)+0.3(4)+0.2(9)$.\n2. $=0.5+1.2+1.8=3.5$ hours."
+  },
+  {
+   "id": "ps-total-expectation-08",
+   "skill": "ps.total-expectation",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A coin is picked at random from a box: its probability of heads is 0.1, 0.4 or 0.7 with probabilities 0.5, 0.3 and 0.2 respectively. The picked coin is tossed 20 times. Find the expected number of heads.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 6.2,
+    "tol": 0.01
+   },
+   "traps": [
+    {
+     "value": 8,
+     "why": "Used the unweighted average bias $(0.1+0.4+0.7)/3=0.4$.",
+     "trap": "C7"
+    },
+    {
+     "value": 0.31,
+     "why": "Gave the average heads probability and forgot the 20 tosses.",
+     "trap": "C6"
+    },
+    {
+     "value": 9.8,
+     "why": "Swapped the weights: $0.2(0.1)+0.3(0.4)+0.5(0.7)=0.49$.",
+     "trap": "C2"
+    }
+   ],
+   "solution": "1. Given bias $p$, $E[H\\mid p]=20p$.\n2. $E[p]=0.5(0.1)+0.3(0.4)+0.2(0.7)=0.31$.\n3. $E[H]=20(0.31)=6.2$."
+  },
+  {
+   "id": "ps-total-expectation-09",
+   "skill": "ps.total-expectation",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$Y$ takes the values 1 and 2 with $P(Y=1)=0.25$ and $P(Y=2)=0.75$. Also $E[X\\mid Y=1]=8$ and $E[X\\mid Y=2]=4$. Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$E[XY]=E[X]\\,E[Y]$",
+     "correct": false,
+     "why": "That needs $X,Y$ uncorrelated. Here $E[XY]=8$ but $E[X]E[Y]=5\\times1.75=8.75$.",
+     "trap": "C7"
+    },
+    {
+     "text": "$E[X]=5$",
+     "correct": true,
+     "why": "$0.25(8)+0.75(4)=2+3$."
+    },
+    {
+     "text": "$E[X\\mid Y]$ is the fixed number 6",
+     "correct": false,
+     "why": "$E[X\\mid Y]$ is a random variable (8 with probability 0.25, 4 with probability 0.75); 6 is only the unweighted average of 8 and 4.",
+     "trap": "C9"
+    },
+    {
+     "text": "$E[XY]=8$",
+     "correct": true,
+     "why": "$E[XY]=\\sum_y y\\,E[X\\mid Y=y]\\,P(Y=y)=0.25(1)(8)+0.75(2)(4)$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $E[X]=0.25(8)+0.75(4)=5$.\n2. Given $Y=y$, $E[XY\\mid Y=y]=y\\,E[X\\mid Y=y]$, so $E[XY]=0.25(1)(8)+0.75(2)(4)=8$.\n3. $E[Y]=1.75$, so $E[X]E[Y]=8.75\\ne8$."
+  },
+  {
+   "id": "ps-total-expectation-10",
+   "skill": "ps.total-expectation",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "The number of orders $N$ a shop receives in an hour is random with $E[N]=12$. Each order contains a random number of items with mean 2.5, independent of $N$ and of the other orders. The expected number of items ordered in an hour is",
+   "figure": null,
+   "options": [
+    {
+     "text": "30",
+     "correct": true,
+     "why": "Given $N=n$ the expected total is $2.5n$; averaging over $N$ gives $2.5\\,E[N]$."
+    },
+    {
+     "text": "14.5",
+     "correct": false,
+     "why": "Added the two means; the total is a sum of $N$ terms, each with mean 2.5.",
+     "trap": "C3"
+    },
+    {
+     "text": "12",
+     "correct": false,
+     "why": "Gave $E[N]$, the expected number of orders, not of items.",
+     "trap": "C6"
+    },
+    {
+     "text": "It cannot be found without the full distribution of $N$",
+     "correct": false,
+     "why": "Only $E[N]$ is needed: $E[S]=E\\big[E[S\\mid N]\\big]=2.5\\,E[N]$.",
+     "trap": "C1"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $E[S\\mid N=n]=2.5n$.\n2. $E[S]=E[2.5N]=2.5\\times12=30$."
+  },
+  {
+   "id": "ps-total-variance-06",
+   "skill": "ps.total-variance",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Delivery time $X$ (in minutes) depends on the zone $Y$. The overall variance is $\\mathrm{Var}(X)=20$ and the average within-zone variance is $E[\\mathrm{Var}(X\\mid Y)]=12$. The variance of the zone means, $\\mathrm{Var}(E[X\\mid Y])$, equals",
+   "figure": null,
+   "options": [
+    {
+     "text": "8",
+     "correct": true,
+     "why": "Total = within + between, so between $=20-12$."
+    },
+    {
+     "text": "32",
+     "correct": false,
+     "why": "Added the within part to the total; the total already contains it.",
+     "trap": "C11"
+    },
+    {
+     "text": "$\\frac53$",
+     "correct": false,
+     "why": "Divided the total by the within part; the two parts add, they do not form a ratio.",
+     "trap": "C3"
+    },
+    {
+     "text": "It cannot be found without the distribution of $Y$",
+     "correct": false,
+     "why": "The identity holds for any $Y$: between = total − within.",
+     "trap": "C1"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\mathrm{Var}(X)=E[\\mathrm{Var}(X\\mid Y)]+\\mathrm{Var}(E[X\\mid Y])$.\n2. $20=12+\\text{between}$, so between $=8$."
+  },
+  {
+   "id": "ps-total-variance-07",
+   "skill": "ps.total-variance",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$Y\\sim U(0,6)$ and, given $Y=y$, $X\\sim N(y,1)$ (mean $y$, variance 1). Find $\\mathrm{Var}(X)$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 4,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": 1,
+     "why": "Kept only the within part $E[\\mathrm{Var}(X\\mid Y)]=1$.",
+     "trap": "C6"
+    },
+    {
+     "value": 3,
+     "why": "Kept only the between part $\\mathrm{Var}(Y)=36/12$.",
+     "trap": "C6"
+    },
+    {
+     "value": 10,
+     "why": "Used $(E[Y])^2=9$ in place of $\\mathrm{Var}(Y)=3$.",
+     "trap": "C3"
+    },
+    {
+     "value": 1.5,
+     "why": "Took $\\mathrm{Var}(Y)=(6-0)/12$; the range must be squared.",
+     "trap": "C4"
+    }
+   ],
+   "solution": "1. Within: $\\mathrm{Var}(X\\mid Y)=1$ for every $Y$, so its mean is 1.\n2. Between: $E[X\\mid Y]=Y$ and $\\mathrm{Var}(Y)=\\frac{(6-0)^2}{12}=3$.\n3. $\\mathrm{Var}(X)=1+3=4$."
+  },
+  {
+   "id": "ps-total-variance-08",
+   "skill": "ps.total-variance",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A population is an equal mix of two groups. Each group has variance 9, and the variance of the whole population is 25. The difference between the two group means is",
+   "figure": null,
+   "options": [
+    {
+     "text": "4",
+     "correct": false,
+     "why": "Gave the distance of each group mean from the overall mean, $d/2$, not the gap $d$.",
+     "trap": "C6"
+    },
+    {
+     "text": "16",
+     "correct": false,
+     "why": "Gave the between-group variance $25-9$ itself, not the gap in means.",
+     "trap": "C4"
+    },
+    {
+     "text": "8",
+     "correct": true,
+     "why": "Between $=25-9=16=(d/2)^2$, so $d=8$."
+    },
+    {
+     "text": "5.66",
+     "correct": false,
+     "why": "Set between $=d^2/2$; each mean is only $d/2$ from the centre, so between $=d^2/4$.",
+     "trap": "C3"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Within $=9$, so between $=25-9=16$.\n2. Equal mix with means $m\\pm d/2$: between $=(d/2)^2$.\n3. $d/2=4$, so $d=8$."
+  },
+  {
+   "id": "ps-total-variance-09",
+   "skill": "ps.total-variance",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "With probability 0.3, $X\\sim N(10,4)$; otherwise $X\\sim N(10,9)$ (the second parameter is the variance). Find $\\mathrm{Var}(X)$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 7.5,
+    "tol": 0.01
+   },
+   "traps": [
+    {
+     "value": 13,
+     "why": "Added the two variances instead of weighting them.",
+     "trap": "C3"
+    },
+    {
+     "value": 6.5,
+     "why": "Unweighted average of 4 and 9; the weights are 0.3 and 0.7.",
+     "trap": "C7"
+    },
+    {
+     "value": 5.5,
+     "why": "Swapped the weights: $0.7(4)+0.3(9)$.",
+     "trap": "C2"
+    }
+   ],
+   "solution": "1. Both components have mean 10, so the between part is 0.\n2. $\\mathrm{Var}(X)=0.3(4)+0.7(9)=1.2+6.3=7.5$."
+  },
+  {
+   "id": "ps-total-variance-10",
+   "skill": "ps.total-variance",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Items come from three equally likely batches $B$ with mean weights 2, 5 and 8; inside every batch the variance is 3. For the weight $X$ of a random item, which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$E[\\mathrm{Var}(X\\mid B)]=3$",
+     "correct": true,
+     "why": "The within part is the weighted average of the batch variances, $\\frac13(3+3+3)$, not their sum."
+    },
+    {
+     "text": "$\\mathrm{Var}(E[X\\mid B])=6$",
+     "correct": true,
+     "why": "Means 2, 5, 8 around 5: $\\frac13(9+0+9)$."
+    },
+    {
+     "text": "If every batch variance doubles to 6, then $\\mathrm{Var}(X)$ doubles",
+     "correct": false,
+     "why": "Only the within part doubles: $6+6=12$, not 18.",
+     "trap": "C9"
+    },
+    {
+     "text": "$\\mathrm{Var}(X)=9$",
+     "correct": true,
+     "why": "Within 3 plus between 6."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Within $=\\frac13(3+3+3)=3$.\n2. Overall mean 5; between $=\\frac13\\big((2-5)^2+0+(8-5)^2\\big)=6$.\n3. $\\mathrm{Var}(X)=3+6=9$; doubling the batch variances gives $6+6=12$."
+  },
+  {
+   "id": "ps-total-variance-11",
+   "skill": "ps.total-variance",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A random item belongs to group A or group B with probability $\\frac12$ each. Group A has mean 4 and variance 1; group B has mean 8 and variance 3. With $G$ the group label, $\\mathrm{Var}(E[X\\mid G])$ equals",
+   "figure": null,
+   "options": [
+    {
+     "text": "2",
+     "correct": false,
+     "why": "That is the within part $E[\\mathrm{Var}(X\\mid G)]=\\frac12(1+3)$; the question asks for the between part.",
+     "trap": "C2"
+    },
+    {
+     "text": "6",
+     "correct": false,
+     "why": "That is the total variance, within 2 plus between 4.",
+     "trap": "C6"
+    },
+    {
+     "text": "16",
+     "correct": false,
+     "why": "Used the full gap $(8-4)^2$; each mean is only 2 away from the overall mean 6.",
+     "trap": "C3"
+    },
+    {
+     "text": "4",
+     "correct": true,
+     "why": "$E[X\\mid G]$ is 4 or 8 with equal probability; its variance is $\\frac12(2^2)+\\frac12(2^2)$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $E[X\\mid G]$ takes the values 4 and 8, each with probability $\\frac12$; its mean is 6.\n2. Variance $=\\frac12(4-6)^2+\\frac12(8-6)^2=4$."
+  },
+  {
+   "id": "ps-descriptive-05",
+   "skill": "ps.descriptive",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A data set has the values 10, 20, 30 and 40 with frequencies 4, 3, 2 and 2 respectively. The median is",
+   "figure": null,
+   "options": [
+    {
+     "text": "25",
+     "correct": false,
+     "why": "Took the middle of the four distinct values, $(20+30)/2$, ignoring the frequencies.",
+     "trap": "C9"
+    },
+    {
+     "text": "20",
+     "correct": true,
+     "why": "$n=11$; the 6th sorted value lies among the 20s (positions 5 to 7)."
+    },
+    {
+     "text": "10",
+     "correct": false,
+     "why": "That is the mode (highest frequency, 4).",
+     "trap": "C2"
+    },
+    {
+     "text": "21.8",
+     "correct": false,
+     "why": "That is the mean $240/11$.",
+     "trap": "C2"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $n=4+3+2+2=11$, so the median is the 6th sorted value.\n2. Positions 1–4 are 10 and positions 5–7 are 20, so the median is 20."
+  },
+  {
+   "id": "ps-descriptive-06",
+   "skill": "ps.descriptive",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "The mean of 12 numbers is 15. Three of the numbers are removed and the mean of the remaining 9 becomes 14. Find the mean of the three removed numbers.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 18,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": 54,
+     "why": "Gave the sum of the removed numbers; divide by 3 for their mean.",
+     "trap": "C6"
+    },
+    {
+     "value": 16,
+     "why": "Added the drop of 1 to the old mean; totals must be compared, not means.",
+     "trap": "C3"
+    },
+    {
+     "value": 14.5,
+     "why": "Averaged the two means 15 and 14.",
+     "trap": "C7"
+    }
+   ],
+   "solution": "1. Old total $=12\\times15=180$; remaining total $=9\\times14=126$.\n2. Removed sum $=180-126=54$.\n3. Mean of the removed numbers $=54/3=18$."
+  },
+  {
+   "id": "ps-descriptive-07",
+   "skill": "ps.descriptive",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "The data 2, 14, $x$, 5, 6 have mean 7. The median of the data is",
+   "figure": null,
+   "options": [
+    {
+     "text": "8",
+     "correct": false,
+     "why": "Found $x=8$ and stopped (or took the middle entry of the unsorted list).",
+     "trap": "C6"
+    },
+    {
+     "text": "7",
+     "correct": false,
+     "why": "Gave the mean; the median is the middle sorted value.",
+     "trap": "C2"
+    },
+    {
+     "text": "5.5",
+     "correct": false,
+     "why": "Took the median of the four known values, $(5+6)/2$, leaving out $x$.",
+     "trap": "C6"
+    },
+    {
+     "text": "6",
+     "correct": true,
+     "why": "$x=35-27=8$; sorted 2, 5, 6, 8, 14, middle value 6."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Total $=5\\times7=35$, so $x=35-(2+14+5+6)=8$.\n2. Sorted: 2, 5, 6, 8, 14; the 3rd value is 6."
+  },
+  {
+   "id": "ps-descriptive-08",
+   "skill": "ps.descriptive",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A data set has mean 12, median 10, mode 9 and range 20. Every value $x$ is replaced by $2x+3$. Which statements about the new data are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "The range is 43",
+     "correct": false,
+     "why": "Added the shift 3 to the range; a shift moves max and min equally, so the range is only scaled: $2\\times20=40$.",
+     "trap": "C9"
+    },
+    {
+     "text": "The mean is 27",
+     "correct": true,
+     "why": "$2(12)+3$."
+    },
+    {
+     "text": "The mode is 21",
+     "correct": true,
+     "why": "The most frequent value is transformed like every other value: $2(9)+3$."
+    },
+    {
+     "text": "The median is 23",
+     "correct": true,
+     "why": "Order is preserved, so the middle value maps to $2(10)+3$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Mean, median and mode all follow $y=2x+3$: 27, 23, 21.\n2. Range $=\\max-\\min$ is only scaled by 2: 40."
+  },
+  {
+   "id": "ps-descriptive-09",
+   "skill": "ps.descriptive",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Section A has 20 students with mean score 70 and section B has 30 students with mean score 60. Find the mean score of all 50 students.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 64,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": 65,
+     "why": "Averaged the two section means; the sections have different sizes.",
+     "trap": "C7"
+    },
+    {
+     "value": 66,
+     "why": "Swapped the sizes: $(30\\times70+20\\times60)/50$.",
+     "trap": "C2"
+    }
+   ],
+   "solution": "1. Total $=20(70)+30(60)=1400+1800=3200$.\n2. Mean $=3200/50=64$."
+  },
+  {
+   "id": "ps-descriptive-10",
+   "skill": "ps.descriptive",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Data: 4, 9, 1, 7, 12. A sixth value, 30, is added. The median of the six values is",
+   "figure": null,
+   "options": [
+    {
+     "text": "8",
+     "correct": true,
+     "why": "Sorted 1, 4, 7, 9, 12, 30: the middle two are 7 and 9."
+    },
+    {
+     "text": "7",
+     "correct": false,
+     "why": "Kept the old median, assuming an extreme value never moves it; $n$ is now even, so the two middle values are averaged.",
+     "trap": "C8"
+    },
+    {
+     "text": "9",
+     "correct": false,
+     "why": "Took only the upper middle (4th) value instead of averaging the 3rd and 4th.",
+     "trap": "C6"
+    },
+    {
+     "text": "10.5",
+     "correct": false,
+     "why": "That is the new mean $63/6$.",
+     "trap": "C2"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Sorted: 1, 4, 7, 9, 12, 30.\n2. $n=6$ is even: median $=(7+9)/2=8$."
+  },
+  {
+   "id": "ps-covariance-06",
+   "skill": "ps.covariance",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$\\mathrm{Var}(X)=4$ and $\\mathrm{Cov}(X,Y)=-1$. $\\mathrm{Cov}(X,\\,X+Y)$ equals",
+   "figure": null,
+   "options": [
+    {
+     "text": "$-1$",
+     "correct": false,
+     "why": "Dropped the $\\mathrm{Cov}(X,X)$ term; it equals $\\mathrm{Var}(X)=4$, not 0.",
+     "trap": "C6"
+    },
+    {
+     "text": "3",
+     "correct": true,
+     "why": "$\\mathrm{Cov}(X,X)+\\mathrm{Cov}(X,Y)=4+(-1)$."
+    },
+    {
+     "text": "5",
+     "correct": false,
+     "why": "Sign slip: subtracted the covariance, $4-(-1)$.",
+     "trap": "C11"
+    },
+    {
+     "text": "1",
+     "correct": false,
+     "why": "Used the SD for $\\mathrm{Cov}(X,X)$: $2+(-1)$. $\\mathrm{Cov}(X,X)$ is the variance.",
+     "trap": "C4"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Covariance is linear in each argument: $\\mathrm{Cov}(X,X+Y)=\\mathrm{Cov}(X,X)+\\mathrm{Cov}(X,Y)$.\n2. $=\\mathrm{Var}(X)+\\mathrm{Cov}(X,Y)=4-1=3$."
+  },
+  {
+   "id": "ps-covariance-07",
+   "skill": "ps.covariance",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$\\mathrm{Var}(X)=5$, $\\mathrm{Var}(Y)=3$ and $\\mathrm{Var}(X+Y)=12$. Find $\\mathrm{Var}(X-Y)$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 4,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": 12,
+     "why": "Assumed $\\mathrm{Var}(X-Y)=\\mathrm{Var}(X+Y)$; the cross term changes sign.",
+     "trap": "C11"
+    },
+    {
+     "value": 8,
+     "why": "Assumed $\\mathrm{Cov}=0$ and added the variances; the data give $\\mathrm{Cov}=2$.",
+     "trap": "C7"
+    },
+    {
+     "value": 0,
+     "why": "Took $\\mathrm{Cov}=4$, forgetting the 2 in $2\\,\\mathrm{Cov}=4$.",
+     "trap": "C6"
+    },
+    {
+     "value": 6,
+     "why": "Subtracted the covariance once instead of twice.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. $12=5+3+2\\,\\mathrm{Cov}\\Rightarrow\\mathrm{Cov}(X,Y)=2$.\n2. $\\mathrm{Var}(X-Y)=5+3-2(2)=4$."
+  },
+  {
+   "id": "ps-covariance-08",
+   "skill": "ps.covariance",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$\\rho(X,Y)=0.6$. Let $U=2X+5$ and $V=-3Y+1$. Then $\\rho(U,V)$ equals",
+   "figure": null,
+   "options": [
+    {
+     "text": "$-3.6$",
+     "correct": false,
+     "why": "Scaled $\\rho$ by $2\\times(-3)$ as if it were a covariance; the SDs scale too and cancel the size. $|\\rho|$ can never exceed 1.",
+     "trap": "C3"
+    },
+    {
+     "text": "$0.6$",
+     "correct": false,
+     "why": "Ignored the negative scale $-3$, which flips the sign of the correlation.",
+     "trap": "C11"
+    },
+    {
+     "text": "$-0.1$",
+     "correct": false,
+     "why": "Divided $\\rho$ by the scale product $-6$; the factors cancel between numerator and denominator instead.",
+     "trap": "C4"
+    },
+    {
+     "text": "$-0.6$",
+     "correct": true,
+     "why": "Cov scales by $2(-3)=-6$ and $\\sigma_U\\sigma_V$ by $|2|\\,|-3|=6$: same size, opposite sign."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\mathrm{Cov}(U,V)=2(-3)\\,\\mathrm{Cov}(X,Y)=-6\\,\\mathrm{Cov}(X,Y)$; the shifts 5 and 1 drop out.\n2. $\\sigma_U=2\\sigma_X$, $\\sigma_V=3\\sigma_Y$.\n3. $\\rho(U,V)=\\frac{-6}{6}\\rho(X,Y)=-0.6$."
+  },
+  {
+   "id": "ps-covariance-09",
+   "skill": "ps.covariance",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$\\mathrm{Var}(X)=16$, $\\mathrm{Var}(Y)=9$ and $\\rho(X,Y)=-0.5$. Find $\\mathrm{Cov}(X,Y)$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": -6,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": -72,
+     "why": "Multiplied $\\rho$ by the variances $16\\times9$ instead of the SDs $4\\times3$.",
+     "trap": "C4"
+    },
+    {
+     "value": 6,
+     "why": "Lost the sign of $\\rho$.",
+     "trap": "C11"
+    },
+    {
+     "value": -0.0417,
+     "why": "Divided $\\rho$ by $\\sigma_X\\sigma_Y$ instead of multiplying.",
+     "trap": "C3"
+    }
+   ],
+   "solution": "1. $\\sigma_X=4$, $\\sigma_Y=3$.\n2. $\\mathrm{Cov}=\\rho\\,\\sigma_X\\sigma_Y=-0.5\\times12=-6$."
+  },
+  {
+   "id": "ps-covariance-10",
+   "skill": "ps.covariance",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$(X,Y)$ takes the values $(1,2)$, $(2,4)$ and $(3,3)$ with probability $\\frac13$ each. The correlation $\\rho(X,Y)$ equals",
+   "figure": null,
+   "options": [
+    {
+     "text": "0.5",
+     "correct": true,
+     "why": "$\\mathrm{Cov}=\\frac{19}{3}-2\\cdot3=\\frac13$ and $\\sigma_X\\sigma_Y=\\frac23$."
+    },
+    {
+     "text": "0.25",
+     "correct": false,
+     "why": "Divided the covariance $\\frac13$ by the sum of the variances $\\frac23+\\frac23$.",
+     "trap": "C3"
+    },
+    {
+     "text": "0.33",
+     "correct": false,
+     "why": "Gave the covariance $\\frac13$ without dividing by $\\sigma_X\\sigma_Y$.",
+     "trap": "C2"
+    },
+    {
+     "text": "0.75",
+     "correct": false,
+     "why": "Divided by the product of the variances $\\frac23\\cdot\\frac23$ instead of the SDs.",
+     "trap": "C4"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $E[X]=2$, $E[Y]=3$, $E[XY]=\\frac{2+8+9}{3}=\\frac{19}{3}$, so $\\mathrm{Cov}=\\frac13$.\n2. $\\mathrm{Var}(X)=\\frac{14}{3}-4=\\frac23$, $\\mathrm{Var}(Y)=\\frac{29}{3}-9=\\frac23$.\n3. $\\rho=\\dfrac{1/3}{\\sqrt{2/3}\\,\\sqrt{2/3}}=\\dfrac{1/3}{2/3}=0.5$."
+  },
+  {
+   "id": "ps-covariance-11",
+   "skill": "ps.covariance",
+   "type": "MSQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Which statements are true for all random variables $X,Y$ with finite, non-zero variances?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\mathrm{Cov}(X,Y)$ always lies in $[-1,1]$",
+     "correct": false,
+     "why": "That bound belongs to the correlation $\\rho$; covariance has units and can be any size (e.g. $\\mathrm{Cov}(X,X)=\\mathrm{Var}(X)$).",
+     "trap": "C2"
+    },
+    {
+     "text": "$\\mathrm{Cov}(X,X)=\\mathrm{Var}(X)$",
+     "correct": true,
+     "why": "$E[X\\cdot X]-E[X]E[X]=E[X^2]-(E[X])^2$."
+    },
+    {
+     "text": "$\\mathrm{Var}(X-Y)=\\mathrm{Var}(X)-\\mathrm{Var}(Y)$",
+     "correct": false,
+     "why": "The coefficient $-1$ is squared: $\\mathrm{Var}(X-Y)=\\mathrm{Var}X+\\mathrm{Var}Y-2\\,\\mathrm{Cov}(X,Y)$.",
+     "trap": "C4"
+    },
+    {
+     "text": "$-1\\le\\rho(X,Y)\\le1$",
+     "correct": true,
+     "why": "Dividing by $\\sigma_X\\sigma_Y$ normalises the covariance, since $|\\mathrm{Cov}(X,Y)|\\le\\sigma_X\\sigma_Y$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\rho=\\mathrm{Cov}/(\\sigma_X\\sigma_Y)\\in[-1,1]$, but Cov itself is unbounded.\n2. $\\mathrm{Cov}(X,X)=\\mathrm{Var}(X)$.\n3. $\\mathrm{Var}(X-Y)=\\mathrm{Var}X+\\mathrm{Var}Y-2\\,\\mathrm{Cov}(X,Y)$."
+  },
+  {
+   "id": "ps-cov-independence-05",
+   "skill": "ps.cov-independence",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "For two random variables it is known that $\\mathrm{Var}(X+Y)=\\mathrm{Var}(X)+\\mathrm{Var}(Y)$. Which conclusion is valid?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$X$ and $Y$ must be independent",
+     "correct": false,
+     "why": "The equality only says $\\mathrm{Cov}(X,Y)=0$; zero covariance does not give independence.",
+     "trap": "C1"
+    },
+    {
+     "text": "$X$ and $Y$ are uncorrelated, but they need not be independent",
+     "correct": true,
+     "why": "The cross term $2\\,\\mathrm{Cov}(X,Y)$ must be 0; e.g. $Y=X^2$ with symmetric $X$ is uncorrelated yet dependent."
+    },
+    {
+     "text": "$\\rho(X,Y)=1$",
+     "correct": false,
+     "why": "With $\\rho=1$ the cross term is at its largest: $\\mathrm{Var}(X+Y)=(\\sigma_X+\\sigma_Y)^2$, more than the sum of the variances.",
+     "trap": "C3"
+    },
+    {
+     "text": "Nothing: the equality holds for every pair $X,Y$",
+     "correct": false,
+     "why": "In general $\\mathrm{Var}(X+Y)=\\mathrm{Var}X+\\mathrm{Var}Y+2\\,\\mathrm{Cov}(X,Y)$; the cross term was forgotten.",
+     "trap": "C8"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\mathrm{Var}(X+Y)=\\mathrm{Var}X+\\mathrm{Var}Y+2\\,\\mathrm{Cov}(X,Y)$, so the given equality means $\\mathrm{Cov}(X,Y)=0$.\n2. Cov $=0$ (uncorrelated) is weaker than independence."
+  },
+  {
+   "id": "ps-cov-independence-06",
+   "skill": "ps.cov-independence",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X$ and $Y$ each take only the values 0 and 1, with $P(X=1)=0.4$ and $P(Y=1)=0.7$. If $\\mathrm{Cov}(X,Y)=0$, find $P(X=1,\\,Y=1)$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.28,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": 0,
+     "why": "Read $\\mathrm{Cov}=0$ as 'the joint probability is 0'; it means $E[XY]=E[X]E[Y]$.",
+     "trap": "C10"
+    },
+    {
+     "value": 0.4,
+     "why": "Assumed complete overlap, $\\min(0.4,0.7)$; that would give a positive covariance.",
+     "trap": "C3"
+    },
+    {
+     "value": 0.12,
+     "why": "Multiplied $P(X=1)$ by $P(Y=0)=0.3$.",
+     "trap": "C2"
+    }
+   ],
+   "solution": "1. For 0/1 variables $E[X]=0.4$, $E[Y]=0.7$ and $E[XY]=P(X=1,Y=1)$.\n2. $\\mathrm{Cov}=0\\Rightarrow E[XY]=E[X]E[Y]=0.4\\times0.7=0.28$.\n3. Side note: for two 0/1 variables this makes all four cells factor, so here Cov $=0$ does give independence. That is special to two-valued variables, not a general rule."
+  },
+  {
+   "id": "ps-cov-independence-07",
+   "skill": "ps.cov-independence",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X$ is uniform on $\\{0,1,2\\}$ and $Y=X^2$. Find $\\mathrm{Cov}(X,Y)$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 1.3333,
+    "tol": 0.002
+   },
+   "traps": [
+    {
+     "value": 0,
+     "why": "Recalled '$Y=X^2$ gives Cov 0'; that needs $X$ symmetric about 0, which $\\{0,1,2\\}$ is not.",
+     "trap": "C1"
+    },
+    {
+     "value": 3,
+     "why": "Gave $E[XY]=E[X^3]$ without subtracting $E[X]E[Y]$.",
+     "trap": "C6"
+    },
+    {
+     "value": 1.6667,
+     "why": "Gave $E[X]E[Y]=1\\cdot\\frac53$ only.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. $E[X]=1$, $E[Y]=E[X^2]=\\frac{0+1+4}{3}=\\frac53$, $E[XY]=E[X^3]=\\frac{0+1+8}{3}=3$.\n2. $\\mathrm{Cov}=3-\\frac53=\\frac43\\approx1.333$.\n3. Cov $\\ne0$ confirms dependence; the 'Cov $=0$' example needs $X$ symmetric about 0."
+  },
+  {
+   "id": "ps-cov-independence-08",
+   "skill": "ps.cov-independence",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Two fair dice show $X_1$ and $X_2$ (independent). Let $S=X_1+X_2$ and $D=X_1-X_2$. Which statement is correct?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$S$ and $D$ are independent, because $X_1$ and $X_2$ are independent",
+     "correct": false,
+     "why": "$S$ and $D$ are built from the same two dice; e.g. $S=12$ forces $D=0$.",
+     "trap": "C9"
+    },
+    {
+     "text": "$\\mathrm{Cov}(S,D)=\\mathrm{Var}(X_1)+\\mathrm{Var}(X_2)>0$",
+     "correct": false,
+     "why": "Sign slip: $\\mathrm{Cov}(X_1+X_2,\\,X_1-X_2)=\\mathrm{Var}(X_1)-\\mathrm{Var}(X_2)=0$.",
+     "trap": "C11"
+    },
+    {
+     "text": "$\\mathrm{Cov}(S,D)=0$, so $S$ and $D$ are independent",
+     "correct": false,
+     "why": "Zero covariance does not give independence: $P(D=0\\mid S=12)=1$ but $P(D=0)=\\frac16$.",
+     "trap": "C1"
+    },
+    {
+     "text": "$\\mathrm{Cov}(S,D)=0$, yet $S$ and $D$ are dependent",
+     "correct": true,
+     "why": "$\\mathrm{Cov}=\\mathrm{Var}(X_1)-\\mathrm{Var}(X_2)=0$, while $P(D=0\\mid S=12)=1\\ne P(D=0)=\\frac16$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\mathrm{Cov}(S,D)=\\mathrm{Var}(X_1)-\\mathrm{Cov}(X_1,X_2)+\\mathrm{Cov}(X_2,X_1)-\\mathrm{Var}(X_2)=0$.\n2. $S=12$ means both dice show 6, so $D=0$ for sure, while $P(D=0)=\\frac16$: dependent."
+  },
+  {
+   "id": "ps-cov-independence-09",
+   "skill": "ps.cov-independence",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Which statements are true for all random variables $X,Y,Z$ (all required moments finite)?",
+   "figure": null,
+   "options": [
+    {
+     "text": "If $X$ and $Y$ are independent, then $X^2$ and $Y^2$ are uncorrelated",
+     "correct": true,
+     "why": "Functions of independent variables are independent, so $\\mathrm{Cov}(X^2,Y^2)=0$."
+    },
+    {
+     "text": "If $X$ and $Y$ are uncorrelated, then $X^2$ and $Y^2$ are uncorrelated",
+     "correct": false,
+     "why": "Uncorrelated is weaker than independent. For $(X,Y)$ uniform on $(\\pm1,0),(0,\\pm1)$: $\\mathrm{Cov}(X,Y)=0$ but $Y^2=1-X^2$.",
+     "trap": "C1"
+    },
+    {
+     "text": "If $\\mathrm{Cov}(X,Y)=0$ and $\\mathrm{Cov}(Y,Z)=0$, then $\\mathrm{Cov}(X,Z)=0$",
+     "correct": false,
+     "why": "Not transitive: take $Z=X$ with $Y$ independent of $X$; then $\\mathrm{Cov}(X,Z)=\\mathrm{Var}(X)>0$.",
+     "trap": "C8"
+    },
+    {
+     "text": "If $\\mathrm{Cov}(X,Y)=0$, then $E[XY]=E[X]\\,E[Y]$",
+     "correct": true,
+     "why": "That is the definition $\\mathrm{Cov}=E[XY]-E[X]E[Y]$ rearranged."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Independence passes to functions ($X^2$, $Y^2$); zero covariance does not.\n2. Counterexample for the second: the four points $(\\pm1,0),(0,\\pm1)$ give $\\mathrm{Cov}(X,Y)=0$ but $\\mathrm{Cov}(X^2,Y^2)=-\\frac14$.\n3. Counterexample for the third: $Z=X$ with $Y$ independent of $X$."
+  },
+  {
+   "id": "ps-cov-independence-10",
+   "skill": "ps.cov-independence",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "For two random variables, $E[X]=2$, $E[Y]=3$ and $E[XY]=7$. Which conclusion is valid?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$X$ and $Y$ are dependent",
+     "correct": true,
+     "why": "$\\mathrm{Cov}=7-2\\cdot3=1\\ne0$, and a non-zero covariance rules out independence."
+    },
+    {
+     "text": "$X$ and $Y$ are independent",
+     "correct": false,
+     "why": "Independence would force $E[XY]=E[X]E[Y]=6$, but $E[XY]=7$.",
+     "trap": "C7"
+    },
+    {
+     "text": "Dependence cannot be decided without the full joint distribution",
+     "correct": false,
+     "why": "A non-zero covariance already proves dependence; the joint distribution is needed only when Cov $=0$.",
+     "trap": "C1"
+    },
+    {
+     "text": "$\\rho(X,Y)=1$",
+     "correct": false,
+     "why": "1 is the covariance; the correlation also needs $\\sigma_X\\sigma_Y$, which are not given.",
+     "trap": "C2"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\mathrm{Cov}(X,Y)=7-2\\cdot3=1\\ne0$.\n2. Independent ⇒ Cov $=0$; by the contrapositive, Cov $\\ne0$ ⇒ dependent."
+  }
+ ]
+}

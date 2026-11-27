@@ -1,0 +1,1541 @@
+{
+ "area": "ps",
+ "skills": {},
+ "questions": [
+  {
+   "id": "ps-total-prob-05",
+   "skill": "ps.total-prob",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A student takes the bus on 70% of days and the metro on the other 30%. She is late with probability 0.2 on a bus day and 0.1 on a metro day. The probability that she is **on time** on a randomly chosen day is",
+   "figure": null,
+   "options": [
+    {
+     "text": "0.85",
+     "correct": false,
+     "why": "Averaged the on-time rates 0.8 and 0.9 equally; the days are split 70/30, not 50/50.",
+     "trap": "C7"
+    },
+    {
+     "text": "0.83",
+     "correct": true,
+     "why": "$0.7(0.8)+0.3(0.9)=0.56+0.27=0.83$ (also $1-0.17$)."
+    },
+    {
+     "text": "0.17",
+     "correct": false,
+     "why": "That is $P(\\text{late})=0.7(0.2)+0.3(0.1)$; the question asks for on time.",
+     "trap": "C11"
+    },
+    {
+     "text": "0.56",
+     "correct": false,
+     "why": "Kept only the bus branch $0.7\\times0.8$; the metro branch $0.3\\times0.9$ is missing.",
+     "trap": "C6"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Partition by transport: bus (0.7), metro (0.3).\n2. On-time rates are $1-0.2=0.8$ and $1-0.1=0.9$.\n3. $P(\\text{on time})=0.7(0.8)+0.3(0.9)=0.83$."
+  },
+  {
+   "id": "ps-total-prob-06",
+   "skill": "ps.total-prob",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A router sends 60% of packets over a wired path that never drops a packet, and the remaining 40% over a wireless path that drops 25% of its packets. The probability that a randomly chosen packet is delivered is",
+   "figure": null,
+   "options": [
+    {
+     "text": "0.3",
+     "correct": false,
+     "why": "Kept only the wireless branch $0.4\\times0.75$; every wired packet is also delivered ($0.6\\times1$).",
+     "trap": "C6"
+    },
+    {
+     "text": "0.875",
+     "correct": false,
+     "why": "Averaged the delivery rates 1 and 0.75 equally; the paths carry 60% and 40%, not 50/50.",
+     "trap": "C7"
+    },
+    {
+     "text": "0.1",
+     "correct": false,
+     "why": "That is $P(\\text{dropped})=0.4\\times0.25$; the question asks for delivered.",
+     "trap": "C11"
+    },
+    {
+     "text": "0.9",
+     "correct": true,
+     "why": "$0.6(1)+0.4(0.75)=0.6+0.3=0.9$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Wired branch: $0.6\\times1=0.6$ ('never drops' means delivery probability 1).\n2. Wireless branch: $0.4\\times(1-0.25)=0.3$.\n3. $P(\\text{delivered})=0.6+0.3=0.9$."
+  },
+  {
+   "id": "ps-total-prob-07",
+   "skill": "ps.total-prob",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A warehouse receives 1200 parcels from courier X and 800 parcels from courier Y. 5% of X's parcels and 2.5% of Y's parcels arrive damaged. Find the probability that a parcel picked at random from the warehouse is damaged.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.04,
+    "tol": 0.0005
+   },
+   "traps": [
+    {
+     "value": 0.0375,
+     "why": "Took the plain average of 5% and 2.5%; the shares are $1200/2000=0.6$ and $0.4$, not equal.",
+     "trap": "C7"
+    },
+    {
+     "value": 0.075,
+     "why": "Added the two damage rates without weighting them by the couriers' shares.",
+     "trap": "C7"
+    },
+    {
+     "value": 0.03,
+     "why": "Kept only courier X's branch $0.6\\times0.05$; Y's branch $0.4\\times0.025$ is missing.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. Priors from the counts: $P(X)=1200/2000=0.6$, $P(Y)=0.4$.\n2. $P(D)=0.6(0.05)+0.4(0.025)=0.03+0.01=0.04$."
+  },
+  {
+   "id": "ps-total-prob-08",
+   "skill": "ps.total-prob",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Server S1 handles 60% of all requests and server S2 handles the rest. A request handled by S1 times out with probability 0.02. Overall, 3.4% of all requests time out. Find the probability that a request handled by S2 times out.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.055,
+    "tol": 0.0005
+   },
+   "traps": [
+    {
+     "value": 0.048,
+     "why": "Treated the servers as 50/50: solved $(0.02+x)/2=0.034$. The weights are 0.6 and 0.4.",
+     "trap": "C7"
+    },
+    {
+     "value": 0.022,
+     "why": "Stopped at S2's branch weight $0.4x=0.034-0.012$; must divide by 0.4 to get the conditional rate.",
+     "trap": "C6"
+    },
+    {
+     "value": 0.014,
+     "why": "Subtracted the rates directly, $0.034-0.02$, without the weights 0.6 and 0.4.",
+     "trap": "C3"
+    }
+   ],
+   "solution": "1. Total probability: $0.034=0.6(0.02)+0.4x$.\n2. $0.4x=0.034-0.012=0.022$.\n3. $x=0.022/0.4=0.055$."
+  },
+  {
+   "id": "ps-total-prob-09",
+   "skill": "ps.total-prob",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A box has 4 defective and 8 good chips. Two chips are drawn one after another without replacement. The probability that the **second** chip is defective is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\frac{1}{3}$",
+     "correct": true,
+     "why": "$\\frac{4}{12}\\cdot\\frac{3}{11}+\\frac{8}{12}\\cdot\\frac{4}{11}=\\frac{44}{132}=\\frac13$."
+    },
+    {
+     "text": "$\\frac{3}{11}$",
+     "correct": false,
+     "why": "Assumed the first chip was defective; that case has probability $\\frac{4}{12}$ only and must be weighted.",
+     "trap": "C7"
+    },
+    {
+     "text": "$\\frac{4}{11}$",
+     "correct": false,
+     "why": "Assumed the first chip was good; the 'first defective' case is missing.",
+     "trap": "C7"
+    },
+    {
+     "text": "$\\frac{1}{11}$",
+     "correct": false,
+     "why": "Kept only the branch 'first defective': $\\frac{4}{12}\\cdot\\frac{3}{11}$ is $P(\\text{both defective})$.",
+     "trap": "C6"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Partition on the first chip: defective ($\\frac{4}{12}$) or good ($\\frac{8}{12}$).\n2. $P(D_2)=\\frac{4}{12}\\cdot\\frac{3}{11}+\\frac{8}{12}\\cdot\\frac{4}{11}=\\frac{12+32}{132}$.\n3. $=\\frac13$, the same as for the first draw."
+  },
+  {
+   "id": "ps-total-prob-10",
+   "skill": "ps.total-prob",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "For events $H$ and $E$, $P(E\\mid H)=0.8$ and $P(E\\mid H^c)=0.3$, where $0<P(H)<1$. Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$P(E)=0.55$ whatever the value of $P(H)$",
+     "correct": false,
+     "why": "That is the plain average of 0.8 and 0.3; it holds only when $P(H)=0.5$.",
+     "trap": "C7"
+    },
+    {
+     "text": "If $P(H)=0.4$, then $P(E)=0.5$",
+     "correct": true,
+     "why": "$0.4(0.8)+0.6(0.3)=0.32+0.18=0.5$."
+    },
+    {
+     "text": "$P(E\\mid H)+P(E\\mid H^c)$ must equal 1, so these values are inconsistent",
+     "correct": false,
+     "why": "Likelihoods under different hypotheses need not add to 1; only $P(E\\mid H)+P(E^c\\mid H)=1$.",
+     "trap": "C1"
+    },
+    {
+     "text": "$P(E)$ lies strictly between 0.3 and 0.8",
+     "correct": true,
+     "why": "$P(E)=0.8p+0.3(1-p)$ is a weighted average of 0.8 and 0.3 with both weights positive."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $P(E)=0.8p+0.3(1-p)=0.3+0.5p$ with $p=P(H)$.\n2. $p=0.4$ gives $0.5$; as $p$ runs over $(0,1)$, $P(E)$ runs over $(0.3,0.8)$.\n3. $0.8+0.3\\ne1$ is fine: they are conditioned on different events."
+  },
+  {
+   "id": "ps-bayes-06",
+   "skill": "ps.bayes",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "On a multiple-choice question with 5 options, a student knows the answer with probability 0.5; otherwise she picks one of the 5 options at random. Given that she answered correctly, the probability that she knew the answer is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\frac{3}{5}$",
+     "correct": false,
+     "why": "That is $P(\\text{correct})=0.5+0.5\\times0.2$, the denominator; the 'knew' branch must be divided by it.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\frac{1}{6}$",
+     "correct": false,
+     "why": "Wrong branch in the numerator: $0.1/0.6$ is $P(\\text{guessed}\\mid\\text{correct})$.",
+     "trap": "C10"
+    },
+    {
+     "text": "$\\frac{5}{6}$",
+     "correct": true,
+     "why": "$\\frac{0.5\\times1}{0.5\\times1+0.5\\times0.2}=\\frac{0.5}{0.6}=\\frac56$."
+    },
+    {
+     "text": "$\\frac{1}{2}$",
+     "correct": false,
+     "why": "Gave the prior $P(\\text{knew})$; the evidence 'answered correctly' was not used.",
+     "trap": "C7"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Branch weights: knew $0.5\\times1=0.5$; guessed $0.5\\times\\frac15=0.1$.\n2. $P(\\text{correct})=0.6$.\n3. $P(\\text{knew}\\mid\\text{correct})=0.5/0.6=\\frac56$."
+  },
+  {
+   "id": "ps-bayes-07",
+   "skill": "ps.bayes",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A box has two coins: one is fair and the other has heads on both sides. A coin is picked at random and tossed once; it shows heads. Find the probability that it is the two-headed coin.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.6667,
+    "tol": 0.002
+   },
+   "traps": [
+    {
+     "value": 0.5,
+     "why": "Gave the prior of picking the two-headed coin; the evidence 'heads' was not used.",
+     "trap": "C7"
+    },
+    {
+     "value": 0.3333,
+     "why": "Used the fair coin's branch $\\frac12\\cdot\\frac12$ in the numerator; that is $P(\\text{fair}\\mid H)$.",
+     "trap": "C10"
+    },
+    {
+     "value": 0.75,
+     "why": "Stopped at $P(H)=\\frac12(1)+\\frac12(\\frac12)$, the denominator of Bayes' formula.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. Branch weights: two-headed $\\frac12\\times1=\\frac12$; fair $\\frac12\\times\\frac12=\\frac14$.\n2. $P(H)=\\frac34$.\n3. $P(\\text{two-headed}\\mid H)=\\frac{1/2}{3/4}=\\frac23\\approx0.6667$."
+  },
+  {
+   "id": "ps-bayes-08",
+   "skill": "ps.bayes",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A disease affects 10% of a population. A test has sensitivity 0.8 and specificity 0.9. A person tests **negative**. The probability that this person nevertheless has the disease is closest to",
+   "figure": null,
+   "options": [
+    {
+     "text": "0.200",
+     "correct": false,
+     "why": "Gave $P(-\\mid D)=1-0.8$, the false-negative rate; that is the reverse conditional.",
+     "trap": "C7"
+    },
+    {
+     "text": "0.024",
+     "correct": true,
+     "why": "$\\frac{0.1\\times0.2}{0.1\\times0.2+0.9\\times0.9}=\\frac{0.02}{0.83}\\approx0.024$."
+    },
+    {
+     "text": "0.471",
+     "correct": false,
+     "why": "Used the positive-test branches: $\\frac{0.08}{0.08+0.09}$ is $P(D\\mid+)$, but the evidence is a negative test.",
+     "trap": "C2"
+    },
+    {
+     "text": "0.976",
+     "correct": false,
+     "why": "Healthy branch in the numerator: $0.81/0.83$ is $P(\\text{no disease}\\mid-)$.",
+     "trap": "C11"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $P(-\\mid D)=1-0.8=0.2$; $P(-\\mid D^c)=0.9$.\n2. $P(-)=0.1(0.2)+0.9(0.9)=0.02+0.81=0.83$.\n3. $P(D\\mid-)=0.02/0.83\\approx0.024$."
+  },
+  {
+   "id": "ps-bayes-09",
+   "skill": "ps.bayes",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A sensor is faulty with probability 0.1. A good sensor gives a wrong reading with probability 0.05 and a faulty sensor with probability 0.5, independently on each reading. Two readings are taken and both are wrong. Find the probability that the sensor is faulty.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.9174,
+    "tol": 0.003
+   },
+   "traps": [
+    {
+     "value": 0.5263,
+     "why": "Used the likelihood of one wrong reading: $\\frac{0.05}{0.05+0.045}$. The evidence is two wrong readings, so each likelihood is squared.",
+     "trap": "C6"
+    },
+    {
+     "value": 0.0826,
+     "why": "Used the good sensor's branch $0.9\\times0.0025$ in the numerator; that is $P(\\text{good}\\mid\\text{both wrong})$.",
+     "trap": "C11"
+    },
+    {
+     "value": 0.1,
+     "why": "Gave the prior $P(\\text{faulty})$; the two wrong readings were not used.",
+     "trap": "C7"
+    },
+    {
+     "value": 0.25,
+     "why": "Gave the likelihood $P(\\text{both wrong}\\mid\\text{faulty})=0.5^2$, the reverse conditional.",
+     "trap": "C7"
+    }
+   ],
+   "solution": "1. Likelihoods of two wrong readings: faulty $0.5^2=0.25$; good $0.05^2=0.0025$.\n2. Branch weights: $0.1(0.25)=0.025$ and $0.9(0.0025)=0.00225$.\n3. $P(\\text{faulty}\\mid\\text{both wrong})=\\frac{0.025}{0.02725}\\approx0.9174$."
+  },
+  {
+   "id": "ps-bayes-10",
+   "skill": "ps.bayes",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Couriers X, Y and Z deliver 50%, 30% and 20% of a shop's parcels; 4%, 10% and 5% of their parcels respectively arrive late. A parcel arrives late. Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$P(Y\\mid\\text{late})=\\frac{10}{19}$",
+     "correct": false,
+     "why": "Unweighted: $10/(4+10+5)$ ignores the couriers' shares. With shares it is $0.03/0.06=\\frac12$.",
+     "trap": "C7"
+    },
+    {
+     "text": "Y is the most likely courier of this parcel",
+     "correct": true,
+     "why": "Branch weights are $0.02,\\,0.03,\\,0.01$; Y's is the largest although X has the largest share."
+    },
+    {
+     "text": "$P(Z\\mid\\text{late})<P(Z)$",
+     "correct": true,
+     "why": "$0.01/0.06=\\frac16<\\frac15$: Z's late rate (5%) is below the overall rate (6%), so the evidence lowers Z's share."
+    },
+    {
+     "text": "$P(X\\mid\\text{late})=0.5$",
+     "correct": false,
+     "why": "Gave X's prior share; with the evidence it is $0.02/0.06=\\frac13$.",
+     "trap": "C7"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Branch weights: X $0.5(0.04)=0.02$, Y $0.3(0.10)=0.03$, Z $0.2(0.05)=0.01$.\n2. $P(\\text{late})=0.06$.\n3. Posteriors: X $\\frac13$, Y $\\frac12$, Z $\\frac16$ (they add to 1)."
+  },
+  {
+   "id": "ps-bayes-11",
+   "skill": "ps.bayes",
+   "type": "MSQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A fair coin decides which of two bags is used. Bag 1 has 3 red balls and 1 green ball; Bag 2 has 1 red ball and 3 green balls. One ball is drawn from the chosen bag. Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$P(\\text{red})=0.5$",
+     "correct": true,
+     "why": "$\\frac12\\cdot\\frac34+\\frac12\\cdot\\frac14=\\frac12$."
+    },
+    {
+     "text": "$P(\\text{Bag 1}\\mid\\text{red})=0.5$, because the bags are equally likely",
+     "correct": false,
+     "why": "That is the prior. A red ball is three times as likely from Bag 1, so the posterior moves to 0.75.",
+     "trap": "C7"
+    },
+    {
+     "text": "$P(\\text{Bag 2}\\mid\\text{red})=0.75$",
+     "correct": false,
+     "why": "Wrong branch: Bag 2's branch is $\\frac12\\cdot\\frac14$, giving $0.25$. $0.75$ belongs to Bag 1.",
+     "trap": "C10"
+    },
+    {
+     "text": "$P(\\text{Bag 1}\\mid\\text{red})=0.75$",
+     "correct": true,
+     "why": "$\\frac{\\frac12\\cdot\\frac34}{\\frac12}=\\frac34$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Branch weights for red: Bag 1 $\\frac12\\cdot\\frac34=\\frac38$; Bag 2 $\\frac12\\cdot\\frac14=\\frac18$.\n2. $P(\\text{red})=\\frac38+\\frac18=\\frac12$.\n3. $P(\\text{Bag 1}\\mid\\text{red})=\\frac{3/8}{1/2}=0.75$ and $P(\\text{Bag 2}\\mid\\text{red})=0.25$."
+  },
+  {
+   "id": "ps-pmf-moments-05",
+   "skill": "ps.pmf-moments",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X$ takes the values $0, 1, 2, 3$ with probabilities $0.1,\\ k,\\ 2k,\\ 0.3$ respectively. $E[X]$ equals",
+   "figure": null,
+   "options": [
+    {
+     "text": "1.5",
+     "correct": false,
+     "why": "Averaged the values 0–3 equally; they must be weighted by $0.1, 0.2, 0.4, 0.3$.",
+     "trap": "C6"
+    },
+    {
+     "text": "4.5",
+     "correct": false,
+     "why": "Weighted the squares: $1(0.2)+4(0.4)+9(0.3)=4.5$ is $E[X^2]$, not $E[X]$.",
+     "trap": "C3"
+    },
+    {
+     "text": "1.9",
+     "correct": true,
+     "why": "$k=0.2$, so $E[X]=0(0.1)+1(0.2)+2(0.4)+3(0.3)=1.9$."
+    },
+    {
+     "text": "2.07",
+     "correct": false,
+     "why": "Left $P(X=0)=0.1$ out of the normalisation: $3k+0.3=1$ gives $k\\approx0.233$ and $E[X]\\approx2.07$.",
+     "trap": "C5"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Normalise over all four values: $0.1+k+2k+0.3=1\\Rightarrow k=0.2$.\n2. $E[X]=0(0.1)+1(0.2)+2(0.4)+3(0.3)=0.2+0.8+0.9=1.9$."
+  },
+  {
+   "id": "ps-pmf-moments-06",
+   "skill": "ps.pmf-moments",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "In a game, a player wins ₹10 with probability 0.2, wins ₹4 with probability 0.3, and otherwise loses ₹5. Find the player's expected gain (in ₹) per game.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.7,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": 5.7,
+     "why": "Counted the loss as $+5$: a loss of ₹5 is the value $-5$, so its term is $-2.5$.",
+     "trap": "C11"
+    },
+    {
+     "value": 3,
+     "why": "Took the plain average of $10, 4, -5$; the outcomes have probabilities $0.2, 0.3, 0.5$.",
+     "trap": "C6"
+    },
+    {
+     "value": 3.2,
+     "why": "Left out the losing outcome: summed only $10(0.2)+4(0.3)$.",
+     "trap": "C5"
+    }
+   ],
+   "solution": "1. $P(\\text{lose})=1-0.2-0.3=0.5$.\n2. $E[\\text{gain}]=10(0.2)+4(0.3)+(-5)(0.5)=2+1.2-2.5=0.7$."
+  },
+  {
+   "id": "ps-pmf-moments-07",
+   "skill": "ps.pmf-moments",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$P(X=x)=\\dfrac{k}{x}$ for $x=1,2,4$. Find $\\mathrm{Var}(X)$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 1.0612,
+    "tol": 0.003
+   },
+   "traps": [
+    {
+     "value": 4,
+     "why": "Gave $E[X^2]=k(1+2+4)=4$; the variance still needs $-(E[X])^2$.",
+     "trap": "C3"
+    },
+    {
+     "value": 2.2857,
+     "why": "Subtracted $E[X]=\\frac{12}{7}$ without squaring it: $4-\\frac{12}{7}$.",
+     "trap": "C4"
+    },
+    {
+     "value": 1.5556,
+     "why": "Treated $1,2,4$ as equally likely ($7-(\\frac73)^2$); the probabilities are $\\frac47,\\frac27,\\frac17$.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. $k(1+\\frac12+\\frac14)=1\\Rightarrow k=\\frac47$.\n2. $E[X]=\\sum x\\cdot\\frac kx=3k=\\frac{12}{7}$; $E[X^2]=\\sum x^2\\cdot\\frac kx=7k=4$.\n3. $\\mathrm{Var}(X)=4-\\frac{144}{49}=\\frac{52}{49}\\approx1.0612$."
+  },
+  {
+   "id": "ps-pmf-moments-08",
+   "skill": "ps.pmf-moments",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A discrete random variable $X$ takes the values $0,1,2,3$. Its CDF $F(x)=P(X\\le x)$ satisfies $F(0)=0.2$, $F(1)=0.5$, $F(2)=0.9$ and $F(3)=1$. $E[X]$ equals",
+   "figure": null,
+   "options": [
+    {
+     "text": "1.4",
+     "correct": true,
+     "why": "PMF $=0.2,0.3,0.4,0.1$, so $E[X]=0.3+0.8+0.3=1.4$."
+    },
+    {
+     "text": "5.3",
+     "correct": false,
+     "why": "Used the CDF values as probabilities: $1(0.5)+2(0.9)+3(1)$. The PMF is the jump $F(x)-F(x-1)$.",
+     "trap": "C10"
+    },
+    {
+     "text": "1.5",
+     "correct": false,
+     "why": "Averaged the values 0–3 equally; the PMF is not uniform.",
+     "trap": "C6"
+    },
+    {
+     "text": "2.8",
+     "correct": false,
+     "why": "Weighted the squares: $1(0.3)+4(0.4)+9(0.1)=2.8$ is $E[X^2]$.",
+     "trap": "C3"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. PMF from the CDF: $P(0)=0.2$, $P(1)=0.5-0.2=0.3$, $P(2)=0.9-0.5=0.4$, $P(3)=1-0.9=0.1$.\n2. $E[X]=1(0.3)+2(0.4)+3(0.1)=1.4$."
+  },
+  {
+   "id": "ps-pmf-moments-09",
+   "skill": "ps.pmf-moments",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X$ takes the values $1$, $2$ and $a$ with probabilities $0.5$, $0.3$ and $0.2$ respectively. If $E[X]=2.1$, then $E[X^2]$ equals",
+   "figure": null,
+   "options": [
+    {
+     "text": "4.41",
+     "correct": false,
+     "why": "That is $(E[X])^2=2.1^2$; $E[X^2]$ squares each value before weighting.",
+     "trap": "C4"
+    },
+    {
+     "text": "2.29",
+     "correct": false,
+     "why": "That is the variance $6.7-4.41$; the question asks for $E[X^2]$.",
+     "trap": "C3"
+    },
+    {
+     "text": "10",
+     "correct": false,
+     "why": "Averaged $1, 4, 25$ equally; the weights are $0.5, 0.3, 0.2$.",
+     "trap": "C6"
+    },
+    {
+     "text": "6.7",
+     "correct": true,
+     "why": "$a=5$, so $E[X^2]=1(0.5)+4(0.3)+25(0.2)=6.7$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $0.5+0.6+0.2a=2.1\\Rightarrow a=5$.\n2. $E[X^2]=1(0.5)+4(0.3)+25(0.2)=0.5+1.2+5=6.7$."
+  },
+  {
+   "id": "ps-pmf-moments-10",
+   "skill": "ps.pmf-moments",
+   "type": "MSQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Which of the following define a valid PMF on $x\\in\\{1,2,3\\}$ (with $p(x)=0$ elsewhere)?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$p(x)=\\dfrac{5-2x}{3}$",
+     "correct": false,
+     "why": "The values $1,\\frac13,-\\frac13$ add to 1, but $p(3)<0$; a PMF also needs every $p(x)\\ge0$.",
+     "trap": "C1"
+    },
+    {
+     "text": "$p(x)=\\dfrac{x}{6}$",
+     "correct": true,
+     "why": "$\\frac16,\\frac26,\\frac36$ are non-negative and add to 1."
+    },
+    {
+     "text": "$p(x)=\\dfrac{1}{2x}$",
+     "correct": false,
+     "why": "All values are positive, but $\\frac12+\\frac14+\\frac16=\\frac{11}{12}\\ne1$.",
+     "trap": "C1"
+    },
+    {
+     "text": "$p(x)=\\dfrac{x-1}{3}$",
+     "correct": true,
+     "why": "$0,\\frac13,\\frac23$ are non-negative and add to 1; a zero probability is allowed."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. A PMF needs $p(x)\\ge0$ for every $x$ **and** $\\sum p(x)=1$.\n2. $\\frac x6$: sum 1 ✓. $\\frac{x-1}{3}$: $0+\\frac13+\\frac23=1$ ✓.\n3. $\\frac{5-2x}{3}$ fails non-negativity; $\\frac1{2x}$ sums to $\\frac{11}{12}$."
+  },
+  {
+   "id": "ps-var-linear-06",
+   "skill": "ps.var-linear",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$\\mathrm{Var}(2X+3)=20$. Find $\\mathrm{Var}(X)$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 5,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 10,
+     "why": "Divided by $a=2$; the variance scales by $a^2=4$.",
+     "trap": "C4"
+    },
+    {
+     "value": 8.5,
+     "why": "Removed the shift first and divided by 2: $(20-3)/2$. The shift $+3$ does not affect variance.",
+     "trap": "C3"
+    },
+    {
+     "value": 4.25,
+     "why": "Subtracted the shift before dividing by 4: $(20-3)/4$. Variance ignores $b$.",
+     "trap": "C3"
+    },
+    {
+     "value": 80,
+     "why": "Multiplied by 4 instead of dividing: $20$ is already $4\\,\\mathrm{Var}(X)$.",
+     "trap": "C11"
+    }
+   ],
+   "solution": "1. $\\mathrm{Var}(2X+3)=2^2\\,\\mathrm{Var}(X)$; the $+3$ drops out.\n2. $4\\,\\mathrm{Var}(X)=20\\Rightarrow\\mathrm{Var}(X)=5$."
+  },
+  {
+   "id": "ps-var-linear-07",
+   "skill": "ps.var-linear",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Marks $X$ in a test have mean 60 and variance 64. They are rescaled as $Y=\\dfrac{X}{4}+10$. The variance of $Y$ is",
+   "figure": null,
+   "options": [
+    {
+     "text": "16",
+     "correct": false,
+     "why": "Divided the variance by $4$; it scales by $a^2=\\frac{1}{16}$.",
+     "trap": "C4"
+    },
+    {
+     "text": "14",
+     "correct": false,
+     "why": "Added the shift: $4+10$. A shift never changes the variance.",
+     "trap": "C3"
+    },
+    {
+     "text": "4",
+     "correct": true,
+     "why": "$\\mathrm{Var}(Y)=\\left(\\frac14\\right)^2\\times64=4$."
+    },
+    {
+     "text": "2",
+     "correct": false,
+     "why": "That is the standard deviation of $Y$ ($8/4$), not its variance.",
+     "trap": "C4"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $a=\\frac14$, $b=10$; the mean 60 is not needed.\n2. $\\mathrm{Var}(Y)=a^2\\,\\mathrm{Var}(X)=\\frac{64}{16}=4$."
+  },
+  {
+   "id": "ps-var-linear-08",
+   "skill": "ps.var-linear",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X$ takes the values $0, 1, 2$ with probabilities $0.5, 0.3, 0.2$ respectively. Find $\\mathrm{Var}(10-5X)$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 15.25,
+    "tol": 0.01
+   },
+   "traps": [
+    {
+     "value": 27.5,
+     "why": "Used $E[X^2]=1.1$ as the variance: $25\\times1.1$. Subtract $(E[X])^2=0.49$ first.",
+     "trap": "C3"
+    },
+    {
+     "value": 3.05,
+     "why": "Multiplied $\\mathrm{Var}(X)=0.61$ by $|a|=5$ instead of $a^2=25$.",
+     "trap": "C4"
+    },
+    {
+     "value": -3.05,
+     "why": "Multiplied the variance by $a=-5$; a variance is never negative.",
+     "trap": "C4"
+    },
+    {
+     "value": 0.61,
+     "why": "Gave $\\mathrm{Var}(X)$ and forgot the factor $a^2=25$.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. $E[X]=0.3+0.4=0.7$; $E[X^2]=0.3+0.8=1.1$.\n2. $\\mathrm{Var}(X)=1.1-0.49=0.61$.\n3. $\\mathrm{Var}(10-5X)=(-5)^2(0.61)=15.25$."
+  },
+  {
+   "id": "ps-var-linear-09",
+   "skill": "ps.var-linear",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$E[X]=2$ and $\\mathrm{Var}(X)=3$. For $Y=2X-1$, $E[Y^2]$ equals",
+   "figure": null,
+   "options": [
+    {
+     "text": "21",
+     "correct": true,
+     "why": "$E[Y]=3$, $\\mathrm{Var}(Y)=4\\times3=12$, so $E[Y^2]=12+3^2=21$."
+    },
+    {
+     "text": "15",
+     "correct": false,
+     "why": "Used $\\mathrm{Var}(Y)=2\\times3=6$ (factor $a$, not $a^2$) and then added $3^2$.",
+     "trap": "C4"
+    },
+    {
+     "text": "9",
+     "correct": false,
+     "why": "That is $(E[Y])^2=3^2$; $E[Y^2]$ also includes $\\mathrm{Var}(Y)$.",
+     "trap": "C4"
+    },
+    {
+     "text": "12",
+     "correct": false,
+     "why": "That is $\\mathrm{Var}(Y)$; $E[Y^2]=\\mathrm{Var}(Y)+(E[Y])^2$.",
+     "trap": "C3"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $E[Y]=2(2)-1=3$.\n2. $\\mathrm{Var}(Y)=2^2\\times3=12$.\n3. $E[Y^2]=\\mathrm{Var}(Y)+(E[Y])^2=12+9=21$."
+  },
+  {
+   "id": "ps-var-linear-10",
+   "skill": "ps.var-linear",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Raw scores $X$ have mean 12 and standard deviation 4. They are rescaled as $Y=aX+b$ with $a>0$ so that $Y$ has mean 50 and standard deviation 10. Find $b$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 20,
+    "tol": 0.01
+   },
+   "traps": [
+    {
+     "value": 42.5,
+     "why": "Found $a$ from the variance, $10/16$, instead of the SD: $a=10/4=2.5$.",
+     "trap": "C4"
+    },
+    {
+     "value": 38,
+     "why": "Took $b=50-12$, shifting the mean without first scaling it by $a$.",
+     "trap": "C3"
+    },
+    {
+     "value": 2.5,
+     "why": "Gave $a$; the question asks for $b=50-12a$.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. $\\mathrm{SD}(Y)=a\\,\\mathrm{SD}(X)$: $10=4a\\Rightarrow a=2.5$.\n2. $E[Y]=aE[X]+b$: $50=2.5(12)+b$.\n3. $b=50-30=20$."
+  },
+  {
+   "id": "ps-var-linear-11",
+   "skill": "ps.var-linear",
+   "type": "MSQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X$ is a random variable with $\\mathrm{Var}(X)>0$. Which statements are always true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\mathrm{Var}(-X)=\\mathrm{Var}(X)$",
+     "correct": true,
+     "why": "$a=-1$, so the factor is $a^2=1$."
+    },
+    {
+     "text": "$\\mathrm{Var}(2X)=2\\,\\mathrm{Var}(X)$",
+     "correct": false,
+     "why": "Used the factor $a$; the variance scales by $a^2$, so $\\mathrm{Var}(2X)=4\\,\\mathrm{Var}(X)$.",
+     "trap": "C4"
+    },
+    {
+     "text": "$\\mathrm{Var}(X+5)=\\mathrm{Var}(X)$",
+     "correct": true,
+     "why": "A shift moves every value equally, so the spread is unchanged."
+    },
+    {
+     "text": "$\\mathrm{SD}(1-3X)=3\\,\\mathrm{SD}(X)$",
+     "correct": true,
+     "why": "$\\mathrm{SD}(aX+b)=|a|\\,\\mathrm{SD}(X)=|-3|\\,\\mathrm{SD}(X)$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\mathrm{Var}(aX+b)=a^2\\,\\mathrm{Var}(X)$ and $\\mathrm{SD}(aX+b)=|a|\\,\\mathrm{SD}(X)$.\n2. $a=-1$: factor 1. $a=1,b=5$: factor 1. $a=-3$: SD factor 3.\n3. $a=2$: variance factor 4, not 2."
+  },
+  {
+   "id": "ps-model-select-06",
+   "skill": "ps.model-select",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Each login attempt succeeds independently with probability 0.25. $X$ = the number of attempts up to and including the first success. Which statement is correct?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$X\\sim$ Binomial(4, 0.25), with mean 1",
+     "correct": false,
+     "why": "Binomial needs a fixed number of trials; here the attempts continue until a success, so $n$ is not fixed.",
+     "trap": "C9"
+    },
+    {
+     "text": "$X\\sim$ Geometric(0.25), with mean 0.25",
+     "correct": false,
+     "why": "Gave $p$ as the mean; the mean wait is $1/p$.",
+     "trap": "C4"
+    },
+    {
+     "text": "$X\\sim$ Geometric(0.25), with mean 3",
+     "correct": false,
+     "why": "$(1-p)/p=3$ is the mean number of failures before the success; $X$ also counts the successful attempt.",
+     "trap": "C6"
+    },
+    {
+     "text": "$X\\sim$ Geometric(0.25), with mean 4",
+     "correct": true,
+     "why": "Waiting for the first success: geometric, mean $1/p=1/0.25=4$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. 'Until the first success' with independent trials and constant $p$: geometric.\n2. $E[X]=1/p=1/0.25=4$ attempts."
+  },
+  {
+   "id": "ps-model-select-07",
+   "skill": "ps.model-select",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X$ = the number of defective bulbs in a box of 40, where each bulb is independently defective with probability 0.05. The exact mean and variance of $X$ are",
+   "figure": null,
+   "options": [
+    {
+     "text": "mean 2, variance 2",
+     "correct": false,
+     "why": "Variance = mean is the Poisson property; the exact model is Binomial(40, 0.05) with variance $np(1-p)$.",
+     "trap": "C3"
+    },
+    {
+     "text": "mean 2, variance 1.9",
+     "correct": true,
+     "why": "Binomial(40, 0.05): $np=2$ and $np(1-p)=2\\times0.95=1.9$."
+    },
+    {
+     "text": "mean 0.05, variance 0.0475",
+     "correct": false,
+     "why": "Those are for one bulb (Bernoulli); $X$ adds 40 of them.",
+     "trap": "C6"
+    },
+    {
+     "text": "mean 2, variance 38",
+     "correct": false,
+     "why": "Wrote $n(1-p)=38$ for the variance and dropped the factor $p$.",
+     "trap": "C3"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Fixed $n=40$, independent, constant $p=0.05$: Binomial(40, 0.05).\n2. Mean $np=2$; variance $np(1-p)=2(0.95)=1.9$."
+  },
+  {
+   "id": "ps-model-select-08",
+   "skill": "ps.model-select",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A salesperson makes calls one after another; each call independently ends in a sale with probability 0.2. The probability that the **first** sale happens on the third call is",
+   "figure": null,
+   "options": [
+    {
+     "text": "0.384",
+     "correct": false,
+     "why": "Used the binomial 'exactly one sale in 3 calls', $3(0.2)(0.8)^2$; the sale must be on call 3, so there is no factor 3.",
+     "trap": "C9"
+    },
+    {
+     "text": "0.488",
+     "correct": false,
+     "why": "That is $1-0.8^3$, the probability of at least one sale within three calls.",
+     "trap": "C5"
+    },
+    {
+     "text": "0.128",
+     "correct": true,
+     "why": "Geometric: two failures then a success, $0.8^2\\times0.2=0.128$."
+    },
+    {
+     "text": "0.008",
+     "correct": false,
+     "why": "That is $0.2^3$, the probability that all three calls end in a sale.",
+     "trap": "C10"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. First sale on call 3 = no sale, no sale, sale.\n2. $P=(0.8)(0.8)(0.2)=0.128$."
+  },
+  {
+   "id": "ps-model-select-09",
+   "skill": "ps.model-select",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A binomial random variable has mean 6 and variance 2.4. Find the number of trials $n$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 10,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 15,
+     "why": "Took $p=0.4$: the ratio variance/mean is $1-p$, so $p=0.6$ and $n=6/0.6$.",
+     "trap": "C2"
+    },
+    {
+     "value": 2.5,
+     "why": "Divided mean by variance; that gives $1/(1-p)$, not $n$.",
+     "trap": "C3"
+    },
+    {
+     "value": 4,
+     "why": "Computed $2.4/0.6=n(1-p)$, the expected number of failures.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. $np=6$ and $np(1-p)=2.4$, so $1-p=2.4/6=0.4$ and $p=0.6$.\n2. $n=6/0.6=10$."
+  },
+  {
+   "id": "ps-model-select-10",
+   "skill": "ps.model-select",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A box of 10 fuses contains 3 defective ones. Four fuses are drawn at random and $X$ = the number of defective fuses drawn. Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "If the fuses are drawn without replacement, $X\\sim$ Binomial(4, 0.3)",
+     "correct": false,
+     "why": "Without replacement the chance of a defective changes from draw to draw; $X$ is hypergeometric.",
+     "trap": "C7"
+    },
+    {
+     "text": "If the fuses are drawn with replacement, $X\\sim$ Binomial(4, 0.3)",
+     "correct": true,
+     "why": "Four independent draws, each defective with the same probability $3/10$."
+    },
+    {
+     "text": "Without replacement, $P(X=0)=\\frac16$",
+     "correct": true,
+     "why": "$\\binom74/\\binom{10}4=35/210=\\frac16$."
+    },
+    {
+     "text": "Without replacement, $X$ can take the value 4",
+     "correct": false,
+     "why": "Only 3 defective fuses exist, so $X\\le3$; the value 4 is possible only with replacement.",
+     "trap": "C5"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. With replacement: fixed $n=4$, constant $p=0.3$, independent: binomial.\n2. Without replacement: hypergeometric with $N=10$, $K=3$, $n=4$; support $0..3$.\n3. $P(X=0)=\\binom30\\binom74/\\binom{10}4=35/210=\\frac16$."
+  },
+  {
+   "id": "ps-model-select-11",
+   "skill": "ps.model-select",
+   "type": "MSQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A player takes 10 free throws and $X$ = the number of throws made. For $X$ to follow a Binomial(10, $p$) distribution, which conditions are needed?",
+   "figure": null,
+   "options": [
+    {
+     "text": "Every throw has the same probability $p$ of being made",
+     "correct": true,
+     "why": "Binomial needs a constant success probability on every trial."
+    },
+    {
+     "text": "$p$ must equal 0.5",
+     "correct": false,
+     "why": "Any constant $p$ in $[0,1]$ works; $p=0.5$ only makes the distribution symmetric.",
+     "trap": "C1"
+    },
+    {
+     "text": "The results of the throws are independent of one another",
+     "correct": true,
+     "why": "Independence is what makes the probabilities multiply in $\\binom nk p^k(1-p)^{n-k}$."
+    },
+    {
+     "text": "The number of throws is fixed in advance and does not depend on the results",
+     "correct": true,
+     "why": "Binomial counts successes in a fixed $n$; a result-dependent stopping rule gives a different model."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Binomial checklist: fixed $n$, two outcomes per trial, independent trials, constant $p$.\n2. No particular value of $p$ is required."
+  },
+  {
+   "id": "ps-tail-direction-06",
+   "skill": "ps.tail-direction",
+   "type": "MSQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$X$ is a count that takes the values $0,1,2,\\dots$ Which of the following are equal to $P(X\\ge3)$?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$1-P(X\\le3)$",
+     "correct": false,
+     "why": "The complement stopped at 3 instead of 2: this removes $X=3$ and leaves $P(X\\ge4)$.",
+     "trap": "C5"
+    },
+    {
+     "text": "$1-P(X\\le2)$",
+     "correct": true,
+     "why": "The complement of $X\\ge3$ is $X\\le2$."
+    },
+    {
+     "text": "$1-P(X<2)$",
+     "correct": false,
+     "why": "$X<2$ leaves out $X=2$, so this is $P(X\\ge2)$, which also includes $X=2$.",
+     "trap": "C5"
+    },
+    {
+     "text": "$P(X>2)$",
+     "correct": true,
+     "why": "For a whole-number count, 'more than 2' and 'at least 3' are the same values $3,4,\\dots$"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $X\\ge3$ means $X\\in\\{3,4,\\dots\\}$; its complement is $\\{0,1,2\\}$, i.e. $X\\le2$.\n2. So $P(X\\ge3)=1-P(X\\le2)=P(X>2)$.\n3. $1-P(X\\le3)=P(X\\ge4)$ and $1-P(X<2)=P(X\\ge2)$."
+  },
+  {
+   "id": "ps-tail-direction-07",
+   "skill": "ps.tail-direction",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A fair coin is tossed 5 times. Find the probability of getting fewer than 2 heads.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.1875,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": 0.5,
+     "why": "Included $X=2$: computed $P(X\\le2)=16/32$. 'Fewer than 2' stops at 1.",
+     "trap": "C5"
+    },
+    {
+     "value": 0.8125,
+     "why": "Reversed the direction: that is $P(X\\ge2)$, the complement.",
+     "trap": "C11"
+    },
+    {
+     "value": 0.1563,
+     "why": "Gave only $P(X=1)=5/32$ and left out $P(X=0)$.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. 'Fewer than 2' means $X\\le1$, with $X\\sim$ Binomial(5, 0.5).\n2. $P(X\\le1)=\\dfrac{\\binom50+\\binom51}{2^5}=\\dfrac{6}{32}=0.1875$."
+  },
+  {
+   "id": "ps-tail-direction-08",
+   "skill": "ps.tail-direction",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "For a count $X$, $P(X\\le3)=0.65$ and $P(X\\le4)=0.85$. Then $P(X\\ge4)$ equals",
+   "figure": null,
+   "options": [
+    {
+     "text": "0.15",
+     "correct": false,
+     "why": "Used $1-P(X\\le4)$; that is $P(X\\ge5)$. The complement of $X\\ge4$ stops at 3.",
+     "trap": "C5"
+    },
+    {
+     "text": "0.20",
+     "correct": false,
+     "why": "That is $P(X=4)=0.85-0.65$ only, not the whole upper tail.",
+     "trap": "C6"
+    },
+    {
+     "text": "0.65",
+     "correct": false,
+     "why": "Gave $P(X\\le3)$, the lower tail; the question asks for the upper tail.",
+     "trap": "C11"
+    },
+    {
+     "text": "0.35",
+     "correct": true,
+     "why": "$P(X\\ge4)=1-P(X\\le3)=1-0.65=0.35$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $P(X\\ge k)=1-P(X\\le k-1)$ with $k=4$.\n2. $P(X\\ge4)=1-0.65=0.35$."
+  },
+  {
+   "id": "ps-tail-direction-09",
+   "skill": "ps.tail-direction",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "The number of calls to a helpline in a minute follows Poisson(1). The probability of **at least 1 but fewer than 3** calls in a minute is closest to",
+   "figure": null,
+   "options": [
+    {
+     "text": "0.613",
+     "correct": false,
+     "why": "Included $X=3$: $e^{-1}(1+\\frac12+\\frac16)$. 'Fewer than 3' stops at 2.",
+     "trap": "C5"
+    },
+    {
+     "text": "0.552",
+     "correct": true,
+     "why": "$P(X=1)+P(X=2)=e^{-1}(1+\\frac12)\\approx0.552$."
+    },
+    {
+     "text": "0.920",
+     "correct": false,
+     "why": "Included $X=0$: that is $P(X\\le2)=e^{-1}(2.5)$. 'At least 1' starts at 1.",
+     "trap": "C5"
+    },
+    {
+     "text": "0.632",
+     "correct": false,
+     "why": "Gave $P(X\\ge1)=1-e^{-1}$ and ignored the upper limit 'fewer than 3'.",
+     "trap": "C6"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. The event is $1\\le X\\le2$.\n2. $P(X=1)=e^{-1}$, $P(X=2)=e^{-1}/2$.\n3. Sum $=1.5e^{-1}\\approx0.552$."
+  },
+  {
+   "id": "ps-tail-direction-10",
+   "skill": "ps.tail-direction",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Each of 4 independent components works with probability 0.9. The system works if at most one component fails. Find the probability that the system works.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.9477,
+    "tol": 0.002
+   },
+   "traps": [
+    {
+     "value": 0.0523,
+     "why": "Reversed the direction: that is $P(\\text{two or more fail})$, the complement.",
+     "trap": "C11"
+    },
+    {
+     "value": 0.6561,
+     "why": "Allowed no failure only ($0.9^4$); 'at most one' also includes exactly one failure.",
+     "trap": "C5"
+    },
+    {
+     "value": 0.2916,
+     "why": "Gave only 'exactly one fails', $4(0.1)(0.9)^3$, and left out 'none fails'.",
+     "trap": "C6"
+    },
+    {
+     "value": 0.9963,
+     "why": "Also added 'exactly two fail' ($0.0486$); 'at most one' stops at 1.",
+     "trap": "C5"
+    }
+   ],
+   "solution": "1. Failures $F\\sim$ Binomial(4, 0.1); the system works when $F\\le1$.\n2. $P(F=0)=0.9^4=0.6561$; $P(F=1)=4(0.1)(0.9)^3=0.2916$.\n3. $P(F\\le1)=0.9477$."
+  },
+  {
+   "id": "ps-tail-direction-11",
+   "skill": "ps.tail-direction",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Each attempt at a task succeeds independently with probability 0.3. The probability that **more than 3** attempts are needed to get the first success is",
+   "figure": null,
+   "options": [
+    {
+     "text": "0.343",
+     "correct": true,
+     "why": "More than 3 attempts are needed exactly when the first 3 all fail: $0.7^3=0.343$."
+    },
+    {
+     "text": "0.240",
+     "correct": false,
+     "why": "Used $0.7^4$: requiring four failures is 'more than 4 attempts'.",
+     "trap": "C5"
+    },
+    {
+     "text": "0.657",
+     "correct": false,
+     "why": "Reversed: $1-0.7^3$ is the probability of a success within the first 3 attempts.",
+     "trap": "C11"
+    },
+    {
+     "text": "0.103",
+     "correct": false,
+     "why": "That is $0.7^3\\times0.3$, the probability that exactly 4 attempts are needed.",
+     "trap": "C6"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $X>3$ means attempts 1, 2 and 3 all fail (what happens later does not matter).\n2. $P(X>3)=0.7^3=0.343$."
+  },
+  {
+   "id": "ps-poisson-rate-05",
+   "skill": "ps.poisson-rate",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Requests reach a server as a Poisson process at an average rate of 180 per hour. Find the expected number of requests in a 30-second interval.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 1.5,
+    "tol": 0.01
+   },
+   "traps": [
+    {
+     "value": 90,
+     "why": "Treated 30 seconds as 0.5 hour (30 minutes): $180\\times0.5$.",
+     "trap": "C4"
+    },
+    {
+     "value": 3,
+     "why": "Converted to 3 per minute but did not scale to 30 seconds (half a minute).",
+     "trap": "C6"
+    },
+    {
+     "value": 6,
+     "why": "Divided the rate by the interval, $180/30$, instead of multiplying rate by time in the same units.",
+     "trap": "C3"
+    }
+   ],
+   "solution": "1. $180$ per hour $=180/3600=0.05$ per second.\n2. $\\lambda=0.05\\times30=1.5$, which is the expected count."
+  },
+  {
+   "id": "ps-poisson-rate-06",
+   "skill": "ps.poisson-rate",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Two machines produce defects independently as Poisson processes, at 2 per hour and 3 per hour. The total number of defects from both machines in a 2-hour shift follows",
+   "figure": null,
+   "options": [
+    {
+     "text": "Poisson(5)",
+     "correct": false,
+     "why": "Added the rates but did not scale to the 2-hour interval.",
+     "trap": "C4"
+    },
+    {
+     "text": "Poisson(12)",
+     "correct": false,
+     "why": "Multiplied the rates ($2\\times3\\times2$); rates of independent Poisson processes add.",
+     "trap": "C3"
+    },
+    {
+     "text": "Poisson(10)",
+     "correct": true,
+     "why": "Combined rate $2+3=5$ per hour, so $\\lambda=5\\times2=10$."
+    },
+    {
+     "text": "Poisson(2.5)",
+     "correct": false,
+     "why": "Divided the combined rate 5 by the interval length instead of multiplying.",
+     "trap": "C4"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Independent Poissons add: combined rate $=2+3=5$ per hour.\n2. $\\lambda=5\\times2=10$ for the 2-hour shift."
+  },
+  {
+   "id": "ps-poisson-rate-07",
+   "skill": "ps.poisson-rate",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Accidents at a junction follow a Poisson process with an average of 1.5 per week. Find the probability of exactly 2 accidents in a 2-week period.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.224,
+    "tol": 0.003
+   },
+   "traps": [
+    {
+     "value": 0.251,
+     "why": "Used $\\lambda=1.5$, the one-week rate; for 2 weeks $\\lambda=3$.",
+     "trap": "C4"
+    },
+    {
+     "value": 0.4481,
+     "why": "Forgot the $2!$: computed $e^{-3}\\cdot3^2$.",
+     "trap": "C6"
+    },
+    {
+     "value": 0.4232,
+     "why": "Summed $P(0)+P(1)+P(2)$; 'exactly 2' is only $P(X=2)$.",
+     "trap": "C5"
+    }
+   ],
+   "solution": "1. $\\lambda=1.5\\times2=3$.\n2. $P(X=2)=e^{-3}\\cdot\\dfrac{3^2}{2!}=4.5e^{-3}\\approx0.224$."
+  },
+  {
+   "id": "ps-poisson-rate-08",
+   "skill": "ps.poisson-rate",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A 400-page book contains 200 misprints scattered at random over its pages. Using a Poisson model for the number of misprints on a page, the probability that a given page has no misprint is closest to",
+   "figure": null,
+   "options": [
+    {
+     "text": "0.135",
+     "correct": false,
+     "why": "Inverted the rate: used $\\lambda=400/200=2$ pages per misprint, giving $e^{-2}$.",
+     "trap": "C4"
+    },
+    {
+     "text": "0.393",
+     "correct": false,
+     "why": "That is $1-e^{-0.5}$, the probability of at least one misprint.",
+     "trap": "C11"
+    },
+    {
+     "text": "0.303",
+     "correct": false,
+     "why": "That is $P(\\text{exactly one})=0.5e^{-0.5}$.",
+     "trap": "C6"
+    },
+    {
+     "text": "0.607",
+     "correct": true,
+     "why": "$\\lambda=200/400=0.5$ per page, so $P(0)=e^{-0.5}\\approx0.607$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Rate per page: $\\lambda=200/400=0.5$.\n2. $P(X=0)=e^{-0.5}\\approx0.607$."
+  },
+  {
+   "id": "ps-poisson-rate-09",
+   "skill": "ps.poisson-rate",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Each of 2000 parts is independently defective with probability 0.0015. Using the Poisson approximation, the probability that **no** part is defective is",
+   "figure": null,
+   "options": [
+    {
+     "text": "$e^{-0.0015}$",
+     "correct": false,
+     "why": "Used $p$ as $\\lambda$; the Poisson parameter is $\\lambda=np=3$.",
+     "trap": "C6"
+    },
+    {
+     "text": "$e^{-3}$",
+     "correct": true,
+     "why": "$\\lambda=np=2000\\times0.0015=3$ and $P(X=0)=e^{-\\lambda}$."
+    },
+    {
+     "text": "$1-e^{-3}$",
+     "correct": false,
+     "why": "That is $P(\\text{at least one defective})$, the complement.",
+     "trap": "C11"
+    },
+    {
+     "text": "$3e^{-3}$",
+     "correct": false,
+     "why": "That is $P(X=1)=\\lambda e^{-\\lambda}$, exactly one defective.",
+     "trap": "C6"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Large $n$, small $p$: $X\\approx$ Poisson($\\lambda=np=3$).\n2. $P(X=0)=e^{-3}$."
+  },
+  {
+   "id": "ps-poisson-rate-10",
+   "skill": "ps.poisson-rate",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Events occur as a Poisson process at an average rate of 4 per hour. Which statements are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "The number of events in 30 minutes has mean 2 and variance 2",
+     "correct": true,
+     "why": "$\\lambda=4\\times0.5=2$, and a Poisson count has mean = variance = $\\lambda$."
+    },
+    {
+     "text": "$P(\\text{no event in 2 hours})=e^{-4}$",
+     "correct": false,
+     "why": "Rate not scaled to the interval: for 2 hours $\\lambda=8$, so the probability is $e^{-8}$.",
+     "trap": "C4"
+    },
+    {
+     "text": "$P(\\text{no event in 15 minutes})=e^{-1}$",
+     "correct": true,
+     "why": "$\\lambda=4\\times0.25=1$, so $P(0)=e^{-1}$."
+    },
+    {
+     "text": "The number of events in 3 hours has standard deviation 12",
+     "correct": false,
+     "why": "$\\lambda=12$ is the variance; the standard deviation is $\\sqrt{12}\\approx3.46$.",
+     "trap": "C4"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $\\lambda=4\\times$ (interval in hours): 2 for 30 min, 1 for 15 min, 8 for 2 h, 12 for 3 h.\n2. Mean = variance = $\\lambda$; SD $=\\sqrt\\lambda$; $P(\\text{none})=e^{-\\lambda}$."
+  }
+ ]
+}

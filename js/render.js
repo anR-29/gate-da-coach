@@ -13,6 +13,10 @@ export function md(src, inline = false) {
   const text = String(src).replace(MATH, (m) => `@@M${math.push(m) - 1}@@`);
   let html = inline ? window.marked.parseInline(text) : window.marked.parse(text);
   html = html.replace(/@@M(\d+)@@/g, (_, i) => esc(math[Number(i)]));
+  // lesson figures stay readable on a phone: a wide figure scrolls sideways (see .fig in the
+  // CSS) instead of shrinking below 80% of the size its labels were drawn for
+  html = html.replace(/(<figure class="fig">\s*<svg)( viewBox="[-\d.]+ [-\d.]+ ([\d.]+) )/g,
+    (m, open, box, w) => `${open} style="min-width:${Math.round(w * 0.8)}px"${box}`);
   return html;
 }
 

@@ -1,0 +1,192 @@
+{
+ "la-projection-06": [
+  "Projection hamesha line ke along hota hai, yaani $a=(3,4)^T$ ka koi multiple. Bas woh multiple nikaalna hai — dhyan rahe, $a$ unit vector nahi hai.",
+  "$p=\\dfrac{a^Tv}{a^Ta}\\,a$ with $a=(3,4)^T$, $v=(2,1)^T$. Denominator $a^Ta=\\lVert a\\rVert^2=9+16$.",
+  "$a^Tv=3\\cdot2+4\\cdot1=10$ aur $a^Ta=25$; ab coefficient nikaal ke $a$ se multiply karo. Trap: $25$ ki jagah $\\lVert a\\rVert=5$ se divide karna, ya divide hi na karna."
+ ],
+ "la-projection-07": [
+  "Line se distance = $v$ aur uske projection $p$ ke beech ka gap, yaani $\\lVert v-p\\rVert$. Pehle $p$ chahiye, phir length — squared length nahi.",
+  "$p=\\dfrac{a^Tv}{a^Ta}\\,a$ with $a=(2,2,1)^T$, $v=(5,2,4)^T$, $a^Ta=4+4+1=9$. Distance $=\\sqrt{(v-p)^T(v-p)}$.",
+  "$a^Tv=10+4+4=18$, to $p=\\tfrac{18}{9}a=(4,4,2)^T$. Ab $v-p$ nikaalo aur uski length lo. Trap: square root bhoolna, ya $\\lVert p\\rVert$ ko distance bol dena."
+ ],
+ "la-projection-08": [
+  "$P$ ek projection matrix hai. Socho: jo vector ek baar line pe gir gaya, use dobara project karne se kya badlega?",
+  "Projection ki pehchaan: $P^2=P$. Agar yeh sach hai to $P^3=P^2P=P\\cdot P$, aur aage bhi yahi chalega.",
+  "$\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}^2=\\begin{pmatrix}5&10\\\\10&20\\end{pmatrix}$, to $P^2=\\tfrac1{25}\\begin{pmatrix}5&10\\\\10&20\\end{pmatrix}$ — simplify karke $P$ se compare karo. Trap: sirf $\\tfrac15$ ko power dena, matrix part bhool jaana."
+ ],
+ "la-projection-09": [
+  "$P$ ek line pe projection hai, $\\mathbb{R}^4$ mein. Socho: kaunse vectors $P$ se bilkul nahi badalte, aur kaunse zero ban jaate hain?",
+  "$Pa=a$ ⇒ eigenvalue $1$. Jo bhi $w\\perp a$ hai, $Pw=0$ ⇒ eigenvalue $0$. $\\mathbb{R}^4$ mein $a$ ke perpendicular $3$ independent directions hain.",
+  "Eigenvalues ki list banao: $1$ kitni baar, $0$ kitni baar — phir sum lo (yahi $\\operatorname{tr}P$ hai). Trap: $aa^T$ ko $a^Ta=30$ se divide karna bhool jaana."
+ ],
+ "la-projection-10": [
+  "Line $(1,2)^T$ pe projection: line wale vector aur perpendicular wale vector ke saath $P$ kya karta hai? Isi se B, C aur D judge ho jaayenge.",
+  "$P=\\dfrac{aa^T}{a^Ta}$ with $a^Ta=1+4=5$. Line pe: $Pa=a$ (eigenvalue $1$); perpendicular pe: $Pw=0$ (eigenvalue $0$).",
+  "$(2,-1)\\cdot(1,2)=2-2=0$, to $(2,-1)^T$ line ke perpendicular hai — ab B aur D socho. A mein matrix ka trace dekho; line-projection ka trace $1$ hota hai. Trap: $5$ se divide na karna."
+ ],
+ "la-projection-11": [
+  "Plane $2x-y+2z=0$ ka normal $n=(2,-1,2)^T$ hai. Plane pe projection = $b$ mein se uska normal wala hissa hata do.",
+  "$p=b-\\dfrac{n^Tb}{n^Tn}\\,n$ with $b=(4,1,1)^T$, $n^Tn=4+1+4=9$.",
+  "$n^Tb=8-1+2=9$, to normal wala hissa $\\tfrac99n$ hai; ise $b$ se ghatao. Trap: normal line wale projection pe hi ruk jaana, ya $9$ ki jagah $\\lVert n\\rVert=3$ se divide karna."
+ ],
+ "la-projection-12": [
+  "$x$ do hisson mein toot-ta hai: $Px$ (subspace mein) aur $x-Px$ (perpendicular). Teeno ek right-angled triangle banate hain — hypotenuse kaun hai?",
+  "Pythagoras: $\\lVert x\\rVert^2=\\lVert Px\\rVert^2+\\lVert x-Px\\rVert^2$, yaani $13^2=5^2+\\lVert x-Px\\rVert^2$.",
+  "$\\lVert x-Px\\rVert^2=169-25$ nikaalo, phir square root lo. Trap: lengths seedhe ghatana ($13-5$), ya squared value pe ruk jaana."
+ ],
+ "la-projection-13": [
+  "$P$ projection hai aur $R=2P-I$ usse bana reflection. 'Orthogonal projection' aur 'orthogonal matrix' alag cheezein hain — har option pe sahi test lagao.",
+  "Orthogonal matrix test: $M^TM=I$. Projection test: $M^2=M=M^T$. Yahan $P^2=P=P^T$, to $R^TR=(2P-I)(2P-I)=4P^2-4P+I$.",
+  "$4P^2-4P+I$ mein $P^2=P$ daal ke simplify karo. B ke liye $P^TP=P^2=P$ ko $I$ se compare karo ($S\\neq\\mathbb{R}^n$ yaad rakho). Trap: naam same hone se $P$ ko orthogonal matrix maan lena."
+ ],
+ "la-orthogonal-06": [
+  "Orthogonal matrix ke columns orthonormal hote hain: perpendicular bhi, aur har ek ki length exactly $1$ bhi. Teen options mein same pattern $\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix}$ hai, bas scale alag.",
+  "Test: $Q^TQ=I$. Columns $(1,1)$ aur $(1,-1)$ ka dot product $0$ hai, length $\\sqrt{1+1}=\\sqrt2$. Scale $c$ lagane pe length $c\\sqrt2$ ho jaati hai.",
+  "Dekho kis $c$ pe $c\\sqrt2=1$ banta hai. $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ ke columns ka dot product bhi nikaalo. Trap: $\\det=\\pm1$ ya sirf perpendicular columns ko kaafi maan lena."
+ ],
+ "la-orthogonal-07": [
+  "$Q$ diya hi nahi hai — sirf itna pata hai ki orthogonal hai. Orthogonal matrix vector ki length ke saath kya karta hai?",
+  "$\\lVert Qx\\rVert^2=x^TQ^TQx=x^Tx$, to $\\lVert Qx\\rVert=\\lVert x\\rVert=\\sqrt{2^2+3^2+6^2}$.",
+  "$4+9+36$ add karo, phir square root lo. Trap: square root bhool ke $\\lVert x\\rVert^2$ likh dena, ya components seedhe jod dena."
+ ],
+ "la-orthogonal-08": [
+  "$Qx=b$ solve karna hai. $Q$ ke columns $\\tfrac1{13}(5,12)$ aur $\\tfrac1{13}(-12,5)$ orthonormal hain, to $Q$ orthogonal hai — inverse ka shortcut socho.",
+  "$Q^{-1}=Q^T$, to $x=Q^Tb=\\dfrac1{13}\\begin{pmatrix}5&12\\\\-12&5\\end{pmatrix}\\begin{pmatrix}13\\\\26\\end{pmatrix}$.",
+  "First component: $\\tfrac1{13}(5\\cdot13+12\\cdot26)$ — ise simplify karo. Trap: $Q^T$ ki jagah $Q$ se multiply karna (tab row $(5,-12)$ lag jaati hai), ya $\\tfrac1{13}$ bhoolna."
+ ],
+ "la-orthogonal-09": [
+  "Orthogonal matrix lengths nahi badalta. To uske har eigenvalue ka size (modulus) kya hona chahiye? Har option ke teeno numbers pe yahi check lagao.",
+  "Rule: har eigenvalue ka $|\\lambda|=1$; complex eigenvalues conjugate pair mein aate hain; $\\det Q=\\pm1$, to $0$ eigenvalue nahi ho sakta.",
+  "$|1+i|=\\sqrt{1^2+1^2}$ nikaalo aur $1$ se compare karo; $|i|$ bhi. Trap: sirf product dekhna — $2\\cdot\\tfrac12\\cdot1=1$ hai, par $|2|\\neq1$."
+ ],
+ "la-orthogonal-10": [
+  "$Q^TQ=I$ se kya-kya bachta hai: length, dot product, angle. Par kya vector khud bhi wahi rehta hai? Har option alag se dekho.",
+  "$(Qx)^T(Qy)=x^TQ^TQy$. Aur $Q^T=Q^{-1}$ hone se $QQ^T=I$ bhi hota hai — socho yeh rows ke baare mein kya kehta hai.",
+  "A ke liye $90^\\circ$ rotation $\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$ ko $(1,0)^T$ pe lagao. D ke liye $x=e_1$, $y=e_2$ lo aur dono sides compare karo. Trap: 'length same' ko 'vector same' samajhna."
+ ],
+ "la-orthogonal-11": [
+  "$3\\times3$ real orthogonal matrix, $\\det=-1$. Eigenvalues ka product $=\\det$ hota hai — socho teen eigenvalues kis-kis tarah ke ho sakte hain.",
+  "Real eigenvalues sirf $\\pm1$; complex wale conjugate pair $\\lambda,\\bar\\lambda$ mein, jinka product $|\\lambda|^2=1$. Teeno ka product $-1$ hona chahiye.",
+  "Test matrix: $Q=\\begin{pmatrix}0&-1&0\\\\1&0&0\\\\0&0&-1\\end{pmatrix}$ ($\\det=-1$). Iska $Q^2$ nikaalo, aur upar ke $2\\times2$ block ke eigenvalues ($\\lambda^2+1=0$) dekho. Trap: har $\\det=-1$ wale ko pure reflection maan lena."
+ ],
+ "la-definiteness-06": [
+  "Symmetric matrix mein $a_{13}$ aur $a_{31}$ dono milke $xz$ wala term banate hain. To form mein $xz$ ka coefficient dhoondo.",
+  "$\\mathbf{x}^TA\\mathbf{x}$ mein $xz$ term $=(a_{13}+a_{31})\\,xz=2a_{13}\\,xz$. Yahan $xz$ ka coefficient $-8$ hai.",
+  "$2a_{13}=-8$ solve karo, sign ke saath. Trap: poora $-8$ off-diagonal pe rakh dena — cross term do entries mein barabar bant-ta hai."
+ ],
+ "la-definiteness-07": [
+  "Squares ke coefficients negative hain ($-2$, $-3$), par cross term $+4xy$ hai. Pehle symmetric matrix banao, phir sign test lagao.",
+  "Matrix $\\begin{pmatrix}-2&2\\\\2&-3\\end{pmatrix}$ ($4xy$ halve hoke $2,2$). $\\det>0$ ⇒ dono eigenvalues same sign ke, sign $a_{11}$ se; $\\det<0$ ⇒ indefinite; $\\det=0$ ⇒ semidefinite.",
+  "$\\det=(-2)(-3)-2\\cdot2$ nikaalo aur $a_{11}=-2$ ka sign dekho. Trap: off-diagonal pe poora $4$ rakhna, ya sirf $\\det>0$ dekh ke 'positive definite' bol dena."
+ ],
+ "la-definiteness-08": [
+  "Chaar alag claims hain: entries ka sign, diagonal, inverse, aur Gram matrix $B^TB$. Har ek ke liye chhota proof ya counter-example socho.",
+  "PD: har $x\\neq0$ pe $x^TAx>0$, yaani saare eigenvalues $>0$. $x=e_i$ daalne se $a_{ii}$ milta hai; $A^{-1}$ ke eigenvalues $1/\\lambda$; $x^TB^TBx=\\lVert Bx\\rVert^2$.",
+  "A ke liye $\\begin{pmatrix}2&3\\\\3&2\\end{pmatrix}$ ka $\\det$ nikaalo. C ke liye aisa $B$ lo jiske dono columns same hon — $Bx=0$ ka non-zero solution hai? Trap: 'positive entries ⇒ PD'."
+ ],
+ "la-definiteness-09": [
+  "Integer $c$ ginne hain jin pe form PD ho. Pehle $c\\,xy$ wale cross term ko symmetric matrix mein sahi jagah rakho, phir PD ki condition likho.",
+  "Matrix $\\begin{pmatrix}1&c/2\\\\c/2&9\\end{pmatrix}$. PD iff $a_{11}=1>0$ aur $\\det=9-\\dfrac{c^2}{4}>0$.",
+  "$c^2<36$ ⇒ $|c|<6$. Ab is range ke integers gino — negative, zero, positive sab. Trap: $c=\\pm6$ ginna (wahan $\\det=0$, sirf PSD), ya cross term halve na karna."
+ ],
+ "la-definiteness-10": [
+  "$A+cI$ banane se har eigenvalue mein $c$ jud jaata hai. To pehle $A$ ke eigenvalues chahiye — khaaskar sabse chhota.",
+  "$A=\\begin{pmatrix}1&3\\\\3&1\\end{pmatrix}$: row sums equal ⇒ eigenvalue $1+3$; doosra $1-3$. $A+cI$ ke eigenvalues $4+c$ aur $-2+c$; PD ⇔ dono $>0$.",
+  "$-2+c>0$ solve karo — strict inequality ke saath. Trap: boundary pe eigenvalue $0$ aata hai (sirf PSD); aur sirf diagonal $1+c>0$ dekhna kaafi nahi."
+ ],
+ "la-definiteness-11": [
+  "PSD ka matlab: $x^TAx\\ge0$ har $x$ pe, yaani dono eigenvalues $\\ge0$. Chaaron $2\\times2$ matrices pe trace aur det se eigenvalues ke sign dekho.",
+  "2×2 symmetric: $\\det=\\lambda_1\\lambda_2$, trace $=\\lambda_1+\\lambda_2$. $\\det<0$ ⇒ indefinite. $\\det=0$ ⇒ eigenvalues $0$ aur trace — tab trace ka sign decide karta hai.",
+  "$\\begin{pmatrix}0&0\\\\0&-1\\end{pmatrix}$: $\\det=0$, trace $=-1$ — doosra eigenvalue kya hua? $x=(0,1)^T$ daal ke bhi dekho. Trap: leading minors $\\ge0$ dekh ke PSD maan lena."
+ ],
+ "la-rayleigh-06": [
+  "Unit vector pe $x^TAx$ eigenvalues ka weighted average hota hai. To iski values ek range mein band hain — range ke bahar wala number dhoondna hai.",
+  "$\\lambda_{\\min}\\le x^TAx\\le\\lambda_{\\max}$ unit $x$ ke liye. Yahan eigenvalues $2,3,7$ hain; endpoints eigenvectors pe attain hote hain.",
+  "$x=c_1v_1+c_2v_2+c_3v_3$ likho: $x^TAx=2c_1^2+3c_2^2+7c_3^2$, $c_1^2+c_2^2+c_3^2=1$. Har option ke liye socho aise weights ban sakte hain ya nahi. Trap: sochna ki sirf eigenvalues hi aa sakte hain."
+ ],
+ "la-rayleigh-07": [
+  "Yahan max ya min nahi poocha — ek diye hue $x=(1,2)^T$ pe quotient ki value chahiye. Dhyan: yeh $x$ unit vector nahi hai.",
+  "$R(x)=\\dfrac{x^TAx}{x^Tx}$. Pehle $Ax$ nikaalo, phir $x^T(Ax)$; denominator $x^Tx=1+4=5$.",
+  "$Ax=(4\\cdot1+1\\cdot2,\\ 1\\cdot1+2\\cdot2)^T=(6,5)^T$. Ab $x^T(Ax)=1\\cdot6+2\\cdot5$ nikaal ke $5$ se divide karo. Trap: divide karna bhoolna, ya $\\sqrt5$ se divide karna."
+ ],
+ "la-rayleigh-08": [
+  "Bina constraint ke max $\\lambda_{\\max}$ hota. Par $(1,1,0)^T$ khud $A$ ka eigenvector hai — constraint ne wahi direction ban kar di hai.",
+  "Eigenpairs: $(1,1,0)\\to5+2$, $(1,-1,0)\\to5-2$, $(0,0,1)\\to4$. $x\\perp(1,1,0)$ ⇒ $x$ baaki do ka combination: $x^TAx=3c_2^2+4c_3^2$, $c_2^2+c_3^2=1$.",
+  "$3c_2^2+4c_3^2$ ko $c_2^2+c_3^2=1$ pe maximise karo — poora weight kis pe daaloge? Trap: constraint ignore karke $\\lambda_{\\max}=7$ likhna, ya direction $(0,0,1)$ bhool jaana."
+ ],
+ "la-rayleigh-09": [
+  "$A$ symmetric nahi hai, to '$\\max=\\lambda_{\\max}(A)$' seedha nahi lagta. Pehle $x^TAx$ ko quadratic form ki tarah expand karo.",
+  "$x^TAx=x_1^2+4x_1x_2+x_2^2$. Iska symmetric matrix $\\tfrac12(A+A^T)=\\begin{pmatrix}1&2\\\\2&1\\end{pmatrix}$ hai; max $=$ iska $\\lambda_{\\max}$.",
+  "$\\begin{pmatrix}1&2\\\\2&1\\end{pmatrix}$ ke row sums equal hain — us se ek eigenvalue, trace $2$ se doosra. Trap: triangular $A$ ke eigenvalues $1,1$ use karna, ya cross term $4$ ko halve na karna."
+ ],
+ "la-rayleigh-10": [
+  "Unit circle pe $f$ ke max aur min uske symmetric matrix ke eigenvalues hain. Aur jis point pe max attain hota hai, wo bhi circle pe hona chahiye.",
+  "Matrix $\\begin{pmatrix}4&2\\\\2&1\\end{pmatrix}$ ($4xy$ halve hoke $2,2$): trace $5$, $\\det=4-4=0$. Eigenvalues isi se; max $=\\lambda_{\\max}$, min $=\\lambda_{\\min}$.",
+  "$f=(2x+y)^2$ hai: $\\tfrac1{\\sqrt5}(1,-2)$ pe value nikaalo, aur $(2,1)$ ke liye $x^2+y^2$ check karo. Trap: non-unit vector ko maximiser maan lena, ya cross term halve na karna."
+ ],
+ "la-rayleigh-11": [
+  "Variance along $w$ $=w^TSw$ with $w$ unit — yeh Rayleigh quotient ka max wala sawaal hai (PCA ki pehli direction). Diagonal entries sirf axes ke along variance hain.",
+  "$\\max_{\\lVert w\\rVert=1}w^TSw=\\lambda_{\\max}(S)$. $S$ ka trace $=4+7=11$, $\\det=28-4=24$, to $\\lambda^2-11\\lambda+24=0$.",
+  "$\\lambda^2-11\\lambda+24$ factor karo (do numbers: sum $11$, product $24$) aur bada root lo. Trap: sabse badi diagonal entry $7$ ya trace $11$ ko max maan lena."
+ ],
+ "la-lu-07": [
+  "$A$ ko multiply karke banane ki zaroorat nahi. $L$ aur $U$ dono triangular hain — triangular matrix ka determinant kahan se milta hai?",
+  "$\\det A=\\det L\\cdot\\det U$. $L$ ke diagonal pe sab $1$ ⇒ $\\det L=1$. $\\det U$ = $U$ ke diagonal entries $3,\\,-2,\\,5$ ka product.",
+  "$3\\cdot(-2)$ nikaalo, phir $5$ se multiply karo — sign saath rakho. Trap: minus sign gira dena, ya diagonal entries ko add kar dena."
+ ],
+ "la-lu-08": [
+  "2×2 mein ek hi elimination step hai: row 2 se row 1 ka multiple ghata ke $-6$ ko zero karna. Wahi multiple $l_{21}$ hai — sign ke saath.",
+  "$l_{21}=\\dfrac{a_{21}}{a_{11}}=\\dfrac{\\text{entry to clear}}{\\text{pivot}}$; yahan entry $-6$ aur pivot $4$.",
+  "$-6/4$ ko simplify karo. Check: $l_{21}\\cdot a_{11}$ wapas $a_{21}=-6$ dena chahiye. Trap: ratio ulta ($4/(-6)$) karna, ya sign badal ke store karna."
+ ],
+ "la-lu-09": [
+  "$l_{32}$ column 2 ka multiplier hai — yeh tab nikalta hai jab column 1 clear ho chuka ho. Original $a_{32}$ aur $a_{22}$ se nahi.",
+  "Step 1: $l_{21}=3/1$, $l_{31}=2/1$; $R_2\\to R_2-3R_1$, $R_3\\to R_3-2R_1$. Step 2: $l_{32}=(\\text{new }a_{32})/(\\text{new }a_{22})$.",
+  "$R_2-3R_1=(0,2,2)$. Ab $R_3-2R_1$ nikaalo aur uski second entry ko $2$ se divide karo. Trap: original entries $10/8$ use karna, ya $l_{31}$ ko hi likh dena."
+ ],
+ "la-lu-10": [
+  "$LUx=b$ ko do triangular systems mein todo. $U$ pe seedha $b$ nahi lagta — pehle ek beech ka vector $y$ nikaalna padega.",
+  "Pehle $Ly=b$ (forward, upar se neeche): $y_1=4$, $3y_1+y_2=16$, $-2y_1+y_2+y_3=-6$. Phir $Ux=y$ (back, neeche se upar).",
+  "$y_1=4$, $y_2=16-12=4$; ab $y_3$ nikaalo, phir $2x_3=y_3$ se shuru karke upar jao. Trap: $Ux=b$ seedha solve karna, ya $y$ pe hi ruk jaana."
+ ],
+ "la-lu-11": [
+  "LU (bina row exchange) tab toot-ta hai jab koi pivot $0$ ho aur uske neeche non-zero entry bachi ho. Dekho $k$ kis pivot mein aata hai.",
+  "Column 1 clear karo: $R_2-2R_1=(0,\\ k-4,\\ 1)$, $R_3-R_1=(0,\\ 1,\\ 3)$. Doosra pivot $k-4$ hai, uske neeche $1$.",
+  "Socho doosra pivot zero kab hoga; us waqt neeche wali entry $1\\neq0$ hai, to elimination atak jaata hai. Trap: $\\det A=0$ solve karna — singular hona aur LU na hona alag baatein hain."
+ ],
+ "la-lu-12": [
+  "Yahan ulta kaam hai: $L$ aur $U$ diye hain, $A=LU$ ki entries chahiye. Har entry = $L$ ki row · $U$ ka column.",
+  "$L$ ki row 1 $=(1,0)$, to $A$ ki row 1 = $U$ ki row 1. $a_{21}=l_{21}u_{11}$, $a_{22}=l_{21}u_{12}+u_{22}$, $\\det A=u_{11}u_{22}$.",
+  "$a_{21}=(-2)(3)$ nikaalo; phir $a_{22}=(-2)(1)+4$. Trap: $u_{22}$ ko hi $a_{22}$ maan lena — $l_{21}u_{12}$ wala term bhi judta hai."
+ ],
+ "la-svd-07": [
+  "$A$ symmetric nahi hai, to eigenvalues se kaam nahi chalega. Singular values $A^TA$ se aate hain, aur kabhi negative nahi hote.",
+  "$\\sigma_i=\\sqrt{\\lambda_i(A^TA)}$. $A^TA$ ki $(i,j)$ entry = column $i$ · column $j$; columns $(0,3)$ aur $(-4,0)$ hain.",
+  "Columns perpendicular hain, to $A^TA=\\operatorname{diag}(9,16)$. Ab in eigenvalues ka square root lo. Trap: $9,16$ pe hi ruk jaana, ya entry $-4$ ka sign saath le aana."
+ ],
+ "la-svd-08": [
+  "Matrix nahi diya, sirf singular values. $\\det$ aur singular values ko jodne wali identity chahiye — sum wali nahi.",
+  "Square $A=U\\Sigma V^T$: $|\\det U|=|\\det V|=1$, to $|\\det A|=\\sigma_1\\sigma_2\\sigma_3$.",
+  "$4\\cdot3$ nikaalo, phir $0.5$ se multiply karo. Trap: singular values ko add karna, ya unke squares ka product ($\\det(A^TA)$) likh dena."
+ ],
+ "la-svd-09": [
+  "$A$ $2\\times3$ hai. $A^TA$ $3\\times3$ banega, par $AA^T$ sirf $2\\times2$ — dono ke non-zero eigenvalues same hain, to chhota wala use karo.",
+  "$AA^T$ ki entries = rows ke dot products; rows $(1,2,0)$ aur $(0,2,1)$ hain. $\\sigma_1=\\sqrt{\\lambda_{\\max}(AA^T)}$.",
+  "$AA^T=\\begin{pmatrix}5&4\\\\4&5\\end{pmatrix}$; row sums equal ⇒ ek eigenvalue $5+4$, doosra $5-4$. Bade wale ka square root lo. Trap: square root bhoolna, ya row ki length $\\sqrt5$ ko singular value maan lena."
+ ],
+ "la-svd-10": [
+  "Matrix nahi diya — sirf $\\det$ aur entries ke squares ka sum. $2\\times2$ ke liye yeh dono cheezein seedhe singular values se judi hain.",
+  "$\\sigma_1\\sigma_2=|\\det A|=6$ aur $\\sigma_1^2+\\sigma_2^2=\\sum a_{ij}^2=13$.",
+  "Har option pe dono conditions check karo: product $6$? squares ka sum $13$? Aur $\\sigma\\ge0$ yaad rakho. Trap: sirf product match karna, ya $\\det$ ka minus sign singular value mein le aana."
+ ],
+ "la-svd-11": [
+  "Sirf singular values $4,2,1$ pata hain. Socho inse kya fix hota hai (invertibility, stretch factors, $|\\det|$) aur kya nahi (eigenvalues, $\\det$ ka sign).",
+  "$A=U\\Sigma V^T$ ⇒ $A^{-1}=V\\Sigma^{-1}U^T$. $\\sigma_{\\min}\\lVert x\\rVert\\le\\lVert Ax\\rVert\\le\\sigma_{\\max}\\lVert x\\rVert$. $|\\det A|=\\prod\\sigma_i$.",
+  "$\\operatorname{diag}(4,2,-1)$ pe test karo: iske singular values $|4|,|2|,|-1|$ hain — iska $\\det$ kya hai? Eigenvalues wale option ke liye koi non-symmetric example socho. Trap: singular values ko eigenvalues maan lena."
+ ],
+ "la-svd-12": [
+  "Orthogonal $Q$ ki defining property $Q^TQ=I$ hai — aur singular values bhi $Q^TQ$ se hi nikalte hain.",
+  "$\\sigma_i=\\sqrt{\\lambda_i(Q^TQ)}=\\sqrt{\\lambda_i(I_3)}$.",
+  "$I_3$ ke teeno eigenvalues likho aur unka square root lo. Trap: $\\det Q=-1$ dekh ke negative singular value likhna; rotation angle pe eigenvalues depend karte hain, singular values nahi."
+ ]
+}

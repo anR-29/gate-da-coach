@@ -1,6 +1,6 @@
 // Content loading, derived progress state, spaced revision and the adaptive daily session.
 
-import { addEvent, allEvents, cfg } from './store.js?v=202611272346';
+import { addEvent, allEvents, cfg } from './store.js?v=202611280011';
 
 // A card is checked 1, 3, 7 and 14 days apart; the fourth clean pass finishes it.
 export const INTERVALS = [1, 3, 7, 14];
@@ -18,7 +18,8 @@ export const RELEARN_PER_DAY = 3;
 export const REPAIRS_PER_SKILL = 2;
 // Question files; a file's "area" field (not its name) decides the subject, so an area can span files.
 // Extension files (calc2, py2, ...) add questions to skills defined in the base files.
-const AREAS = ['ps', 'la', 'calc', 'calc2', 'calc3', 'py', 'py2', 'dsa', 'dsa2', 'dsa3', 'dsa4', 'dsa5',
+const AREAS = ['ps', 'ps2', 'ps3', 'ps4', 'ps5', 'ps6', 'la', 'la2', 'la3', 'la4', 'la5',
+  'calc', 'calc2', 'calc3', 'py', 'py2', 'dsa', 'dsa2', 'dsa3', 'dsa4', 'dsa5',
   'db', 'db2', 'db3', 'db4', 'ml', 'ml2', 'ml3', 'ml4', 'ml5', 'ml6', 'ml7', 'ml8', 'ai', 'ai2', 'ga'];
 
 export const content = { plan: null, skills: {}, questions: {}, bySkill: {}, theory: new Set() };

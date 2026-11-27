@@ -1,0 +1,167 @@
+{
+ "la-eig-trace-det-06": [
+  "Matrix nahi diya, sirf eigenvalues aur unki multiplicity. Dhyan do: $3$ ki algebraic multiplicity 2 hai, yaani list mein $3$ do baar aayega.",
+  "Trace = eigenvalues ka sum, det = unka product, multiplicity ke saath: list $3,3,-2$ pe dono lagao.",
+  "Sum $3+3-2$ nikaalo. Phir product $3\\cdot3\\cdot(-2)$ ka sign dhyan se lagao aur pair ka order (trace pehle, det baad mein) check karo. Trap: $3$ ko sirf ek baar ginna."
+ ],
+ "la-eig-trace-det-07": [
+  "Diagonal entries khud eigenvalues nahi hain (matrix triangular nahi bataya). Par ek number diagonal se bhi nikalta hai aur eigenvalues se bhi: trace.",
+  "Trace = diagonal ka sum = eigenvalues ka sum: $3+4+x=2+3+7$.",
+  "Right side $2+3+7=12$ hai; ab $3+4+x=12$ solve karo. Trap: $3\\cdot4\\cdot x=\\det A$ mat lagao — diagonal ka product det sirf triangular matrix mein hota hai."
+ ],
+ "la-eig-trace-det-08": [
+  "$A$ triangular nahi hai (upar-left $2\\times2$ block mein dono off-diagonal $2$ hain), to diagonal $1,1,4$ seedha eigenvalues nahi. Har list ko do tests se check karo.",
+  "Sahi list ka sum $=\\operatorname{tr}A=1+1+4$ aur product $=\\det A=4\\,(1\\cdot1-2\\cdot2)$ hona chahiye.",
+  "$\\operatorname{tr}A=6$, $\\det A=-12$. List $1,1,4$: sum $6$ theek, par product $4$ — fail. Baaki teen lists pe dono tests lagao. Trap: sirf trace match dekh ke ruk jaana."
+ ],
+ "la-eig-trace-det-09": [
+  "'Singular' ka matlab $\\det A=0$, yaani ek eigenvalue $0$ hai. Pehle $k$ nikaalo, phir doosra eigenvalue.",
+  "$\\det A=3k-12=0$ se $k$ milega. Phir $0+\\lambda_2=\\operatorname{tr}A=k+3$.",
+  "$3k=12$ solve karke $k$ nikaalo aur trace $k+3$ banao — wahi non-zero eigenvalue hai. Trap: $k$ pe hi ruk jaana, ya diagonal entry $3$ ko eigenvalue maan lena."
+ ],
+ "la-eig-trace-det-10": [
+  "Statements 'every $A$' ke liye hain, to ek bhi counter-example statement ko false kar deta hai. Chhoti $2\\times2$ matrices try karo, jaise $\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$.",
+  "Rules: trace = eigenvalues ka sum, det = product; diagonal = eigenvalues sirf triangular mein; aur $\\det(A^T-\\lambda I)=\\det(A-\\lambda I)$.",
+  "$\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$ ka trace $0$ hai — iske eigenvalues likho aur trace wala statement judge karo. Trap: sum $=0$ aur product $=0$ ko ek hi baat samajhna."
+ ],
+ "la-eig-trace-det-11": [
+  "$U$ upper triangular hai, to eigenvalues seedhe diagonal pe hain: $2,-1,3,d$. Diagonal ke upar wali entries ki zaroorat hi nahi.",
+  "$\\det U$ = diagonal ka product: $2\\cdot(-1)\\cdot3\\cdot d=-24$. Phir $\\operatorname{tr}U=2-1+3+d$.",
+  "$2\\cdot(-1)\\cdot3=-6$, to $-6d=-24$; $d$ nikaalo (sign dhyan se) aur chaaron diagonal entries jodo. Trap: $d$ pe hi ruk jaana — poocha trace hai."
+ ],
+ "la-eig-transform-06": [
+  "Sirf ek transformation hai: $A$ mein $3I$ joda gaya hai (multiply nahi kiya). Socho har eigenvalue pe iska kya asar hota hai.",
+  "Rule: $(A+3I)v=Av+3v=(\\lambda+3)v$, yaani har $\\lambda\\mapsto\\lambda+3$, teeno eigenvalues $-1,2,5$ pe.",
+  "$-1+3=2$. Ab $2$ aur $5$ ko bhi shift karo aur list milao. Trap: $3\\lambda$ lagana ($3A$ ka rule), ya sirf ek eigenvalue shift karna."
+ ],
+ "la-eig-transform-07": [
+  "$\\det(A^3)$ chahiye, matrix nahi diya. Det = eigenvalues ka product, to pehle $A^3$ ke eigenvalues socho.",
+  "$A^3$ ke eigenvalues $\\lambda^3$ hain: $(-1)^3,\\ 1^3,\\ 3^3$. Inka product hi $\\det(A^3)$ hai.",
+  "$3^3=27$ aur $1^3=1$; ab $(-1)^3$ ka sign lagao aur teeno multiply karo. Trap: $3\\cdot\\det A$ karna — yahan power hai, multiple nahi."
+ ],
+ "la-eig-transform-08": [
+  "Ulta sawaal hai: eigenvalues $2,5$ se $4,10$ kaise bane? Dono numbers pe ek hi operation fit hona chahiye.",
+  "Rules: $A^2\\to\\lambda^2$, $A+cI\\to\\lambda+c$, $cA\\to c\\lambda$. Har option ka rule $2$ aur $5$ dono pe lagao.",
+  "$A^2$: $2^2=4$ theek, par $5^2=25$ — fail. Isi tarah baaki teen options check karo. Trap: sirf ek eigenvalue match dekh ke option chun lena."
+ ],
+ "la-eig-transform-09": [
+  "$A^{-1}$ ka largest eigenvalue chahiye. Pehle teeno eigenvalues $2,4,5$ ko transform karo, phir largest chuno — $A$ ka largest pehle se mat pakdo.",
+  "$A^{-1}$ ke eigenvalues $1/\\lambda$ hain: $\\tfrac12,\\ \\tfrac14,\\ \\tfrac15$.",
+  "Teeno fractions $\\tfrac12,\\tfrac14,\\tfrac15$ compare karo — sabse bada kaun? Trap: $A$ ke largest ($5$) ko invert karna; positive numbers mein $1/\\lambda$ order ulta kar deta hai."
+ ],
+ "la-eig-transform-10": [
+  "$B=A^2-3A+I$ ek polynomial hai $A$ mein. $\\det B$ ke liye $B$ ke teeno eigenvalues chahiye, $\\det A$ nahi.",
+  "$p(\\lambda)=\\lambda^2-3\\lambda+1$ har eigenvalue $1,-1,2$ pe lagao; $\\det B=p(1)\\,p(-1)\\,p(2)$.",
+  "$p(1)=1-3+1=-1$. Ab $p(-1)$ aur $p(2)$ nikaalo (sign dhyan se) aur teeno multiply karo. Trap: teeno ko add karna — wo $\\operatorname{tr}B$ hai."
+ ],
+ "la-eig-transform-11": [
+  "Singular matlab $0$ eigenvalue hai. Har option ke teeno eigenvalues $2,-1,3$ se nikaalo aur dekho koi $0$ banta hai ya nahi.",
+  "Rules: $A+cI\\to\\lambda+c$ aur $A^2+cI\\to\\lambda^2+c$. Koi ek eigenvalue $0$ ho gaya to matrix singular.",
+  "$A+3I$: $2+3,\\ -1+3,\\ 3+3$ — koi zero nahi. Baaki teen aise hi check karo. Trap: $A^2+I$ mein $-1$ ko pehle square karna mat bhoolo."
+ ],
+ "la-eig-transform-12": [
+  "Yahan ulta jaana hai: $A^2$ ke eigenvalues $4,9$ diye hain, $A$ ke nahi. Square root lete waqt sign pata nahi hota.",
+  "$A$ ka har eigenvalue $\\mu$ satisfy karta hai $\\mu^2\\in\\{4,9\\}$: ek $\\pm2$, doosra $\\pm3$. Aur $\\det(A^2)=(\\det A)^2$.",
+  "$A=\\begin{pmatrix}2&0\\\\0&-3\\end{pmatrix}$ lo: $A^2$ ke eigenvalues $4,9$ hi hain. Iska trace aur det nikaal ke har option test karo. Trap: sirf positive roots $2,3$ maan lena."
+ ],
+ "la-eig-transform-13": [
+  "Saare options $A^{-1}$ ke baare mein hain. Pehle dekho $0$ eigenvalue hai ya nahi, phir dono eigenvalues $2,-4$ ko alag-alag invert karo.",
+  "$A^{-1}$ ke eigenvalues $\\tfrac1\\lambda$: $\\tfrac12$ aur $-\\tfrac14$. Trace = inka sum, det = inka product.",
+  "Sum $\\tfrac12-\\tfrac14$ aur product $\\tfrac12\\cdot\\left(-\\tfrac14\\right)$ khud nikaalo aur options se milao. Trap: $1/\\operatorname{tr}A=1/(2-4)$ — trace ko invert nahi karte, har eigenvalue ko karte hain."
+ ],
+ "la-rank-one-06": [
+  "Rows dekho: $(2,4,6)$, $(1,2,3)$, $(3,6,9)$ — sab ek hi row ke multiple hain. Yaani rank 1, aur matrix $uv^T$ form ki hai.",
+  "Rank-one matrix ke eigenvalues: $v^Tu$ (jo trace ke barabar hai) aur baaki $0$. Yahan $u=(2,1,3)^T$, $v=(1,2,3)^T$.",
+  "Trace $=2+2+9$ jodo — wahi akela non-zero eigenvalue hai. Trap: $u^Tu=4+1+9$ lena, ya diagonal $2,2,9$ ko eigenvalues maan lena."
+ ],
+ "la-rank-one-07": [
+  "$A=uv^T$ rank-one hai, to uska ek hi non-zero eigenvalue hota hai, aur wo ek dot product hai jisme $k$ aata hai.",
+  "Non-zero eigenvalue $=v^Tu=3\\cdot1+(-1)\\cdot2+1\\cdot k$. Ise $7$ ke barabar rakho.",
+  "$3-2+k=7$ ko $k$ ke liye solve karo. Trap: beech wale term ka sign — $(-1)\\cdot2=-2$ hai, $+2$ nahi."
+ ],
+ "la-rank-one-08": [
+  "$P$ = rank-one matrix $uu^T$ ka $\\tfrac19$ guna. Pehle $uu^T$ ke eigenvalues socho, phir scaling ka asar.",
+  "$uu^T$ ke eigenvalues $u^Tu,0,0$ with $u^Tu=4+1+4$; $cA$ ke eigenvalues $c\\lambda$ hote hain. Aur $P^2=\\tfrac1{81}u(u^Tu)u^T$.",
+  "$u^Tu=9$, to $uu^T$ ke eigenvalues $9,0,0$; ab har ek ko $\\tfrac19$ se multiply karo. Trap: $P^2=P$ se sab eigenvalues $1$ nahi ho jaate — $\\operatorname{tr}P$ check karo."
+ ],
+ "la-rank-one-09": [
+  "Diagonal $5$, baaki sab $2$: is matrix ko $aI+bJ$ ($J$ = all-ones) ki tarah todo. Diagonal $5$ eigenvalue nahi, matrix triangular nahi hai.",
+  "$M=3I+2J$. $J_4$ ke eigenvalues $4,0,0,0$, to $M$ ke $3+2\\lambda_J$. GM $=4-\\operatorname{rank}(M-3I)$; det = chaaron eigenvalues ka product.",
+  "$3+2\\cdot4$ ek baar aur $3+0$ teen baar — list likho aur har option se milao. Trap: $\\operatorname{rank}(M-3I)=1$ ko hi GM bol dena, ya det mein $3$ ko ek hi baar lena."
+ ],
+ "la-rank-one-10": [
+  "$3I-xx^T$ = identity ka multiple minus rank-one matrix. Det = eigenvalues ka product, to pehle $xx^T$ ke chaaron eigenvalues likho.",
+  "$xx^T$ ke eigenvalues $x^Tx,0,0,0$ with $x^Tx=1+1+1+1$. Phir $3I-xx^T$ ke eigenvalues $3-\\lambda$.",
+  "$x^Tx=4$, to eigenvalues $3-4$ ek baar aur $3-0$ teen baar; ab product nikaalo, sign ke saath. Trap: chaaron ko $3-4$ maan lena, ya $xx^T$ ignore karke $3^4$ lena."
+ ],
+ "la-rank-one-11": [
+  "$A=uv^T$ rank-one hai aur $v^Tu=3$ zero nahi hai. Sawaal ginti ka hai: $5$ eigenvalues mein se kitne $0$ hain?",
+  "Rule: $uv^T$ ke eigenvalues $v^Tu$ (ek baar) aur $0$ ($n-1$ baar); yahan $n=5$.",
+  "Ek eigenvalue $3$ hai; baaki $5-1$ jagah kya bharega, gino. Trap: $\\operatorname{rank}A=1$ ko hi count bol dena, ya sabko $0$ maan lena (wo sirf $v^Tu=0$ pe hota hai)."
+ ],
+ "la-rank-gm-07": [
+  "AM diya hai ($2$ do baar aata hai), par GM alag cheez hai. $A-2I$ banao: teeno rows non-zero hain, par kya independent hain?",
+  "GM $=3-\\operatorname{rank}(A-2I)$, aur $A-2I=\\begin{pmatrix}2&1&2\\\\3&0&3\\\\1&-1&1\\end{pmatrix}$. Rank = row reduce karke pivots ki ginti.",
+  "Row 1 + Row 3 nikaalo aur Row 2 se compare karo; phir pivots gino aur $3$ se ghatao. Trap: teen non-zero rows dekh ke rank 3 maan lena, ya rank ko hi GM bol dena."
+ ],
+ "la-rank-gm-08": [
+  "Independent eigenvectors ki ginti = GM. Pivots ki ginti $A-3I$ ka rank deti hai — ye dono alag numbers hain.",
+  "GM $=n-\\operatorname{rank}(A-3I)$ = free variables ki ginti, with $n=6$ aur rank $=4$ (pivots).",
+  "$6$ columns mein se $4$ pivot columns hain; bache hue free columns gino. Trap: pivots ($4$) ko hi GM bol dena — wo rank hai."
+ ],
+ "la-rank-gm-09": [
+  "$A-5I$ seedha diya hai. Iski non-zero rows do hain — par kya wo ek doosre ka multiple hain? Pehle rank theek karo.",
+  "GM $=4-\\operatorname{rank}(A-5I)$. Row 3 ko Row 1 se compare karo: $(2,4,0,2)$ vs $(1,2,0,1)$.",
+  "$R_3-2R_1$ karo aur dekho kitni non-zero rows bachti hain — wahi rank hai; phir $4$ se ghatao. Trap: do rows gin ke rank 2 lena, ya rank ko hi GM likh dena."
+ ],
+ "la-rank-gm-10": [
+  "$A$ upper triangular hai: eigenvalues $3,3,5$. Dikkat sirf repeated $\\lambda=3$ (AM 2) se ho sakti hai — uska GM $a$ pe depend karta hai.",
+  "Diagonalizable iff GM$(3)=2$, yaani $\\operatorname{rank}(A-3I)=1$. $A-3I=\\begin{pmatrix}0&a&1\\\\0&0&0\\\\0&0&2\\end{pmatrix}$.",
+  "$a=0$ rakho: rows $(0,0,1)$ aur $(0,0,2)$ — independent hain ya multiples? Phir $a\\neq0$ pe rows $(0,a,1)$, $(0,0,2)$ ka rank dekho. Trap: GM ko rank ke barabar maan lena."
+ ],
+ "la-rank-gm-11": [
+  "Chaaron triangular hain aur $4$ diagonal pe hai. GM diagonal se nahi dikhta — har matrix ke liye $A-4I$ banana padega.",
+  "GM $=3-\\operatorname{rank}(A-4I)$. GM $=2$ chahiye, yaani $\\operatorname{rank}(A-4I)=1$ — rank 2 nahi.",
+  "Doosri matrix: $A-4I$ ki rows $(0,1,0)$ aur $(0,0,3)$ independent hain, rank 2, GM $=3-2$. Baaki teen aise hi karo. Trap: do non-zero rows multiples ho sakti hain — bina reduce kiye mat gino."
+ ],
+ "la-rank-gm-12": [
+  "Ye definitions ka check hai. GM = eigenspace ka dimension, yaani $(A-\\lambda I)x=0$ ke independent solutions ki ginti — rank nahi.",
+  "GM $=n-\\operatorname{rank}(A-\\lambda I)$ = free variables ki ginti; aur hamesha $1\\le$ GM $\\le$ AM.",
+  "$A=I_2$, $\\lambda=1$ lo: $A-I$ zero matrix hai, rank $0$. Is example mein GM kitna hai? Usse rank wala statement judge karo. Trap: GM aur rank ko ek hi number samajhna."
+ ],
+ "la-rank-gm-13": [
+  "Do clues hain: 'symmetric' aur $(\\lambda-2)^3$. Yahan ulta jaana hai — GM se rank nikaalna hai.",
+  "Real symmetric $\\Rightarrow$ diagonalizable $\\Rightarrow$ GM$(2)=$ AM$(2)=3$. Aur GM $=4-\\operatorname{rank}(A-2I)$.",
+  "$3=4-\\operatorname{rank}(A-2I)$ ko rank ke liye solve karo. Trap: GM $=3$ ko hi rank likh dena — rank aur GM ka sum $n$ hota hai."
+ ],
+ "la-eigvec-check-06": [
+  "$v$ eigenvector hai ye diya hua hai; sirf $\\lambda$ chahiye. Characteristic polynomial ki zaroorat nahi — bas $Av$ nikaalo.",
+  "$Av=\\lambda v$: $Av$ ka har component $v$ ke usi component ka $\\lambda$ guna hoga. Pehla component: $1\\cdot2+2\\cdot1+(-2)(-1)$.",
+  "Pehla component $2+2+2=6$ aata hai aur $v$ ka pehla component $2$ hai — ratio lo, aur doosre component se verify karo. Trap: $6$ ko hi eigenvalue likh dena."
+ ],
+ "la-eigvec-check-07": [
+  "Dhyan se padho: *columns* ka sum $5$ hai, rows ka nahi. Row-sum wali trick ($A\\mathbf 1=s\\mathbf 1$) seedhi $A$ pe nahi, $A^T$ pe lagti hai.",
+  "Column sums $5$ ⇒ $A^T$ ki har row ka sum $5$ ⇒ $A^T\\mathbf 1=5\\cdot\\mathbf 1$. Aur $A$, $A^T$ ka characteristic polynomial same hota hai.",
+  "$\\begin{pmatrix}1&2&0\\\\4&3&0\\\\0&0&5\\end{pmatrix}$ lo (columns ka sum $5$): $A(1,1,1)^T$ nikaal ke dekho multiple hai ya nahi. Trap: eigenvalue share hota hai, eigenvector $\\mathbf 1$ nahi."
+ ],
+ "la-eigvec-check-08": [
+  "Har statement ko definition se check karo: naye vector pe $A$ lagao aur dekho result usi vector ka multiple hai ya nahi, aur kis number se.",
+  "$A(cv)=c\\,Av=\\lambda(cv)$ aur $A(v+w)=\\lambda v+\\mu w$. Doosra expression $v+w$ ka multiple kab banta hai?",
+  "$A=\\begin{pmatrix}1&0\\\\0&2\\end{pmatrix}$, $v=(1,0)^T$, $w=(0,1)^T$ lo: $A(v+w)=(1,2)^T$ — kya ye $(1,1)^T$ ka multiple hai? Trap: vector scale karne se eigenvalue scale nahi hota."
+ ],
+ "la-eigvec-check-09": [
+  "'NOT' pe dhyan do: teen options eigenvectors hain, ek nahi. Har vector pe $Av$ nikaalo; rows ka sum bhi dekh lo ($2+1+1$, $0+3+1$, $0+0+4$).",
+  "$v$ eigenvector iff $Av$, $v$ ka multiple ho. $A(1,0,0)^T$ = pehla column, $A(0,0,1)^T$ = teesra column.",
+  "$A(2,2,0)^T=(4+2,\\;6,\\;0)^T=(6,6,0)^T$ — ye $(2,2,0)^T$ ka multiple hai. Baaki teen aise hi check karo. Trap: upper triangular mein har standard basis vector eigenvector nahi hota."
+ ],
+ "la-eigvec-check-10": [
+  "Eigenvalue $5$ diya hai, to vector $(A-5I)v=0$ satisfy karega. Teesra component $3$ fix hai; neeche wali equation se upar ki taraf solve karo.",
+  "$A-5I=\\begin{pmatrix}-1&1&1\\\\0&-2&2\\\\0&0&0\\end{pmatrix}$: equations $-2y+2z=0$ aur $-x+y+z=0$ with $z=3$.",
+  "Row 2 se $-2y+6=0$, to $y=3$. Ab $y$ aur $z$ ko $-x+y+z=0$ mein daalo. Trap: pehli equation mein $y$ ko bhool jaana, ya $y$ ka sign galat lena."
+ ],
+ "la-eigvec-check-11": [
+  "Har vector pe $Av$ nikaalo aur proportionality dekho. Rows ka sum bhi dekho: $5+2$ aur $3+4$. Ek option zero vector hai — definition yaad karo.",
+  "$v$ eigenvector iff $v\\neq0$ aur $Av=\\lambda v$. Equal row sums $7$ ⇒ $A(1,1)^T=7(1,1)^T$; eigenvector ka multiple bhi eigenvector hai.",
+  "$A(3,-2)^T=(15-4,\\;9-8)^T=(11,1)^T$ — $(3,-2)^T$ ka multiple nahi. Ab $(2,-3)^T$ pe yahi karo. Trap: $A\\,0=0$ dekh ke zero vector ko eigenvector maan lena."
+ ]
+}

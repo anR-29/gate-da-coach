@@ -1,0 +1,1529 @@
+{
+ "area": "ps",
+ "skills": {},
+ "questions": [
+  {
+   "id": "ps-union-overlap-06",
+   "skill": "ps.union-overlap",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "In a survey of 80 households, 52 own a scooter, 45 own a car and 7 own neither. How many households own both a scooter and a car?",
+   "figure": null,
+   "options": [
+    {
+     "text": "17",
+     "correct": false,
+     "why": "Used all 80 as the union ($52+45-80$). The 7 households with neither are outside the union, which is 73.",
+     "trap": "C6"
+    },
+    {
+     "text": "73",
+     "correct": false,
+     "why": "This is the union (at least one vehicle), $80-7$; the question asks for the overlap.",
+     "trap": "C2"
+    },
+    {
+     "text": "24",
+     "correct": true,
+     "why": "Union $=80-7=73$, so both $=52+45-73=24$."
+    },
+    {
+     "text": "10",
+     "correct": false,
+     "why": "Subtracted the 7 from the overlap ($52+45-80-7$); removing 'neither' shrinks the union, so the overlap grows, not shrinks.",
+     "trap": "C11"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. At least one vehicle: $80-7=73$.\n2. $|S\\cap C|=|S|+|C|-|S\\cup C|=52+45-73=24$."
+  },
+  {
+   "id": "ps-union-overlap-07",
+   "skill": "ps.union-overlap",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "An email is flagged by filter $A$ with probability 0.55, by filter $B$ with probability 0.30, and by both filters with probability 0.20. Find the probability that it is flagged by exactly one of the two filters.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.45,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": 0.65,
+     "why": "Gave $P(A\\cup B)=0.55+0.30-0.20$; that still includes emails flagged by both. Remove the overlap a second time.",
+     "trap": "C6"
+    },
+    {
+     "value": 0.85,
+     "why": "Added $0.55+0.30$ and ignored the overlap.",
+     "trap": "C6"
+    },
+    {
+     "value": 0.35,
+     "why": "Stopped at 'only $A$' ($0.55-0.20$), or gave $P(\\text{neither})=1-0.65$; 'only $B$' must be added to 'only $A$'.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. Only $A$: $0.55-0.20=0.35$; only $B$: $0.30-0.20=0.10$.\n2. Exactly one $=0.35+0.10=0.45$ (same as $0.55+0.30-2\\times0.20$)."
+  },
+  {
+   "id": "ps-union-overlap-08",
+   "skill": "ps.union-overlap",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "How many integers from 1 to 360 (inclusive) are divisible by 9 or by 12, but not by both?",
+   "figure": null,
+   "options": [
+    {
+     "text": "60",
+     "correct": false,
+     "why": "Subtracted the 10 multiples of 36 only once; that is 'divisible by 9 or 12', which still contains the numbers divisible by both.",
+     "trap": "C6"
+    },
+    {
+     "text": "50",
+     "correct": true,
+     "why": "$40+30-2\\times10=50$: multiples of lcm$(9,12)=36$ sit in both lists, so remove them from each."
+    },
+    {
+     "text": "70",
+     "correct": false,
+     "why": "Added $40+30$ and ignored the overlap altogether.",
+     "trap": "C6"
+    },
+    {
+     "text": "64",
+     "correct": false,
+     "why": "Used $9\\times12=108$ for 'both' ($\\lfloor360/108\\rfloor=3$); numbers divisible by both are the multiples of lcm $=36$.",
+     "trap": "C3"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Multiples of 9: $\\lfloor360/9\\rfloor=40$; of 12: $\\lfloor360/12\\rfloor=30$.\n2. Divisible by both: multiples of lcm$(9,12)=36$, i.e. $10$.\n3. Exactly one of the two: $40+30-2\\times10=50$."
+  },
+  {
+   "id": "ps-union-overlap-09",
+   "skill": "ps.union-overlap",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Each of 60 trainees completed at least one of the modules $A$, $B$ and $C$. 34 completed $A$, 30 completed $B$ and 26 completed $C$; 12 completed both $A$ and $B$, 10 both $A$ and $C$, and 14 both $B$ and $C$. How many trainees completed all three modules?",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 6,
+    "tol": 0
+   },
+   "traps": [
+    {
+     "value": 30,
+     "why": "Took $90-60$: left the pairwise overlaps out of the inclusion–exclusion formula.",
+     "trap": "C6"
+    },
+    {
+     "value": 54,
+     "why": "Stopped at $90-36=54$; the triple overlap is what must be added to this to reach the union of 60.",
+     "trap": "C6"
+    },
+    {
+     "value": 0,
+     "why": "Assumed nobody did all three; then the union would be only $90-36=54$, not 60.",
+     "trap": "C1"
+    }
+   ],
+   "solution": "1. Everyone completed at least one module, so $|A\\cup B\\cup C|=60$.\n2. $60=(34+30+26)-(12+10+14)+x=54+x$.\n3. $x=6$."
+  },
+  {
+   "id": "ps-union-overlap-10",
+   "skill": "ps.union-overlap",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "In a class, 70% of the students passed Maths, 60% passed Physics and 15% failed both. Which of the following are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "45% passed both subjects",
+     "correct": true,
+     "why": "At least one $=100-15=85\\%$, so both $=70+60-85=45\\%$."
+    },
+    {
+     "text": "30% passed both subjects",
+     "correct": false,
+     "why": "Used 100% as the union ($70+60-100$); the 15% who failed both are outside the union, which is 85%.",
+     "trap": "C6"
+    },
+    {
+     "text": "25% passed Maths but not Physics",
+     "correct": true,
+     "why": "Maths only $=70-45=25\\%$."
+    },
+    {
+     "text": "85% passed exactly one subject",
+     "correct": false,
+     "why": "85% is 'at least one'. Exactly one removes the 45% overlap: $85-45=40\\%$.",
+     "trap": "C6"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $P(M\\cup P)=1-0.15=0.85$.\n2. $P(M\\cap P)=0.70+0.60-0.85=0.45$.\n3. Maths only $=0.70-0.45=0.25$; exactly one $=0.85-0.45=0.40$."
+  },
+  {
+   "id": "ps-union-overlap-11",
+   "skill": "ps.union-overlap",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "One card is drawn at random from a standard 52-card deck. What is the probability that it is a heart or a face card (J, Q, K)?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\frac{25}{52}$",
+     "correct": false,
+     "why": "Added 13 hearts + 12 face cards; the J, Q, K of hearts were counted twice.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\frac{19}{52}$",
+     "correct": false,
+     "why": "Subtracted the 3 heart face cards twice; that counts cards that are exactly one of the two.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\frac{3}{52}$",
+     "correct": false,
+     "why": "That is $P(\\text{heart and face card})$, the overlap, not the union.",
+     "trap": "C2"
+    },
+    {
+     "text": "$\\frac{11}{26}$",
+     "correct": true,
+     "why": "$13+12-3=22$ cards, so $22/52=11/26$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Hearts: 13; face cards: $3\\times4=12$; heart face cards: 3.\n2. $|H\\cup F|=13+12-3=22$, so $P=22/52=11/26$."
+  },
+  {
+   "id": "ps-sampling-no-replace-05",
+   "skill": "ps.sampling-no-replace",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A jar has 4 mango and 6 orange candies. Two candies are taken out one after the other, without replacement. What is the probability that the first is mango and the second is orange?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\frac{8}{15}$",
+     "correct": false,
+     "why": "Counted both orders (mango–orange and orange–mango), e.g. $\\binom41\\binom61/\\binom{10}2$; the question fixes the order.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\frac{6}{25}$",
+     "correct": false,
+     "why": "Used $\\frac4{10}\\cdot\\frac6{10}$: put the first candy back.",
+     "trap": "C7"
+    },
+    {
+     "text": "$\\frac{4}{15}$",
+     "correct": true,
+     "why": "$\\frac{4}{10}\\cdot\\frac{6}{9}=\\frac{24}{90}=\\frac{4}{15}$: after a mango is removed, 9 candies remain and all 6 oranges are still there."
+    },
+    {
+     "text": "$\\frac{2}{9}$",
+     "correct": false,
+     "why": "Used $\\frac4{10}\\cdot\\frac59$: reduced the oranges to 5, but the candy removed was a mango.",
+     "trap": "C6"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $P(\\text{1st mango})=4/10$.\n2. Then 9 candies remain, 6 of them orange: $P(\\text{2nd orange}\\mid\\text{1st mango})=6/9$.\n3. $\\frac4{10}\\cdot\\frac69=\\frac4{15}$."
+  },
+  {
+   "id": "ps-sampling-no-replace-06",
+   "skill": "ps.sampling-no-replace",
+   "type": "NAT",
+   "marks": 1,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A box has 3 defective and 9 good chips. Two chips are drawn one after the other without replacement, and the first chip is not looked at. Find the probability that the second chip is defective.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.25,
+    "tol": 0.005
+   },
+   "traps": [
+    {
+     "value": 0.1818,
+     "why": "Used $2/11$: assumed the first chip was defective. The first chip is unknown, so both cases must be weighted.",
+     "trap": "C7"
+    },
+    {
+     "value": 0.2727,
+     "why": "Used $3/11$: assumed the first chip was good.",
+     "trap": "C7"
+    },
+    {
+     "value": 0.0455,
+     "why": "Computed both defective, $\\frac3{12}\\cdot\\frac2{11}$; the first chip may also be good.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. Defective then defective: $\\frac3{12}\\cdot\\frac2{11}=\\frac{6}{132}$.\n2. Good then defective: $\\frac9{12}\\cdot\\frac3{11}=\\frac{27}{132}$.\n3. Total $=\\frac{33}{132}=0.25$ (the same as $3/12$: each position is equally likely to hold a defective chip)."
+  },
+  {
+   "id": "ps-sampling-no-replace-07",
+   "skill": "ps.sampling-no-replace",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A bag has 3 red, 4 green and 5 blue marbles. Three marbles are drawn at random without replacement. What is the probability that all three have different colours?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\frac{1}{22}$",
+     "correct": false,
+     "why": "Computed one order only (red, green, blue): $\\frac3{12}\\cdot\\frac4{11}\\cdot\\frac5{10}$. There are $3!=6$ orders.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\frac{3}{11}$",
+     "correct": true,
+     "why": "$\\binom31\\binom41\\binom51/\\binom{12}3=60/220=3/11$."
+    },
+    {
+     "text": "$\\frac{5}{24}$",
+     "correct": false,
+     "why": "Used $6\\cdot\\frac3{12}\\cdot\\frac4{12}\\cdot\\frac5{12}$: drew with replacement.",
+     "trap": "C7"
+    },
+    {
+     "text": "$\\frac{3}{22}$",
+     "correct": false,
+     "why": "Multiplied the one-order product by 3 instead of by $3!=6$ orders.",
+     "trap": "C6"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Unordered route: favourable sets $=3\\cdot4\\cdot5=60$; all sets $=\\binom{12}3=220$.\n2. $P=60/220=3/11$.\n3. Check (ordered): $6\\cdot\\frac3{12}\\cdot\\frac4{11}\\cdot\\frac5{10}=\\frac{360}{1320}=\\frac3{11}$."
+  },
+  {
+   "id": "ps-sampling-no-replace-08",
+   "skill": "ps.sampling-no-replace",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A drawer holds 4 black, 3 white and 2 grey single socks. Two socks are picked at random without replacement. Find the probability that they have the same colour (round to 3 decimals).",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.2778,
+    "tol": 0.003
+   },
+   "traps": [
+    {
+     "value": 0.358,
+     "why": "Used $(16+9+4)/81$: sampling with replacement.",
+     "trap": "C7"
+    },
+    {
+     "value": 0.5556,
+     "why": "Mixed routes: ordered numerator $4\\cdot3+3\\cdot2+2\\cdot1=20$ over unordered denominator $\\binom92=36$.",
+     "trap": "C6"
+    },
+    {
+     "value": 0.1667,
+     "why": "Counted only the black pairs, $\\binom42/\\binom92$; white and grey pairs also match.",
+     "trap": "C6"
+    },
+    {
+     "value": 0.7222,
+     "why": "Gave the probability of different colours, $1-10/36$.",
+     "trap": "C11"
+    }
+   ],
+   "solution": "1. Same-colour pairs: $\\binom42+\\binom32+\\binom22=6+3+1=10$.\n2. All pairs: $\\binom92=36$.\n3. $P=10/36\\approx0.278$."
+  },
+  {
+   "id": "ps-sampling-no-replace-09",
+   "skill": "ps.sampling-no-replace",
+   "type": "MSQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A box has 5 red and 7 blue balls. Two balls are drawn without replacement. Which of the following expressions give the probability of getting one red and one blue ball?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\dfrac{5}{12}\\cdot\\dfrac{7}{11}$",
+     "correct": false,
+     "why": "Only the order red-then-blue ($35/132$); blue-then-red is equally likely and must be added.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\dfrac{\\binom51\\binom71}{\\binom{12}{2}}$",
+     "correct": true,
+     "why": "Unordered on top and bottom: $35/66$."
+    },
+    {
+     "text": "$\\dfrac{\\binom51\\binom71}{12\\cdot 11}$",
+     "correct": false,
+     "why": "Mixed routes: unordered numerator (35) over ordered denominator (132) gives half the answer.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\dfrac{5}{12}\\cdot\\dfrac{7}{11}+\\dfrac{7}{12}\\cdot\\dfrac{5}{11}$",
+     "correct": true,
+     "why": "Sequential route with both orders: $70/132=35/66$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Unordered: $\\binom51\\binom71/\\binom{12}2=35/66$.\n2. Ordered: RB + BR $=\\frac{35}{132}+\\frac{35}{132}=\\frac{35}{66}$.\n3. Both routes agree; a single order or a mixed ratio gives only $35/132$."
+  },
+  {
+   "id": "ps-sampling-no-replace-10",
+   "skill": "ps.sampling-no-replace",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A bunch has 8 keys and exactly one of them opens a lock. The keys are tried one by one at random, and a key that fails is kept aside. What is the probability that the lock opens on the third try?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\frac{1}{8}$",
+     "correct": true,
+     "why": "$\\frac78\\cdot\\frac67\\cdot\\frac16=\\frac18$: the right key is equally likely to be in any of the 8 positions."
+    },
+    {
+     "text": "$\\frac{49}{512}$",
+     "correct": false,
+     "why": "Used $(7/8)^2(1/8)$: assumed failed keys go back into the bunch.",
+     "trap": "C7"
+    },
+    {
+     "text": "$\\frac{1}{6}$",
+     "correct": false,
+     "why": "Used only the last factor: $1/6$ is the chance on the third try given that the first two failed; multiply by $\\frac78\\cdot\\frac67$.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\frac{3}{8}$",
+     "correct": false,
+     "why": "That is the probability of opening within the first three tries, not exactly on the third.",
+     "trap": "C5"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Fail, fail, open: $\\frac78\\cdot\\frac67\\cdot\\frac16$.\n2. $=\\frac{42}{336}=\\frac18$."
+  },
+  {
+   "id": "ps-hypergeometric-05",
+   "skill": "ps.hypergeometric",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A question bank has 12 questions, of which 5 are hard. A quiz picks 3 questions at random without repetition. What is the probability that exactly one of them is hard?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\frac{7}{44}$",
+     "correct": false,
+     "why": "Computed one order only (hard, easy, easy): $\\frac5{12}\\cdot\\frac7{11}\\cdot\\frac6{10}$; the hard question can be in any of 3 positions.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\frac{245}{576}$",
+     "correct": false,
+     "why": "Used Binomial(3, 5/12): $3\\cdot\\frac5{12}\\left(\\frac7{12}\\right)^2$; questions are not repeated, so the chance changes after each pick.",
+     "trap": "C7"
+    },
+    {
+     "text": "$\\frac{1}{44}$",
+     "correct": false,
+     "why": "Wrote $\\binom51/\\binom{12}3$ and dropped the factor $\\binom72$ for the two easy questions.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\frac{21}{44}$",
+     "correct": true,
+     "why": "$\\binom51\\binom72/\\binom{12}3=5\\cdot21/220=21/44$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $N=12$, $K=5$, $n=3$, $k=1$.\n2. $\\binom51\\binom72/\\binom{12}3=5\\cdot21/220$.\n3. $=105/220=21/44$."
+  },
+  {
+   "id": "ps-hypergeometric-06",
+   "skill": "ps.hypergeometric",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A carton has 12 eggs, of which 3 are cracked. Two eggs are picked at random without replacement. Find the probability that neither of them is cracked (round to 3 decimals).",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.5455,
+    "tol": 0.004
+   },
+   "traps": [
+    {
+     "value": 0.5625,
+     "why": "Used $(9/12)^2$, i.e. picked with replacement.",
+     "trap": "C7"
+    },
+    {
+     "value": 0.4545,
+     "why": "Gave the complement, $P(\\text{at least one cracked})=1-36/66$.",
+     "trap": "C11"
+    },
+    {
+     "value": 0.4091,
+     "why": "Computed exactly one cracked, $\\binom31\\binom91/\\binom{12}2$; the question asks for $k=0$.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. $k=0$: $\\binom30\\binom92/\\binom{12}2=36/66$.\n2. $=6/11\\approx0.545$."
+  },
+  {
+   "id": "ps-hypergeometric-07",
+   "skill": "ps.hypergeometric",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A shipment of 16 chips contains 5 faulty ones. An inspector tests 3 chips chosen at random without replacement and accepts the shipment if at most one of them is faulty. Find the probability that the shipment is accepted (round to 3 decimals).",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.7857,
+    "tol": 0.004
+   },
+   "traps": [
+    {
+     "value": 0.4911,
+     "why": "Computed only exactly one faulty, $5\\cdot55/560$; 'at most one' also includes zero faulty.",
+     "trap": "C5"
+    },
+    {
+     "value": 0.2946,
+     "why": "Computed only zero faulty, $165/560$; a sample with one faulty chip is also accepted.",
+     "trap": "C5"
+    },
+    {
+     "value": 0.7681,
+     "why": "Used Binomial(3, 5/16) for $P(X\\le1)$; the chips are drawn without replacement.",
+     "trap": "C7"
+    },
+    {
+     "value": 0.2143,
+     "why": "Gave the rejection probability $P(X\\ge2)=120/560$.",
+     "trap": "C11"
+    }
+   ],
+   "solution": "1. $P(X=0)=\\binom{11}3/\\binom{16}3=165/560$.\n2. $P(X=1)=\\binom51\\binom{11}2/\\binom{16}3=275/560$.\n3. $P(X\\le1)=440/560=11/14\\approx0.786$."
+  },
+  {
+   "id": "ps-hypergeometric-08",
+   "skill": "ps.hypergeometric",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A panel of 3 is chosen at random from 5 engineers and 4 analysts. What is the probability that engineers are in the majority on the panel?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\frac{10}{21}$",
+     "correct": false,
+     "why": "Counted only exactly 2 engineers ($40/84$); a panel of 3 engineers is also a majority.",
+     "trap": "C5"
+    },
+    {
+     "text": "$\\frac{25}{42}$",
+     "correct": true,
+     "why": "$\\left(\\binom52\\binom41+\\binom53\\binom40\\right)/\\binom93=(40+10)/84=25/42$."
+    },
+    {
+     "text": "$\\frac{17}{42}$",
+     "correct": false,
+     "why": "That is the probability that analysts are in the majority ($34/84$).",
+     "trap": "C11"
+    },
+    {
+     "text": "$\\frac{425}{729}$",
+     "correct": false,
+     "why": "Used Binomial(3, 5/9) for 2 or 3 engineers; people are chosen without replacement.",
+     "trap": "C7"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Majority means 2 or 3 engineers.\n2. $\\binom52\\binom41=40$, $\\binom53\\binom40=10$, $\\binom93=84$.\n3. $P=50/84=25/42$."
+  },
+  {
+   "id": "ps-hypergeometric-09",
+   "skill": "ps.hypergeometric",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A lot of 10 items contains 3 defectives. A sample of 4 is drawn without replacement, and $X$ is the number of defectives in the sample. Which of the following are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$P(X=0)=(0.7)^4$",
+     "correct": false,
+     "why": "That is with replacement. Without replacement $P(X=0)=\\binom74/\\binom{10}4=35/210=1/6$.",
+     "trap": "C7"
+    },
+    {
+     "text": "$P(X=4)=0$",
+     "correct": true,
+     "why": "The lot has only 3 defectives, so $\\binom34=0$: a sample cannot hold 4."
+    },
+    {
+     "text": "$P(X=2)=\\dfrac{\\binom32\\binom72}{\\binom{10}{2}}$",
+     "correct": false,
+     "why": "Lower numbers must add to the sample size: $2+2=4$, so the denominator is $\\binom{10}4$ (this ratio is $63/45>1$).",
+     "trap": "C6"
+    },
+    {
+     "text": "$P(X=3)=\\dfrac{1}{30}$",
+     "correct": true,
+     "why": "$\\binom33\\binom71/\\binom{10}4=7/210=1/30$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $P(X=k)=\\binom3k\\binom7{4-k}/\\binom{10}4$ with $\\binom{10}4=210$.\n2. $P(X=0)=35/210=1/6$, $P(X=3)=7/210=1/30$, $P(X=4)=0$.\n3. $P(X=2)=3\\cdot21/210=0.3$, with $\\binom{10}4$ in the denominator."
+  },
+  {
+   "id": "ps-hypergeometric-10",
+   "skill": "ps.hypergeometric",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A lot of 15 items contains 6 defectives, and items are drawn from it at random. The expression $$\\frac{\\binom62\\binom93}{\\binom{15}{5}}$$ is the probability of which event?",
+   "figure": null,
+   "options": [
+    {
+     "text": "Exactly 3 defectives in 5 items drawn without replacement",
+     "correct": false,
+     "why": "Swapped the roles: the 3 is chosen from the 9 good items; the defectives are the $\\binom62$ factor.",
+     "trap": "C2"
+    },
+    {
+     "text": "Exactly 2 defectives in 3 items drawn without replacement",
+     "correct": false,
+     "why": "The sample size is the sum of the lower numbers, $2+3=5$ (the denominator is $\\binom{15}5$), not 3.",
+     "trap": "C6"
+    },
+    {
+     "text": "Exactly 2 defectives in 5 items drawn without replacement",
+     "correct": true,
+     "why": "$\\binom62$ picks 2 of the 6 defectives and $\\binom93$ picks 3 of the 9 good items: $2+3=5$ items out of $6+9=15$."
+    },
+    {
+     "text": "Exactly 2 defectives in 5 items drawn with replacement",
+     "correct": false,
+     "why": "With replacement the count is binomial, $\\binom52(0.4)^2(0.6)^3$, not a ratio of combinations.",
+     "trap": "C7"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Match with $\\binom Kk\\binom{N-K}{n-k}/\\binom Nn$: $K=6$, $k=2$, $N-K=9$, $n-k=3$.\n2. So $n=5$ and $N=15$: exactly 2 defectives in a sample of 5 drawn without replacement."
+  },
+  {
+   "id": "ps-at-least-one-05",
+   "skill": "ps.at-least-one",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Three independent sensors detect an intrusion with probabilities 0.5, 0.6 and 0.8. What is the probability that at least one sensor detects it?",
+   "figure": null,
+   "options": [
+    {
+     "text": "0.96",
+     "correct": true,
+     "why": "$1-0.5\\times0.4\\times0.2=1-0.04=0.96$."
+    },
+    {
+     "text": "0.24",
+     "correct": false,
+     "why": "Computed all three detecting, $0.5\\times0.6\\times0.8$.",
+     "trap": "C6"
+    },
+    {
+     "text": "0.04",
+     "correct": false,
+     "why": "That is $P(\\text{no sensor detects})$; 'at least one' is its complement.",
+     "trap": "C11"
+    },
+    {
+     "text": "0.26",
+     "correct": false,
+     "why": "Computed exactly one sensor detecting ($0.04+0.06+0.16$); two or three detections also count.",
+     "trap": "C6"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Miss probabilities: $0.5$, $0.4$, $0.2$.\n2. $P(\\text{none})=0.5\\times0.4\\times0.2=0.04$.\n3. $P(\\ge1)=1-0.04=0.96$."
+  },
+  {
+   "id": "ps-at-least-one-06",
+   "skill": "ps.at-least-one",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A team of 3 is picked at random from 7 seniors and 5 juniors. Find the probability that the team has at least one junior (round to 3 decimals).",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.8409,
+    "tol": 0.004
+   },
+   "traps": [
+    {
+     "value": 0.1591,
+     "why": "Gave $P(\\text{no junior})=\\binom73/\\binom{12}3$; the question asks for its complement.",
+     "trap": "C11"
+    },
+    {
+     "value": 0.8015,
+     "why": "Used $1-(7/12)^3$: people are picked without replacement, so 'none' is a ratio of counts, not a power.",
+     "trap": "C7"
+    },
+    {
+     "value": 0.4773,
+     "why": "Computed exactly one junior, $\\binom51\\binom72/\\binom{12}3$; two or three juniors also count.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. $P(\\text{no junior})=\\binom73/\\binom{12}3=35/220$.\n2. $P(\\ge1)=1-35/220=185/220\\approx0.841$."
+  },
+  {
+   "id": "ps-at-least-one-07",
+   "skill": "ps.at-least-one",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A fair coin is tossed 5 times. What is the probability of getting at least one head and at least one tail?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\frac{31}{32}$",
+     "correct": false,
+     "why": "Removed only 'all tails'; 'all heads' also fails the condition (it has no tail).",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\frac{1}{16}$",
+     "correct": false,
+     "why": "That is the complement: the probability that all five tosses show the same face.",
+     "trap": "C11"
+    },
+    {
+     "text": "$\\frac{15}{16}$",
+     "correct": true,
+     "why": "The condition fails only for HHHHH or TTTTT: $1-\\frac{2}{32}=\\frac{15}{16}$."
+    },
+    {
+     "text": "$\\frac{961}{1024}$",
+     "correct": false,
+     "why": "Multiplied $\\frac{31}{32}\\cdot\\frac{31}{32}$ as if 'at least one head' and 'at least one tail' were independent; they are not.",
+     "trap": "C7"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. The complement is 'no head or no tail' = TTTTT or HHHHH: 2 of the 32 outcomes.\n2. $P=1-\\frac{2}{32}=\\frac{15}{16}$."
+  },
+  {
+   "id": "ps-at-least-one-08",
+   "skill": "ps.at-least-one",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Two identical alarms work independently. The probability that at least one of them rings during a break-in is 0.84. Find the probability that a single alarm rings.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.6,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": 0.42,
+     "why": "Halved 0.84; 'at least one' probabilities do not add, because both alarms can ring together.",
+     "trap": "C3"
+    },
+    {
+     "value": 0.4,
+     "why": "Stopped at the miss probability $1-p=\\sqrt{0.16}$; the question asks for $p$.",
+     "trap": "C11"
+    },
+    {
+     "value": 0.9165,
+     "why": "Took $\\sqrt{0.84}$: treated 0.84 as $p^2$ ('both ring') instead of $1-(1-p)^2$.",
+     "trap": "C3"
+    }
+   ],
+   "solution": "1. $1-(1-p)^2=0.84$, so $(1-p)^2=0.16$.\n2. $1-p=0.4$, so $p=0.6$."
+  },
+  {
+   "id": "ps-at-least-one-09",
+   "skill": "ps.at-least-one",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "An ad is shown to 3 visitors. Each visitor clicks it with probability 0.2, independently of the others. Which of the following are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$P(\\text{at least one click})=0.6$",
+     "correct": false,
+     "why": "Added $0.2+0.2+0.2$; cases with two or three clicks get counted more than once. The correct value is $1-0.8^3=0.488$.",
+     "trap": "C6"
+    },
+    {
+     "text": "$P(\\text{at least one click})=0.488$",
+     "correct": true,
+     "why": "$1-P(\\text{no click})=1-0.8^3=0.488$."
+    },
+    {
+     "text": "$P(\\text{at least one visitor does not click})=0.992$",
+     "correct": true,
+     "why": "Complement of 'all three click': $1-0.2^3=0.992$."
+    },
+    {
+     "text": "$P(\\text{at least two clicks})=0.104$",
+     "correct": true,
+     "why": "$1-P(0)-P(1)=1-0.512-0.384=0.104$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $P(\\text{no click})=0.8^3=0.512$, so $P(\\ge1\\text{ click})=0.488$.\n2. $P(\\text{all click})=0.2^3=0.008$, so $P(\\ge1\\text{ non-click})=0.992$.\n3. $P(\\text{exactly one})=3(0.2)(0.8)^2=0.384$, so $P(\\ge2)=1-0.512-0.384=0.104$."
+  },
+  {
+   "id": "ps-at-least-one-10",
+   "skill": "ps.at-least-one",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A 5-bit message is sent over a noisy channel. Each bit is flipped with probability 0.1, independently. Which expression gives the probability that at least one bit is flipped?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$5\\times0.1$",
+     "correct": false,
+     "why": "Adds the five flip probabilities; messages with two or more flips are counted repeatedly.",
+     "trap": "C6"
+    },
+    {
+     "text": "$1-(0.1)^5$",
+     "correct": false,
+     "why": "$(0.1)^5$ is 'all five flipped', so this is 'at least one bit not flipped'. The complement of 'at least one flipped' is 'none flipped'.",
+     "trap": "C2"
+    },
+    {
+     "text": "$5(0.1)(0.9)^4$",
+     "correct": false,
+     "why": "That is exactly one flipped bit; two or more flips also count.",
+     "trap": "C6"
+    },
+    {
+     "text": "$1-(0.9)^5$",
+     "correct": true,
+     "why": "'None flipped' has probability $(0.9)^5$; its complement is 'at least one flipped' ($\\approx0.410$)."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $P(\\text{a bit is not flipped})=0.9$; all five unflipped: $(0.9)^5$.\n2. $P(\\ge1\\text{ flipped})=1-(0.9)^5\\approx0.410$."
+  },
+  {
+   "id": "ps-ordered-outcomes-05",
+   "skill": "ps.ordered-outcomes",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Two fair dice are rolled. What is the probability that both dice show the same number?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\frac{1}{36}$",
+     "correct": false,
+     "why": "That is one particular double such as (3,3); there are 6 doubles.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\frac{2}{7}$",
+     "correct": false,
+     "why": "Treated the 21 unordered pairs as equally likely ($6/21$); a double like {3,3} is 1 ordered outcome, a pair like {2,5} is 2.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\frac{1}{6}$",
+     "correct": true,
+     "why": "(1,1), (2,2), …, (6,6): 6 of the 36 ordered outcomes."
+    },
+    {
+     "text": "$\\frac{5}{6}$",
+     "correct": false,
+     "why": "That is the probability that the two numbers are different.",
+     "trap": "C11"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Sample space: 36 ordered pairs.\n2. Doubles: (1,1), (2,2), (3,3), (4,4), (5,5), (6,6) = 6.\n3. $6/36=1/6$."
+  },
+  {
+   "id": "ps-ordered-outcomes-06",
+   "skill": "ps.ordered-outcomes",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Two fair coins are tossed. Find the probability of getting exactly one head.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.5,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": 0.3333,
+     "why": "Treated '0 heads, 1 head, 2 heads' as three equally likely results; '1 head' covers two ordered outcomes, HT and TH.",
+     "trap": "C6"
+    },
+    {
+     "value": 0.25,
+     "why": "Counted only HT; TH is a different outcome.",
+     "trap": "C6"
+    },
+    {
+     "value": 0.75,
+     "why": "Gave at least one head (HT, TH, HH).",
+     "trap": "C5"
+    }
+   ],
+   "solution": "1. Ordered outcomes: HH, HT, TH, TT (4, equally likely).\n2. Exactly one head: HT, TH.\n3. $2/4=0.5$."
+  },
+  {
+   "id": "ps-ordered-outcomes-07",
+   "skill": "ps.ordered-outcomes",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Two fair dice are rolled. What is the probability that one die shows 2 and the other shows 5?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\frac{1}{36}$",
+     "correct": false,
+     "why": "Counted only (2,5); (5,2) is a separate outcome.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\frac{1}{18}$",
+     "correct": true,
+     "why": "(2,5) and (5,2) are two different outcomes: $2/36=1/18$."
+    },
+    {
+     "text": "$\\frac{1}{21}$",
+     "correct": false,
+     "why": "Treated the 21 unordered pairs as equally likely; {2,5} is twice as likely as a double such as {2,2}.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\frac{1}{6}$",
+     "correct": false,
+     "why": "That is $P(\\text{sum}=7)$, which also includes (1,6), (6,1), (3,4) and (4,3).",
+     "trap": "C10"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Favourable ordered outcomes: (2,5) and (5,2).\n2. $2/36=1/18$."
+  },
+  {
+   "id": "ps-ordered-outcomes-08",
+   "skill": "ps.ordered-outcomes",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Three fair dice are rolled. Find the probability that the sum of the three numbers is 5 (round to 4 decimals).",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.0278,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": 0.0093,
+     "why": "Counted the unordered combinations {1,1,3} and {1,2,2} as 2 outcomes; each has 3 orderings, giving 6.",
+     "trap": "C6"
+    },
+    {
+     "value": 0.0625,
+     "why": "Treated the 16 possible sums (3 to 18) as equally likely.",
+     "trap": "C6"
+    },
+    {
+     "value": 0.1667,
+     "why": "Divided the 6 favourable triples by 36; three dice have $6^3=216$ ordered outcomes.",
+     "trap": "C6"
+    },
+    {
+     "value": 0.0357,
+     "why": "Used 2 of the 56 unordered triples; unordered triples are not equally likely.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. Sample space: $6^3=216$ ordered triples.\n2. Sum 5: {1,1,3} in 3 orders and {1,2,2} in 3 orders, i.e. 6 triples.\n3. $6/216=1/36\\approx0.0278$."
+  },
+  {
+   "id": "ps-ordered-outcomes-09",
+   "skill": "ps.ordered-outcomes",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A fair coin is tossed 3 times. Which of the following are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$P(\\text{exactly one head})=\\frac14$",
+     "correct": false,
+     "why": "Treated 0, 1, 2, 3 heads as four equally likely results; exactly one head has 3 of the 8 outcomes, so $3/8$.",
+     "trap": "C6"
+    },
+    {
+     "text": "The sequence HTH is as likely as the sequence HHH",
+     "correct": true,
+     "why": "Every specific ordered sequence has probability $(1/2)^3=1/8$."
+    },
+    {
+     "text": "'Two heads and one tail, in any order' is as likely as HHH",
+     "correct": false,
+     "why": "'In any order' covers HHT, HTH, THH: $3/8$, three times as likely as HHH ($1/8$).",
+     "trap": "C6"
+    },
+    {
+     "text": "$P(\\text{exactly one head})=P(\\text{exactly two heads})$",
+     "correct": true,
+     "why": "Each has $\\binom31=\\binom32=3$ outcomes: $3/8$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. The 8 ordered sequences are equally likely, each $1/8$.\n2. Exactly one head: HTT, THT, TTH; exactly two heads: HHT, HTH, THH. Both $3/8$.\n3. An unordered description ('two heads and a tail') collects 3 sequences; a specific sequence is just 1."
+  },
+  {
+   "id": "ps-ordered-outcomes-10",
+   "skill": "ps.ordered-outcomes",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Two fair dice, one red and one blue, are rolled. What is the probability that the red die shows a strictly larger number than the blue die?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\frac{1}{2}$",
+     "correct": false,
+     "why": "Argued 'either red is larger or blue is larger, so half each' and forgot the 6 ties.",
+     "trap": "C5"
+    },
+    {
+     "text": "$\\frac{5}{6}$",
+     "correct": false,
+     "why": "That is $P(\\text{the numbers differ})=30/36$; red is the larger one in only half of those.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\frac{7}{12}$",
+     "correct": false,
+     "why": "Counted the ties as well: that is $P(\\text{red}\\ge\\text{blue})=21/36$.",
+     "trap": "C5"
+    },
+    {
+     "text": "$\\frac{5}{12}$",
+     "correct": true,
+     "why": "36 outcomes, 6 ties; the other 30 split equally: $15/36=5/12$."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Of the 36 ordered outcomes, 6 are ties.\n2. By symmetry the remaining 30 split into 15 with red larger and 15 with blue larger.\n3. $15/36=5/12$."
+  },
+  {
+   "id": "ps-given-restrict-05",
+   "skill": "ps.given-restrict",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A ticket is drawn at random from 20 tickets numbered 1 to 20. Given that the number drawn is a multiple of 4, what is the probability that it is greater than 10?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\frac{1}{2}$",
+     "correct": false,
+     "why": "Gave the unconditional $P(\\text{number}>10)=10/20$; the condition was ignored.",
+     "trap": "C7"
+    },
+    {
+     "text": "$\\frac{3}{20}$",
+     "correct": false,
+     "why": "Counted 12, 16, 20 but divided by all 20 tickets; the sample space is now only the 5 multiples of 4.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\frac{3}{10}$",
+     "correct": false,
+     "why": "Divided by the 10 numbers above 10: that is $P(\\text{multiple of 4}\\mid\\text{number}>10)$, the reverse conditional.",
+     "trap": "C7"
+    },
+    {
+     "text": "$\\frac{3}{5}$",
+     "correct": true,
+     "why": "Multiples of 4: 4, 8, 12, 16, 20. Three of these five exceed 10."
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Given set: $\\{4,8,12,16,20\\}$ (5 tickets).\n2. Of these, greater than 10: $\\{12,16,20\\}$ (3 tickets).\n3. $P=3/5$."
+  },
+  {
+   "id": "ps-given-restrict-06",
+   "skill": "ps.given-restrict",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "For events $A$ and $B$, $P(B)=0.4$ and $P(A\\mid B)=0.35$. Find $P(A\\cap B)$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.14,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": 0.875,
+     "why": "Divided $0.35/0.4$; the conditional is already 'joint ÷ $P(B)$', so multiply to recover the joint.",
+     "trap": "C3"
+    },
+    {
+     "value": 0.35,
+     "why": "Gave $P(A\\mid B)$ itself; that is measured inside $B$, not in the whole space.",
+     "trap": "C7"
+    },
+    {
+     "value": 0.75,
+     "why": "Added $0.4+0.35$.",
+     "trap": "C3"
+    }
+   ],
+   "solution": "1. $P(A\\mid B)=P(A\\cap B)/P(B)$, so $P(A\\cap B)=P(A\\mid B)\\,P(B)$.\n2. $=0.35\\times0.4=0.14$."
+  },
+  {
+   "id": "ps-given-restrict-07",
+   "skill": "ps.given-restrict",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Of 50 employees, 28 know Python, 20 know SQL and 8 know both. An employee is picked at random from those who know SQL. What is the probability that this employee knows Python?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\frac{2}{5}$",
+     "correct": true,
+     "why": "Restrict to the 20 who know SQL; 8 of them know Python: $8/20$."
+    },
+    {
+     "text": "$\\frac{4}{25}$",
+     "correct": false,
+     "why": "Gave the joint $8/50$; the denominator must be the 20 who know SQL.",
+     "trap": "C6"
+    },
+    {
+     "text": "$\\frac{2}{7}$",
+     "correct": false,
+     "why": "Divided by the 28 Python users: that is $P(\\text{SQL}\\mid\\text{Python})$, the reverse conditional.",
+     "trap": "C7"
+    },
+    {
+     "text": "$\\frac{14}{25}$",
+     "correct": false,
+     "why": "Gave $P(\\text{Python})=28/50$ and ignored the condition.",
+     "trap": "C7"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. Given group: the 20 employees who know SQL.\n2. Of them, 8 also know Python.\n3. $P(\\text{Python}\\mid\\text{SQL})=8/20=2/5$."
+  },
+  {
+   "id": "ps-given-restrict-08",
+   "skill": "ps.given-restrict",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Two fair dice are rolled. Given that the two dice show different numbers, find the probability that the sum is 6 (round to 3 decimals).",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.1333,
+    "tol": 0.002
+   },
+   "traps": [
+    {
+     "value": 0.1389,
+     "why": "Gave the unconditional $P(\\text{sum}=6)=5/36$; the condition was ignored.",
+     "trap": "C7"
+    },
+    {
+     "value": 0.1111,
+     "why": "Removed (3,3) from the numerator but still divided by 36; the denominator must be the 30 outcomes with different numbers.",
+     "trap": "C6"
+    },
+    {
+     "value": 0.1667,
+     "why": "Divided by 30 but kept (3,3) in the numerator; it does not satisfy the condition.",
+     "trap": "C6"
+    }
+   ],
+   "solution": "1. Given set: $36-6=30$ outcomes with different numbers.\n2. Sum 6 inside it: (1,5), (2,4), (4,2), (5,1); (3,3) is excluded.\n3. $P=4/30\\approx0.133$."
+  },
+  {
+   "id": "ps-given-restrict-09",
+   "skill": "ps.given-restrict",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "For events $A$ and $B$, $P(A)=0.5$, $P(B)=0.4$ and $P(A\\cap B)=0.3$. Which of the following are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$P(A\\mid B)=0.75$",
+     "correct": true,
+     "why": "$0.3/0.4=0.75$: divide by the given event $B$."
+    },
+    {
+     "text": "$P(B\\mid A)=0.75$",
+     "correct": false,
+     "why": "Given $A$, the denominator is $P(A)$: $0.3/0.5=0.6$. $P(B\\mid A)$ is not the same as $P(A\\mid B)$.",
+     "trap": "C7"
+    },
+    {
+     "text": "$P(A^c\\mid B)=0.25$",
+     "correct": true,
+     "why": "Inside $B$, either $A$ happens or it does not: $1-0.75=0.25$ (also $(0.4-0.3)/0.4$)."
+    },
+    {
+     "text": "$P(A\\mid B^c)=0.25$",
+     "correct": false,
+     "why": "Took $1-P(A\\mid B)$, but the complement rule works on the event, not on the condition. $P(A\\mid B^c)=(0.5-0.3)/0.6\\approx0.333$.",
+     "trap": "C1"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $P(A\\mid B)=0.3/0.4=0.75$ and $P(A^c\\mid B)=1-0.75=0.25$.\n2. $P(B\\mid A)=0.3/0.5=0.6$.\n3. $P(A\\mid B^c)=P(A\\cap B^c)/P(B^c)=0.2/0.6\\approx0.333$."
+  },
+  {
+   "id": "ps-given-restrict-10",
+   "skill": "ps.given-restrict",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "A box has 3 red and 2 blue balls. Two balls are drawn at random without replacement. Given that at least one of the two is red, what is the probability that both are red?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$\\frac{3}{10}$",
+     "correct": false,
+     "why": "Gave the unconditional $P(\\text{both red})=\\binom32/\\binom52$; the denominator must be the 9 pairs with at least one red.",
+     "trap": "C7"
+    },
+    {
+     "text": "$\\frac{1}{2}$",
+     "correct": false,
+     "why": "Read the condition as 'the first ball is red' and used $2/4$; 'at least one red' does not say which ball is red.",
+     "trap": "C7"
+    },
+    {
+     "text": "$\\frac{1}{3}$",
+     "correct": true,
+     "why": "Pairs with at least one red: $10-1=9$; both red: 3. So $3/9=1/3$."
+    },
+    {
+     "text": "$\\frac{2}{3}$",
+     "correct": false,
+     "why": "Mixed routes: ordered count of red–red draws (6) over the unordered count of allowed pairs (9).",
+     "trap": "C6"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. All pairs: $\\binom52=10$; both blue: 1, so at least one red: 9 pairs.\n2. Both red: $\\binom32=3$ pairs.\n3. $P=3/9=1/3$."
+  },
+  {
+   "id": "ps-independence-06",
+   "skill": "ps.independence",
+   "type": "NAT",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$A$ and $B$ are independent events with $P(A)=0.4$ and $P(A\\cap B)=0.1$. Find $P(B)$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.25,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": 0.3,
+     "why": "Subtracted $0.4-0.1$; for independent events the overlap is a product, so divide.",
+     "trap": "C3"
+    },
+    {
+     "value": 0.04,
+     "why": "Multiplied $0.4\\times0.1$; the rule is $P(A)P(B)=P(A\\cap B)$, so solve it for $P(B)$.",
+     "trap": "C3"
+    }
+   ],
+   "solution": "1. Independent: $P(A\\cap B)=P(A)P(B)$.\n2. $0.1=0.4\\,P(B)$, so $P(B)=0.25$."
+  },
+  {
+   "id": "ps-independence-07",
+   "skill": "ps.independence",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "For events $A$ and $B$, $P(A)=0.5$, $P(B)=0.2$ and $P(A\\cap B)=0.1$. Then $A$ and $B$ are",
+   "figure": null,
+   "options": [
+    {
+     "text": "mutually exclusive but not independent",
+     "correct": false,
+     "why": "Mutually exclusive needs $P(A\\cap B)=0$; here it is 0.1.",
+     "trap": "C2"
+    },
+    {
+     "text": "independent but not mutually exclusive",
+     "correct": true,
+     "why": "$P(A)P(B)=0.5\\times0.2=0.1=P(A\\cap B)$, so independent; the overlap is not 0, so not exclusive."
+    },
+    {
+     "text": "both independent and mutually exclusive",
+     "correct": false,
+     "why": "With positive probabilities the two cannot hold together: independence forces an overlap of $P(A)P(B)>0$.",
+     "trap": "C8"
+    },
+    {
+     "text": "neither independent nor mutually exclusive",
+     "correct": false,
+     "why": "Assumed that overlapping events must be dependent; the test is whether the overlap equals $P(A)P(B)$, and here it does.",
+     "trap": "C1"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $P(A)P(B)=0.5\\times0.2=0.1=P(A\\cap B)$: independent.\n2. $P(A\\cap B)=0.1\\ne0$: not mutually exclusive."
+  },
+  {
+   "id": "ps-independence-08",
+   "skill": "ps.independence",
+   "type": "NAT",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$A$ and $B$ are independent events with $P(A)=0.5$ and $P(A\\cup B)=0.8$. Find $P(B)$.",
+   "figure": null,
+   "options": [],
+   "answer": {
+    "value": 0.6,
+    "tol": 0.001
+   },
+   "traps": [
+    {
+     "value": 0.3,
+     "why": "Used $P(A\\cup B)=P(A)+P(B)$, which is for mutually exclusive events; independent events overlap by $P(A)P(B)$.",
+     "trap": "C2"
+    },
+    {
+     "value": 0.4,
+     "why": "Stopped at $P(B^c)=0.4$ (from $0.5\\,P(B^c)=0.2$), or multiplied $0.8\\times0.5$.",
+     "trap": "C11"
+    }
+   ],
+   "solution": "1. Independent: $P(A\\cup B)=P(A)+P(B)-P(A)P(B)$.\n2. $0.8=0.5+b-0.5b$, so $0.5b=0.3$.\n3. $b=0.6$. (Check: $P(A^c)P(B^c)=0.5\\times0.4=0.2=1-0.8$.)"
+  },
+  {
+   "id": "ps-independence-09",
+   "skill": "ps.independence",
+   "type": "MSQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "An urn has 3 red and 2 blue balls. Two balls are drawn one after the other. Let $A$ = 'the first ball is red' and $B$ = 'the second ball is red'. Which of the following are true?",
+   "figure": null,
+   "options": [
+    {
+     "text": "If the first ball is put back before the second draw, $A$ and $B$ are independent",
+     "correct": true,
+     "why": "With replacement $P(A\\cap B)=\\frac35\\cdot\\frac35=P(A)P(B)$."
+    },
+    {
+     "text": "If the first ball is not put back, $A$ and $B$ are independent",
+     "correct": false,
+     "why": "Without replacement $P(B\\mid A)=2/4$ but $P(B)=3/5$; knowing $A$ changes the chance of $B$.",
+     "trap": "C7"
+    },
+    {
+     "text": "If the first ball is not put back, $P(B)=\\frac35$",
+     "correct": true,
+     "why": "$\\frac35\\cdot\\frac24+\\frac25\\cdot\\frac34=\\frac{12}{20}=\\frac35$; dependence does not change the overall chance of $B$."
+    },
+    {
+     "text": "If the first ball is not put back, $P(A\\cap B)=\\frac{9}{25}$",
+     "correct": false,
+     "why": "$9/25=P(A)P(B)$ assumes independence; without replacement $P(A\\cap B)=\\frac35\\cdot\\frac24=\\frac3{10}$.",
+     "trap": "C7"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. With replacement: $P(A)=P(B)=3/5$ and $P(A\\cap B)=9/25$, so independent.\n2. Without replacement: $P(B)=\\frac35\\cdot\\frac24+\\frac25\\cdot\\frac34=\\frac35$ and $P(A\\cap B)=\\frac35\\cdot\\frac24=\\frac3{10}$.\n3. $\\frac3{10}\\ne\\frac35\\cdot\\frac35=\\frac9{25}$, so dependent."
+  },
+  {
+   "id": "ps-independence-10",
+   "skill": "ps.independence",
+   "type": "MCQ",
+   "marks": 2,
+   "level": 2,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "Two fair dice are rolled. Let $A$ = 'the first die shows an even number'. For which event $B$ below are $A$ and $B$ independent?",
+   "figure": null,
+   "options": [
+    {
+     "text": "$B$ = 'the first die shows 5'",
+     "correct": false,
+     "why": "$A$ and $B$ are mutually exclusive: $P(A\\cap B)=0\\ne\\frac12\\cdot\\frac16$. Disjoint events with positive probabilities are dependent.",
+     "trap": "C2"
+    },
+    {
+     "text": "$B$ = 'the sum is 8'",
+     "correct": false,
+     "why": "$P(A\\cap B)=\\frac3{36}$ from (2,6), (4,4), (6,2), but $P(A)P(B)=\\frac12\\cdot\\frac5{36}=\\frac5{72}$; not equal.",
+     "trap": "C10"
+    },
+    {
+     "text": "$B$ = 'the sum is 7'",
+     "correct": true,
+     "why": "$A\\cap B$ = (2,5), (4,3), (6,1): $\\frac3{36}=\\frac1{12}=\\frac12\\cdot\\frac16$."
+    },
+    {
+     "text": "$B$ = 'both dice show even numbers'",
+     "correct": false,
+     "why": "$B$ lies inside $A$, so $P(A\\cap B)=P(B)=\\frac14$, not $\\frac12\\cdot\\frac14$; $B$ forces $A$.",
+     "trap": "C1"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $P(A)=\\frac12$. Test $P(A\\cap B)=P(A)P(B)$ for each $B$.\n2. Sum 7: $P(B)=\\frac6{36}$ and $P(A\\cap B)=\\frac3{36}=\\frac12\\cdot\\frac16$ ✓.\n3. Sum 8: $\\frac3{36}\\ne\\frac5{72}$; both even: $\\frac14\\ne\\frac18$; first die 5: $0\\ne\\frac1{12}$."
+  },
+  {
+   "id": "ps-independence-11",
+   "skill": "ps.independence",
+   "type": "MCQ",
+   "marks": 1,
+   "level": 1,
+   "source": "Drill · GATE-pattern (original)",
+   "stem": "$A$ and $B$ are independent events with $P(A)=0.6$ and $P(B)=0.3$. What is the probability that $A$ occurs but $B$ does not?",
+   "figure": null,
+   "options": [
+    {
+     "text": "0.42",
+     "correct": true,
+     "why": "$A$ and $B^c$ are also independent: $0.6\\times(1-0.3)=0.42$ (also $0.6-0.18$)."
+    },
+    {
+     "text": "0.18",
+     "correct": false,
+     "why": "That is $P(A\\cap B)=0.6\\times0.3$, both occurring.",
+     "trap": "C2"
+    },
+    {
+     "text": "0.60",
+     "correct": false,
+     "why": "Treated $A$ and $B$ as mutually exclusive, so that all of $A$ lies outside $B$; independent events overlap by 0.18.",
+     "trap": "C2"
+    },
+    {
+     "text": "0.30",
+     "correct": false,
+     "why": "Subtracted $P(A)-P(B)$; the part of $A$ to remove is the overlap $P(A\\cap B)=0.18$, not all of $B$.",
+     "trap": "C3"
+    }
+   ],
+   "answer": null,
+   "traps": [],
+   "solution": "1. $P(A\\cap B)=0.6\\times0.3=0.18$.\n2. $P(A\\cap B^c)=P(A)-P(A\\cap B)=0.6-0.18=0.42$ (equivalently $0.6\\times0.7$)."
+  }
+ ]
+}
