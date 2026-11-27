@@ -1,10 +1,16 @@
 // Content loading, derived progress state, spaced revision and the adaptive daily session.
 
-import { addEvent, allEvents, cfg } from './store.js?v=202611100002';
+import { addEvent, allEvents, cfg } from './store.js?v=202611272048';
 
-export const INTERVALS = [1, 3, 7, 14, 30];
-export const MASTERED_AFTER = 5; // passes in a row
-export const REVIEW_CAP = 10;
+// A card is checked 1, 3, 7 and 14 days apart; the fourth clean pass finishes it.
+export const INTERVALS = [1, 3, 7, 14];
+export const MASTERED_AFTER = 4;
+export const HOLD_DAYS = 2; // right by Guess or with a hint: same step, checked again this soon
+// Revision is budgeted in minutes per calendar date (a failed card costs repairs too).
+export const REVIEW_MIN = 45;
+export const REVIEW_MIN_BACKLOG = 60; // while more than BACKLOG cards are waiting
+export const REVIEW_MIN_FALLBACK = 15;
+export const BACKLOG = 20;
 export const REPAIRS_PER_SKILL = 2;
 // Question files; a file's "area" field (not its name) decides the subject, so an area can span files.
 // Extension files (calc2, py2, ...) add questions to skills defined in the base files.
@@ -130,39 +136,78 @@ export function dayStatus(state, dayNum) {
   };
 }
 
+const gapAt = (passes) => INTERVALS[Math.min(passes, INTERVALS.length - 1)];
+
+// A miss costs one step, not the whole ladder, and at most one step a day.
+function stepDown(c, date) {
+  if (c.slipped !== date) c.passes = Math.max(0, c.passes - 1);
+  c.slipped = date;
+}
+
+// Card events: open (a miss, or a Guess/hint answer, outside revision), good / again / hold
+// (the card's own check: clean pass / wrong / right by Guess or with a hint).
 function applyCard(cards, e) {
   let c = cards[e.skill];
   if (e.action === 'open') {
+    const due = addDays(e.date, e.dueIn || 1);
     if (!c || c.mastered) {
       c = cards[e.skill] = {
-        skill: e.skill, passes: 0, failures: 0, reviews: 0, opened: e.date,
-        due: addDays(e.date, 1), last: null, notes: [], lowconf: !!e.lowconf, mastered: false,
+        skill: e.skill, passes: 0, failures: 0, reviews: 0, opened: e.date, since: e.date,
+        due, last: null, notes: [], lowconf: !!e.lowconf, mastered: false, slipped: null,
       };
+    } else if (e.lowconf) {
+      const soon = addDays(e.date, HOLD_DAYS);
+      if (c.due <= e.date || soon < c.due) c.due = soon;
+      c.since = e.date;
     } else {
-      c.passes = 0;
-      c.due = addDays(e.date, 1);
+      stepDown(c, e.date);
+      // a check already planned sooner stays where it is
+      if (c.due <= e.date || due < c.due) c.due = due;
+      c.since = e.date;
     }
     if (e.note) c.notes.push(e.note);
     c.lowconf = c.lowconf && !!e.lowconf;
-  } else if (c && e.action === 'good') {
+  } else if (c && !c.mastered && e.action === 'good') {
+    const waited = daysBetween(c.since || c.opened, e.date);
     c.passes++;
+    // remembered across a longer wait than the next step asks for (an overdue card): skip that step;
+    // the last step is never skipped, and an already-seen question earns no skip
+    if (!e.rep && c.passes < MASTERED_AFTER - 1 && waited >= gapAt(c.passes)) c.passes++;
     c.reviews++;
-    c.last = e.date;
+    c.last = c.since = e.date;
     if (c.passes >= MASTERED_AFTER) c.mastered = true;
-    c.due = addDays(e.date, INTERVALS[Math.min(c.passes, INTERVALS.length - 1)]);
+    c.due = addDays(e.date, gapAt(c.passes));
   } else if (c && e.action === 'again') {
-    c.passes = 0;
+    if (c.mastered) {
+      c.mastered = false;
+      c.passes = MASTERED_AFTER - 1;
+    }
+    stepDown(c, e.date);
     c.failures++;
     c.reviews++;
-    c.last = e.date;
+    c.last = c.since = e.date;
     c.due = addDays(e.date, 1);
+  } else if (c && !c.mastered && e.action === 'hold') {
+    c.reviews++;
+    c.last = c.since = e.date;
+    c.due = addDays(e.date, HOLD_DAYS);
   }
+}
+
+// How much a card is worth doing now: a new card's first check comes before everything
+// (that is when forgetting is fastest), then exam weight × how late the card is for its step.
+function cardScore(c, date) {
+  const first = c.reviews === 0 && daysBetween(c.opened, date) <= 2;
+  const late = Math.min(3, daysBetween(c.due, date) / gapAt(c.passes));
+  return (first ? 100 : 0) + Math.sqrt(subjectWeightPerSkill(c.skill)) * (1 + late);
 }
 
 export function dueCards(state, date = today()) {
   return Object.values(state.cards)
     .filter((c) => !c.mastered && c.due <= date && c.last !== date && content.bySkill[c.skill]?.length)
-    .sort((a, b) => b.failures - a.failures || Number(b.lowconf) - Number(a.lowconf) || a.due.localeCompare(b.due));
+    .map((c) => [c, cardScore(c, date)])
+    .sort((a, b) => b[1] - a[1] || a[0].due.localeCompare(b[0].due))
+    .map(([c]) => c);
 }
 
 export function skillStats(state) {
@@ -206,7 +251,7 @@ function subjectOfArea(area) {
   return Object.keys(SUBJECTS).find((s) => SUBJECTS[s].areas.includes(area));
 }
 
-function subjectWeightPerSkill(skillId) {
+export function subjectWeightPerSkill(skillId) {
   const sk = content.skills[skillId];
   const subj = sk && subjectOfArea(sk.area);
   if (!subj) return 0;
@@ -348,7 +393,6 @@ export function newSession(day, opts = {}) {
     started: Date.now(),
     activeMs: 0,
     capMin: revisionOnly ? 45 : fallback ? 50 : Math.round(day.plannedHours * 60),
-    reviewCap: fallback ? 5 : REVIEW_CAP,
     base: { topic: revisionOnly ? 0 : fallback ? 6 : Math.round(core * 0.7), mixed: revisionOnly || fallback ? 0 : core - Math.round(core * 0.7), ga },
     gaSkill: day.ga,
     topicSkills: skillsForDays([day.day, ...((day.mergedDays) || [])]),
@@ -432,10 +476,16 @@ export function sessionCounts(session, state) {
     if (a.correct) b.ok++;
   }
   const reviewedToday = new Set(state.attempts.filter((a) => a.date === session.date && a.mode === 'review').map((a) => a.skill));
+  // revision is counted per calendar date, not per plan day: a day that runs over several
+  // dates gets its revision on each of them. A revision-only run counts its own cards.
+  const revPool = session.mode === 'revision' ? mine : state.attempts.filter((a) => a.date === session.date);
+  const revMs = revPool.filter((a) => a.mode === 'review' || (a.mode === 'repair' && a.from === 'review'))
+    .reduce((s, a) => s + Math.min(a.ms || 0, 8 * 60000), 0);
   return {
     attempts: mine.length,
     correct: mine.filter((a) => a.correct).length,
-    review: count('review'),
+    review: revPool.filter((a) => a.mode === 'review').length,
+    reviewMs: revMs,
     learn: count('learn'),
     diag: count('diag'),
     topic: count('topic') + count('diag'),
@@ -463,6 +513,26 @@ export function sessionCounts(session, state) {
 }
 
 const PART_OF = { review: 'review', diag: 'topic', topic: 'topic', mixed: 'mixed', ga: 'ga', learn: 'learn' };
+
+// Minutes of revision for today: more while a backlog is waiting. Cards already checked
+// today are counted in, so the figure does not drop in the middle of a day.
+export function reviewBudgetMin(session, state) {
+  if (session.mode === 'fallback') return REVIEW_MIN_FALLBACK;
+  const checked = Object.values(state.cards).filter((c) => c.last === session.date).length;
+  return dueCards(state).length + checked > BACKLOG ? REVIEW_MIN_BACKLOG : REVIEW_MIN;
+}
+
+// Roughly how many more cards fit into what is left of today's revision time.
+export function reviewLeft(session, state, counts) {
+  const due = dueCards(state).filter((c) => !counts.reviewedToday.has(c.skill)).length;
+  const leftMs = session.mode === 'revision'
+    ? session.capMin * 60000 - session.activeMs
+    : reviewBudgetMin(session, state) * 60000 - counts.reviewMs;
+  if (!due || leftMs <= 0) return 0;
+  // time per card so far (its repairs included), eased in from a 4-minute guess
+  const perCard = (3 * 4 * 60000 + counts.reviewMs) / (3 + counts.review);
+  return Math.min(due, Math.max(1, Math.round(leftMs / perCard)));
+}
 
 // Targets move with first-pass accuracy instead of staying fixed at the plan's number.
 export function targets(session, counts) {
@@ -559,7 +629,9 @@ function makeParts(session, state, counts, t) {
   const parts = {
     review() {
       const due = dueCards(state).filter((c) => !counts.reviewedToday.has(c.skill));
-      if (!due.length || counts.review >= session.reviewCap) return null;
+      if (!due.length) return null;
+      // a revision-only run ends on its own time cap; a day has a revision budget
+      if (session.mode !== 'revision' && counts.reviewMs >= reviewBudgetMin(session, state) * 60000) return null;
       const c = due[0];
       const picked = pickQuestion(c.skill, session, state);
       return picked ? { ...picked, skill: c.skill, mode: 'review', label: 'Delayed revision · fresh variant' } : null;
@@ -593,8 +665,15 @@ function makeParts(session, state, counts, t) {
       return null;
     },
     mixed() {
+      if (counts.mixed >= t.mixed) return null;
+      // older topics whose revision card is due come first: the answer is that card's check
+      for (const c of dueCards(state)) {
+        if (topic.includes(c.skill) || c.skill.startsWith('ga.')) continue;
+        const picked = pickQuestion(c.skill, session, state, 2);
+        if (picked && !picked.repeated) return { ...picked, skill: c.skill, mode: 'mixed', label: 'Mixed · older topic · revision card due' };
+      }
       const pool = [...new Set([...weakSkills(state), ...session.spacedSkills])].filter((s) => !topic.includes(s));
-      if (counts.mixed >= t.mixed || !pool.length) return null;
+      if (!pool.length) return null;
       for (let i = 0; i < pool.length; i++) {
         const skill = rotate(pool, counts.mixed + i);
         const picked = pickQuestion(skill, session, state, 2);
@@ -610,7 +689,9 @@ function makeParts(session, state, counts, t) {
     ga() {
       if (counts.ga >= t.ga) return null;
       const gaSkills = Object.keys(content.skills).filter((s) => s.startsWith('ga.'));
-      const skill = counts.ga % 3 === 2 ? rotate(gaSkills, counts.ga) : session.gaSkill;
+      // every third question leaves the day's GA skill: a due GA card first, else the next skill in turn
+      const dueGa = dueCards(state).find((c) => c.skill.startsWith('ga.'));
+      const skill = counts.ga % 3 === 2 ? dueGa?.skill || rotate(gaSkills, counts.ga) : session.gaSkill;
       const picked = pickQuestion(skill, session, state) || pickQuestion(session.gaSkill, session, state);
       return picked ? { ...picked, skill: picked.q.skill, mode: 'ga', label: 'General Aptitude' } : null;
     },
@@ -702,14 +783,27 @@ export function submit(session, item, response, conf, ms) {
   }
   const guessed = conf === 'Guess' || item.hints > 0; // solved with a hint = not yet yours
 
-  if (item.mode === 'review') {
-    addEvent('card', { skill: q.skill, action: g.correct && !guessed ? 'good' : 'again', date });
+  // A new question on a skill whose card is due is that card's check, whichever part asked it,
+  // so the same skill is not tested twice in a day and a clean answer anywhere moves the card on.
+  const card = state.cards[q.skill];
+  const cardDue = card && !card.mastered && card.due <= date && card.last !== date;
+  if (item.mode === 'review' || (cardDue && item.mode !== 'repair' && !item.repeated)) {
+    const action = !g.correct ? 'again' : guessed ? 'hold' : 'good';
+    addEvent('card', {
+      skill: q.skill, action, date,
+      ...(item.mode !== 'review' ? { via: item.mode } : {}),
+      ...(item.repeated ? { rep: true } : {}),
+    });
+    const now = derive().cards[q.skill];
+    out.card = { action, passes: now.passes, due: now.due, mastered: now.mastered, via: item.mode !== 'review' };
   } else if (!g.correct && item.mode !== 'repair') {
     addEvent('card', { skill: q.skill, action: 'open', date, note: q.id });
     out.cardOpened = true;
+    out.cardWas = card && !card.mastered ? 'down' : 'new';
   } else if (g.correct && guessed && item.mode !== 'repair') {
     addEvent('card', { skill: q.skill, action: 'open', date, lowconf: true, note: q.id });
     out.cardOpened = true;
+    out.cardWas = card && !card.mastered ? 'held' : 'new';
   }
 
   if (item.mode === 'repair') session.repairQueue.shift();

@@ -2,9 +2,9 @@
 // GA 10 (5 x 1 + 5 x 2 marks) and technical 55 (25 x 1 + 30 x 2 marks), built from unseen bank
 // questions of the subjects studied before the mock day. MCQ wrong = -1/3 of its marks; MSQ/NAT no negative.
 
-import { content, derive, grade, trapsOf, parseNat, today, SUBJECTS, TARGET } from './engine.js?v=202611100002';
-import { addEvent, allEvents, sync } from './store.js?v=202611100002';
-import { md, typeset, esc, fmtDate } from './render.js?v=202611100002';
+import { content, derive, grade, trapsOf, parseNat, today, SUBJECTS, TARGET, subjectWeightPerSkill } from './engine.js?v=202611272048';
+import { addEvent, allEvents, sync } from './store.js?v=202611272048';
+import { md, typeset, esc, fmtDate } from './render.js?v=202611272048';
 
 const LS_MOCK = 'gdc.mock';
 export const MOCK_MIN = 180;
@@ -206,7 +206,7 @@ function submitMock(m, auto) {
     const q = content.questions[it.qid];
     return { it, q, i, resp: m.ans[i], ...scoreItem(q, m.ans[i]), sec: it.sec, subject: subjectOfQ(q), ms: Math.round(m.timeOn[i] || 0) };
   }).filter((r) => r.q);
-  const opened = new Set();
+  const opened = new Map();
   for (const r of rows) {
     const { q } = r;
     const traps = r.status === 'wrong' && r.g && r.g.valid !== false ? trapsOf(q, r.g) : [];
@@ -218,11 +218,13 @@ function submitMock(m, auto) {
     });
     // a wrong answer, or a question looked at and left, becomes a revision card (one per skill)
     const looked = (m.visited || []).includes(r.i);
-    if ((r.status === 'wrong' || (r.status === 'skip' && looked)) && !opened.has(q.skill)) {
-      opened.add(q.skill);
-      addEvent('card', { skill: q.skill, action: 'open', date, note: q.id });
-    }
+    if ((r.status === 'wrong' || (r.status === 'skip' && looked)) && !opened.has(q.skill)) opened.set(q.skill, q.id);
   }
+  // a mock opens many cards at once: they come due 8 a day, heaviest subjects first,
+  // instead of all landing on tomorrow
+  [...opened].sort((a, b) => subjectWeightPerSkill(b[0]) - subjectWeightPerSkill(a[0])).forEach(([skill, note], i) => {
+    addEvent('card', { skill, action: 'open', date, note, dueIn: Math.min(5, 1 + Math.floor(i / 8)) });
+  });
   const s = summarize(rows);
   addEvent('mock', {
     day: m.day, date, sid: m.sid, source: 'App mock (bank ke unseen sawaal)', fresh: rows.filter((r) => r.it.repeated).length <= 6,

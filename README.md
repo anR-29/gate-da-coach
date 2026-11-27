@@ -9,7 +9,7 @@ A daily, adaptive practice app for GATE Data Science & AI 2027. It is a static s
 - **Today** follows the plan (`data/plan.json`; days 19–112 are compressed to finish by 25 Jan 2027). Each day runs: due revision cards → 3 brush-up questions → today's topic → mixed older topics → GA → log.
 - **Every option is explained.** A wrong pick shows the specific mistake behind that option. NAT answers are matched against known wrong values.
 - **Adaptive.** A miss queues a fresh variant of the same skill, up to 2 per skill per day, with the theory note after the second miss. Daily targets shrink below 60% first-pass accuracy and add mixed questions at 80%+. A time cap stops new questions.
-- **Revision cards** are per skill, at 1/3/7/14/30-day gaps. A fail or a Guess sends the card back to 1 day, and a card is reviewed with an unseen variant.
+- **Revision cards** are per skill, at 1/3/7/14-day gaps; the fourth clean pass finishes a card. A miss costs one step (at most one a day), a Guess or a hint keeps the step and re-checks in 2 days, and a new question on a due card's skill in any part counts as its check. Revision runs on minutes per calendar date (45, or 60 with a backlog), most valuable cards first.
 - **Theory**, a **Recall sheet** (the Recall sections of every note plus your active traps), and **Progress** (exam countdown, plan position, accuracy by subject, cards, mocks, day log).
 
 ## Sync setup (once per device)

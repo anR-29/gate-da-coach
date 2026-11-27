@@ -1,11 +1,12 @@
-import { cfg, setCfg, onChange, sync, syncState, testConnection, exportJson, importJson } from './store.js?v=202611100002';
+import { cfg, setCfg, onChange, sync, syncState, testConnection, exportJson, importJson } from './store.js?v=202611272048';
 import {
   content, loadContent, derive, dueCards, planStatus, newSession, loadSession, saveSession, nextItem, submit,
-  endSession, sessionCounts, targets, timeUp, skillStats, today, addDays, INTERVALS, MASTERED_AFTER, TRAP_CLASSES,
+  endSession, sessionCounts, targets, timeUp, skillStats, today, addDays, INTERVALS, MASTERED_AFTER, HOLD_DAYS, TRAP_CLASSES,
   TARGET, target72, focusSkills, dayStatus, PARTS, getOrder, setOrder, sessionAttempts, natHint, topicShort, dayCarry, grade, dataUrl, partHasItem,
-} from './engine.js?v=202611100002';
-import { md, typeset, esc, fmtDate, pct } from './render.js?v=202611100002';
-import { loadMock, startMock, showExam, viewMockResult, mockShare, MOCK_MIN } from './mock.js?v=202611100002';
+  reviewLeft, reviewBudgetMin, REVIEW_MIN, REVIEW_MIN_BACKLOG, BACKLOG,
+} from './engine.js?v=202611272048';
+import { md, typeset, esc, fmtDate, pct } from './render.js?v=202611272048';
+import { loadMock, startMock, showExam, viewMockResult, mockShare, MOCK_MIN } from './mock.js?v=202611272048';
 
 const main = document.getElementById('main');
 const IDLE_MS = 5 * 60000;
@@ -501,10 +502,8 @@ function restoreCurrent(state) {
 
 // Progress of each part in the chosen order, e.g. "Revision 3/10 · Topic 0/14 · Mixed 0/6 · GA 0/8".
 function partProgress(state, counts, t) {
-  const leftDue = Math.max(0, Math.min(
-    dueCards(state).filter((c) => !counts.reviewedToday.has(c.skill)).length,
-    session.reviewCap - counts.review,
-  ));
+  // revision has no fixed count: it runs on today's minutes, so its "left" is an estimate
+  const leftDue = reviewLeft(session, state, counts);
   const parts = {
     review: [counts.review, counts.review + leftDue],
     learn: [counts.learn, session.base.learn || 0],
@@ -529,9 +528,12 @@ function partProgress(state, counts, t) {
     const empty = done < target && p !== on && switchable && !partHasItem(session, state, p);
     const fin = done >= target || empty;
     const rest = empty ? 0 : Math.max(0, target - done);
-    const tip = `${MODE_LABEL[p]}: ${done} naye${rep[p] ? ` + ${rep[p]} repair` : ''}, ${rest} baaki (target ${target})`;
+    const about = p === 'review' ? '~' : '';
+    const tip = p === 'review'
+      ? `Revision: aaj ${done} card${rep[p] ? ` + ${rep[p]} repair` : ''}, ~${rest} aur (aaj ke ${session.mode === 'revision' ? session.capMin : reviewBudgetMin(session, state)} min me)`
+      : `${MODE_LABEL[p]}: ${done} naye${rep[p] ? ` + ${rep[p]} repair` : ''}, ${rest} baaki (target ${target})`;
     const inner = `<span class="pt1">${fin ? '✓ ' : ''}${MODE_LABEL[p]}</span>
-      <span class="pt2">${done}${rep[p] ? `<i class="rp">+${rep[p]}↻</i>` : ''} · ${empty ? 'sawaal khatam' : fin ? 'done' : `${rest} baaki`}</span>`;
+      <span class="pt2">${done}${rep[p] ? `<i class="rp">+${rep[p]}↻</i>` : ''} · ${empty ? 'sawaal khatam' : fin ? 'done' : `${about}${rest} baaki`}</span>`;
     const cls = `pt pt2l ${p === on ? 'on' : fin ? 'fin' : ''}`;
     if (!switchable) return `<span class="${cls}" title="${esc(tip)}">${inner}</span>`;
     return `<button type="button" class="${cls}" data-part="${p}" ${fin && p !== on ? 'disabled' : ''}
@@ -809,15 +811,23 @@ function renderFeedback() {
   }
   const trapTags = (f.traps || []).map((c) => `<span class="chip hot" title="${esc(c)}">${esc(TRAP_CLASSES[c] || c)}</span>`).join('');
   const learning = current.mode === 'learn';
+  // what this answer did to the skill's revision card
+  const cd = f.card;
+  const step = cd ? `${cd.passes}/${MASTERED_AFTER}` : '';
+  const cardNote = !cd ? ''
+    : cd.action === 'good'
+      ? (cd.mastered ? ` Revision card poora (${step}) — ab ye skill queue se bahar.` : ` Revision card ${step} — agla check ${fmtDate(cd.due)}${cd.via ? ' (ye sawaal card ka check bhi gina gaya)' : ''}.`)
+      : cd.action === 'hold' ? ` Card ka step wahi raha (${step}) — ${HOLD_DAYS} din baad dobara.`
+        : ` Revision card ek step neeche (${step}) — kal dobara.`;
   const verdict = learning
     ? (f.correct
       ? '<div class="verdict ok">Sahi ✓ — ab neeche dekho ye kyun kaam karta hai.</div>'
       : '<div class="verdict no">Abhi nahi hua — koi baat nahi. Ye seekhne wala sawaal hai, ginti me nahi aata. Neeche ka tukda padho.</div>')
     : f.correct
-      ? (f.conf === 'Guess' ? '<div class="verdict ok">Sahi — lekin Guess tha, isliye revision card bana diya.</div>'
-        : current.hints ? '<div class="verdict ok">Sahi ✓ — ishara lekar. Revision card bana diya, taaki agli baar bina ishare ke ho.</div>'
-          : '<div class="verdict ok">Sahi ✓</div>')
-      : `<div class="verdict no">Galat ✗</div>${trapTags ? `<div class="chips">Trap: ${trapTags}</div>` : ''}`;
+      ? (f.conf === 'Guess' ? `<div class="verdict ok">Sahi — lekin Guess tha.${cardNote || (f.cardWas === 'held' ? ` Is skill ka card ${HOLD_DAYS} din me dobara aayega.` : ' Isliye revision card bana diya.')}</div>`
+        : current.hints ? `<div class="verdict ok">Sahi ✓ — ishara lekar.${cardNote || (f.cardWas === 'held' ? ` Is skill ka card ${HOLD_DAYS} din me dobara aayega, bina ishare ke.` : ' Revision card bana diya, taaki agli baar bina ishare ke ho.')}</div>`
+          : `<div class="verdict ok">Sahi ✓${cardNote ? ` <span class="small">—${cardNote}</span>` : ''}</div>`)
+      : `<div class="verdict no">Galat ✗${cardNote ? ` <span class="small">—${cardNote}</span>` : ''}</div>${trapTags ? `<div class="chips">Trap: ${trapTags}</div>` : ''}`;
   const stuck = !f.correct ? `<div class="stuck" id="stuck"><span class="muted small">Kahan atke? (ek tap — isse tumhara pattern banta hai)</span>
       <div class="chips">${Object.entries(STUCK).map(([k, l]) => `<button type="button" class="chip ${f.stuck === k ? 'on' : ''}" data-why="${k}">${l}</button>`).join('')}</div></div>` : '';
   const piece = learning && skill.theory ? '<div class="learnstep" id="learnstep"><p class="muted">Theory ka tukda aa raha hai…</p></div>' : '';
@@ -1093,14 +1103,14 @@ function viewRevision() {
   set(`
     <section class="card">
       <h1>Revision cards</h1>
-      <p class="muted">Har card ek skill hai. Gap: ${INTERVALS.join(', ')} din. Fail ya Guess → 1 din. ${MASTERED_AFTER} pass lagatar → mastered. Card hamesha naye variant se check hota hai.</p>
+      <p class="muted">Har card ek skill hai. Gap: ${INTERVALS.join(', ')} din; ${MASTERED_AFTER} saaf pass → mastered. Galat → ek step neeche, kal dobara. Guess ya ishara se sahi → step wahi, ${HOLD_DAYS} din baad. Topic, Mixed ya GA me us skill ka naya sawaal bhi card ka check gina jaata hai. Roz ka revision time se chalta hai (~${REVIEW_MIN} min; ${BACKLOG} se zyada cards due hon toh ~${REVIEW_MIN_BACKLOG}).</p>
       <div class="stats">
         <div><b>${due.length}</b><span>aaj due</span></div>
         <div><b>${active.length}</b><span>active</span></div>
         <div><b>${mastered.length}</b><span>mastered</span></div>
       </div>
       ${activeSession() ? `<div class="banner warn">Day ${session.day} ka session abhi chal raha hai. <a href="#/today"><b>Wahi continue karo</b></a> — usme bhi revision cards aate hain. Ek time pe ek hi session.</div>` : ''}
-      <button class="primary" id="rev" ${due.length && !activeSession() ? '' : 'disabled'}>Sirf revision karo (max 10, 45 min)</button>
+      <button class="primary" id="rev" ${due.length && !activeSession() ? '' : 'disabled'}>Sirf revision karo (45 min)</button>
     </section>
     <section class="card">
       <table class="tbl"><thead><tr><th>Skill</th><th>Pass</th><th>Fails</th><th>Due</th><th></th></tr></thead>
@@ -1881,7 +1891,7 @@ setInterval(() => {
 // ---------- boot ----------
 
 async function boot() {
-  const store = await import('./store.js?v=202611100002');
+  const store = await import('./store.js?v=202611272048');
   window.__store = store;
   main.innerHTML = '<section class="card"><p class="muted">Loading…</p></section>';
   await loadContent();
