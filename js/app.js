@@ -1,12 +1,12 @@
-import { cfg, setCfg, onChange, sync, syncState, testConnection, exportJson, importJson } from './store.js?v=202611272048';
+import { cfg, setCfg, onChange, sync, syncState, testConnection, exportJson, importJson } from './store.js?v=202611272346';
 import {
   content, loadContent, derive, dueCards, planStatus, newSession, loadSession, saveSession, nextItem, submit,
   endSession, sessionCounts, targets, timeUp, skillStats, today, addDays, INTERVALS, MASTERED_AFTER, HOLD_DAYS, TRAP_CLASSES,
   TARGET, target72, focusSkills, dayStatus, PARTS, getOrder, setOrder, sessionAttempts, natHint, topicShort, dayCarry, grade, dataUrl, partHasItem,
-  reviewLeft, reviewBudgetMin, REVIEW_MIN, REVIEW_MIN_BACKLOG, BACKLOG,
-} from './engine.js?v=202611272048';
-import { md, typeset, esc, fmtDate, pct } from './render.js?v=202611272048';
-import { loadMock, startMock, showExam, viewMockResult, mockShare, MOCK_MIN } from './mock.js?v=202611272048';
+  reviewLeft, reviewBudgetMin, REVIEW_MIN, REVIEW_MIN_BACKLOG, BACKLOG, isLeech, LEECH_FAILS, RELEARN_PER_DAY,
+} from './engine.js?v=202611272346';
+import { md, typeset, esc, fmtDate, pct } from './render.js?v=202611272346';
+import { loadMock, startMock, showExam, viewMockResult, mockShare, MOCK_MIN } from './mock.js?v=202611272346';
 
 const main = document.getElementById('main');
 const IDLE_MS = 5 * 60000;
@@ -258,7 +258,7 @@ function dayAttempts(state, n) {
         const l = log(arr[0].sid, arr[0].date);
         const ok = arr.filter((a) => a.correct).length;
         const tag = l ? (l.mode === 'reattempt' ? 're-attempt' : String(l.mode).startsWith('history') ? 'chat (pehle)' : l.mode) : 'chal raha / log nahi';
-        const SECTIONS = [['Seekho', ['learn']], ['Topic', ['diag', 'topic']], ['Mixed', ['mixed']], ['GA', ['ga']], ['Revision cards', ['review']], ['Repair variants', ['repair']]];
+        const SECTIONS = [['Seekho', ['learn']], ['Topic', ['diag', 'topic']], ['Mixed', ['mixed']], ['GA', ['ga']], ['Revision cards', ['review', 'relearn']], ['Repair variants', ['repair']]];
         const item = (a) => {
           const s = content.skills[a.skill];
           return `<li><a href="#/attempt/${esc(a.id)}"><span class="${a.correct ? 'okc' : 'noc'}">${a.correct ? '✓' : '✗'}</span> ${esc(s ? s.title : a.skill)}</a> <span class="muted small">${a.conf === 'Guess' ? 'guess' : ''}${a.hint ? ' · 💡 ishara' : ''}${a.repeated ? ' · repeat' : ''}</span></li>`;
@@ -357,8 +357,8 @@ function startSession(day, opts = {}) {
   else location.hash = '#/today';
 }
 
-const MODE_LABEL = { review: 'Revision', learn: 'Seekho', diag: 'Brush-up', topic: 'Topic', mixed: 'Mixed', ga: 'GA', repair: 'Repair' };
-const PART_OF_MODE = { review: 'review', learn: 'learn', diag: 'topic', topic: 'topic', mixed: 'mixed', ga: 'ga', repair: null };
+const MODE_LABEL = { review: 'Revision', relearn: 'Dobara seekho', learn: 'Seekho', diag: 'Brush-up', topic: 'Topic', mixed: 'Mixed', ga: 'GA', repair: 'Repair' };
+const PART_OF_MODE = { review: 'review', relearn: 'review', learn: 'learn', diag: 'topic', topic: 'topic', mixed: 'mixed', ga: 'ga', repair: null };
 
 // "Atak gaye?": up to three nudges, mildest first. Using one marks the answer as not yet yours.
 function hintSteps(q, skill, formula = '') {
@@ -742,7 +742,7 @@ function renderSession(state) {
     if (q.type === 'NAT' && !String(resp).trim()) return (err.textContent = 'Pehle answer likho.');
     if (!conf) return (err.textContent = 'Confidence chuno: Sure, Likely ya Guess (S / L / G).');
     // 10-second check on NAT and 2-mark questions: the first Submit shows it, the second submits
-    if ((q.type === 'NAT' || q.marks === 2) && current.mode !== 'learn' && !current.checked) {
+    if ((q.type === 'NAT' || q.marks === 2) && current.mode !== 'learn' && current.mode !== 'relearn' && !current.checked) {
       current.checked = true;
       const box = document.getElementById('precheck');
       box.innerHTML = `<b>10-second check:</b><ul>${checkLines(q, derive()).map((l) => `<li>${l}</li>`).join('')}</ul>
@@ -810,7 +810,8 @@ function renderFeedback() {
     }).join('');
   }
   const trapTags = (f.traps || []).map((c) => `<span class="chip hot" title="${esc(c)}">${esc(TRAP_CLASSES[c] || c)}</span>`).join('');
-  const learning = current.mode === 'learn';
+  const learning = current.mode === 'learn' || current.mode === 'relearn';
+  const relearnNote = current.mode === 'relearn' ? ` Ye card baar-baar atka tha, isliye aaj test nahi — ${HOLD_DAYS} din baad iska naya variant aayega.` : '';
   // what this answer did to the skill's revision card
   const cd = f.card;
   const step = cd ? `${cd.passes}/${MASTERED_AFTER}` : '';
@@ -821,8 +822,8 @@ function renderFeedback() {
         : ` Revision card ek step neeche (${step}) — kal dobara.`;
   const verdict = learning
     ? (f.correct
-      ? '<div class="verdict ok">Sahi ✓ — ab neeche dekho ye kyun kaam karta hai.</div>'
-      : '<div class="verdict no">Abhi nahi hua — koi baat nahi. Ye seekhne wala sawaal hai, ginti me nahi aata. Neeche ka tukda padho.</div>')
+      ? `<div class="verdict ok">Sahi ✓ — ab neeche dekho ye kyun kaam karta hai.${relearnNote}</div>`
+      : `<div class="verdict no">Abhi nahi hua — koi baat nahi. Ye seekhne wala sawaal hai, ginti me nahi aata. Neeche ka tukda padho.${relearnNote}</div>`)
     : f.correct
       ? (f.conf === 'Guess' ? `<div class="verdict ok">Sahi — lekin Guess tha.${cardNote || (f.cardWas === 'held' ? ` Is skill ka card ${HOLD_DAYS} din me dobara aayega.` : ' Isliye revision card bana diya.')}</div>`
         : current.hints ? `<div class="verdict ok">Sahi ✓ — ishara lekar.${cardNote || (f.cardWas === 'held' ? ` Is skill ka card ${HOLD_DAYS} din me dobara aayega, bina ishare ke.` : ' Revision card bana diya, taaki agli baar bina ishare ke ho.')}</div>`
@@ -1096,14 +1097,14 @@ function viewRevision() {
     return `<tr class="${c.due <= today() && !c.mastered ? 'due' : ''}">
       <td><b>${esc(s.title)}</b><div class="muted small">${esc(s.subject)}${s.check ? ' · ' + esc(s.check) : ''}</div></td>
       <td>${c.mastered ? 'mastered' : `${c.passes}/${MASTERED_AFTER}`}</td>
-      <td>${c.failures}</td>
+      <td>${c.failures}${isLeech(c) ? ' <span class="chip hot">dobara seekho</span>' : ''}</td>
       <td>${c.mastered ? '—' : fmtDate(c.due)}${has ? '' : ' <span class="muted small">(sawaal pending)</span>'}</td>
       <td>${s.theory ? `<a href="#/theory/${esc(s.theory)}">theory</a>` : ''}</td></tr>`;
   };
   set(`
     <section class="card">
       <h1>Revision cards</h1>
-      <p class="muted">Har card ek skill hai. Gap: ${INTERVALS.join(', ')} din; ${MASTERED_AFTER} saaf pass → mastered. Galat → ek step neeche, kal dobara. Guess ya ishara se sahi → step wahi, ${HOLD_DAYS} din baad. Topic, Mixed ya GA me us skill ka naya sawaal bhi card ka check gina jaata hai. Roz ka revision time se chalta hai (~${REVIEW_MIN} min; ${BACKLOG} se zyada cards due hon toh ~${REVIEW_MIN_BACKLOG}).</p>
+      <p class="muted">Har card ek skill hai. Gap: ${INTERVALS.join(', ')} din; ${MASTERED_AFTER} saaf pass → mastered. Galat → ek step neeche, kal dobara. Guess ya ishara se sahi → step wahi, ${HOLD_DAYS} din baad. Topic, Mixed ya GA me us skill ka naya sawaal bhi card ka check gina jaata hai. Roz ka revision time se chalta hai (~${REVIEW_MIN} min; ${BACKLOG} se zyada cards due hon toh ~${REVIEW_MIN_BACKLOG}). Jo card ${LEECH_FAILS}+ baar fail ho chuka hai aur pichhli baar bhi galat tha, uska test nahi hota: pehle <b>Dobara seekho</b> (aasaan sawaal + theory ka tukda, din me max ${RELEARN_PER_DAY}), phir ${HOLD_DAYS} din baad naya variant.</p>
       <div class="stats">
         <div><b>${due.length}</b><span>aaj due</span></div>
         <div><b>${active.length}</b><span>active</span></div>
@@ -1628,7 +1629,7 @@ function viewProgress() {
   for (let i = 20; i >= 0; i--) {
     const d = addDays(today(), -i);
     const at = state.attempts.filter((a) => a.date === d);
-    const fp = at.filter((a) => a.mode !== 'repair' && !a.repeated);
+    const fp = at.filter((a) => a.mode !== 'repair' && a.mode !== 'relearn' && !a.repeated);
     days.push({ d, n: at.length, acc: fp.length ? fp.filter((a) => a.correct && a.conf !== 'Guess').length / fp.length : null });
   }
   const logs = state.logList.slice().sort((a, b) => a.day - b.day || a.ts - b.ts);
@@ -1891,7 +1892,7 @@ setInterval(() => {
 // ---------- boot ----------
 
 async function boot() {
-  const store = await import('./store.js?v=202611272048');
+  const store = await import('./store.js?v=202611272346');
   window.__store = store;
   main.innerHTML = '<section class="card"><p class="muted">Loading…</p></section>';
   await loadContent();

@@ -1,6 +1,6 @@
 // Content loading, derived progress state, spaced revision and the adaptive daily session.
 
-import { addEvent, allEvents, cfg } from './store.js?v=202611272048';
+import { addEvent, allEvents, cfg } from './store.js?v=202611272346';
 
 // A card is checked 1, 3, 7 and 14 days apart; the fourth clean pass finishes it.
 export const INTERVALS = [1, 3, 7, 14];
@@ -11,6 +11,10 @@ export const REVIEW_MIN = 45;
 export const REVIEW_MIN_BACKLOG = 60; // while more than BACKLOG cards are waiting
 export const REVIEW_MIN_FALLBACK = 15;
 export const BACKLOG = 20;
+// A card that has failed this often is taught again (easy question + its lesson step)
+// instead of being tested once more; a few a day.
+export const LEECH_FAILS = 3;
+export const RELEARN_PER_DAY = 3;
 export const REPAIRS_PER_SKILL = 2;
 // Question files; a file's "area" field (not its name) decides the subject, so an area can span files.
 // Extension files (calc2, py2, ...) add questions to skills defined in the base files.
@@ -175,6 +179,7 @@ function applyCard(cards, e) {
     if (!e.rep && c.passes < MASTERED_AFTER - 1 && waited >= gapAt(c.passes)) c.passes++;
     c.reviews++;
     c.last = c.since = e.date;
+    c.lastCheck = 'good';
     if (c.passes >= MASTERED_AFTER) c.mastered = true;
     c.due = addDays(e.date, gapAt(c.passes));
   } else if (c && e.action === 'again') {
@@ -186,12 +191,21 @@ function applyCard(cards, e) {
     c.failures++;
     c.reviews++;
     c.last = c.since = e.date;
+    c.lastCheck = 'again';
     c.due = addDays(e.date, 1);
-  } else if (c && !c.mastered && e.action === 'hold') {
+  } else if (c && !c.mastered && (e.action === 'hold' || e.action === 'relearn')) {
+    // hold: right by Guess or with a hint. relearn: taught again instead of tested.
+    // Either way the step stays and a fresh variant checks it in a couple of days.
     c.reviews++;
     c.last = c.since = e.date;
+    c.lastCheck = e.action;
     c.due = addDays(e.date, HOLD_DAYS);
   }
+}
+
+// A card whose last check failed and that has failed often: testing it again teaches nothing.
+export function isLeech(c) {
+  return !c.mastered && c.failures >= LEECH_FAILS && c.lastCheck === 'again';
 }
 
 // How much a card is worth doing now: a new card's first check comes before everything
@@ -213,7 +227,7 @@ export function dueCards(state, date = today()) {
 export function skillStats(state) {
   const stats = {};
   for (const a of state.attempts) {
-    if (a.mode === 'repair' || a.mode === 'learn' || a.repeated || a.skipped) continue;
+    if (a.mode === 'repair' || a.mode === 'learn' || a.mode === 'relearn' || a.repeated || a.skipped) continue;
     const s = (stats[a.skill] ||= { n: 0, ok: 0 });
     s.n++;
     if (a.correct && a.conf !== 'Guess' && !a.hint) s.ok++;
@@ -262,7 +276,7 @@ export function subjectWeightPerSkill(skillId) {
 // Expected exam marks per subject from recent first-pass accuracy (last 60 unseen attempts).
 export function target72(state) {
   const rows = [];
-  const all = state.attempts.filter((a) => a.mode !== 'repair' && a.mode !== 'learn' && !a.repeated && !a.skipped && content.skills[a.skill]);
+  const all = state.attempts.filter((a) => a.mode !== 'repair' && a.mode !== 'learn' && a.mode !== 'relearn' && !a.repeated && !a.skipped && content.skills[a.skill]);
   for (const [name, s] of Object.entries(SUBJECTS)) {
     const mine = all.filter((a) => s.areas.includes(content.skills[a.skill].area)).slice(-60);
     const n = mine.length;
@@ -468,24 +482,28 @@ export function sessionCounts(session, state) {
   const fpOk = firstPass.filter((a) => a.correct && a.conf !== 'Guess' && !a.hint).length;
   // plain right/answered per part, for the accuracy ring (Seekho is learning, not scored)
   const partOf = (a) => (a.mode === 'diag' ? 'topic' : a.mode);
-  const scored = mine.filter((a) => a.mode !== 'learn');
+  const scored = mine.filter((a) => a.mode !== 'learn' && a.mode !== 'relearn');
   const byPart = {};
   for (const a of scored) {
     const b = (byPart[partOf(a)] ||= { ok: 0, n: 0 });
     b.n++;
     if (a.correct) b.ok++;
   }
-  const reviewedToday = new Set(state.attempts.filter((a) => a.date === session.date && a.mode === 'review').map((a) => a.skill));
+  // a card is looked at once a day, as a check ("review") or as a re-teach ("relearn")
+  const isCard = (a) => a.mode === 'review' || a.mode === 'relearn';
+  const todays = state.attempts.filter((a) => a.date === session.date);
+  const reviewedToday = new Set(todays.filter(isCard).map((a) => a.skill));
   // revision is counted per calendar date, not per plan day: a day that runs over several
   // dates gets its revision on each of them. A revision-only run counts its own cards.
-  const revPool = session.mode === 'revision' ? mine : state.attempts.filter((a) => a.date === session.date);
-  const revMs = revPool.filter((a) => a.mode === 'review' || (a.mode === 'repair' && a.from === 'review'))
+  const revPool = session.mode === 'revision' ? mine : todays;
+  const revMs = revPool.filter((a) => isCard(a) || (a.mode === 'repair' && a.from === 'review'))
     .reduce((s, a) => s + Math.min(a.ms || 0, 8 * 60000), 0);
   return {
     attempts: mine.length,
     correct: mine.filter((a) => a.correct).length,
-    review: revPool.filter((a) => a.mode === 'review').length,
+    review: revPool.filter(isCard).length,
     reviewMs: revMs,
+    relearn: todays.filter((a) => a.mode === 'relearn').length,
     learn: count('learn'),
     diag: count('diag'),
     topic: count('topic') + count('diag'),
@@ -512,7 +530,7 @@ export function sessionCounts(session, state) {
   };
 }
 
-const PART_OF = { review: 'review', diag: 'topic', topic: 'topic', mixed: 'mixed', ga: 'ga', learn: 'learn' };
+const PART_OF = { review: 'review', relearn: 'review', diag: 'topic', topic: 'topic', mixed: 'mixed', ga: 'ga', learn: 'learn' };
 
 // Minutes of revision for today: more while a backlog is waiting. Cards already checked
 // today are counted in, so the figure does not drop in the middle of a day.
@@ -524,7 +542,9 @@ export function reviewBudgetMin(session, state) {
 
 // Roughly how many more cards fit into what is left of today's revision time.
 export function reviewLeft(session, state, counts) {
-  const due = dueCards(state).filter((c) => !counts.reviewedToday.has(c.skill)).length;
+  const waiting = dueCards(state).filter((c) => !counts.reviewedToday.has(c.skill));
+  const leeches = waiting.filter(isLeech).length;
+  const due = waiting.length - leeches + Math.min(leeches, Math.max(0, RELEARN_PER_DAY - counts.relearn));
   const leftMs = session.mode === 'revision'
     ? session.capMin * 60000 - session.activeMs
     : reviewBudgetMin(session, state) * 60000 - counts.reviewMs;
@@ -568,6 +588,15 @@ function pickQuestion(skill, session, state, level) {
   if (cands.length) return { q: cands[Math.floor(Math.random() * cands.length)], repeated: false };
   const old = pool.filter((q) => !served.has(q.id)).sort((a, b) => (state.seen[a.id]?.last || 0) - (state.seen[b.id]?.last || 0));
   return old.length ? { q: old[0], repeated: true } : null;
+}
+
+// Re-teaching wants an easy question, new or not: unseen level-1 first, then the level-1
+// question seen longest ago, then whatever the skill has.
+function pickEasy(skill, session, state) {
+  const served = new Set(session.served);
+  const easy = (content.bySkill[skill] || []).filter((q) => (q.level || 1) === 1 && !served.has(q.id))
+    .sort((a, b) => (state.seen[a.id]?.last || 0) - (state.seen[b.id]?.last || 0));
+  return easy.length ? { q: easy[0], repeated: !!state.seen[easy[0].id] } : pickQuestion(skill, session, state, 1);
 }
 
 // Last resort when a skill has no fresh question left today: an already-seen one (even from
@@ -632,7 +661,15 @@ function makeParts(session, state, counts, t) {
       if (!due.length) return null;
       // a revision-only run ends on its own time cap; a day has a revision budget
       if (session.mode !== 'revision' && counts.reviewMs >= reviewBudgetMin(session, state) * 60000) return null;
-      const c = due[0];
+      // cards that keep failing are taught again first, a few a day; the rest of them wait
+      const leech = counts.relearn < RELEARN_PER_DAY
+        ? due.filter(isLeech).sort((a, b) => b.failures - a.failures)[0] : null;
+      if (leech) {
+        const picked = pickEasy(leech.skill, session, state);
+        if (picked) return { ...picked, skill: leech.skill, mode: 'relearn', label: `Dobara seekho · ye card ${leech.failures} baar atka — try karo, phir theory ka tukda` };
+      }
+      const c = due.find((x) => !isLeech(x));
+      if (!c) return null;
       const picked = pickQuestion(c.skill, session, state);
       return picked ? { ...picked, skill: c.skill, mode: 'review', label: 'Delayed revision · fresh variant' } : null;
     },
@@ -668,7 +705,7 @@ function makeParts(session, state, counts, t) {
       if (counts.mixed >= t.mixed) return null;
       // older topics whose revision card is due come first: the answer is that card's check
       for (const c of dueCards(state)) {
-        if (topic.includes(c.skill) || c.skill.startsWith('ga.')) continue;
+        if (topic.includes(c.skill) || c.skill.startsWith('ga.') || isLeech(c)) continue;
         const picked = pickQuestion(c.skill, session, state, 2);
         if (picked && !picked.repeated) return { ...picked, skill: c.skill, mode: 'mixed', label: 'Mixed · older topic · revision card due' };
       }
@@ -780,6 +817,13 @@ export function submit(session, item, response, conf, ms) {
     session.served.push(q.id);
     saveSession(session);
     return { ...out, learn: true };
+  }
+  // a re-taught card is not graded either: its step stays and a fresh variant checks it later
+  if (item.mode === 'relearn') {
+    addEvent('card', { skill: q.skill, action: 'relearn', date });
+    session.served.push(q.id);
+    saveSession(session);
+    return { ...out, learn: true, relearn: true };
   }
   const guessed = conf === 'Guess' || item.hints > 0; // solved with a hint = not yet yours
 
