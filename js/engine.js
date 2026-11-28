@@ -1,15 +1,16 @@
 // Content loading, derived progress state, spaced revision and the adaptive daily session.
 
-import { addEvent, allEvents, cfg } from './store.js?v=202611280037';
+import { addEvent, allEvents, cfg } from './store.js?v=202611290049';
 
 // A card is checked 1, 3, 7 and 14 days apart; the fourth clean pass finishes it.
 export const INTERVALS = [1, 3, 7, 14];
 export const MASTERED_AFTER = 4;
 export const HOLD_DAYS = 2; // right by Guess or with a hint: same step, checked again this soon
-// Revision is budgeted in minutes per calendar date (a failed card costs repairs too).
-export const REVIEW_MIN = 45;
-export const REVIEW_MIN_BACKLOG = 60; // while more than BACKLOG cards are waiting
-export const REVIEW_MIN_FALLBACK = 15;
+// Revision is a fixed number of cards per calendar date, set when the day's first card is
+// served, so the "left" count on screen only ever goes down.
+export const REVIEW_CARDS = 15;
+export const REVIEW_CARDS_BACKLOG = 20; // while more than BACKLOG cards are waiting
+export const REVIEW_CARDS_FALLBACK = 5;
 export const BACKLOG = 20;
 // A card that has failed this often is taught again (easy question + its lesson step)
 // instead of being tested once more; a few a day.
@@ -407,7 +408,7 @@ export function newSession(day, opts = {}) {
     date: today(),
     started: Date.now(),
     activeMs: 0,
-    capMin: revisionOnly ? 45 : fallback ? 50 : Math.round(day.plannedHours * 60),
+    capMin: revisionOnly ? 60 : fallback ? 50 : Math.round(day.plannedHours * 60),
     base: { topic: revisionOnly ? 0 : fallback ? 6 : Math.round(core * 0.7), mixed: revisionOnly || fallback ? 0 : core - Math.round(core * 0.7), ga },
     gaSkill: day.ga,
     topicSkills: skillsForDays([day.day, ...((day.mergedDays) || [])]),
@@ -497,13 +498,10 @@ export function sessionCounts(session, state) {
   // revision is counted per calendar date, not per plan day: a day that runs over several
   // dates gets its revision on each of them. A revision-only run counts its own cards.
   const revPool = session.mode === 'revision' ? mine : todays;
-  const revMs = revPool.filter((a) => isCard(a) || (a.mode === 'repair' && a.from === 'review'))
-    .reduce((s, a) => s + Math.min(a.ms || 0, 8 * 60000), 0);
   return {
     attempts: mine.length,
     correct: mine.filter((a) => a.correct).length,
     review: revPool.filter(isCard).length,
-    reviewMs: revMs,
     relearn: todays.filter((a) => a.mode === 'relearn').length,
     learn: count('learn'),
     diag: count('diag'),
@@ -533,26 +531,25 @@ export function sessionCounts(session, state) {
 
 const PART_OF = { review: 'review', relearn: 'review', diag: 'topic', topic: 'topic', mixed: 'mixed', ga: 'ga', learn: 'learn' };
 
-// Minutes of revision for today: more while a backlog is waiting. Cards already checked
-// today are counted in, so the figure does not drop in the middle of a day.
-export function reviewBudgetMin(session, state) {
-  if (session.mode === 'fallback') return REVIEW_MIN_FALLBACK;
-  const checked = Object.values(state.cards).filter((c) => c.last === session.date).length;
-  return dueCards(state).length + checked > BACKLOG ? REVIEW_MIN_BACKLOG : REVIEW_MIN;
+// How many cards today's revision holds. Decided once per date and kept in the session,
+// so it stays put while the cards are being done; a revision-only run has its own count.
+export function reviewQuota(session, state) {
+  if (session.mode === 'fallback') return REVIEW_CARDS_FALLBACK;
+  if (session.mode === 'revision') return REVIEW_CARDS;
+  if (session.quota?.date !== session.date) {
+    const checked = Object.values(state.cards).filter((c) => c.last === session.date).length;
+    session.quota = { date: session.date, n: dueCards(state).length + checked > BACKLOG ? REVIEW_CARDS_BACKLOG : REVIEW_CARDS };
+    saveSession(session);
+  }
+  return session.quota.n;
 }
 
-// Roughly how many more cards fit into what is left of today's revision time.
+// Cards still to come in today's revision: what is left of the quota, or fewer if fewer are due.
 export function reviewLeft(session, state, counts) {
   const waiting = dueCards(state).filter((c) => !counts.reviewedToday.has(c.skill));
   const leeches = waiting.filter(isLeech).length;
   const due = waiting.length - leeches + Math.min(leeches, Math.max(0, RELEARN_PER_DAY - counts.relearn));
-  const leftMs = session.mode === 'revision'
-    ? session.capMin * 60000 - session.activeMs
-    : reviewBudgetMin(session, state) * 60000 - counts.reviewMs;
-  if (!due || leftMs <= 0) return 0;
-  // time per card so far (its repairs included), eased in from a 4-minute guess
-  const perCard = (3 * 4 * 60000 + counts.reviewMs) / (3 + counts.review);
-  return Math.min(due, Math.max(1, Math.round(leftMs / perCard)));
+  return Math.max(0, Math.min(due, reviewQuota(session, state) - counts.review));
 }
 
 // Targets move with first-pass accuracy instead of staying fixed at the plan's number.
@@ -660,8 +657,7 @@ function makeParts(session, state, counts, t) {
     review() {
       const due = dueCards(state).filter((c) => !counts.reviewedToday.has(c.skill));
       if (!due.length) return null;
-      // a revision-only run ends on its own time cap; a day has a revision budget
-      if (session.mode !== 'revision' && counts.reviewMs >= reviewBudgetMin(session, state) * 60000) return null;
+      if (counts.review >= reviewQuota(session, state)) return null;
       // cards that keep failing are taught again first, a few a day; the rest of them wait
       const leech = counts.relearn < RELEARN_PER_DAY
         ? due.filter(isLeech).sort((a, b) => b.failures - a.failures)[0] : null;

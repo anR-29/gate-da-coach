@@ -1,12 +1,12 @@
-import { cfg, setCfg, onChange, sync, syncState, testConnection, exportJson, importJson } from './store.js?v=202611280037';
+import { cfg, setCfg, onChange, sync, syncState, testConnection, exportJson, importJson } from './store.js?v=202611290049';
 import {
   content, loadContent, derive, dueCards, planStatus, newSession, loadSession, saveSession, nextItem, submit,
   endSession, sessionCounts, targets, timeUp, skillStats, today, addDays, INTERVALS, MASTERED_AFTER, HOLD_DAYS, TRAP_CLASSES,
   TARGET, target72, focusSkills, dayStatus, PARTS, getOrder, setOrder, sessionAttempts, natHint, topicShort, dayCarry, grade, dataUrl, partHasItem,
-  reviewLeft, reviewBudgetMin, REVIEW_MIN, REVIEW_MIN_BACKLOG, BACKLOG, isLeech, LEECH_FAILS, RELEARN_PER_DAY,
-} from './engine.js?v=202611280037';
-import { md, typeset, esc, fmtDate, pct } from './render.js?v=202611280037';
-import { loadMock, startMock, showExam, viewMockResult, mockShare, MOCK_MIN } from './mock.js?v=202611280037';
+  reviewLeft, reviewQuota, REVIEW_CARDS, REVIEW_CARDS_BACKLOG, REVIEW_CARDS_FALLBACK, BACKLOG, isLeech, LEECH_FAILS, RELEARN_PER_DAY,
+} from './engine.js?v=202611290049';
+import { md, typeset, esc, fmtDate, pct } from './render.js?v=202611290049';
+import { loadMock, startMock, showExam, viewMockResult, mockShare, MOCK_MIN } from './mock.js?v=202611290049';
 
 const main = document.getElementById('main');
 const IDLE_MS = 5 * 60000;
@@ -502,7 +502,7 @@ function restoreCurrent(state) {
 
 // Progress of each part in the chosen order, e.g. "Revision 3/10 · Topic 0/14 · Mixed 0/6 · GA 0/8".
 function partProgress(state, counts, t) {
-  // revision has no fixed count: it runs on today's minutes, so its "left" is an estimate
+  // revision: what is left of today's fixed number of cards (fewer if fewer are due)
   const leftDue = reviewLeft(session, state, counts);
   const parts = {
     review: [counts.review, counts.review + leftDue],
@@ -528,12 +528,11 @@ function partProgress(state, counts, t) {
     const empty = done < target && p !== on && switchable && !partHasItem(session, state, p);
     const fin = done >= target || empty;
     const rest = empty ? 0 : Math.max(0, target - done);
-    const about = p === 'review' ? '~' : '';
     const tip = p === 'review'
-      ? `Revision: aaj ${done} card${rep[p] ? ` + ${rep[p]} repair` : ''}, ~${rest} aur (aaj ke ${session.mode === 'revision' ? session.capMin : reviewBudgetMin(session, state)} min me)`
+      ? `Revision: aaj ${done} card${rep[p] ? ` + ${rep[p]} repair` : ''}, ${rest} baaki (aaj ke ${reviewQuota(session, state)} cards me se)`
       : `${MODE_LABEL[p]}: ${done} naye${rep[p] ? ` + ${rep[p]} repair` : ''}, ${rest} baaki (target ${target})`;
     const inner = `<span class="pt1">${fin ? '✓ ' : ''}${MODE_LABEL[p]}</span>
-      <span class="pt2">${done}${rep[p] ? `<i class="rp">+${rep[p]}↻</i>` : ''} · ${empty ? 'sawaal khatam' : fin ? 'done' : `${about}${rest} baaki`}</span>`;
+      <span class="pt2">${done}${rep[p] ? `<i class="rp">+${rep[p]}↻</i>` : ''} · ${empty ? 'sawaal khatam' : fin ? 'done' : `${rest} baaki`}</span>`;
     const cls = `pt pt2l ${p === on ? 'on' : fin ? 'fin' : ''}`;
     if (!switchable) return `<span class="${cls}" title="${esc(tip)}">${inner}</span>`;
     return `<button type="button" class="${cls}" data-part="${p}" ${fin && p !== on ? 'disabled' : ''}
@@ -1118,14 +1117,14 @@ function viewRevision() {
   set(`
     <section class="card">
       <h1>Revision cards</h1>
-      <p class="muted">Har card ek skill hai. Gap: ${INTERVALS.join(', ')} din; ${MASTERED_AFTER} saaf pass → mastered. Galat → ek step neeche, kal dobara. Guess ya ishara se sahi → step wahi, ${HOLD_DAYS} din baad. Topic, Mixed ya GA me us skill ka naya sawaal bhi card ka check gina jaata hai. Roz ka revision time se chalta hai (~${REVIEW_MIN} min; ${BACKLOG} se zyada cards due hon toh ~${REVIEW_MIN_BACKLOG}). Jo card ${LEECH_FAILS}+ baar fail ho chuka hai aur pichhli baar bhi galat tha, uska test nahi hota: pehle <b>Dobara seekho</b> (aasaan sawaal + theory ka tukda, din me max ${RELEARN_PER_DAY}), phir ${HOLD_DAYS} din baad naya variant.</p>
+      <p class="muted">Har card ek skill hai. Gap: ${INTERVALS.join(', ')} din; ${MASTERED_AFTER} saaf pass → mastered. Galat → ek step neeche, kal dobara. Guess ya ishara se sahi → step wahi, ${HOLD_DAYS} din baad. Topic, Mixed ya GA me us skill ka naya sawaal bhi card ka check gina jaata hai. Roz ka revision fixed hai: ${REVIEW_CARDS} cards (${BACKLOG} se zyada due hon toh ${REVIEW_CARDS_BACKLOG}, Fallback me ${REVIEW_CARDS_FALLBACK}); galti pe aane wale repair iske upar hain. Jo card ${LEECH_FAILS}+ baar fail ho chuka hai aur pichhli baar bhi galat tha, uska test nahi hota: pehle <b>Dobara seekho</b> (aasaan sawaal + theory ka tukda, din me max ${RELEARN_PER_DAY}), phir ${HOLD_DAYS} din baad naya variant.</p>
       <div class="stats">
         <div><b>${due.length}</b><span>aaj due</span></div>
         <div><b>${active.length}</b><span>active</span></div>
         <div><b>${mastered.length}</b><span>mastered</span></div>
       </div>
       ${activeSession() ? `<div class="banner warn">Day ${session.day} ka session abhi chal raha hai. <a href="#/today"><b>Wahi continue karo</b></a> — usme bhi revision cards aate hain. Ek time pe ek hi session.</div>` : ''}
-      <button class="primary" id="rev" ${due.length && !activeSession() ? '' : 'disabled'}>Sirf revision karo (45 min)</button>
+      <button class="primary" id="rev" ${due.length && !activeSession() ? '' : 'disabled'}>Sirf revision karo (${REVIEW_CARDS} cards)</button>
     </section>
     <section class="card">
       <table class="tbl"><thead><tr><th>Skill</th><th>Pass</th><th>Fails</th><th>Due</th><th></th></tr></thead>
@@ -1908,7 +1907,7 @@ setInterval(() => {
 // ---------- boot ----------
 
 async function boot() {
-  const store = await import('./store.js?v=202611280037');
+  const store = await import('./store.js?v=202611290049');
   window.__store = store;
   main.innerHTML = '<section class="card"><p class="muted">Loading…</p></section>';
   await loadContent();
