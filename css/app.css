@@ -437,6 +437,39 @@ section.card { overflow-x: auto; }
 .lesson details { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin: 10px 0 18px; background: var(--panel); }
 .lesson details > summary { cursor: pointer; font-weight: 600; color: var(--info); min-height: 28px; }
 .lesson details[open] > summary { margin-bottom: 6px; }
+/* Worked examples: keep the question, each pass and its result visually distinct. */
+.lesson .worked-example {
+  margin: 32px 0; padding: clamp(16px, 3vw, 28px); line-height: 1.65;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+}
+.worked-example > .eyebrow { color: var(--mark); font-weight: 600; margin: 0 0 6px; }
+.lesson .worked-example h3 { margin: 0 0 20px; font-size: 19px; line-height: 1.35; }
+.worked-example .example-brief, .worked-example .pass-trace {
+  display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 12px 20px; align-items: baseline;
+}
+.worked-example .example-brief { margin: 0 0 22px; padding: 14px 16px; background: var(--paper); border: 1px solid var(--line-soft); border-radius: 10px; }
+.worked-example dt { color: var(--text2); font-size: 13px; font-weight: 600; }
+.worked-example dd { margin: 0; }
+.worked-example samp { display: inline-block; font: 500 .98em/1.5 ui-monospace, Consolas, monospace; word-spacing: .22em; }
+.worked-example h4 { margin: 24px 0 12px; padding-top: 18px; border-top: 1px solid var(--line-soft); font-size: 16px; }
+.worked-example .example-brief + h4 { padding-top: 0; border: 0; }
+.worked-example .pass-trace { margin: 0 0 14px; }
+.pass-trace dd samp, .worked-example li > samp { display: block; width: fit-content; margin: 6px 0; padding: 3px 9px; border-radius: 6px; background: var(--bg2); }
+.worked-example > ol:not(.quick-label + ol) { margin: 18px 0; padding-left: 24px; }
+.worked-example li + li { margin-top: 12px; }
+.worked-example table { max-width: 100%; margin: 18px 0; font-size: 14px; }
+.worked-example th, .worked-example td { vertical-align: top; padding: 9px 12px; }
+.worked-example th { background: var(--paper); }
+.lesson .worked-example blockquote { margin: 22px 0 16px; padding: 12px 16px; background: var(--good-bg); border: 1px solid var(--good-line); border-radius: 10px; }
+.worked-example > .quick-label { padding-top: 12px; }
+.worked-example > .quick-label + ol { margin-bottom: 0; }
+@media (max-width: 700px) {
+  .lesson .worked-example { padding: 16px 14px; margin: 24px 0; }
+  .worked-example .example-brief { grid-template-columns: 1fr; gap: 3px; padding: 12px; }
+  .example-brief dd + dt { margin-top: 8px; }
+  .worked-example .pass-trace { column-gap: 12px; }
+  .worked-example th, .worked-example td { padding: 7px; }
+}
 .fig { margin: 22px 0; color: var(--ink); overflow-x: auto; }
 .fig svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
 .fig figcaption { text-align: center; font-size: 13px; color: var(--muted); margin-top: 8px; }

@@ -27,28 +27,51 @@ One **pass** means one outer-loop iteration. Here we sort smallest first. Watch 
 
 ## Algo A1 · Read a pass
 
-**Given:** an array, a sort and a pass number. **Find:** the new array, or the sort that could have made it.
+**Given:** an array, a sort and a pass number.
+
+**Find:** the new array, or the sort that could have made it.
 
 1. Selection after $k$ passes: the **first $k$ slots** contain the $k$ smallest keys in order.
 2. Insertion after $k$ passes: sort **only the first $k+1$ original keys**. Copy the rest unchanged.
 3. Bubble after $k$ passes: the **last $k$ slots** hold the largest keys in order. A small key moves left by **at most one slot per pass**. These are quick rejection tests; if two options survive, trace them.
 
-### Worked example · Which sort made this snapshot?
+<section class="worked-example">
+<div class="eyebrow">Worked example · A1</div>
 
-**Given:** Start `4 2 5 1 3`. After two passes: `2 4 5 1 3`.
+### Which sort made this snapshot?
 
-**Find:** Was it selection, insertion or left-to-right bubble? Each sort starts from the **original** array.
+<dl class="example-brief">
+<dt>Start</dt><dd><samp>4 2 5 1 3</samp></dd>
+<dt>After 2 passes</dt><dd><samp>2 4 5 1 3</samp></dd>
+<dt>Find</dt><dd>Which sort gives this result? Try each sort from the same starting array.</dd>
+</dl>
 
-**1. Try selection.** Pass 1: the smallest of all five keys is `1`. Swap `4` and `1` → `1 | 2 5 4 3`. Pass 2: the smallest remaining key is `2`, already in its slot → `1 2 | 5 4 3`. **No match:** the snapshot starts with `2`.
+#### 1 · Selection sort
 
-**2. Try insertion.** Start with `4 | 2 5 1 3`.
+<dl class="pass-trace">
+<dt>Pass 1</dt><dd>The smallest key is 1. Swap it with 4, the first card.<samp>1 | 2 5 4 3</samp></dd>
+<dt>Pass 2</dt><dd>The smallest remaining key is 2. It is already in the second slot.<samp>1 2 | 5 4 3</samp></dd>
+</dl>
 
-| Pass | What do we do with the next key? | Result |
-|---|---|---|
-| 1: pick `2` | `4 > 2`, so slide `4` right. Put `2` in the empty first slot. | `2 4 \| 5 1 3` |
-| 2: pick `5` | `4 > 5` is false. Leave `5` where it is. The pass counts even with no shift. | `2 4 5 \| 1 3` |
+**No match.** Selection starts with 1; the snapshot starts with 2.
 
-**3. Try bubble.** In pass 1, `4` crosses `2` but stays before `5`. Then `5` crosses `1` and `3` → `2 4 1 3 | 5`. In pass 2, `2` stays before `4`; `4` crosses `1` and `3` → `2 1 3 | 4 5`. **No match:** the snapshot ends with `3`.
+#### 2 · Insertion sort
+
+<dl class="pass-trace">
+<dt>Pass 1</dt><dd>Pick 2. Slide 4 one slot right and insert 2 before it.<samp>2 4 | 5 1 3</samp></dd>
+<dt>Pass 2</dt><dd>Pick 5. Its left neighbour, 4, is smaller. Leave 5 in place; the pass still counts.<samp>2 4 5 | 1 3</samp></dd>
+</dl>
+
+**Match.** The first three cards are sorted. The last two are untouched.
+
+#### 3 · Bubble sort (left to right)
+
+<dl class="pass-trace">
+<dt>Pass 1</dt><dd>4 crosses 2 but stays before 5. Then 5 crosses 1 and 3.<samp>2 4 1 3 | 5</samp></dd>
+<dt>Pass 2</dt><dd>2 stays before 4. Then 4 crosses 1 and 3.<samp>2 1 3 | 4 5</samp></dd>
+</dl>
+
+**No match.** Bubble ends with 5; the snapshot ends with 3.
 
 > **Answer: insertion sort.** Remove the bar from its pass-2 result: all five positions match.
 
@@ -57,22 +80,32 @@ One **pass** means one outer-loop iteration. Here we sort smallest first. Watch 
 1. Selection would put `1` first. Bubble would put `5` last. Neither happened.
 2. Sort just `[4, 2, 5]` and keep `[1, 3]`. It matches.
 
+</section>
+
 ## Algo A2 · Count wrong pairs
 
-**Given:** keys in input order. **Find:** bubble swaps, insertion shifts, or minimum adjacent swaps.
+**Given:** keys in input order.
+
+**Find:** bubble swaps, insertion shifts, or minimum adjacent swaps.
 
 1. Under each key, count the **strictly smaller** keys to its right. Add the counts. This is the number of **inversions**.
 2. Swapping two out-of-order neighbours fixes exactly their pair. No other pair changes order. So bubble swaps = insertion shifts = inversions. A long-distance selection swap can fix several at once.
 
-### Worked example · Find a missing key from the shift count
+<section class="worked-example">
+<div class="eyebrow">Worked example · A2</div>
 
-**Given:** `[6, 2, 5, x]`. Insertion sort shifts a larger card one slot right each time. Writing the picked card into the gap is **not** another shift.
+### Find a missing key from the shift count
 
-**Find:** Which of `1, 3, 4, 7` can replace `x` so that the whole sort takes **exactly four shifts**?
+<dl class="example-brief">
+<dt>Given</dt><dd><samp>6 2 5 x</samp></dd>
+<dt>Find</dt><dd>Which of 1, 3, 4, 7 can replace x so that insertion sort makes <strong>exactly four shifts</strong>?</dd>
+</dl>
 
-1. Pick `2`. Slide `6` right and insert `2`: `2 6 | 5 x`. **One shift so far.**
-2. Pick `5`. Slide `6` right; stop at `2`: `2 5 6 | x`. **Two shifts so far.**
-3. Pick `x`. Start again from `2 5 6 | x` for **each** option. Check cards from right to left:
+Count a shift when a larger card slides right. Writing the picked card into the gap is **not** another shift.
+
+1. **Pick 2.** Slide 6 right and insert 2. One shift so far. <samp>2 6 | 5 x</samp>
+2. **Pick 5.** Slide 6 right; stop at 2. Two shifts so far. <samp>2 5 6 | x</samp>
+3. **Try each option for x.** Start from the second row above each time. Check cards from right to left:
 
 | Try `x` | Which cards slide right to make room? | Whole-sort shifts |
 |---|---|---|
@@ -88,16 +121,22 @@ One **pass** means one outer-loop iteration. Here we sort smallest first. Watch 
 1. Sort the fixed cards mentally: `2 | 5, 6`.
 2. Place `x` at the bar so it passes only `5` and `6`. The interval is $2\le x<5$. Select **3 and 4**.
 
-### Worked example · Sorting × probability
+</section>
 
-**Given:** Cards `1, 2, 3, 4`. Every starting order is equally likely. Bubble sort swaps out-of-order neighbours until the cards are ascending.
+<section class="worked-example">
+<div class="eyebrow">Worked example · A2</div>
 
-**Find:** The **average** number of swaps across all starting orders.
+### Sorting × probability
 
-1. Follow just cards `1` and `3`. If `3` starts before `1`, they must cross once to finish in the right order. If `1` starts before `3`, they never cross. This is true even if other cards start between them.
-2. The two orders are equally likely. This pair's average contribution is $(1\text{ swap})\times\tfrac12+(0\text{ swaps})\times\tfrac12=\tfrac12$.
-3. List the pairs once: `12, 13, 14`, then `23, 24`, then `34`. Here `13` means the pair of cards `1` and `3`. That gives **3 + 2 + 1 = 6 pairs**.
-4. Each contributes the same half-swap on average. Add: $6\times\tfrac12=3$.
+<dl class="example-brief">
+<dt>Given</dt><dd>Shuffle cards 1, 2, 3 and 4. Every order is equally likely. Bubble sort puts them in ascending order.</dd>
+<dt>Find</dt><dd>The <strong>average</strong> number of swaps across all starting orders.</dd>
+</dl>
+
+1. **Follow just cards 1 and 3**, even if other cards start between them.<br>3 before 1 → they cross once.<br>1 before 3 → they never cross.
+2. **Average for one pair.** The two orders are equally likely.<br>$(1\text{ swap})\times\tfrac12+(0\text{ swaps})\times\tfrac12=\tfrac12$.
+3. **Count all pairs once.** Card 1 has three partners (2, 3, 4). Card 2 has two new partners (3, 4). Card 3 has one (4).<br>**3 + 2 + 1 = 6 pairs.**
+4. **Add the averages.** Six pairs × half a swap per pair = **3 swaps**.
 
 > **Answer: 3 swaps on average.** A single run has a whole-number count: `1 2 3 4` needs 0 swaps and `4 3 2 1` needs 6.
 
@@ -106,9 +145,13 @@ One **pass** means one outer-loop iteration. Here we sort smallest first. Watch 
 1. Read a shuffle backwards. A card pair that was in order is now backwards, and vice versa.
 2. A shuffle with $k$ wrong pairs therefore has a reverse with $6-k$. They are equally likely, so their mean is $(k+6-k)/2=3$. This pairs up all the shuffles.
 
+</section>
+
 ## Algo A3 · Count the work the question names
 
-**Given:** a loop, an input and a counting rule. **Find:** comparisons, actual exchanges, or time. A comparison can happen without a swap.
+**Given:** a loop, an input and a counting rule.
+
+**Find:** comparisons, actual exchanges, or time. A comparison can happen without a swap.
 
 | Sort | Fast way to count |
 |---|---|
@@ -116,11 +159,15 @@ One **pass** means one outer-loop iteration. Here we sort smallest first. Watch 
 | Insertion | Each shift costs one successful key comparison. Also count one failed key comparison if the key **does not reach the front**. Time is $\Theta(n+I)$ for $I$ inversions. Binary search can save comparisons but not array shifts. |
 | Bubble | With a shrinking right end, pass lengths are $n-1,n-2,\ldots,1$. With early exit, include the first pass with no swaps if the loop reaches it. Without the flag, count every pass. |
 
-### Worked example · A comparison can count even when nothing moves
+<section class="worked-example">
+<div class="eyebrow">Worked example · A3</div>
 
-**Given:** `[1, 2, 5, 3, 4]`. Insertion sort asks `left card > picked key?` before each shift. Count both **yes** and **no**; ignore index checks.
+### A comparison can count even when nothing moves
 
-**Find:** How many key comparisons does the whole sort make?
+<dl class="example-brief">
+<dt>Given</dt><dd><samp>1 2 5 3 4</samp></dd>
+<dt>Find</dt><dd>How many <strong>key comparisons</strong> does insertion sort make? Count both yes and no; ignore index checks.</dd>
+</dl>
 
 1. Put the bar after `1`: `1 | 2 5 3 4`. The first card alone is already sorted; no comparison yet.
 2. Pick one key at a time. **Yes** means slide the left-hand card one slot right and keep looking. **No** means stop and insert the key.
@@ -139,15 +186,22 @@ One **pass** means one outer-loop iteration. Here we sort smallest first. Watch 
 1. `5` is the larger card in both backwards pairs: `(5,3)` and `(5,4)`. That gives **2 yes tests**.
 2. `1` stays first, so no picked key runs off the left edge. Each of the four insertions ends on a **no**. Add **2 + 4 = 6**.
 
-<details><summary>One more: why does bubble sort check an array that is already sorted?</summary>
+</section>
 
-**Given:** `[2, 1, 3, 4, 5]`. Bubble scans left to right, skips one more final slot after each pass, and stops after a pass with no swaps. Selection always scans the full remaining suffix.
+<details class="worked-example"><summary>One more: why does bubble check an array that is already sorted?</summary>
 
-**Find:** How many key comparisons does each sort make?
+<dl class="example-brief">
+<dt>Given</dt><dd><samp>2 1 3 4 5</samp></dd>
+<dt>Find</dt><dd>How many key comparisons does each sort make?</dd>
+</dl>
 
-1. **Bubble, pass 1:** compare `2:1` (swap), `2:3` (keep), `3:4` (keep), `4:5` (keep). The result is `1 2 3 4 | 5`. Four comparisons. There **was** a swap, so the stop condition is false.
-2. **Bubble, pass 2:** compare `1:2`, `2:3`, `3:4`. No swaps. Now stop. Three more comparisons.
-3. **Selection:** it cannot stop just because the array looks sorted. Finding the minimum among five keys costs four comparisons, then three among four keys, then two, then one.
+**Bubble:** scan left to right, skip one more final slot each pass, and stop after a pass with no swaps.
+
+**Selection:** always scan the full remaining suffix.
+
+1. **Bubble, pass 1.** Swap 2 with 1. Keep the next three pairs: (2,3), (3,4), (4,5). <samp>1 2 3 4 | 5</samp> Four comparisons. A swap happened, so the loop continues.
+2. **Bubble, pass 2.** Check (1,2), (2,3), (3,4).<br>Three comparisons. No swaps. Stop.
+3. **Selection.** It cannot stop just because the array looks sorted.<br>Five remaining keys take four comparisons; four take three; then two, then one.
 
 > **Answer: bubble = 4 + 3 = 7; selection = 4 + 3 + 2 + 1 = 10.**
 
@@ -160,22 +214,30 @@ One **pass** means one outer-loop iteration. Here we sort smallest first. Watch 
 
 ## Algo A4 · Test a property
 
-**Given:** a rule about ties, writes or time. **Find:** whether it must hold.
+**Given:** a rule about ties, writes or time.
+
+**Find:** whether it must hold.
 
 1. **Stable** means equal keys leave in their original order. Mark them `3a` and `3b` so you can see a change.
 2. For a claim about time, try sorted, reversed, or `[2, 3, …, n, 1]`. Ask what moves and what still gets compared. All three standard array sorts here use constant extra space; all three can take quadratic time.
 3. One counterexample rules out “always”. To accept “always”, give a reason that works for every input.
 
-### Worked example · Does choosing the first minimum protect ties?
+<section class="worked-example">
+<div class="eyebrow">Worked example · A4</div>
 
-**Given:** `[3a, 3b, 1]`. Both `3`s have the same numeric key. `a` and `b` are name tags; the sort **does not compare** them. Selection picks the first minimum in the remaining part and swaps it into place.
+### Does choosing the first minimum protect ties?
 
-**Find:** Is `3a` still before `3b` at the end, as stability would require?
+<dl class="example-brief">
+<dt>Given</dt><dd><samp>3a 3b 1</samp></dd>
+<dt>Find</dt><dd>Does <strong>3a stay before 3b</strong> when selection sort picks the first minimum and swaps it into place?</dd>
+</dl>
 
-1. **Before sorting:** read only the tags of the `3`s → `a, b`. Keep this as the order to check.
-2. **Pass 1:** the minimum is `1`, in slot 3. It swaps with `3a` in slot 1. The middle card `3b` stays put: `1 | 3b 3a`.
-3. **Pass 2:** compare the remaining `3b` and `3a`. Neither key is smaller. The first minimum is `3b`, already in slot 2: `1 3b | 3a`. No exchange fixes the tag order.
-4. **After sorting:** the numbers `1, 3, 3` are sorted, but the tags now read `b, a`, the reverse of the input.
+Both 3s have the same key. The letters are name tags; the sort **does not compare** them.
+
+1. **Before sorting:** read only the tags of the 3s: **a, b**. Keep this order to check.
+2. **Pass 1:** the minimum is 1. Swap it with 3a. The middle card, 3b, stays put. <samp>1 | 3b 3a</samp>
+3. **Pass 2:** the remaining keys are equal. The first minimum, 3b, is already in slot 2; leave it there. <samp>1 3b | 3a</samp>
+4. **After sorting:** the numbers are sorted, but the tags read **b, a**. Their order has reversed.
 
 > **Answer: no.** This one input is enough to show that swap-based selection sort is **not stable**, even when it picks the first minimum.
 
@@ -183,6 +245,8 @@ One **pass** means one outer-loop iteration. Here we sort smallest first. Watch 
 
 1. Watch just `3a`: it jumps over `3b` to reach the last slot.
 2. That single jump breaks stability. No need to trace the whole sort.
+
+</section>
 
 ## Mixed topics
 
@@ -195,11 +259,18 @@ One **pass** means one outer-loop iteration. Here we sort smallest first. Watch 
 | Python records | For two stable sorting calls, the **last** call decides the groups. The earlier call decides the order *inside* each group. |
 | Median / budgets | A median is a rank: how many minimum-first passes fix that slot? For repeated searches, pay the sorting cost **once**, then add the per-search cost. |
 
-### Worked example · Sorting × determinant
+<section class="worked-example">
+<div class="eyebrow">Worked example · Mixed topics</div>
 
-**Given:** The rows of the identity matrix are labelled `1 2 3 4`. Matrix $P$ has those same rows in the order `2 4 1 3`. Swapping two rows flips the determinant's sign; the identity has determinant $+1$.
+### Sorting × determinant
 
-**Find:** What is $\det(P)$? Use the row labels instead of writing out 16 entries.
+<dl class="example-brief">
+<dt>Identity rows</dt><dd><samp>1 2 3 4</samp></dd>
+<dt>Rows of P</dt><dd><samp>2 4 1 3</samp></dd>
+<dt>Find</dt><dd>What is $\det(P)$?</dd>
+</dl>
+
+The identity has determinant $+1$. Swapping two rows flips its sign. Use the row labels instead of writing out 16 entries.
 
 1. **Sorting step:** put the rows back in order using neighbour swaps. Each arrow below is **one row swap**.
 
@@ -217,6 +288,8 @@ One **pass** means one outer-loop iteration. Here we sort smallest first. Watch 
 
 1. Count smaller labels on the right: `2` has `1` (one); `4` has `1, 3` (two); the rest have none.
 2. The total is odd. Pairs of sign flips cancel, leaving one flip from $+1$ to $-1$.
+
+</section>
 
 ## Where the types came from
 
