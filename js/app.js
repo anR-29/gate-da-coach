@@ -1,12 +1,12 @@
-import { cfg, setCfg, onChange, sync, syncState, testConnection, exportJson, importJson } from './store.js?v=202612011444';
+import { cfg, setCfg, onChange, sync, syncState, testConnection, exportJson, importJson } from './store.js?v=202612011450';
 import {
   content, loadContent, derive, dueCards, planStatus, newSession, loadSession, saveSession, nextItem, submit,
   endSession, sessionCounts, targets, timeUp, skillStats, today, addDays, INTERVALS, MASTERED_AFTER, HOLD_DAYS, TRAP_CLASSES,
   TARGET, target72, focusSkills, dayStatus, PARTS, getOrder, setOrder, sessionAttempts, natHint, topicShort, dayCarry, grade, dataUrl, partHasItem,
   reviewLeft, reviewQuota, REVIEW_CARDS, REVIEW_CARDS_BACKLOG, REVIEW_CARDS_FALLBACK, BACKLOG, isLeech, LEECH_FAILS, RELEARN_PER_DAY,
-} from './engine.js?v=202612011444';
-import { md, typeset, esc, fmtDate, pct } from './render.js?v=202612011444';
-import { loadMock, startMock, showExam, viewMockResult, mockShare, MOCK_MIN } from './mock.js?v=202612011444';
+} from './engine.js?v=202612011450';
+import { md, typeset, esc, fmtDate, pct } from './render.js?v=202612011450';
+import { loadMock, startMock, showExam, viewMockResult, mockShare, MOCK_MIN } from './mock.js?v=202612011450';
 
 const main = document.getElementById('main');
 const IDLE_MS = 5 * 60000;
@@ -1914,7 +1914,7 @@ setInterval(() => {
 // ---------- boot ----------
 
 async function boot() {
-  const store = await import('./store.js?v=202612011444');
+  const store = await import('./store.js?v=202612011450');
   window.__store = store;
   main.innerHTML = '<section class="card"><p class="muted">Loading…</p></section>';
   await loadContent();
