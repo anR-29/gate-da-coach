@@ -1,0 +1,87 @@
+{
+  "dsa-sort-passes-13": [
+    "Pass poore outer loop ka ek round hai.",
+    "Insertion ke liye pehle teen keys hi sort karo.",
+    "Selection ka first swap 4 aur 1 hai. Ab dekho second pass me 2 hilta bhi hai ya nahi."
+  ],
+  "dsa-sort-passes-14": [
+    "Pass number ko prefix length mat samjho.",
+    "Do passes ke baad pehli teen keys hi touch hui hain.",
+    "Un teen ki sabse chhoti key position 1 me hai."
+  ],
+  "dsa-sort-passes-15": [
+    "Har algorithm ke pass ka matlab alag hai.",
+    "Insertion ke do pass tail ko nahi chhoote.",
+    "Bubble me ek bada element ek hi pass me kai slots right ja sakta hai."
+  ],
+  "dsa-sort-swaps-13": [
+    "Swap/shift nahi simulate karna; ulte pairs gino.",
+    "Pehle x hata ke fixed inversions gino.",
+    "x ke left ki badi keys aur right ki chhoti keys dono count hongi."
+  ],
+  "dsa-sort-swaps-14": [
+    "Equal labels ko swap karne ki zaroorat nahi.",
+    "Worst start me unequal pairs sab ulte rakho.",
+    "Ek 2 kitne 1 aur kitne 0 cross karega?"
+  ],
+  "dsa-sort-swaps-15": [
+    "Comparison aur shift ko alag rakho.",
+    "Smallest key already front pe hai.",
+    "Har shift ke alawa har pass me ek false key test bhi hoga."
+  ],
+  "dsa-sort-swaps-16": [
+    "Ab tak ka nahi, baaki ka count chahiye.",
+    "Fixed prefix ke bahar kitne slots hain?",
+    "Agla scan suffix ke pehle candidate ko khud se compare nahi karega."
+  ],
+  "dsa-sort-props-13": [
+    "Search aur movement do alag costs hain.",
+    "Reverse input me nayi key hamesha front par jayegi.",
+    "Tie ke case me insertion point equals ke pehle hai ya baad?"
+  ],
+  "dsa-sort-props-14": [
+    "Worst case ko input promise ke andar hi banao.",
+    "Prefix me inversions kitne hain?",
+    "Last key sabse chhoti bhi ho to sirf ek baar poori prefix cross karegi."
+  ],
+  "dsa-sort-mix-01": [
+    "Random order me har pair ke do order equally likely hain.",
+    "Bubble swaps = inversions.",
+    "Pairs ki total sankhya ko har pair ke chance se multiply karo."
+  ],
+  "dsa-sort-mix-02": [
+    "Pehle event ko inversion count me likho.",
+    "Sorted array se ek adjacent swap ulta chalao.",
+    "Favourable orders ko equally likely total orders se divide karo."
+  ],
+  "dsa-sort-mix-03": [
+    "Swap sequences nahi, distinct input arrays ginne hain.",
+    "4 ke right me jitni keys, utne inversions sirf 4 se.",
+    "4 ki position fix karke 1,2,3 par kitne inversions chahiye?"
+  ],
+  "dsa-sort-mix-04": [
+    "Matrix expand mat karo; row labels ko array ki tarah dekho.",
+    "Backwards pair ek adjacent exchange ka hisaab hai.",
+    "Sirf odd ya even count se determinant ka sign mil jayega."
+  ],
+  "dsa-sort-mix-05": [
+    "Last stable sort primary key decide karta hai.",
+    "Team same ho to pehle wale sort ka order bachta hai.",
+    "q aur s ka team aur score dono same hain."
+  ],
+  "dsa-sort-mix-06": [
+    "Input order se selection comparisons nahi badalte.",
+    "Inequality likho; n integer hai.",
+    "Square root ke aas-paas do consecutive candidate lengths check karo."
+  ],
+  "dsa-sort-mix-07": [
+    "Odd sample me median ka 1-based rank socho.",
+    "Selection har pass me ek aur smallest key final karta hai.",
+    "First scan me 8 comparisons; har agla scan ek chhota."
+  ],
+  "dsa-sort-mix-08": [
+    "Setup cost har query par nahi, sirf ek baar hai.",
+    "Har search me kitni comparisons bachti hain?",
+    "Total saving ko setup cost se strictly bada hona hai."
+  ]
+}

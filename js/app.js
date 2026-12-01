@@ -1,12 +1,12 @@
-import { cfg, setCfg, onChange, sync, syncState, testConnection, exportJson, importJson } from './store.js?v=202611290049';
+import { cfg, setCfg, onChange, sync, syncState, testConnection, exportJson, importJson } from './store.js?v=202612011437';
 import {
   content, loadContent, derive, dueCards, planStatus, newSession, loadSession, saveSession, nextItem, submit,
   endSession, sessionCounts, targets, timeUp, skillStats, today, addDays, INTERVALS, MASTERED_AFTER, HOLD_DAYS, TRAP_CLASSES,
   TARGET, target72, focusSkills, dayStatus, PARTS, getOrder, setOrder, sessionAttempts, natHint, topicShort, dayCarry, grade, dataUrl, partHasItem,
   reviewLeft, reviewQuota, REVIEW_CARDS, REVIEW_CARDS_BACKLOG, REVIEW_CARDS_FALLBACK, BACKLOG, isLeech, LEECH_FAILS, RELEARN_PER_DAY,
-} from './engine.js?v=202611290049';
-import { md, typeset, esc, fmtDate, pct } from './render.js?v=202611290049';
-import { loadMock, startMock, showExam, viewMockResult, mockShare, MOCK_MIN } from './mock.js?v=202611290049';
+} from './engine.js?v=202612011437';
+import { md, typeset, esc, fmtDate, pct } from './render.js?v=202612011437';
+import { loadMock, startMock, showExam, viewMockResult, mockShare, MOCK_MIN } from './mock.js?v=202612011437';
 
 const main = document.getElementById('main');
 const IDLE_MS = 5 * 60000;
@@ -186,7 +186,7 @@ function viewDay(n) {
       <div class="actions">
         <button class="primary" id="start" ${running ? 'disabled' : ''}>${reattempt ? `Day ${day.day} re-attempt karo` : carried ? `Day ${day.day} continue karo` : `Day ${day.day} shuru karo`}</button>
         <button id="fallback" ${running ? 'disabled' : ''}>${reattempt ? 'Re-attempt (Fallback 50 min)' : 'Fallback (50 min)'}</button>
-        ${!st.done && dayTheories(day).length ? `<a class="button" href="#/theory/${esc(dayTheories(day)[0])}">📖 Pehle samjho</a>` : ''}
+        ${!st.done && dayTheories(day).length ? `<a class="button" href="${dayLessonLink(day, dayTheories(day)[0])}">📖 ${day.day === 32 ? 'Newest method' : 'Pehle samjho'}</a>` : ''}
       </div>
       ${carried ? `<p class="hint">Is din ke <b>${carried} sawaal</b> pehle se save hain (kisi bhi device se). Wahin se aage chalega — kuch dobara nahi karna.</p>` : ''}
       ${reattempt ? '<p class="hint">Re-attempt me naye variants pehle aate hain; khatam hone pe dekhe hue sawaal "repeat" tag ke saath aate hain (fresh accuracy me nahi ginte). Plan progress nahi badlega.</p>' : ''}
@@ -319,6 +319,10 @@ function dayTheories(day) {
 }
 
 // "Pehle samjho": the detailed lessons for the day, before the questions.
+function dayLessonLink(day, id) {
+  return `#/theory/${esc(id)}${day.day === 32 && id === 'dsa-sorting' ? '/newest' : ''}`;
+}
+
 function learnCard(day, st) {
   const ids = dayTheories(day);
   if (!ids.length) return '';
@@ -328,6 +332,7 @@ function learnCard(day, st) {
       <p class="muted">${st.done || review
         ? 'Jo topic kamzor lage, uska detailed lesson phir se padho.'
         : 'Topic naya hai ya theory yaad nahi? Pehle detailed lesson padho (~30 min, picture + solved examples), phir session shuru karo. Session ke beech bhi har sawaal pe lesson ka link milega.'}</p>
+      ${day.day === 32 ? '<p><a class="button" href="#/theory/dsa-sorting/newest">Newest method · Sorting in four moves</a></p>' : ''}
       <ul class="links">${ids.map((id) => `<li><a href="#/theory/${esc(id)}" data-title="${esc(id)}">${esc(id)}</a>
         <span class="muted small"><a href="#/theory/${esc(id)}/short">short note</a></span></li>`).join('')}</ul>
     </section>`;
@@ -1187,6 +1192,7 @@ function noteTitle(id, text) {
 function theoryTabs(id, hasLesson, on) {
   const tab = (key, href, label) => `<a role="tab" href="${href}" class="${on === key ? 'on' : ''}" aria-selected="${on === key}">${label}</a>`;
   return `<div class="ltabs" role="tablist">
+      ${id === 'dsa-sorting' ? tab('newest', '#/theory/dsa-sorting/newest', 'Newest method') : ''}
       ${hasLesson ? tab('steps', `#/theory/${esc(id)}`, 'Step-by-step') + tab('full', `#/theory/${esc(id)}/full`, 'Poora lesson') : ''}
       ${tab('short', `#/theory/${esc(id)}/short`, 'Short note')}
     </div>`;
@@ -1392,21 +1398,22 @@ function viewSteps(id, text, days) {
 // One topic: the detailed lesson ("Samjho") by default, the short note under /short.
 async function viewNote(id, sub, tok) {
   set('<section class="card"><p class="muted">Loading…</p></section>');
-  const [lesson, note] = await Promise.all([getDoc('learn', id), getDoc('theory', id)]);
+  const newest = id === 'dsa-sorting' && sub === 'newest';
+  const [lesson, note, method] = await Promise.all([getDoc('learn', id), getDoc('theory', id), newest ? getDoc('newest', id) : null]);
   if (tok !== viewToken) return;
   const entry = Object.values(theoryIndex()).map((l) => l.get(id)).find(Boolean);
   const days = entry ? [...entry.days].sort((a, b) => a - b) : [];
   // default view of a lesson: the step-by-step player (question first, theory in small pieces)
   if (lesson && !sub) return viewSteps(id, lesson, days);
   const showShort = sub === 'short' || !lesson;
-  const text = showShort ? note : lesson;
-  const tabs = theoryTabs(id, !!lesson, showShort ? 'short' : 'full');
+  const text = newest ? method : showShort ? note : lesson;
+  const tabs = theoryTabs(id, !!lesson, newest ? 'newest' : showShort ? 'short' : 'full');
   set(`<p><a href="#/theory">← Saari theory</a>${days.length ? ` · <span class="muted">Practice: ${days.map((d) => `<a href="#/day/${d}">Day ${d}</a>`).join(', ')}</span>` : ''}</p>
     ${tabs}
     ${!lesson && note ? '<p class="banner">Is topic ka detailed lesson abhi nahi bana — short note neeche hai.</p>' : ''}
     <div class="jump chips" id="ljump" hidden></div>
     <article class="card prose ${showShort ? '' : 'lesson'}">${md(text || '# Nahi mila\nIs topic ki theory abhi nahi bani, ya internet nahi hai.')}</article>
-    ${!showShort ? `<p class="muted">Lesson ho gaya? <a href="#/theory/${esc(id)}/short">Short note</a> se revise karo${days.length ? `, phir <a href="#/day/${days[0]}">Day ${days[0]}</a> ke sawaal karo` : ''}.</p>` : ''}`);
+    ${newest ? '<a class="button" href="#/day/32">Practise Day 32 →</a>' : !showShort ? `<p class="muted">Lesson ho gaya? <a href="#/theory/${esc(id)}/short">Short note</a> se revise karo${days.length ? `, phir <a href="#/day/${days[0]}">Day ${days[0]}</a> ke sawaal karo` : ''}.</p>` : ''}`);
   // section chips for long lessons; scroll in place because #anchors are routes here
   const heads = [...main.querySelectorAll('.lesson h2')];
   const jump = document.getElementById('ljump');
@@ -1907,7 +1914,7 @@ setInterval(() => {
 // ---------- boot ----------
 
 async function boot() {
-  const store = await import('./store.js?v=202611290049');
+  const store = await import('./store.js?v=202612011437');
   window.__store = store;
   main.innerHTML = '<section class="card"><p class="muted">Loading…</p></section>';
   await loadContent();

@@ -260,7 +260,7 @@
       ],
       "answer": null,
       "traps": [],
-      "solution": "1. Pass 1: 15>4 swap; 15<23; 23>8 swap; 23>16 swap; 23<42; 42>1 swap → [4, 15, 8, 16, 23, 1, 42].\n2. Pass 2 (up to the 6th slot): 4<15; 15>8 swap; 15<16; 16<23; 23>1 swap → [4, 8, 15, 16, 1, 23, 42]."
+      "solution": "1. Pass 1: 15>4 swap; 15<23; 23>8 swap; 23>16 swap; 23<42; 42>1 swap → [4, 15, 8, 16, 23, 1, 42].\n2. Pass 2 (up to the 6th slot): 4<15; 15>8 swap; 15<16; 16<23; 23>1 swap → [4, 8, 15, 16, 1, 23, 42].\n\n**With less work**\n\n1. Two sweeps must end in 23,42, the two largest.\n2. Follow 1 as a second filter: it starts last and moves left twice. Trace only surviving options."
     },
     {
       "id": "dsa-sort-passes-08",
@@ -279,7 +279,7 @@
       ],
       "answer": null,
       "traps": [],
-      "solution": "1. Pass 1 (8): [8, 21, 35, 14, 2, 27, 11].\n2. Pass 2 (35): no shift.\n3. Pass 3 (14): [8, 14, 21, 35, 2, 27, 11].\n4. Pass 4 (2): shifts 35, 21, 14, 8 → [2, 8, 14, 21, 35, 27, 11]."
+      "solution": "1. Pass 1 (8): [8, 21, 35, 14, 2, 27, 11].\n2. Pass 2 (35): no shift.\n3. Pass 3 (14): [8, 14, 21, 35, 2, 27, 11].\n4. Pass 4 (2): shifts 35, 21, 14, 8 → [2, 8, 14, 21, 35, 27, 11].\n\n**With less work**\n\n1. Four insertion passes read five cards.\n2. Sort just 21,8,35,14,2 together; everything after 2 is unchanged."
     },
     {
       "id": "dsa-sort-passes-09",
@@ -296,7 +296,7 @@
         { "value": 26, "why": "Did not count pass 3 because it is a self-swap (22 is already in place) and ran one pass too many; a self-swap is still a pass.", "trap": "C6" },
         { "value": 31, "why": "Read 0-based index 4 instead of 1-based position 4 (or ran bubble sort for 3 passes).", "trap": "C6" }
       ],
-      "solution": "1. Pass 1: min 9 swaps with 47 → [9, 22, 13, 58, 31, 47, 40, 26].\n2. Pass 2: min of a[1:] is 13 → swap with 22 → [9, 13, 22, 58, 31, 47, 40, 26].\n3. Pass 3: min of a[2:] is 22, already at index 2 → self-swap, array unchanged.\n4. Position 4 (index 3) holds 58."
+      "solution": "1. Pass 1: min 9 swaps with 47 → [9, 22, 13, 58, 31, 47, 40, 26].\n2. Pass 2: min of a[1:] is 13 → swap with 22 → [9, 13, 22, 58, 31, 47, 40, 26].\n3. Pass 3: min of a[2:] is 22, already at index 2 → self-swap, array unchanged.\n4. Position 4 (index 3) holds 58.\n\n**With less work**\n\n1. Only the three smallest cards can be selected: 9,13,22.\n2. None starts in slot 4 and none is swapped into slot 4. The original 58 stays."
     },
     {
       "id": "dsa-sort-passes-10",
@@ -315,7 +315,7 @@
       ],
       "answer": null,
       "traps": [],
-      "solution": "1. Invariant after k passes: bubble → the k largest at the end in order; selection → the k smallest at the front in order; insertion → the first k + 1 elements sorted among themselves.\n2. [4, 1, 3, 2, 5, 6]: ends with 5, 6 → possible for bubble (e.g. input [5, 6, 4, 1, 3, 2]).\n3. [1, 2, 6, 5, 3, 4]: starts with 1, 2 → possible for selection.\n4. [2, 4, 1, …]: first three not sorted → impossible for insertion.\n5. [1, 2, 3, 4, 6, 5]: 6 not last → impossible for bubble."
+      "solution": "1. Invariant after k passes: bubble → the k largest at the end in order; selection → the k smallest at the front in order; insertion → the first k + 1 elements sorted among themselves.\n2. [4, 1, 3, 2, 5, 6]: ends with 5, 6 → possible for bubble (e.g. input [5, 6, 4, 1, 3, 2]).\n3. [1, 2, 6, 5, 3, 4]: starts with 1, 2 → possible for selection.\n4. [2, 4, 1, …]: first three not sorted → impossible for insertion.\n5. [1, 2, 3, 4, 6, 5]: 6 not last → impossible for bubble.\n\n**With less work**\n\n1. Reject an insertion prefix that is not sorted, or a bubble suffix missing its largest key.\n2. For the two possible claims, construct an input: already-fixed slots work for selection; start with 5,6 followed by 4,1,3,2 for bubble."
     },
     {
       "id": "dsa-sort-passes-11",
@@ -333,7 +333,7 @@
         { "value": 5, "why": "Ran selection sort for 4 passes ([7, 14, 18, 25, 33, …]).", "trap": "C2" },
         { "value": 6, "why": "Ran bubble sort for 4 passes.", "trap": "C2" }
       ],
-      "solution": "1. Pass 1 (18): [18, 33, 40, 25, 7, 52, 14, 29].\n2. Pass 2 (40): no change.\n3. Pass 3 (25): [18, 25, 33, 40, 7, 52, 14, 29].\n4. Pass 4 (7): [7, 18, 25, 33, 40, 52, 14, 29].\n5. 33 is at position 4."
+      "solution": "1. Pass 1 (18): [18, 33, 40, 25, 7, 52, 14, 29].\n2. Pass 2 (40): no change.\n3. Pass 3 (25): [18, 25, 33, 40, 7, 52, 14, 29].\n4. Pass 4 (7): [7, 18, 25, 33, 40, 52, 14, 29].\n5. 33 is at position 4.\n\n**With less work**\n\n1. After four insertions, restrict attention to the first five keys.\n2. Only 18,25,7 are smaller than 33 there: rank 4."
     },
     {
       "id": "dsa-sort-passes-12",
@@ -352,7 +352,7 @@
       ],
       "answer": null,
       "traps": [],
-      "solution": "1. Pass 1: 12<37 swap → [37, 12, 5, …]; 12>5 no; 5<29 swap; 5<44 swap; 5<18 swap → [37, 12, 29, 44, 18, 5].\n2. Pass 2 (first 5 slots): 37>12 no; 12<29 swap; 12<44 swap; 12<18 swap → [37, 29, 44, 18, 12, 5]."
+      "solution": "1. Pass 1: 12<37 swap → [37, 12, 5, …]; 12>5 no; 5<29 swap; 5<44 swap; 5<18 swap → [37, 12, 29, 44, 18, 5].\n2. Pass 2 (first 5 slots): 37>12 no; 12<29 swap; 12<44 swap; 12<18 swap → [37, 29, 44, 18, 12, 5].\n\n**With less work**\n\n1. Descending bubble parks the smallest values, not the largest.\n2. The last two must be 12,5. Sweep the first five once more only if needed to distinguish options."
     },
     {
       "id": "dsa-sort-swaps-07",
@@ -370,7 +370,7 @@
         { "value": 6, "why": "Counted selection-sort swaps; those exchange far-apart elements, not adjacent ones.", "trap": "C9" },
         { "value": 3, "why": "Counted only adjacent out-of-order pairs (10>3, 8>1, 12>2); every inverted pair needs its own swap.", "trap": "C6" }
       ],
-      "solution": "1. Each adjacent swap removes exactly one inversion, so the minimum = number of inversions.\n2. Pairs (i < j, a[i] > a[j]): 10 → 3, 8, 1, 6, 2 (5); 3 → 1, 2 (2); 8 → 1, 6, 2 (3); 1 → none; 6 → 2 (1); 12 → 2 (1).\n3. Total = 5 + 2 + 3 + 0 + 1 + 1 = 12 (bubble sort makes exactly these swaps)."
+      "solution": "1. Each adjacent swap removes exactly one inversion, so the minimum = number of inversions.\n2. Pairs (i < j, a[i] > a[j]): 10 → 3, 8, 1, 6, 2 (5); 3 → 1, 2 (2); 8 → 1, 6, 2 (3); 1 → none; 6 → 2 (1); 12 → 2 (1).\n3. Total = 5 + 2 + 3 + 0 + 1 + 1 = 12 (bubble sort makes exactly these swaps).\n\n**With less work**\n\n1. Count by smaller right endpoints instead of moving any keys.\n2. For 3,8,1,6,12,2 the larger-left counts are 1,1,3,2,0,5. Add them."
     },
     {
       "id": "dsa-sort-swaps-08",
@@ -389,7 +389,7 @@
       ],
       "answer": null,
       "traps": [],
-      "solution": "1. Comparisons do not depend on the input: sum over i = 0…8 of (9 − i) = 45 = n(n − 1)/2.\n2. The swap statement runs once per outer iteration: n − 1 = 9 times (all self-swaps for sorted input)."
+      "solution": "1. Comparisons do not depend on the input: sum over i = 0…8 of (9 − i) = 45 = n(n − 1)/2.\n2. The swap statement runs once per outer iteration: n − 1 = 9 times (all self-swaps for sorted input).\n\n**With less work**\n\n1. Selection always scans the same shrinking suffix: choose two positions from ten.\n2. Count the swap line separately. Nine outer iterations run it even though no card changes slots."
     },
     {
       "id": "dsa-sort-swaps-09",
@@ -407,7 +407,7 @@
         { "value": 6, "why": "Counted only the shifts; each pass whose key stops before index 0 adds one more (failed) comparison.", "trap": "C6" },
         { "value": 11, "why": "Used shifts + (n − 1) = 6 + 5; the passes inserting 2 (i = 1) and 1 (i = 3) reach index 0 and make no failed comparison.", "trap": "C3" }
       ],
-      "solution": "1. i = 1, key 2: 4 > 2 shift, then j = −1 → 1 comparison. [2, 4, 4, 1, 2, 4].\n2. i = 2, key 4: 4 > 4 false → 1.\n3. i = 3, key 1: 4, 4, 2 all > 1, shift to front → 3. [1, 2, 4, 4, 2, 4].\n4. i = 4, key 2: 4 > 2, 4 > 2, then 2 > 2 false → 3. [1, 2, 2, 4, 4, 4].\n5. i = 5, key 4: 4 > 4 false → 1.\n6. Total = 1 + 1 + 3 + 3 + 1 = 9."
+      "solution": "1. i = 1, key 2: 4 > 2 shift, then j = −1 → 1 comparison. [2, 4, 4, 1, 2, 4].\n2. i = 2, key 4: 4 > 4 false → 1.\n3. i = 3, key 1: 4, 4, 2 all > 1, shift to front → 3. [1, 2, 4, 4, 2, 4].\n4. i = 4, key 2: 4 > 2, 4 > 2, then 2 > 2 false → 3. [1, 2, 2, 4, 4, 4].\n5. i = 5, key 4: 4 > 4 false → 1.\n6. Total = 1 + 1 + 3 + 3 + 1 = 9.\n\n**With less work**\n\n1. Ignore equal pairs: there are six inversions.\n2. Of five arriving keys, only the first 2 and the 1 are new strict minima. Add three failed tests."
     },
     {
       "id": "dsa-sort-swaps-10",
@@ -426,7 +426,7 @@
       ],
       "answer": null,
       "traps": [],
-      "solution": "1. Inversions: 6 > 2, 3, 4, 5, 1 (5 pairs); 2, 3, 4, 5 > 1 (4 pairs). Bubble swaps = 9.\n2. Selection, i = 0: min 1 at index 5, swap with 6 → [1, 2, 3, 4, 5, 6].\n3. i = 1…4: each minimum is already in place → self-swaps. Real exchanges = 1."
+      "solution": "1. Inversions: 6 > 2, 3, 4, 5, 1 (5 pairs); 2, 3, 4, 5 > 1 (4 pairs). Bubble swaps = 9.\n2. Selection, i = 0: min 1 at index 5, swap with 6 → [1, 2, 3, 4, 5, 6].\n3. i = 1…4: each minimum is already in place → self-swaps. Real exchanges = 1.\n\n**With less work**\n\n1. Only the end keys are misplaced. Selection fixes both with one exchange.\n2. For bubble count the pairs touching those ends: five involving 6, then four more involving 1."
     },
     {
       "id": "dsa-sort-swaps-11",
@@ -445,7 +445,7 @@
       ],
       "answer": null,
       "traps": [],
-      "solution": "1. Inversions = 7, so bubble swaps = insertion shifts = 7.\n2. Insertion comparisons: passes insert 7 (1), 1 (2, reaches front), 8 (1), 2 (3 shifts + 1), 6 (2 shifts + 1) → 1 + 2 + 1 + 4 + 3 = 11.\n3. Selection: [1, 7, 3, 8, 2, 6] → [1, 2, 3, 8, 7, 6] → self → [1, 2, 3, 6, 7, 8] → self: 3 real exchanges.\n4. Early-exit bubble: passes 1–3 swap, pass 4 has no swap → 4 passes."
+      "solution": "1. Inversions = 7, so bubble swaps = insertion shifts = 7.\n2. Insertion comparisons: passes insert 7 (1), 1 (2, reaches front), 8 (1), 2 (3 shifts + 1), 6 (2 shifts + 1) → 1 + 2 + 1 + 4 + 3 = 11.\n3. Selection: [1, 7, 3, 8, 2, 6] → [1, 2, 3, 8, 7, 6] → self → [1, 2, 3, 6, 7, 8] → self: 3 real exchanges.\n4. Early-exit bubble: passes 1–3 swap, pass 4 has no swap → 4 passes.\n\n**With less work**\n\n1. Use the seven inversions for bubble. Only 1 reaches the front during insertion: add four failed tests.\n2. For the other claims, count only real selection swaps (three) and include the final clean bubble pass (the fourth)."
     },
     {
       "id": "dsa-sort-swaps-12",
@@ -463,7 +463,7 @@
         { "value": 19, "why": "Used inversions + (n − 1) = 10 + 9; the passes inserting 4, 3, 2, 1 reach index 0 and make no failed comparison.", "trap": "C3" },
         { "value": 45, "why": "Used the worst case n(n − 1)/2; only the first five keys are reversed.", "trap": "C1" }
       ],
-      "solution": "1. Inserting 4, 3, 2, 1: each moves to the front, making 1, 2, 3, 4 comparisons (all successful shifts) → 10.\n2. Inserting 6, 7, 8, 9, 10: each makes one comparison with its left neighbour, which is smaller, and stops → 5.\n3. Total = 10 + 5 = 15."
+      "solution": "1. Inserting 4, 3, 2, 1: each moves to the front, making 1, 2, 3, 4 comparisons (all successful shifts) → 10.\n2. Inserting 6, 7, 8, 9, 10: each makes one comparison with its left neighbour, which is smaller, and stops → 5.\n3. Total = 10 + 5 = 15.\n\n**With less work**\n\n1. Split the input into the reversed block and the already larger suffix.\n2. The block costs one test per pair (10); each of five later keys costs one test."
     },
     {
       "id": "dsa-sort-props-07",
@@ -482,7 +482,7 @@
       ],
       "answer": null,
       "traps": [],
-      "solution": "1. Insertion shifts and bubble swaps both equal the inversion count: Θ(n²) in the worst case.\n2. Selection sort does one swap per outer iteration: ≤ n − 1 = O(n) exchanges always.\n3. So selection sort minimises exchanges (its cost is in comparisons instead)."
+      "solution": "1. Insertion shifts and bubble swaps both equal the inversion count: Θ(n²) in the worst case.\n2. Selection sort does one swap per outer iteration: ≤ n − 1 = O(n) exchanges always.\n3. So selection sort minimises exchanges (its cost is in comparisons instead).\n\n**With less work**\n\n1. Ask what is expensive: exchanges, not comparisons.\n2. Selection moves at most one pair per pass. Reversed input makes both other methods move one pair per inversion."
     },
     {
       "id": "dsa-sort-props-08",
@@ -501,7 +501,7 @@
       ],
       "answer": null,
       "traps": [],
-      "solution": "1. Pass 1: (2,a) ≥ (1,b) swap; (2,a) ≥ (2,c) swap; (2,a) ≥ (1,d) swap → (1,b), (2,c), (1,d), (2,a).\n2. Pass 2: (1,b) vs (2,c) no; (2,c) ≥ (1,d) swap → (1,b), (1,d), (2,c), (2,a).\n3. Pass 3: (1,b) ≥ (1,d) swap → (1,d), (1,b), (2,c), (2,a).\n4. Equal keys came out in reverse order: `>=` makes bubble sort unstable."
+      "solution": "1. Pass 1: (2,a) ≥ (1,b) swap; (2,a) ≥ (2,c) swap; (2,a) ≥ (1,d) swap → (1,b), (2,c), (1,d), (2,a).\n2. Pass 2: (1,b) vs (2,c) no; (2,c) ≥ (1,d) swap → (1,b), (1,d), (2,c), (2,a).\n3. Pass 3: (1,b) ≥ (1,d) swap → (1,d), (1,b), (2,c), (2,a).\n4. Equal keys came out in reverse order: `>=` makes bubble sort unstable.\n\n**With less work**\n\n1. Tag the equal records and focus on comparisons that use equality.\n2. The tied 2s cross in the first sweep; the tied 1s cross in the last. Read tags in that order."
     },
     {
       "id": "dsa-sort-props-09",
@@ -520,7 +520,7 @@
       ],
       "answer": null,
       "traps": [],
-      "solution": "1. If a[i] > a[j] with i < j, then j − k ≤ pos(a[j]) < pos(a[i]) ≤ i + k, so j − i < 2k: each element is in fewer than 2k inversions → O(nk) inversions.\n2. Insertion sort = Θ(n + inversions) = O(nk).\n3. Early-exit bubble: passes = (max leftward distance) + 1 ≤ k + 1, each O(n) → O(nk).\n4. Selection sort is Θ(n²) always; total shifts can be about n·k, not k."
+      "solution": "1. If a[i] > a[j] with i < j, then j − k ≤ pos(a[j]) < pos(a[i]) ≤ i + k, so j − i < 2k: each element is in fewer than 2k inversions → O(nk) inversions.\n2. Insertion sort = Θ(n + inversions) = O(nk).\n3. Early-exit bubble: passes = (max leftward distance) + 1 ≤ k + 1, each O(n) → O(nk).\n4. Selection sort is Θ(n²) always; total shifts can be about n·k, not k.\n\n**With less work**\n\n1. To form an inversion, two keys must be able to cross on their way to final slots. Each can travel at most k, so positions at least 2k apart cannot invert.\n2. Each key therefore starts only O(k) inversions to its right. Bubble needs at most k moves left plus one clean sweep, but selection still scans every suffix."
     },
     {
       "id": "dsa-sort-props-10",
@@ -538,7 +538,7 @@
         { "value": 7, "why": "Used the cap n − 1 = 7 passes; the flag stops the loop much earlier.", "trap": "C9" },
         { "value": 22, "why": "Counted comparisons (7 + 6 + 5 + 4) instead of passes.", "trap": "C2" }
       ],
-      "solution": "1. Small keys move left one slot per pass. Leftward distances: 3 (index 5 → 2) and 5 (index 7 → 4) move 3 slots; 1 and 2 move fewer.\n2. So 3 passes are needed to sort: [1, 4, 2, 6, 3, 8, 5, 9] → [1, 2, 4, 3, 6, 5, 8, 9] → [1, 2, 3, 4, 5, 6, 8, 9].\n3. Pass 4 makes no swap and stops the loop: 4 passes."
+      "solution": "1. Small keys move left one slot per pass. Leftward distances: 3 (index 5 → 2) and 5 (index 7 → 4) move 3 slots; 1 and 2 move fewer.\n2. So 3 passes are needed to sort: [1, 4, 2, 6, 3, 8, 5, 9] → [1, 2, 4, 3, 6, 5, 8, 9] → [1, 2, 3, 4, 5, 6, 8, 9].\n3. Pass 4 makes no swap and stops the loop: 4 passes.\n\n**With less work**\n\n1. Look for the largest leftward trip to the sorted slot: 3 and 5 each travel three slots.\n2. Allow three sweeps to place them, then one more to detect no swaps."
     },
     {
       "id": "dsa-sort-props-11",
@@ -557,7 +557,7 @@
       ],
       "answer": null,
       "traps": [],
-      "solution": "1. Insertion sort is Θ(n + inversions); early-exit bubble needs (max leftward distance + 1) passes.\n2. [2, …, n, 1]: n − 1 inversions (insertion Θ(n)), but 1 must travel n − 1 slots left (bubble n − 1 passes, about n²/2 comparisons).\n3. [n, 1, …, n − 1]: also n − 1 inversions, but no key moves left more than one slot → bubble needs only 2 passes.\n4. Reversed: both Θ(n²). Sorted: both Θ(n)."
+      "solution": "1. Insertion sort is Θ(n + inversions); early-exit bubble needs (max leftward distance + 1) passes.\n2. [2, …, n, 1]: n − 1 inversions (insertion Θ(n)), but 1 must travel n − 1 slots left (bubble n − 1 passes, about n²/2 comparisons).\n3. [n, 1, …, n − 1]: also n − 1 inversions, but no key moves left more than one slot → bubble needs only 2 passes.\n4. Reversed: both Θ(n²). Sorted: both Θ(n).\n\n**With less work**\n\n1. Put just the minimum at the very end. This creates only n−1 inverted pairs for insertion.\n2. Moving that minimum left one slot per sweep forces bubble to scan all the shrinking suffixes."
     },
     {
       "id": "dsa-sort-props-12",
@@ -575,7 +575,7 @@
         { "value": 0, "why": "Counted swaps (none on sorted input) instead of comparisons.", "trap": "C2" },
         { "value": 90, "why": "Used n(n − 1) or compared every pair twice; the pass lengths are 9, 8, …, 1.", "trap": "C4" }
       ],
-      "solution": "1. Without the flag every pass runs in full, whatever the input.\n2. Pass lengths: 9 + 8 + … + 1 = 45 = n(n − 1)/2.\n3. So plain bubble sort is Θ(n²) even on sorted input; only the flagged version is Θ(n) there."
+      "solution": "1. Without the flag every pass runs in full, whatever the input.\n2. Pass lengths: 9 + 8 + … + 1 = 45 = n(n − 1)/2.\n3. So plain bubble sort is Θ(n²) even on sorted input; only the flagged version is Θ(n) there.\n\n**With less work**\n\n1. Ignore the array values: there is no flag to read them and stop early.\n2. Choose two of ten positions: the shrinking loops make 45 comparisons."
     }
   ]
 }

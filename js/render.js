@@ -12,6 +12,8 @@ export function md(src, inline = false) {
   const math = [];
   const text = String(src).replace(MATH, (m) => `@@M${math.push(m) - 1}@@`);
   let html = inline ? window.marked.parseInline(text) : window.marked.parse(text);
+  // The same labelled, numbered shortcut appears in lessons and in answer feedback.
+  html = html.replaceAll('<p><strong>With less work</strong></p>', '<p class="quick-label"><strong>With less work</strong></p>');
   html = html.replace(/@@M(\d+)@@/g, (_, i) => esc(math[Number(i)]));
   // lesson figures stay readable on a phone: a wide figure scrolls sideways (see .fig in the
   // CSS) instead of shrinking below 80% of the size its labels were drawn for

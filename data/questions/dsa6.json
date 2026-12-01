@@ -1,0 +1,561 @@
+{
+  "area": "dsa",
+  "skills": {
+    "dsa.sort-mix": {
+      "title": "Sorting with a second topic: count first, then use the result",
+      "subject": "Programming, Data Structures and Algorithms",
+      "days": [
+        32
+      ],
+      "theory": "dsa-sorting",
+      "check": "Identify what one pass fixes or what one swap counts. Translate that quantity into the requested probability, cost, rank, sign or record order."
+    }
+  },
+  "questions": [
+    {
+      "id": "dsa-sort-passes-13",
+      "skill": "dsa.sort-passes",
+      "type": "MCQ",
+      "marks": 2,
+      "level": 2,
+      "source": "Newest method · Original · pass recognition · DA 2024 pattern",
+      "stem": "Start with `[4, 2, 1, 3, 5]`. Which ascending sort **first reaches** the fully sorted array on pass 2? Selection puts the minimum first; insertion inserts one key; bubble sweeps neighbours left to right. Count outer passes, not a later check that nothing moved.",
+      "figure": null,
+      "options": [
+        {
+          "text": "Selection only",
+          "correct": false,
+          "why": "Selection needs a third swap: after two passes its middle still contains 4 before 3."
+        },
+        {
+          "text": "Insertion only",
+          "correct": false,
+          "why": "After two insertions the prefix is 1,2,4, but the untouched 3 still follows 4."
+        },
+        {
+          "text": "Bubble only",
+          "correct": true,
+          "why": "The first sweep leaves 2,1,3,4,5; the next sweep fixes the last inverted pair."
+        },
+        {
+          "text": "Selection and bubble",
+          "correct": false,
+          "why": "Bubble fits, but selection does nothing on its second pass because 2 is already in place."
+        }
+      ],
+      "answer": null,
+      "traps": [],
+      "solution": "1. Selection: `1 2 4 3 5` on both passes.\n2. Insertion: `2 4 1 3 5`, then `1 2 4 3 5`.\n3. Bubble: `2 1 3 4 5`, then `1 2 3 4 5`.\n\n**With less work**\n\n1. Insertion leaves 3 untouched. Selection leaves 4 ahead of 3.\n2. One bubble sweep takes 4 past all three smaller keys. Only 2 and 1 still need to swap."
+    },
+    {
+      "id": "dsa-sort-passes-14",
+      "skill": "dsa.sort-passes",
+      "type": "NAT",
+      "marks": 1,
+      "level": 1,
+      "source": "Newest method · Original · pass trace",
+      "stem": "Two insertion passes have finished on `[8, 3, 6, 1, 9]` in ascending order. What is the **sum of the keys in the second and third slots** (positions start at 1)?",
+      "figure": null,
+      "options": [],
+      "answer": {
+        "value": 14,
+        "tol": 0
+      },
+      "traps": [
+        {
+          "value": 9,
+          "why": "Used the original second and third slots."
+        },
+        {
+          "value": 11,
+          "why": "Added the first and third keys (3 and 8) of the sorted prefix instead of the second and third."
+        },
+        {
+          "value": 8,
+          "why": "Reported just the third key."
+        }
+      ],
+      "solution": "1. Insert 3: `3 8 6 | 1 9`.\n2. Insert 6: `3 6 8 | 1 9`.\n3. Slots 2 and 3 give 6 + 8 = 14.\n\n**With less work**\n\n1. Only the first three cards matter.\n2. Drop their minimum, 3. The other two are the required slots."
+    },
+    {
+      "id": "dsa-sort-passes-15",
+      "skill": "dsa.sort-passes",
+      "type": "MSQ",
+      "marks": 2,
+      "level": 2,
+      "source": "Newest method · Original · pass trace",
+      "stem": "On `[3, 1, 2, 5, 4]` compare these ascending sorts: selection moves the first minimum to the front; insertion inserts one key; bubble sweeps left to right. Which statements hold?",
+      "figure": null,
+      "options": [
+        {
+          "text": "After one pass, selection and insertion show the same array.",
+          "correct": true,
+          "why": "Both swap just the initial 3 and 1."
+        },
+        {
+          "text": "After one pass, selection has fixed the first two slots.",
+          "correct": false,
+          "why": "The second slot still contains 3; its final value is 2."
+        },
+        {
+          "text": "Two insertion passes sort the entire input.",
+          "correct": false,
+          "why": "They do not touch the final pair 5,4."
+        },
+        {
+          "text": "The first bubble sweep sorts the entire input.",
+          "correct": true,
+          "why": "3 crosses 1 and 2, then 5 crosses 4 in that same sweep."
+        }
+      ],
+      "answer": null,
+      "traps": [],
+      "solution": "1. Selection and insertion both give `1 3 2 5 4` on pass one.\n2. After pass two insertion gives `1 2 3 5 4`.\n3. Bubble pass one gives `1 2 3 4 5`.\n\n**With less work**\n\n1. For insertion check only the last pair: it is still backwards.\n2. For bubble, watch 3 move right twice, then 5 once."
+    },
+    {
+      "id": "dsa-sort-swaps-13",
+      "skill": "dsa.sort-swaps",
+      "type": "MSQ",
+      "marks": 2,
+      "level": 2,
+      "source": "Newest method · Original · unknown key · DA 2025 pattern",
+      "stem": "A strict ascending insertion sort on `[2, 6, 9, x, 4, 8]` makes exactly **five shifts** of existing keys. Which values could replace `x`?",
+      "figure": null,
+      "options": [
+        {
+          "text": "3",
+          "correct": true,
+          "why": "Two earlier keys exceed 3; neither later key is smaller. Total 3 + 2."
+        },
+        {
+          "text": "5",
+          "correct": false,
+          "why": "Two earlier keys exceed 5 and the later 4 is smaller. Total 6."
+        },
+        {
+          "text": "7",
+          "correct": true,
+          "why": "The earlier 9 and later 4 each form one inversion with 7. Total 5."
+        },
+        {
+          "text": "1",
+          "correct": false,
+          "why": "All three earlier keys exceed 1. Total 6."
+        }
+      ],
+      "answer": null,
+      "traps": [],
+      "solution": "1. Remove x: the fixed inversions are (6,4), (9,4), (9,8).\n2. Need two extra pairs. For each candidate count larger keys on the left PLUS smaller keys on the right.\n3. For 3, 5, 7, 1 the extra counts are 2, 3, 2, 3.\n\n**With less work**\n\n1. Cross out the three fixed pairs once.\n2. Check only pairs touching x. Keep 3 and 7."
+    },
+    {
+      "id": "dsa-sort-swaps-14",
+      "skill": "dsa.sort-swaps",
+      "type": "NAT",
+      "marks": 2,
+      "level": 2,
+      "source": "Newest method · Original · adjacent swaps × counting · CSE 2000 pattern",
+      "stem": "A tray contains three cards marked 0, four marked 1 and two marked 2. Only neighbouring cards can be exchanged. Over all starting orders, what is the largest possible **minimum number of swaps** needed to put the cards in ascending order?",
+      "figure": null,
+      "options": [],
+      "answer": {
+        "value": 26,
+        "tol": 0
+      },
+      "traps": [
+        {
+          "value": 36,
+          "why": "Counted equal-key pairs as inversions."
+        },
+        {
+          "value": 9,
+          "why": "Counted cards, not pairs."
+        },
+        {
+          "value": 20,
+          "why": "Missed crossings between the 2s and the 0s."
+        }
+      ],
+      "solution": "1. The worst order is `22 1111 000`: every unequal pair is backwards.\n2. Twos cross 4 ones and 3 zeros each: 14 swaps.\n3. Ones cross 3 zeros each: 12 more. Total 26.\n\n**With less work**\n\n1. Of 36 pairs, subtract equal pairs: 3 among zeros, 6 among ones, 1 among twos.\n2. 36 − 10 = 26; adjacent swaps fix one pair each."
+    },
+    {
+      "id": "dsa-sort-swaps-15",
+      "skill": "dsa.sort-swaps",
+      "type": "NAT",
+      "marks": 2,
+      "level": 2,
+      "source": "Newest method · Original · comparison count",
+      "stem": "Ascending insertion sort receives `[1, 4, 6, 8, 2, 3]`. Count **key comparisons** only: count each test `a[j] > key`, including a false test, but do not count index checks. How many are made?",
+      "figure": null,
+      "options": [],
+      "answer": {
+        "value": 11,
+        "tol": 0
+      },
+      "traps": [
+        {
+          "value": 6,
+          "why": "Counted shifts but missed the failed comparison on each pass."
+        },
+        {
+          "value": 15,
+          "why": "Used the reverse-sorted worst case."
+        },
+        {
+          "value": 5,
+          "why": "Counted only the final failed tests."
+        }
+      ],
+      "solution": "1. 4, 6 and 8 each compare once and stay.\n2. 2 passes 8, 6, 4 and stops at 1: four comparisons.\n3. 3 passes the same three and stops at 2: four more. Total 3 + 4 + 4.\n\n**With less work**\n\n1. Two late arrivals cross three large cards each: six shifts.\n2. 1 stays first, so every one of five passes also has a failed test."
+    },
+    {
+      "id": "dsa-sort-swaps-16",
+      "skill": "dsa.sort-swaps",
+      "type": "NAT",
+      "marks": 1,
+      "level": 1,
+      "source": "Newest method · Original · selection comparisons",
+      "stem": "A selection-sort implementation always scans the full remaining suffix, swaps once if needed, and has no early exit. With 10 distinct keys, after **four complete passes**, how many key comparisons are still to come?",
+      "figure": null,
+      "options": [],
+      "answer": {
+        "value": 15,
+        "tol": 0
+      },
+      "traps": [
+        {
+          "value": 30,
+          "why": "Counted the comparisons already used."
+        },
+        {
+          "value": 45,
+          "why": "Counted the whole run."
+        },
+        {
+          "value": 21,
+          "why": "Included the just-completed fourth pass a second time."
+        }
+      ],
+      "solution": "1. Four slots have been fixed; six keys remain.\n2. Remaining scans cost 5 + 4 + 3 + 2 + 1 = 15.\n\n**With less work**\n\n1. Ignore the finished slots.\n2. Every pair among the six remaining positions accounts for one comparison: choose 2 from 6."
+    },
+    {
+      "id": "dsa-sort-props-13",
+      "skill": "dsa.sort-props",
+      "type": "MSQ",
+      "marks": 2,
+      "level": 2,
+      "source": "Newest method · Original · binary search × insertion · CSE 2003 Q22 pattern",
+      "stem": "Array insertion sort uses binary search to locate each key in the sorted prefix, **after all equals**, then shifts larger keys right one slot. Which statements are true?",
+      "figure": null,
+      "options": [
+        {
+          "text": "Over the whole run it uses at most O(n log n) key comparisons.",
+          "correct": true,
+          "why": "Each of fewer than n searches uses O(log n) comparisons."
+        },
+        {
+          "text": "On reversed distinct keys it shifts only O(n log n) items in total.",
+          "correct": false,
+          "why": "Search saves comparisons, not the space that must be opened for the key."
+        },
+        {
+          "text": "Equal keys retain their original order.",
+          "correct": true,
+          "why": "Inserting after equals never moves the newer equal key ahead of an older one."
+        },
+        {
+          "text": "Its worst-case running time on an array is O(n log n).",
+          "correct": false,
+          "why": "A reverse-sorted input still requires quadratic shifts."
+        }
+      ],
+      "answer": null,
+      "traps": [],
+      "solution": "1. Each search costs at most O(log n) comparisons.\n2. In reverse order, insertion still shifts 1 + 2 + … + (n−1) keys.\n3. Ties stay in order because insertion is after existing equals.\n\n**With less work**\n\n1. Finding the seat and making room for it are different jobs.\n2. Try the smallest key arriving last: even a perfect search cannot skip the shifts."
+    },
+    {
+      "id": "dsa-sort-props-14",
+      "skill": "dsa.sort-props",
+      "type": "MCQ",
+      "marks": 2,
+      "level": 2,
+      "source": "Newest method · Original · inversion bound · CSE 2003 Q62 pattern",
+      "stem": "A data logger appends one new record to an already ascending array of n−1 distinct keys. Which is the tight **worst-case** running time to sort the resulting array using ordinary linear-search insertion sort?",
+      "figure": null,
+      "options": [
+        {
+          "text": "Θ(1)",
+          "correct": false,
+          "why": "Even an already sorted array is checked by the standard full sort."
+        },
+        {
+          "text": "Θ(n)",
+          "correct": true,
+          "why": "Only pairs involving the final item can be inverted; there are at most n−1."
+        },
+        {
+          "text": "Θ(n log n)",
+          "correct": false,
+          "why": "The algorithm does not divide this array into halves."
+        },
+        {
+          "text": "Θ(n²)",
+          "correct": false,
+          "why": "The promise rules out a fully reversed input: only one key can travel far."
+        }
+      ],
+      "answer": null,
+      "traps": [],
+      "solution": "1. The first n−1 keys need a linear scan with no shifts.\n2. The appended item can shift at most n−1 places. Total Θ(n).\n\n**With less work**\n\n1. Cover the final item: the rest has zero inversions.\n2. Uncovering one item adds at most n−1 inversions; insertion costs Θ(n + inversions)."
+    },
+    {
+      "id": "dsa-sort-mix-01",
+      "skill": "dsa.sort-mix",
+      "type": "NAT",
+      "marks": 1,
+      "level": 1,
+      "source": "Newest method · Original · sorting × expectation · CSE 2003 Q61 pattern",
+      "stem": "Six distinct keys are arranged in a uniformly random order. What is the expected number of **adjacent swaps** performed by ascending bubble sort? Enter the mean, not the worst case.",
+      "figure": null,
+      "options": [],
+      "answer": {
+        "value": 7.5,
+        "tol": 0.0001
+      },
+      "traps": [
+        {
+          "value": 15,
+          "why": "Every pair is reversed only on the worst input."
+        },
+        {
+          "value": 5,
+          "why": "Used the maximum number of outer passes."
+        },
+        {
+          "value": 3,
+          "why": "Halved the number of keys instead of the number of pairs."
+        }
+      ],
+      "solution": "1. Six keys form 15 unordered pairs.\n2. Each pair is inverted with probability one half. Sum their expected contributions: 15/2.\n\n**With less work**\n\n1. Reverse any shuffle: its swaps plus the original swaps equal 15.\n2. These two shuffles are equally likely, so average the pair."
+    },
+    {
+      "id": "dsa-sort-mix-02",
+      "skill": "dsa.sort-mix",
+      "type": "NAT",
+      "marks": 2,
+      "level": 2,
+      "source": "Newest method · Original · sorting × probability",
+      "stem": "The four keys 1, 2, 3 and 4 are uniformly shuffled. What is the probability that strict insertion sort makes **exactly one shift**? Enter a decimal.",
+      "figure": null,
+      "options": [],
+      "answer": {
+        "value": 0.125,
+        "tol": 0.0001
+      },
+      "traps": [
+        {
+          "value": 0.25,
+          "why": "Treated all four slots as possible adjacent boundaries."
+        },
+        {
+          "value": 0.5,
+          "why": "Used the reversal probability for one chosen pair."
+        },
+        {
+          "value": 3,
+          "why": "Gave the number of orders instead of a probability."
+        }
+      ],
+      "solution": "1. A single shift means one inversion. Undo it: the sorted array must be one adjacent swap away.\n2. The possible shuffles are 2134, 1324 and 1243.\n3. Three of 24 orders work: 0.125.\n\n**With less work**\n\n1. Start at 1234 and pick one of its three gaps to swap across.\n2. Each gap gives one distinct shuffle; divide by 4 factorial."
+    },
+    {
+      "id": "dsa-sort-mix-03",
+      "skill": "dsa.sort-mix",
+      "type": "NAT",
+      "marks": 2,
+      "level": 2,
+      "source": "Newest method · Original · sorting × combinatorics",
+      "stem": "How many permutations of 1, 2, 3 and 4 require exactly **two adjacent swaps** to sort in increasing order?",
+      "figure": null,
+      "options": [],
+      "answer": {
+        "value": 5,
+        "tol": 0
+      },
+      "traps": [
+        {
+          "value": 6,
+          "why": "Counted all pairs of positions in four slots."
+        },
+        {
+          "value": 3,
+          "why": "Counted shuffles one adjacent swap away."
+        },
+        {
+          "value": 24,
+          "why": "Counted every permutation, not just those with two inversions."
+        }
+      ],
+      "solution": "1. Place 4 in a permutation of 1,2,3. Putting it last, third or second adds 0, 1 or 2 inversions.\n2. The three-key orders with 2 inversions are 231 and 312; with 1 they are 132 and 213; with 0 only 123.\n3. So 2 + 2 + 1 = 5. Putting 4 first adds too many.\n\n**With less work**\n\n1. Start at 1234. Swap across two disjoint gaps: only 2143 results.\n2. Overlapping gaps lie in the first triple or the last triple. Each triple gives two orders, depending on which swap comes first.\n3. Total: one disjoint result plus four overlapping results."
+    },
+    {
+      "id": "dsa-sort-mix-04",
+      "skill": "dsa.sort-mix",
+      "type": "MCQ",
+      "marks": 1,
+      "level": 1,
+      "source": "Newest method · Original · sorting × linear algebra",
+      "stem": "Start with the 4×4 identity matrix, with rows labelled 1 to 4. Rearrange its rows into `[3, 1, 4, 2]` to obtain P. Each row swap flips the determinant sign. What is det(P)?",
+      "figure": null,
+      "options": [
+        {
+          "text": "3",
+          "correct": false,
+          "why": "Three is the adjacent swap count, not the determinant."
+        },
+        {
+          "text": "0",
+          "correct": false,
+          "why": "The four distinct rows are still independent."
+        },
+        {
+          "text": "+1",
+          "correct": false,
+          "why": "An odd number of swaps reverses, rather than preserves, the original sign."
+        },
+        {
+          "text": "−1",
+          "correct": true,
+          "why": "The labels have three inversions, so sorting back to the identity takes an odd number of row swaps."
+        }
+      ],
+      "answer": null,
+      "traps": [],
+      "solution": "1. The backwards pairs are (3,1), (3,2) and (4,2).\n2. Three adjacent row swaps restore the identity, whose determinant is +1.\n3. Undo three sign flips: det(P) = −1.\n\n**With less work**\n\n1. Only parity matters. Cross 3 past 1 and 2: two flips cancel.\n2. One crossing remains, 4 past 2, so the sign is negative."
+    },
+    {
+      "id": "dsa-sort-mix-05",
+      "skill": "dsa.sort-mix",
+      "type": "MCQ",
+      "marks": 2,
+      "level": 2,
+      "source": "Newest method · Original · sorting × Python records",
+      "stem": "Python’s `sorted` is stable. Each tuple is `(team, score, tag)`. Start with `[(2,1,\"p\"),(1,2,\"q\"),(2,2,\"r\"),(1,2,\"s\")]`. First sort by score descending. Then sort that result by team ascending. In what order do the tags appear?",
+      "figure": null,
+      "options": [
+        {
+          "text": "p, q, r, s",
+          "correct": false,
+          "why": "This is the original order; the final sort must put team 1 first."
+        },
+        {
+          "text": "q, r, s, p",
+          "correct": false,
+          "why": "This stops after sorting by score and ignores the team pass."
+        },
+        {
+          "text": "q, s, r, p",
+          "correct": true,
+          "why": "Team 1 keeps q then s; inside team 2 the previous score sort placed r before p."
+        },
+        {
+          "text": "s, q, r, p",
+          "correct": false,
+          "why": "Descending score does not reverse records whose scores tie."
+        }
+      ],
+      "answer": null,
+      "traps": [],
+      "solution": "1. After the score sort the tags are q,r,s,p. The three score-2 records keep their input order.\n2. The stable team sort groups q,s before r,p without changing order inside either group.\n\n**With less work**\n\n1. Read the last sort first: team 1 must lead.\n2. Within each team use descending score, then input order for ties."
+    },
+    {
+      "id": "dsa-sort-mix-06",
+      "skill": "dsa.sort-mix",
+      "type": "NAT",
+      "marks": 1,
+      "level": 1,
+      "source": "Newest method · Original · sorting × inequalities",
+      "stem": "A device has a budget of **200 key comparisons** for one standard selection sort. The full remaining suffix is scanned on every pass. What is the largest array length it can always sort within budget?",
+      "figure": null,
+      "options": [],
+      "answer": {
+        "value": 20,
+        "tol": 0
+      },
+      "traps": [
+        {
+          "value": 19,
+          "why": "Stopped one length before exhausting the budget."
+        },
+        {
+          "value": 21,
+          "why": "Rounded up even though that length needs more than 200 comparisons."
+        },
+        {
+          "value": 200,
+          "why": "Treated the cost as one comparison per key."
+        }
+      ],
+      "solution": "1. The cost is n(n−1)/2. Require n(n−1) ≤ 400.\n2. 20×19 = 380 fits; 21×20 = 420 does not.\n\n**With less work**\n\n1. Double the budget.\n2. Bracket 400 between consecutive products near 20 squared. Choose the last length that fits."
+    },
+    {
+      "id": "dsa-sort-mix-07",
+      "skill": "dsa.sort-mix",
+      "type": "NAT",
+      "marks": 1,
+      "level": 1,
+      "source": "Newest method · Original · sorting × statistics",
+      "stem": "There are nine distinct measurements. Run just enough standard minimum-first selection passes to **guarantee that the median is in its final slot**, whatever the starting order. How many key comparisons do those passes perform?",
+      "figure": null,
+      "options": [],
+      "answer": {
+        "value": 30,
+        "tol": 0
+      },
+      "traps": [
+        {
+          "value": 5,
+          "why": "Gave the median position or number of passes."
+        },
+        {
+          "value": 36,
+          "why": "Sorted the entire array."
+        },
+        {
+          "value": 26,
+          "why": "Stopped after four passes; the median is not yet guaranteed to be fixed."
+        }
+      ],
+      "solution": "1. The median is the fifth smallest. Five passes place the first five keys.\n2. The five scans need 8 + 7 + 6 + 5 + 4 comparisons.\n\n**With less work**\n\n1. Pair the first and last scan lengths: their average is 6.\n2. Five scans at average 6 cost 30 comparisons."
+    },
+    {
+      "id": "dsa-sort-mix-08",
+      "skill": "dsa.sort-mix",
+      "type": "NAT",
+      "marks": 2,
+      "level": 2,
+      "source": "Newest method · Original · sorting × binary search",
+      "stem": "A table of 16 distinct keys must handle q searches. Plan L budgets 16 comparisons per linear search. Plan B pays once for full selection sort, then budgets 5 comparisons per binary search. What is the **smallest integer q** for which B has a strictly smaller total budget?",
+      "figure": null,
+      "options": [],
+      "answer": {
+        "value": 11,
+        "tol": 0
+      },
+      "traps": [
+        {
+          "value": 10,
+          "why": "Rounded the break-even value down despite the strict inequality."
+        },
+        {
+          "value": 24,
+          "why": "Divided setup cost by the binary-search budget rather than by the per-query saving."
+        },
+        {
+          "value": 120,
+          "why": "Reported the one-time sort cost rather than the number of searches."
+        }
+      ],
+      "solution": "1. L costs 16q. B costs 16×15/2 + 5q = 120 + 5q.\n2. Require 120 < 11q. Ten queries save 110; eleven save 121.\n\n**With less work**\n\n1. Each query pays back 16−5 = 11 comparisons.\n2. Count how many such savings first exceed the 120 paid up front."
+    }
+  ]
+}

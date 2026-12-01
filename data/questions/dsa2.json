@@ -139,7 +139,7 @@
    ],
    "answer": null,
    "traps": [],
-   "solution": "1. Pass 1 (i = 0): minimum of the whole array is 4 at index 7; swap with 29 -> `[4, 13, 41, 7, 36, 18, 52, 29]`.\n2. Pass 2 (i = 1): minimum of a[1:] is 7 at index 3; swap with 13 -> `[4, 7, 41, 13, 36, 18, 52, 29]`."
+   "solution": "1. Pass 1 (i = 0): minimum of the whole array is 4 at index 7; swap with 29 -> `[4, 13, 41, 7, 36, 18, 52, 29]`.\n2. Pass 2 (i = 1): minimum of a[1:] is 7 at index 3; swap with 13 -> `[4, 7, 41, 13, 36, 18, 52, 29]`.\n\n**With less work**\n\n1. Circle only 4 and 7, the two smallest.\n2. Swap them into slots 1 and 2; leave every other card alone unless displaced."
   },
   {
    "id": "dsa-sort-passes-02",
@@ -177,7 +177,7 @@
    ],
    "answer": null,
    "traps": [],
-   "solution": "1. i = 1: insert 13 -> `[13, 29, 41, ...]`.\n2. i = 2: 41 stays.\n3. i = 3: 7 shifts 41, 29, 13 right -> `[7, 13, 29, 41, 36, 18, 52, 4]`.\n4. Only a[:4] is sorted; a[4:] is unchanged."
+   "solution": "1. i = 1: insert 13 -> `[13, 29, 41, ...]`.\n2. i = 2: 41 stays.\n3. i = 3: 7 shifts 41, 29, 13 right -> `[7, 13, 29, 41, 36, 18, 52, 4]`.\n4. Only a[:4] is sorted; a[4:] is unchanged.\n\n**With less work**\n\n1. After three insertions, only four input cards have been read.\n2. Sort those four at once: 7,13,29,41. Copy the tail."
   },
   {
    "id": "dsa-sort-passes-03",
@@ -214,7 +214,7 @@
    ],
    "answer": null,
    "traps": [],
-   "solution": "1. Selection: pass 1 -> `[9, 12, 55, 21, 38, 47]`; pass 2 picks 12 at its own index (self-swap), array unchanged.\n2. Insertion: pass 1 -> `[12, 38, 55, ...]`; pass 2 inserts 55, no move.\n3. Bubble: sweep 1 -> `[12, 38, 21, 9, 47, 55]`; sweep 2 -> `[12, 21, 9, 38, 47, 55]`."
+   "solution": "1. Selection: pass 1 -> `[9, 12, 55, 21, 38, 47]`; pass 2 picks 12 at its own index (self-swap), array unchanged.\n2. Insertion: pass 1 -> `[12, 38, 55, ...]`; pass 2 inserts 55, no move.\n3. Bubble: sweep 1 -> `[12, 38, 21, 9, 47, 55]`; sweep 2 -> `[12, 21, 9, 38, 47, 55]`.\n\n**With less work**\n\n1. Selection swaps 9 to the front; 12 already occupies the next slot. Insertion just sorts 38,12,55.\n2. For bubble the result must end in 47,55. A snapshot from pass one does not qualify."
   },
   {
    "id": "dsa-sort-passes-04",
@@ -252,7 +252,7 @@
      "trap": "C9"
     }
    ],
-   "solution": "1. 3 starts at position 6.\n2. In each pass the item just left of 3 is larger and is carried past it, so 3 moves left exactly one slot per pass.\n3. After 3 passes: `[8, 14, 3, 19, 22, 26, 31, 40]`, position 3."
+   "solution": "1. 3 starts at position 6.\n2. In each pass the item just left of 3 is larger and is carried past it, so 3 moves left exactly one slot per pass.\n3. After 3 passes: `[8, 14, 3, 19, 22, 26, 31, 40]`, position 3.\n\n**With less work**\n\n1. Follow only 3, the minimum. It starts in slot 6.\n2. One left-to-right sweep moves it one slot left. Subtract three slots."
   },
   {
    "id": "dsa-sort-passes-05",
@@ -290,7 +290,7 @@
    ],
    "answer": null,
    "traps": [],
-   "solution": "1. Insertion after 2 passes: `[6, 9, ...]` then 2 goes to the front -> `[2, 6, 9, 8, 1, 7]`.\n2. Selection after 2 passes: `[1, 2, 9, 8, 6, 7]`.\n3. Bubble after 2 passes: `[2, 6, 1, 7, 8, 9]`."
+   "solution": "1. Insertion after 2 passes: `[6, 9, ...]` then 2 goes to the front -> `[2, 6, 9, 8, 1, 7]`.\n2. Selection after 2 passes: `[1, 2, 9, 8, 6, 7]`.\n3. Bubble after 2 passes: `[2, 6, 1, 7, 8, 9]`.\n\n**With less work**\n\n1. 1 is not at the front and 9 is not at the back. Rule out selection and bubble.\n2. Sort just 6,9,2. The untouched tail confirms insertion."
   },
   {
    "id": "dsa-sort-passes-06",
@@ -328,7 +328,7 @@
    ],
    "answer": null,
    "traps": [],
-   "solution": "1. Pass 1 (last = 6): max 50 at index 5; swap with a[6] = 11 -> `[17, 42, 8, 33, 25, 11, 50]`.\n2. Pass 2 (last = 5): max of a[:6] is 42 at index 1; swap with a[5] = 11 -> `[17, 11, 8, 33, 25, 42, 50]`."
+   "solution": "1. Pass 1 (last = 6): max 50 at index 5; swap with a[6] = 11 -> `[17, 42, 8, 33, 25, 11, 50]`.\n2. Pass 2 (last = 5): max of a[:6] is 42 at index 1; swap with a[5] = 11 -> `[17, 11, 8, 33, 25, 42, 50]`.\n\n**With less work**\n\n1. Read the code direction: it parks maxima on the right.\n2. Move 50 into the last slot, then 42 into the next-to-last slot. Track only the displaced 11."
   },
   {
    "id": "dsa-sort-swaps-01",
@@ -361,7 +361,7 @@
      "trap": "C6"
     }
    ],
-   "solution": "1. Each adjacent swap removes exactly one inversion, so swaps = inversions.\n2. Inversions: 7 -> {3, 1, 5, 2} = 4, 3 -> {1, 2} = 2, 9 -> {1, 5, 2} = 3, 1 -> 0, 5 -> {2} = 1.\n3. Total 10."
+   "solution": "1. Each adjacent swap removes exactly one inversion, so swaps = inversions.\n2. Inversions: 7 -> {3, 1, 5, 2} = 4, 3 -> {1, 2} = 2, 9 -> {1, 5, 2} = 3, 1 -> 0, 5 -> {2} = 1.\n3. Total 10.\n\n**With less work**\n\n1. Use each smaller key as it arrives; count the larger keys already on its left.\n2. The contributions for 3,9,1,5,2 are 1,0,3,2,4. Add instead of tracing swaps."
   },
   {
    "id": "dsa-sort-swaps-02",
@@ -394,7 +394,7 @@
      "trap": "C2"
     }
    ],
-   "solution": "1. i=0: min 9 -> swap with 44: `[9, 17, 62, 44, 30, 51, 26]`.\n2. i=1: 17 already minimal (self-swap).\n3. i=2: 26 <-> 62; i=3: 30 <-> 44 -> `[9, 17, 26, 30, 44, 51, 62]`.\n4. i=4, 5: self-swaps. Real swaps = 3."
+   "solution": "1. i=0: min 9 -> swap with 44: `[9, 17, 62, 44, 30, 51, 26]`.\n2. i=1: 17 already minimal (self-swap).\n3. i=2: 26 <-> 62; i=3: 30 <-> 44 -> `[9, 17, 26, 30, 44, 51, 62]`.\n4. i=4, 5: self-swaps. Real swaps = 3.\n\n**With less work**\n\n1. Skip any slot that already has its final value.\n2. Track only the moved minima: 9, then 26, then 30. The remaining suffix is sorted."
   },
   {
    "id": "dsa-sort-swaps-03",
@@ -427,7 +427,7 @@
      "trap": "C3"
     }
    ],
-   "solution": "1. Shifts = inversions = 8.\n2. Passes for 18, 15, 9 stop on a failing `a[j] > key`: +3.\n3. Passes for 5 and 3 run off the front: no extra comparison.\n4. Total 8 + 3 = 11."
+   "solution": "1. Shifts = inversions = 8.\n2. Passes for 18, 15, 9 stop on a failing `a[j] > key`: +3.\n3. Passes for 5 and 3 run off the front: no extra comparison.\n4. Total 8 + 3 = 11.\n\n**With less work**\n\n1. Count the eight inverted pairs. Each costs one successful test.\n2. Of the five new keys, only 5 and 3 are new minima. The other three add a failed test."
   },
   {
    "id": "dsa-sort-swaps-04",
@@ -464,7 +464,7 @@
    ],
    "answer": null,
    "traps": [],
-   "solution": "1. Adjacent exchange removes one inversion -> bubble swaps = insertion shifts = inversions.\n2. Selection: n - 1 passes, one swap statement each; comparisons fixed at n(n-1)/2.\n3. Insertion comparisons = inversions + (number of passes that stop before index 0) <= inversions + n - 1."
+   "solution": "1. Adjacent exchange removes one inversion -> bubble swaps = insertion shifts = inversions.\n2. Selection: n - 1 passes, one swap statement each; comparisons fixed at n(n-1)/2.\n3. Insertion comparisons = inversions + (number of passes that stop before index 0) <= inversions + n - 1.\n\n**With less work**\n\n1. Bubble and insertion repair the same backwards pairs. Selection makes at most one exchange per pass but scans the whole suffix.\n2. Test the word “exactly” on [2,1]: insertion reaches the front without a failed key comparison."
   },
   {
    "id": "dsa-sort-swaps-05",
@@ -497,7 +497,7 @@
      "trap": "C6"
     }
    ],
-   "solution": "1. Shifts = inversions.\n2. 1 is passed by 2, 4, 6, 8 (4); 3 by 4, 6, 8 (3); 5 by 6, 8 (2); 7 by 8 (1).\n3. Total 10."
+   "solution": "1. Shifts = inversions.\n2. 1 is passed by 2, 4, 6, 8 (4); 3 by 4, 6, 8 (3); 5 by 6, 8 (2); 7 by 8 (1).\n3. Total 10.\n\n**With less work**\n\n1. The evens are sorted and the odds are sorted. Count only cross-group pairs.\n2. The odd keys need to pass 4,3,2,1 larger evens respectively."
   },
   {
    "id": "dsa-sort-swaps-06",
@@ -530,7 +530,7 @@
      "trap": "C9"
     }
    ],
-   "solution": "1. Pass 0 (7 comparisons) swaps 5 times and leaves `[1, 2, ..., 8]`.\n2. Pass 1 (6 comparisons) makes no swap, so the loop breaks.\n3. Total 7 + 6 = 13."
+   "solution": "1. Pass 0 (7 comparisons) swaps 5 times and leaves `[1, 2, ..., 8]`.\n2. Pass 1 (6 comparisons) makes no swap, so the loop breaks.\n3. Total 7 + 6 = 13.\n\n**With less work**\n\n1. One sweep repairs each short local group: 3,1,2 and 6,4,5 and 8,7.\n2. The flag still needs a clean sweep. Count the first two scan lengths: 7 and 6."
   },
   {
    "id": "dsa-sort-props-01",
@@ -567,7 +567,7 @@
    ],
    "answer": null,
    "traps": [],
-   "solution": "1. Stability depends on whether equal keys can cross.\n2. Strict comparisons in insertion and bubble sort never move an item past an equal one.\n3. Selection's swap and the `>=` variant both can."
+   "solution": "1. Stability depends on whether equal keys can cross.\n2. Strict comparisons in insertion and bubble sort never move an item past an equal one.\n3. Selection's swap and the `>=` variant both can.\n\n**With less work**\n\n1. Imagine two equal cards marked a and b. Could b cross a?\n2. A strict adjacent test or strict shift keeps their order; a long jump or a swap on equality may not."
   },
   {
    "id": "dsa-sort-props-02",
@@ -605,7 +605,7 @@
    ],
    "answer": null,
    "traps": [],
-   "solution": "1. i=0: min (1,q) at 1 -> swap with (3,p): `(1,q),(3,p),(3,r),(2,s),(1,t)`.\n2. i=1: min (1,t) at 4 -> `(1,q),(1,t),(3,r),(2,s),(3,p)`.\n3. i=2: min (2,s) -> `(1,q),(1,t),(2,s),(3,r),(3,p)`.\n4. i=3: (3,r) is the first 3, self-swap. The 3s are now in reverse input order."
+   "solution": "1. i=0: min (1,q) at 1 -> swap with (3,p): `(1,q),(3,p),(3,r),(2,s),(1,t)`.\n2. i=1: min (1,t) at 4 -> `(1,q),(1,t),(3,r),(2,s),(3,p)`.\n3. i=2: min (2,s) -> `(1,q),(1,t),(2,s),(3,r),(3,p)`.\n4. i=3: (3,r) is the first 3, self-swap. The 3s are now in reverse input order.\n\n**With less work**\n\n1. The keys in the result are fixed; track only tags that tie.\n2. When (1,t) goes into slot 2, it sends (3,p) behind (3,r). The first-minimum rule keeps q before t."
   },
   {
    "id": "dsa-sort-props-03",
@@ -643,7 +643,7 @@
    ],
    "answer": null,
    "traps": [],
-   "solution": "1. Insertion sort costs Θ(n + inversions); sorted input has 0 inversions.\n2. Selection and flagless bubble sort do Θ(n²) work on every input."
+   "solution": "1. Insertion sort costs Θ(n + inversions); sorted input has 0 inversions.\n2. Selection and flagless bubble sort do Θ(n²) work on every input.\n\n**With less work**\n\n1. On sorted input no key needs to move. Ask which algorithm stops checking after one neighbour.\n2. Insertion does. A full suffix scan or a bubble loop without a flag still runs."
   },
   {
    "id": "dsa-sort-props-04",
@@ -676,7 +676,7 @@
      "trap": "C6"
     }
    ],
-   "solution": "1. Pass i (i = 1..11) shifts the key past all i earlier items; it reaches index 0, so there is no failing comparison.\n2. Total = 1 + 2 + ... + 11 = 66."
+   "solution": "1. Pass i (i = 1..11) shifts the key past all i earlier items; it reaches index 0, so there is no failing comparison.\n2. Total = 1 + 2 + ... + 11 = 66.\n\n**With less work**\n\n1. Every earlier card is larger than every newly inserted key.\n2. Each pair is compared once. Choose two from twelve; there is no extra failed test."
   },
   {
    "id": "dsa-sort-props-05",
@@ -713,7 +713,7 @@
    ],
    "answer": null,
    "traps": [],
-   "solution": "1. Insertion: comparisons <= I + n - 1 = O(n).\n2. Selection: fixed n(n-1)/2.\n3. Early-exit bubble needs as many passes as the farthest leftward move, which can be n - 1 with few inversions."
+   "solution": "1. Insertion: comparisons <= I + n - 1 = O(n).\n2. Selection: fixed n(n-1)/2.\n3. Early-exit bubble needs as many passes as the farthest leftward move, which can be n - 1 with few inversions.\n\n**With less work**\n\n1. Few inversions directly limit insertion shifts; they do not shorten selection scans.\n2. Try [2,3,…,n,1]: few inverted pairs, but bubble must move 1 left one slot per sweep."
   },
   {
    "id": "dsa-sort-props-06",
@@ -751,7 +751,7 @@
    ],
    "answer": null,
    "traps": [],
-   "solution": "1. A: pass 1 moves 8 from index 0 to index 7, array sorted; pass 2 has no swaps -> break. 2 passes.\n2. B: 1 starts at index 7 and moves left one slot per pass, reaching index 0 after pass 7.\n3. The outer loop stops at n - 1 = 7 passes anyway."
+   "solution": "1. A: pass 1 moves 8 from index 0 to index 7, array sorted; pass 2 has no swaps -> break. 2 passes.\n2. B: 1 starts at index 7 and moves left one slot per pass, reaching index 0 after pass 7.\n3. The outer loop stops at n - 1 = 7 passes anyway.\n\n**With less work**\n\n1. Watch the outlier: 8 can travel right all at once, but 1 travels left only one slot per sweep.\n2. A needs one sweep plus a clean check. B needs seven sweeps and hits the loop limit."
   },
   {
    "id": "dsa-sort-merge-01",
