@@ -23,11 +23,17 @@ The token stays in that browser's localStorage. Progress is an append-only event
 
 Question banks are in `data/questions/*.json` and theory notes are in `data/theory/*.md`. See `CONTENT_SPEC.md` for the format. All questions are original and written in the GATE pattern. No official paper or book text is included, and DA 2026 is never used as a model.
 
-Check the banks with:
+The app loads `data/catalog.json` (skill metadata, question IDs and lesson titles) at startup. It fetches question bodies, hints and lesson text when needed. Mocks load their paper before the timer starts. `data/recall.json` contains only the recall sections.
+
+After editing content, regenerate the two derived JSON files and stamp the versioned browser cache URLs. Commit the generated files with their sources:
 
 ```bash
+python -I tools/bump_version.py
 python -I tools/validate.py
+python -I tools/build_catalog.py --check
 ```
+
+`node tools/check_loading.mjs` (Node 22+) checks lazy loading, retry and grading against the question banks.
 
 ## Run locally
 

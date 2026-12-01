@@ -1,12 +1,12 @@
-import { cfg, setCfg, onChange, sync, syncState, testConnection, exportJson, importJson } from './store.js?v=202612011502';
+import { cfg, setCfg, onChange, sync, syncState, testConnection, exportJson, importJson } from './store.js?v=202612011521';
 import {
-  content, loadContent, derive, dueCards, planStatus, newSession, loadSession, saveSession, nextItem, submit,
+  content, loadContent, loadQuestions, loadHints, loadRecall, derive, dueCards, planStatus, newSession, loadSession, saveSession, nextItem, submit,
   endSession, sessionCounts, targets, timeUp, skillStats, today, addDays, INTERVALS, MASTERED_AFTER, HOLD_DAYS, TRAP_CLASSES,
   TARGET, target72, focusSkills, dayStatus, PARTS, getOrder, setOrder, sessionAttempts, natHint, topicShort, dayCarry, grade, dataUrl, partHasItem,
   reviewLeft, reviewQuota, REVIEW_CARDS, REVIEW_CARDS_BACKLOG, REVIEW_CARDS_FALLBACK, BACKLOG, isLeech, LEECH_FAILS, RELEARN_PER_DAY,
-} from './engine.js?v=202612011502';
-import { md, typeset, esc, fmtDate, pct } from './render.js?v=202612011502';
-import { loadMock, startMock, showExam, viewMockResult, mockShare, MOCK_MIN } from './mock.js?v=202612011502';
+} from './engine.js?v=202612011521';
+import { md, typeset, esc, fmtDate, pct } from './render.js?v=202612011521';
+import { loadMock, startMock, showExam, viewMockResult, mockShare, MOCK_MIN } from './mock.js?v=202612011521';
 
 const main = document.getElementById('main');
 const IDLE_MS = 5 * 60000;
@@ -43,7 +43,10 @@ function route() {
   const views = {
     today: viewToday, day: (a) => viewDay(Number(a)), days: viewDays, attempt: viewAttempt,
     revision: viewRevision, theory: viewTheory, recall: viewRecall, progress: viewProgress, settings: viewSettings,
-    mock: viewMockResult,
+    mock: (sid) => {
+      const ids = derive().mocks.find(m => m.sid === sid)?.qids || [];
+      return withQuestions(ids.map(id => content.questions[id]).filter(Boolean), () => viewMockResult(sid));
+    },
   };
   main.scrollTo(0, 0);
   window.scrollTo(0, 0);
@@ -61,6 +64,7 @@ function renderSync() {
 }
 
 // Sidebar counts, upcoming days, exam countdown and the header timer.
+let lastDayRows = '';
 function renderChrome() {
   if (!content.plan) return;
   const state = derive();
@@ -75,7 +79,8 @@ function renderChrome() {
   const nav = document.getElementById('weeknav');
   const viewing = (location.hash.match(/^#\/day\/(\d+)/) || [])[1];
   const firstRender = !nav.dataset.ready;
-  nav.innerHTML = content.plan.days.map((d) => dayRow(state, d, ps, viewing)).join('');
+  const rows = content.plan.days.map((d) => dayRow(state, d, ps, viewing)).join('');
+  if (rows !== lastDayRows) { nav.innerHTML = rows; lastDayRows = rows; }
   nav.dataset.ready = '1';
   if (firstRender) {
     const cur = nav.querySelector('.week.current');
@@ -117,6 +122,21 @@ function renderTimer() {
 function set(html) {
   main.innerHTML = html;
   typeset(main);
+}
+
+function loadError(retry = route) {
+  set('<section class="card"><p>Content load nahi hua. Internet check karke dobara try karo.</p><button id="retryload">Dobara load karo</button></section>');
+  document.getElementById('retryload').onclick = retry;
+}
+
+// Load the selected bank(s) before rendering or grading; navigation wins over a late response.
+async function withQuestions(qs, render) {
+  if (qs.every(q => q?.stem)) return render();
+  const tok = viewToken;
+  set('<section class="card"><p class="muted">Sawaal load ho rahe hain…</p></section>');
+  try { await loadQuestions(qs); }
+  catch { if (tok === viewToken) loadError(); return; }
+  if (tok === viewToken) render();
 }
 
 // ---------- today ----------
@@ -196,7 +216,6 @@ function viewDay(n) {
     ${isCur ? focusCard(state) : ''}
     ${dayAttempts(state, n)}
   `);
-  fillTitles(main);
   bindOrder();
   const start = document.getElementById('start');
   start.onclick = () => startSession(day, { reattempt });
@@ -333,20 +352,9 @@ function learnCard(day, st) {
         ? 'Jo topic kamzor lage, uska detailed lesson phir se padho.'
         : 'Topic naya hai ya theory yaad nahi? Pehle detailed lesson padho (~30 min, picture + solved examples), phir session shuru karo. Session ke beech bhi har sawaal pe lesson ka link milega.'}</p>
       ${day.day === 32 ? '<p><a class="button" href="#/theory/dsa-sorting/newest">Newest algo · Four algos for sorting questions</a></p>' : ''}
-      <ul class="links">${ids.map((id) => `<li><a href="#/theory/${esc(id)}" data-title="${esc(id)}">${esc(id)}</a>
+      <ul class="links">${ids.map((id) => `<li><a href="#/theory/${esc(id)}" data-title="${esc(id)}">${esc(content.docs[id]?.title || id)}</a>
         <span class="muted small"><a href="#/theory/${esc(id)}/short">short note</a></span></li>`).join('')}</ul>
     </section>`;
-}
-
-// Fill lesson titles once the notes are fetched (cached after the first time).
-async function fillTitles(root) {
-  const tok = viewToken;
-  for (const a of root.querySelectorAll('[data-title]')) {
-    const id = a.dataset.title;
-    const text = (await getDoc('learn', id)) || (await getDoc('theory', id));
-    if (tok !== viewToken) return;
-    a.textContent = noteTitle(id, text);
-  }
 }
 
 function startSession(day, opts = {}) {
@@ -619,6 +627,14 @@ function renderSession(state) {
     saveSession(session);
   }
   if (!current) return renderEnd(state);
+  if (!current.q.stem) {
+    const item = current;
+    return withQuestions([item.q], () => {
+      if (item !== current) return;
+      item.shownAt = Date.now();
+      renderSession(derive());
+    });
+  }
   const counts = sessionCounts(session, state);
   const t = targets(session, counts);
   const q = current.q;
@@ -715,7 +731,6 @@ function renderSession(state) {
   let steps = hintSteps(q, skill);
   const hintBtn = document.getElementById('hintbtn');
   const showHints = () => {
-    if (q.hints && !steps[0].startsWith('<b>Kya notice')) steps = hintSteps(q, skill); // question hints arrived late
     const n = current.hints || 0;
     document.getElementById('hints').innerHTML = steps.slice(0, n).map((h) => `<li>${h}</li>`).join('');
     typeset(document.getElementById('hints'));
@@ -723,20 +738,29 @@ function renderSession(state) {
     hintBtn.classList.remove('nudge');
     hintBtn.textContent = n ? '💡 Ek aur ishara' : '💡 Atak gaye? Ek ishara lo';
   };
-  hintBtn.onclick = () => {
-    current.hints = Math.min(steps.length, (current.hints || 0) + 1);
-    if (session.cur) session.cur.hints = current.hints;
-    saveSession(session);
+  const forQ = current;
+  let prepared = false;
+  const reveal = async (advance) => {
+    hintBtn.disabled = true;
+    if (!prepared) {
+      hintBtn.textContent = 'Ishara load ho raha hai…';
+      try { if (!q.hints) await loadHints(q); } catch { /* offline: use the generic hints */ }
+      if (!hintBtn.isConnected || current !== forQ || feedback) return;
+      const formula = q.hints ? '' : await formulaFor(q, skill);
+      if (!hintBtn.isConnected || current !== forQ || feedback) return;
+      steps = hintSteps(q, skill, formula);
+      prepared = true;
+    }
+    if (advance) {
+      current.hints = Math.min(steps.length, (current.hints || 0) + 1);
+      if (session.cur) session.cur.hints = current.hints;
+      saveSession(session);
+    }
+    hintBtn.disabled = false;
     showHints();
   };
-  if (current.hints) showHints();
-  // the formula step comes from the notes (cached after the first fetch)
-  const forQ = current;
-  if (!q.hints) formulaFor(q, skill).then((fh) => {
-    if (current !== forQ || feedback || !fh) return;
-    steps = hintSteps(q, skill, fh);
-    if (current.hints) showHints();
-  });
+  hintBtn.onclick = () => reveal(true);
+  if (current.hints) reveal(false);
 
   form.onsubmit = (ev) => {
     ev.preventDefault();
@@ -951,6 +975,7 @@ function viewAttempt(id) {
   const a = state.attempts.find((x) => x.id === id);
   const q = a && content.questions[a.qid];
   if (!q) return set('<section class="card"><h1>Attempt nahi mila</h1><a class="button" href="#/days">All days</a></section>');
+  if (!q.stem) return withQuestions([q], () => viewAttempt(id));
   const skill = content.skills[q.skill] || {};
   const siblings = state.attempts.filter((x) => (a.sid ? x.sid === a.sid : x.date === a.date && x.day === a.day));
   const i = siblings.findIndex((x) => x.id === id);
@@ -1023,7 +1048,8 @@ function viewDays() {
 // Full-mock day: the in-app paper (fresh mixed papers) or a score form (official PDFs).
 function renderMockDay(day, state, running) {
   const live = loadMock();
-  if (live && live.day === day.day) return showExam(live);
+  const openPaper = m => withQuestions(m.items.map(it => content.questions[it.qid]), () => showExam(m));
+  if (live && live.day === day.day) return openPaper(live);
   if (day.officialPaperYear) return renderMockForm(day, false);
   const past = state.mocks.filter((m) => m.day === day.day);
   const share = mockShare(day.day);
@@ -1054,7 +1080,7 @@ function renderMockDay(day, state, running) {
     <section class="card"><details><summary>Bahar ka paper diya? Score yahan likho</summary><div id="manualmock"></div></details></section>`);
   document.getElementById('mstart').onclick = () => {
     if (!confirm(`Mock shuru karein? ${MOCK_MIN} min ka timer turant chalega.`)) return;
-    showExam(startMock(day));
+    openPaper(startMock(day));
   };
   renderMockForm(day, true);
 }
@@ -1174,19 +1200,13 @@ function getDoc(kind, id) {
   // the promise is cached, so two renders at once share one download
   if (!docCache.has(key)) {
     docCache.set(key, fetch(dataUrl(`data/${key}.md`))
-      .then((r) => (r.ok ? r.text() : null)) // a missing lesson is remembered too
+      .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.text(); })
       .catch(() => {
         docCache.delete(key); // offline: try again next time
         return null;
       }));
   }
   return docCache.get(key);
-}
-
-const getNote = (id) => getDoc('theory', id);
-
-function noteTitle(id, text) {
-  return (text && (text.match(/^#\s+(.+)$/m) || [])[1]) || id;
 }
 
 function theoryTabs(id, hasLesson, on) {
@@ -1399,18 +1419,26 @@ function viewSteps(id, text, days) {
 async function viewNote(id, sub, tok) {
   set('<section class="card"><p class="muted">Loading…</p></section>');
   const newest = id === 'dsa-sorting' && sub === 'newest';
-  const [lesson, note, method] = await Promise.all([getDoc('learn', id), getDoc('theory', id), newest ? getDoc('newest', id) : null]);
+  const hasLesson = !!content.docs[id]?.lesson;
+  const showShort = !newest && (sub === 'short' || !hasLesson);
+  const steps = hasLesson && !sub;
+  const qid = sub?.startsWith('q=') ? decodeURIComponent(sub.slice(2)) : null;
+  const questions = steps ? Object.values(content.questions).filter(q => content.skills[q.skill]?.theory === id)
+    : qid && content.questions[qid] ? [content.questions[qid]] : [];
+  let text;
+  try {
+    [text] = await Promise.all([getDoc(newest ? 'newest' : showShort ? 'theory' : 'learn', id), loadQuestions(questions)]);
+  } catch { if (tok === viewToken) loadError(); return; }
   if (tok !== viewToken) return;
+  if (!text && content.docs[id]) return loadError();
   const entry = Object.values(theoryIndex()).map((l) => l.get(id)).find(Boolean);
   const days = entry ? [...entry.days].sort((a, b) => a - b) : [];
   // default view of a lesson: the step-by-step player (question first, theory in small pieces)
-  if (lesson && !sub) return viewSteps(id, lesson, days);
-  const showShort = sub === 'short' || !lesson;
-  const text = newest ? method : showShort ? note : lesson;
-  const tabs = theoryTabs(id, !!lesson, newest ? 'newest' : showShort ? 'short' : 'full');
+  if (steps) return viewSteps(id, text, days);
+  const tabs = theoryTabs(id, hasLesson, newest ? 'newest' : showShort ? 'short' : 'full');
   set(`<p><a href="#/theory">← Saari theory</a>${days.length ? ` · <span class="muted">Practice: ${days.map((d) => `<a href="#/day/${d}">Day ${d}</a>`).join(', ')}</span>` : ''}</p>
     ${tabs}
-    ${!lesson && note ? '<p class="banner">Is topic ka detailed lesson abhi nahi bana — short note neeche hai.</p>' : ''}
+    ${!hasLesson && text ? '<p class="banner">Is topic ka detailed lesson abhi nahi bana — short note neeche hai.</p>' : ''}
     <div class="jump chips" id="ljump" hidden></div>
     <article class="card prose ${showShort ? '' : 'lesson'}">${md(text || '# Nahi mila\nIs topic ki theory abhi nahi bani, ya internet nahi hai.')}</article>
     ${newest ? '<a class="button" href="#/day/32">Practise Day 32 →</a>' : !showShort ? `<p class="muted">Lesson ho gaya? <a href="#/theory/${esc(id)}/short">Short note</a> se revise karo${days.length ? `, phir <a href="#/day/${days[0]}">Day ${days[0]}</a> ke sawaal karo` : ''}.</p>` : ''}`);
@@ -1427,7 +1455,6 @@ async function viewNote(id, sub, tok) {
     };
   }
   // opened from a question: jump to the part of the lesson that question needs
-  const qid = sub && sub.startsWith('q=') ? decodeURIComponent(sub.slice(2)) : null;
   if (qid && !showShort) focusLessonPart(qid, jump);
 }
 
@@ -1568,16 +1595,12 @@ async function viewTheory(id, sub) {
   const tok = viewToken;
   if (id) return viewNote(id, sub, tok);
   const idx = theoryIndex();
-  const ids = Object.values(idx).flatMap((list) => [...list.keys()]);
-  set('<section class="card"><h1>Theory</h1><p class="muted">Loading…</p></section>');
-  const texts = Object.fromEntries(await Promise.all(ids.map(async (n) => [n, await getNote(n)])));
-  if (tok !== viewToken) return;
   set(`<section class="card"><h1>Theory</h1><p class="muted">Har topic ke teen roop: <b>Step-by-step</b> — ek baar me ek chhota step: pehle khud sawaal try karo, phir sirf wahi theory ka tukda, phir ek line me khud bolo · <b>Poora lesson</b> — sab ek page pe (picture, solved examples) · <b>Short note</b> — revision ke liye.</p>
       <input id="tsearch" class="search" type="search" placeholder="Topic dhoondo… (jaise eigen, SQL, Bayes)" aria-label="Theory search">
       <p id="tnone" class="muted" hidden>Kuch nahi mila. Doosra shabd try karo (jaise "rank", "join", "entropy").</p></section>` +
     Object.entries(idx).map(([area, list]) => `
       <section class="card tsec"><h2>${AREA_NAMES[area] || area}</h2><ul class="links">
-        ${[...list.values()].map((e) => `<li data-q="${esc((noteTitle(e.id, texts[e.id]) + ' ' + e.skills.join(' ')).toLowerCase())}"><a href="#/theory/${esc(e.id)}">${esc(noteTitle(e.id, texts[e.id]))}</a>
+         ${[...list.values()].map((e) => `<li data-q="${esc(((content.docs[e.id]?.title || e.id) + ' ' + e.skills.join(' ')).toLowerCase())}"><a href="#/theory/${esc(e.id)}">${esc(content.docs[e.id]?.title || e.id)}</a>
           <span class="muted small"><a href="#/theory/${esc(e.id)}/short">short note</a> · ${e.days.size ? 'Day ' + [...e.days].sort((a, b) => a - b).join(', ') + ' · ' : ''}${esc(e.skills.slice(0, 3).join(' · '))}${e.skills.length > 3 ? '…' : ''}</span></li>`).join('')}
       </ul></section>`).join(''));
   const box = document.getElementById('tsearch');
@@ -1603,26 +1626,22 @@ async function viewRecall() {
   const state = derive();
   const traps = Object.values(state.cards).filter((c) => !c.mastered)
     .map((c) => content.skills[c.skill]).filter((s) => s && s.check);
-  const ids = Object.values(idx).flatMap((list) => [...list.keys()]);
-  const texts = Object.fromEntries(await Promise.all(ids.map(async (n) => [n, await getNote(n)])));
+  let sections;
+  try { sections = await loadRecall(); } catch { if (tok === viewToken) loadError(); return; }
   if (tok !== viewToken) return;
-  const missing = ids.filter((n) => !texts[n]).length;
   const areas = Object.keys(idx);
   let html = `<section class="card"><h1>Recall sheet</h1><p class="muted">Har topic ki sabse zaroori lines, aur kahan se padhna hai. Exam se pehle roz ek baar.</p>
     <div class="chips jump">${traps.length ? '<button type="button" class="chip" data-jump="r-traps">Tumhare traps</button>' : ''}${areas.map((a) => `<button type="button" class="chip" data-jump="r-${a}">${AREA_NAMES[a] || a}</button>`).join('')}</div>
-    ${missing ? `<p class="banner warn">${missing} notes load nahi hue (internet?). Baaki neeche hain.</p>` : ''}</section>`;
+    </section>`;
   if (traps.length) {
     html += `<section class="card" id="r-traps"><h2>Tumhare active traps</h2><ul>${traps.map((s) => `<li><b>${esc(s.title)}:</b> ${md(s.check, true)} <a class="small" href="#/theory/${esc(s.theory)}">theory</a></li>`).join('')}</ul></section>`;
   }
   for (const [area, list] of Object.entries(idx)) {
     let block = '';
     for (const e of list.values()) {
-      const text = texts[e.id];
-      if (!text) continue;
-      const m = text.match(/##\s*Recall\s*\n([\s\S]*?)(\n##\s|$)/i);
-      if (!m) continue;
+      if (!sections[e.id]) continue;
       const days = [...e.days].sort((a, b) => a - b);
-      block += `<div class="recall"><h3><a href="#/theory/${esc(e.id)}">${esc(noteTitle(e.id, text))}</a>${days.length ? ` <span class="muted small">Day ${days.join(', ')}</span>` : ''}</h3>${md(m[1])}</div>`;
+      block += `<div class="recall"><h3><a href="#/theory/${esc(e.id)}">${esc(content.docs[e.id]?.title || e.id)}</a>${days.length ? ` <span class="muted small">Day ${days.join(', ')}</span>` : ''}</h3>${md(sections[e.id])}</div>`;
     }
     if (block) html += `<section class="card" id="r-${area}"><h2>${AREA_NAMES[area] || area}</h2>${block}</section>`;
   }
@@ -1895,7 +1914,7 @@ document.addEventListener('keydown', (e) => {
 
 ['click', 'keydown', 'touchstart', 'scroll'].forEach((t) => window.addEventListener(t, () => (lastInput = Date.now()), { passive: true }));
 setInterval(() => {
-  if (!session || session.ended || !current || document.visibilityState !== 'visible') return;
+  if (!session || session.ended || !current?.q.stem || document.visibilityState !== 'visible') return;
   // 2 minutes on one question: offer a hint instead of letting the student freeze
   if (!feedback && !current.nudged && !current.hints && Date.now() - current.shownAt > 120000) {
     current.nudged = true;
@@ -1914,11 +1933,15 @@ setInterval(() => {
 // ---------- boot ----------
 
 async function boot() {
-  const store = await import('./store.js?v=202612011502');
+  const store = await import('./store.js?v=202612011521');
   window.__store = store;
   main.innerHTML = '<section class="card"><p class="muted">Loading…</p></section>';
-  await loadContent();
-  onChange(() => { renderSync(); renderChrome(); });
+  try { await loadContent(); } catch { return loadError(boot); }
+  let frame = 0;
+  onChange(() => {
+    renderSync();
+    if (!frame) frame = requestAnimationFrame(() => { frame = 0; renderChrome(); });
+  });
   renderSync();
   document.getElementById('syncbtn').onclick = () => sync();
   document.getElementById('skip').onclick = () => {
@@ -1927,8 +1950,9 @@ async function boot() {
   };
   window.addEventListener('hashchange', route);
   route();
+  const countBeforeSync = store.allEvents().length;
   await sync();
-  if (!current) route();
+  if (!current && store.allEvents().length !== countBeforeSync) route();
 }
 
 boot();

@@ -1,6 +1,6 @@
 // Content loading, derived progress state, spaced revision and the adaptive daily session.
 
-import { addEvent, allEvents, cfg } from './store.js?v=202612011502';
+import { addEvent, allEvents, cfg } from './store.js?v=202612011521';
 
 // A card is checked 1, 3, 7 and 14 days apart; the fourth clean pass finishes it.
 export const INTERVALS = [1, 3, 7, 14];
@@ -17,60 +17,69 @@ export const BACKLOG = 20;
 export const LEECH_FAILS = 3;
 export const RELEARN_PER_DAY = 3;
 export const REPAIRS_PER_SKILL = 2;
-// Question files; a file's "area" field (not its name) decides the subject, so an area can span files.
-// Extension files (calc2, py2, ...) add questions to skills defined in the base files.
-const AREAS = ['ps', 'ps2', 'ps3', 'ps4', 'ps5', 'ps6', 'la', 'la2', 'la3', 'la4', 'la5',
-  'calc', 'calc2', 'calc3', 'py', 'py2', 'dsa', 'dsa2', 'dsa3', 'dsa4', 'dsa5', 'dsa6',
-  'db', 'db2', 'db3', 'db4', 'ml', 'ml2', 'ml3', 'ml4', 'ml5', 'ml6', 'ml7', 'ml8', 'ai', 'ai2', 'ga'];
-
-export const content = { plan: null, skills: {}, questions: {}, bySkill: {}, theory: new Set() };
+export const content = { plan: null, docs: {}, skills: {}, questions: {}, bySkill: {}, theory: new Set() };
 
 // Data URLs carry the build version (stamped on this module's own URL by tools/bump_version.py),
 // so browsers and the service worker can cache them; a new deploy changes every URL.
 export const VERSION = new URL(import.meta.url).searchParams.get('v') || String(Date.now());
 export const dataUrl = (path) => `${path}?v=${VERSION}`;
 
-export async function loadContent() {
-  // plan, question files and hint files are all fetched at once, then read in order
-  const getJson = async (path) => {
-    try {
-      const r = await fetch(dataUrl(path));
-      return r.ok ? await r.json() : null;
-    } catch {
-      return null;
+async function getJson(path) {
+  const r = await fetch(dataUrl(`data/${path}.json`));
+  if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
+  return r.json();
+}
+
+// Keep pending/successful loads shared. A failed download can be retried on reconnect.
+const downloads = new Map();
+function once(key, load) {
+  if (!downloads.has(key)) downloads.set(key, load().catch((err) => { downloads.delete(key); throw err; }));
+  return downloads.get(key);
+}
+
+export function loadContent() {
+  return once('catalog', async () => {
+    const [plan, index] = await Promise.all([getJson('plan'), getJson('catalog')]);
+    content.plan = plan;
+    content.docs = index.docs;
+    for (const [id, s] of Object.entries(index.skills)) {
+      content.skills[id] = { id, ...s };
+      if (s.theory) content.theory.add(s.theory);
     }
-  };
-  const planP = fetch(dataUrl('data/plan.json')).then((r) => r.json());
-  const hintsP = Promise.all(AREAS.map((area) => getJson(`data/hints/${area}.json`)));
-  const files = await Promise.all(AREAS.map((area) => getJson(`data/questions/${area}.json`)));
-  content.plan = await planP;
-  for (const [i, area] of AREAS.entries()) {
-    try {
-      const j = files[i];
-      if (!j) continue;
-      for (const [id, s] of Object.entries(j.skills || {})) {
-        content.skills[id] = { id, area: j.area || area, ...s };
-        if (s.theory) content.theory.add(s.theory);
-      }
-      for (const q of j.questions || []) {
-        content.questions[q.id] = q;
-        (content.bySkill[q.skill] ||= []).push(q);
-      }
-    } catch {
-      // a missing or broken area file should not take the whole app down
-    }
-  }
-  // per-question hints (data/hints/<file>.json: {qid: [notice, setup, first step]}) are only
-  // needed when "Atak gaye?" is tapped, so the app does not wait for them; until they arrive
-  // the generic hints are used
-  content.hintsReady = hintsP.then((all) => {
-    for (const hints of all) {
-      for (const [qid, h] of Object.entries(hints || {})) {
-        if (content.questions[qid] && Array.isArray(h) && h.length === 3) content.questions[qid].hints = h;
+    // Selection, due counts and paper generation see the entire pool, even before
+    // question text is needed. Hydrate these same objects so saved picks stay valid.
+    for (const [bank, groups] of Object.entries(index.banks)) {
+      for (const [skill, entries] of Object.entries(groups)) {
+        const pool = content.bySkill[skill] ||= [];
+        for (const [id, level, marks, type] of entries) {
+          const q = { id, skill, level, marks, type, bank };
+          content.questions[id] = q;
+          pool.push(q);
+        }
       }
     }
   });
 }
+
+export async function loadQuestions(questions) {
+  const banks = new Set(questions.filter(q => !q.stem).map(q => q.bank));
+  await Promise.all([...banks].map(bank => once(`questions/${bank}`, async () => {
+    const file = await getJson(`questions/${bank}`);
+    for (const q of file.questions) Object.assign(content.questions[q.id], q);
+  })));
+  if (questions.some(q => !q.stem)) throw new Error('Question bank and catalog do not match');
+}
+
+export function loadHints(q) {
+  return once(`hints/${q.bank}`, async () => {
+    const file = await getJson(`hints/${q.bank}`);
+    for (const [id, hints] of Object.entries(file)) {
+      if (content.questions[id] && hints.length === 3) content.questions[id].hints = hints;
+    }
+  });
+}
+
+export const loadRecall = () => once('recall', () => getJson('recall'));
 
 // ---------- dates ----------
 
@@ -138,7 +147,8 @@ export function dayStatus(state, dayNum) {
     reattempts: logs.filter((l) => l.mode === 'reattempt').length,
     history: first ? String(first.mode || '').startsWith('history') : dayNum < 18,
     logs,
-    attempts: state.attempts.filter((a) => a.day === dayNum),
+    // Sidebar rows need status only; don't scan the entire history for every date.
+    get attempts() { return state.attempts.filter((a) => a.day === dayNum); },
   };
 }
 

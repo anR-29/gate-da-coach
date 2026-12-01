@@ -5,9 +5,12 @@ All files share one version, so a module imported from two places stays one inst
 """
 import os
 import re
+import subprocess
+import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools', 'build_catalog.py')], check=True)
 VERSION = time.strftime("%Y%m%d%H%M")
 
 TARGETS = {

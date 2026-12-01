@@ -22,8 +22,34 @@ export function md(src, inline = false) {
   return html;
 }
 
-export function typeset(el) {
-  if (!window.renderMathInElement) return;
+// The dashboard, day lists and many practice questions contain no maths. Only fetch
+// the renderer on the first formula; a slow CDN must not block the rest of the UI.
+const mathBase = 'https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/';
+const assets = new Map();
+function mathAsset(file, css = false) {
+  if (!assets.has(file)) assets.set(file, new Promise((resolve, reject) => {
+    const tag = document.createElement(css ? 'link' : 'script');
+    if (css) { tag.rel = 'stylesheet'; tag.href = mathBase + file; }
+    else tag.src = mathBase + file;
+    tag.onload = resolve;
+    tag.onerror = () => { tag.remove(); assets.delete(file); reject(new Error(file)); };
+    document.head.appendChild(tag);
+  }));
+  return assets.get(file);
+}
+
+const waiting = new WeakSet();
+export async function typeset(el) {
+  if (!el.textContent.includes('$') || waiting.has(el)) return;
+  // The separate question-review tool may already supply the renderer.
+  if (!window.renderMathInElement || assets.size) {
+    waiting.add(el);
+    try {
+      await Promise.all([mathAsset('katex.min.css', true),
+        mathAsset('katex.min.js').then(() => mathAsset('contrib/auto-render.min.js'))]);
+    } catch { return; } finally { waiting.delete(el); }
+    if (!el.isConnected) return;
+  }
   window.renderMathInElement(el, {
     delimiters: [
       { left: '$$', right: '$$', display: true },
@@ -39,10 +65,12 @@ export function h(html) {
   return t.content.firstElementChild;
 }
 
+const dayFormat = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 export function fmtDate(iso) {
   if (!iso) return '—';
   const [y, m, d] = iso.split('-').map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  const date = new Date(y, m - 1, d);
+  return Number.isNaN(date.getTime()) ? '—' : dayFormat.format(date);
 }
 
 export function pct(a, b) {
