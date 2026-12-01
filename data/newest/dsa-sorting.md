@@ -12,9 +12,16 @@ One **pass** means one outer-loop iteration. Here we sort smallest first. Watch 
 <g fill="currentColor" font-size="16" text-anchor="middle"><text x="151 202 253 304" y="22">5241</text><text x="151 202 253 304" y="59">1245</text><text x="151 202 253 304" y="96">2541</text><text x="151 202 253 304" y="133">2415</text></g>
 <g fill="var(--text2)" font-size="13"><text x="335" y="59">1 is final</text><text x="335" y="96">2, 5 sorted so far</text><text x="335" y="133">5 is final</text></g></svg><figcaption>Green = final slot. Blue = sorted so far; a later number may still enter.</figcaption></figure>
 
-1. **Selection** looks at *all four* cards. The smallest is `1`. Exchange it with the first card, `5`: `1 2 4 5`.
-2. **Insertion** looks at *just the next card*, `2`. Slide `5` right and put `2` in the gap: `2 5 | 4 1`. The bar separates the cards read so far from the untouched cards.
-3. **Bubble** compares neighbours from left to right. The `5` first crosses `2` → `2 5 4 1`, then `4` → `2 4 5 1`, then `1` → `2 4 1 5`. All three comparisons belong to **one** pass.
+Read the picture from top to bottom. Start again from `5 2 4 1` for each sort.
+
+<dl class="pass-trace">
+<dt>Selection · Find the minimum</dt>
+<dd><p>The smallest of the four cards is 1.</p><p>Swap it with the first card, 5.</p><samp>1 2 4 5</samp></dd>
+<dt>Insertion · Insert the next card</dt>
+<dd><p>Pick 2.</p><p>Slide 5 right and put 2 in the gap.</p><samp>2 5 | 4 1</samp><p>Only the cards before the bar have been read.</p></dd>
+<dt>Bubble · Follow 5 through one sweep</dt>
+<dd><p>5 crosses 2.</p><samp>2 5 4 1</samp><p>5 crosses 4.</p><samp>2 4 5 1</samp><p>5 crosses 1.</p><samp>2 4 1 5</samp><p>This is the end of pass 1.</p></dd>
+</dl>
 
 ## Which algo?
 
@@ -43,42 +50,54 @@ One **pass** means one outer-loop iteration. Here we sort smallest first. Watch 
 <dl class="example-brief">
 <dt>Start</dt><dd><samp>4 2 5 1 3</samp></dd>
 <dt>After 2 passes</dt><dd><samp>2 4 5 1 3</samp></dd>
-<dt>Find</dt><dd>Which sort gives this result? Try each sort from the same starting array.</dd>
+<dt>Find</dt><dd>Which sort gives this result?</dd>
 </dl>
+
+Start each sort from the original array.
 
 #### 1 · Selection sort
 
 <dl class="pass-trace">
-<dt>Pass 1</dt><dd>The smallest key is 1. Swap it with 4, the first card.<samp>1 | 2 5 4 3</samp></dd>
-<dt>Pass 2</dt><dd>The smallest remaining key is 2. It is already in the second slot.<samp>1 2 | 5 4 3</samp></dd>
+<dt>Pass 1</dt>
+<dd><p>The smallest key is 1.</p><p>Swap 1 with the first card, 4.</p><samp>1 | 2 5 4 3</samp></dd>
+<dt>Pass 2</dt>
+<dd><p>The smallest remaining key is 2.</p><p>It is already in slot 2. Leave it there.</p><samp>1 2 | 5 4 3</samp></dd>
 </dl>
 
-**No match.** Selection starts with 1; the snapshot starts with 2.
+**No match.** The first card should be 2, not 1.
 
 #### 2 · Insertion sort
 
 <dl class="pass-trace">
-<dt>Pass 1</dt><dd>Pick 2. Slide 4 one slot right and insert 2 before it.<samp>2 4 | 5 1 3</samp></dd>
-<dt>Pass 2</dt><dd>Pick 5. Its left neighbour, 4, is smaller. Leave 5 in place; the pass still counts.<samp>2 4 5 | 1 3</samp></dd>
+<dt>Pass 1</dt>
+<dd><p>Pick 2.</p><p>4 is larger, so slide 4 right.</p><p>Put 2 in the first slot.</p><samp>2 4 | 5 1 3</samp></dd>
+<dt>Pass 2</dt>
+<dd><p>Pick 5.</p><p>Its left neighbour, 4, is smaller.</p><p>Leave 5 in place. A pass still counts when nothing moves.</p><samp>2 4 5 | 1 3</samp></dd>
 </dl>
 
-**Match.** The first three cards are sorted. The last two are untouched.
+**Match.** All five cards match the snapshot.
 
 #### 3 · Bubble sort (left to right)
 
 <dl class="pass-trace">
-<dt>Pass 1</dt><dd>4 crosses 2 but stays before 5. Then 5 crosses 1 and 3.<samp>2 4 1 3 | 5</samp></dd>
-<dt>Pass 2</dt><dd>2 stays before 4. Then 4 crosses 1 and 3.<samp>2 1 3 | 4 5</samp></dd>
+<dt>Pass 1</dt>
+<dd><p>4 crosses 2.</p><samp>2 4 5 1 3</samp><p>4 and 5 are in order.</p><p>5 crosses 1.</p><samp>2 4 1 5 3</samp><p>5 crosses 3 and reaches its final slot.</p><samp>2 4 1 3 | 5</samp></dd>
+<dt>Pass 2</dt>
+<dd><p>2 and 4 are in order.</p><p>4 crosses 1.</p><samp>2 1 4 3 | 5</samp><p>4 crosses 3 and reaches its final slot.</p><samp>2 1 3 | 4 5</samp></dd>
 </dl>
 
 **No match.** Bubble ends with 5; the snapshot ends with 3.
 
-> **Answer: insertion sort.** Remove the bar from its pass-2 result: all five positions match.
+> **Answer: insertion sort.**
+>
+> Ignore the bar. The second insertion pass gives the exact target array.
 
 **With less work**
 
-1. Selection would put `1` first. Bubble would put `5` last. Neither happened.
-2. Sort just `[4, 2, 5]` and keep `[1, 3]`. It matches.
+1. Look at the first card: it is not `1`. Rule out selection.
+2. Look at the last card: it is not `5`. Rule out bubble.
+3. Insertion sorts only the original prefix `[4, 2, 5]` into `[2, 4, 5]`.
+4. The tail `[1, 3]` stays put. That completes the match.
 
 </section>
 
@@ -101,25 +120,38 @@ One **pass** means one outer-loop iteration. Here we sort smallest first. Watch 
 <dt>Find</dt><dd>Which of 1, 3, 4, 7 can replace x so that insertion sort makes <strong>exactly four shifts</strong>?</dd>
 </dl>
 
-Count a shift when a larger card slides right. Writing the picked card into the gap is **not** another shift.
+Count a shift when a larger card slides right. Do not count writing the picked card into the gap.
 
-1. **Pick 2.** Slide 6 right and insert 2. One shift so far. <samp>2 6 | 5 x</samp>
-2. **Pick 5.** Slide 6 right; stop at 2. Two shifts so far. <samp>2 5 6 | x</samp>
-3. **Try each option for x.** Start from the second row above each time. Check cards from right to left:
+<dl class="pass-trace">
+<dt>Pass 1 · Pick 2</dt>
+<dd><p>Slide 6 right and insert 2 in front of it.</p><samp>2 6 | 5 x</samp><p>Shifts so far: 1.</p></dd>
+<dt>Pass 2 · Pick 5</dt>
+<dd><p>Slide 6 right again.</p><p>Stop at 2 and insert 5 after it.</p><samp>2 5 6 | x</samp><p>Shifts so far: 2.</p></dd>
+</dl>
 
-| Try `x` | Which cards slide right to make room? | Whole-sort shifts |
-|---|---|---|
-| `1` | `6`, `5`, `2` — all larger | 2 + 3 = 5 |
-| `3` | `6`, `5`; stop at `2` | **2 + 2 = 4** |
-| `4` | `6`, `5`; stop at `2` | **2 + 2 = 4** |
-| `7` | None: `6` is already smaller | 2 + 0 = 2 |
+#### Pass 3 · Try each option separately
 
-> **Answer: `3` and `4`.** For example, with `x = 3` the last insertion gives `2 3 5 6`; only `5` and `6` moved right in that pass.
+Start from `2 5 6 | x` each time. We need **two more shifts** to reach four.
+
+<dl class="pass-trace">
+<dt>Try x = 1</dt>
+<dd><p>6, 5 and 2 all slide right.</p><p>2 earlier + 3 new = 5 shifts. Too many.</p></dd>
+<dt>Try x = 3</dt>
+<dd><p>6 and 5 slide right. Stop at 2.</p><samp>2 3 5 6</samp><p>2 earlier + 2 new = 4 shifts. Match.</p></dd>
+<dt>Try x = 4</dt>
+<dd><p>Again, only 6 and 5 slide right.</p><samp>2 4 5 6</samp><p>2 earlier + 2 new = 4 shifts. Match.</p></dd>
+<dt>Try x = 7</dt>
+<dd><p>6 is smaller than 7. Nothing slides.</p><p>2 earlier + 0 new = 2 shifts. Too few.</p></dd>
+</dl>
+
+> **Answer: `3` and `4`.**
 
 **With less work**
 
 1. Sort the fixed cards mentally: `2 | 5, 6`.
-2. Place `x` at the bar so it passes only `5` and `6`. The interval is $2\le x<5$. Select **3 and 4**.
+2. To pass only `5` and `6`, the new key must fit at the bar.
+3. This gives $2\le x<5$.
+4. Select **3 and 4** from the options.
 
 </section>
 
@@ -133,17 +165,27 @@ Count a shift when a larger card slides right. Writing the picked card into the 
 <dt>Find</dt><dd>The <strong>average</strong> number of swaps across all starting orders.</dd>
 </dl>
 
-1. **Follow just cards 1 and 3**, even if other cards start between them.<br>3 before 1 → they cross once.<br>1 before 3 → they never cross.
-2. **Average for one pair.** The two orders are equally likely.<br>$(1\text{ swap})\times\tfrac12+(0\text{ swaps})\times\tfrac12=\tfrac12$.
-3. **Count all pairs once.** Card 1 has three partners (2, 3, 4). Card 2 has two new partners (3, 4). Card 3 has one (4).<br>**3 + 2 + 1 = 6 pairs.**
-4. **Add the averages.** Six pairs × half a swap per pair = **3 swaps**.
+<dl class="pass-trace">
+<dt>Step 1 · Follow just two cards: 1 and 3</dt>
+<dd><p>3 starts before 1 → they cross once.</p><p>1 starts before 3 → they never cross.</p><p>This holds even if they do not start next to each other.</p></dd>
+<dt>Step 2 · Average for this pair</dt>
+<dd><p>The two orders are equally likely.</p><p>$\tfrac12\times 1+\tfrac12\times 0=\tfrac12$ swap on average.</p></dd>
+<dt>Step 3 · Count the pairs without repeating any</dt>
+<dd><p>Start with 1: pair it with 2, 3 and 4 → three pairs.</p><p>Start with 2: pair it with 3 and 4 → two new pairs.</p><p>Start with 3: pair it with 4 → one new pair.</p><p><strong>Total: 3 + 2 + 1 = 6 pairs.</strong></p></dd>
+<dt>Step 4 · Add their average swap counts</dt>
+<dd><p>$6\text{ pairs}\times\tfrac12\text{ swap per pair}=3\text{ swaps}$.</p></dd>
+</dl>
 
-> **Answer: 3 swaps on average.** A single run has a whole-number count: `1 2 3 4` needs 0 swaps and `4 3 2 1` needs 6.
+> **Answer: 3 swaps on average.**
+>
+> For one particular shuffle the count can differ: the sorted order takes 0 swaps; the reverse order takes 6.
 
 **With less work**
 
-1. Read a shuffle backwards. A card pair that was in order is now backwards, and vice versa.
-2. A shuffle with $k$ wrong pairs therefore has a reverse with $6-k$. They are equally likely, so their mean is $(k+6-k)/2=3$. This pairs up all the shuffles.
+1. Pair each shuffle with its reverse.
+2. Every pair of cards is backwards in exactly one of those two shuffles.
+3. Together the two shuffles need 6 swaps.
+4. They are equally likely, so their average is $6/2=3$.
 
 </section>
 
@@ -169,48 +211,72 @@ Count a shift when a larger card slides right. Writing the picked card into the 
 <dt>Find</dt><dd>How many <strong>key comparisons</strong> does insertion sort make? Count both yes and no; ignore index checks.</dd>
 </dl>
 
-1. Put the bar after `1`: `1 | 2 5 3 4`. The first card alone is already sorted; no comparison yet.
-2. Pick one key at a time. **Yes** means slide the left-hand card one slot right and keep looking. **No** means stop and insert the key.
+The first card, 1, is sorted on its own. Start the count at zero.
 
-| Pick | Tests, in the order they happen | Sorted part after insertion | Count |
-|---|---|---|---|
-| `2` | `1 > 2?` No. | `1 2` | 1 |
-| `5` | `2 > 5?` No. | `1 2 5` | 1 |
-| `3` | `5 > 3?` Yes. `2 > 3?` No. | `1 2 3 5` | 2 |
-| `4` | `5 > 4?` Yes. `3 > 4?` No. | `1 2 3 4 5` | 2 |
+<dl class="pass-trace">
+<dt>Pass 1 · Pick 2</dt>
+<dd><p>Is 1 greater than 2? No. Leave 2 in place.</p><samp>1 2 | 5 3 4</samp><p>Count: 1 comparison.</p></dd>
+<dt>Pass 2 · Pick 5</dt>
+<dd><p>Is 2 greater than 5? No. Leave 5 in place.</p><samp>1 2 5 | 3 4</samp><p>Count: 1 comparison.</p></dd>
+<dt>Pass 3 · Pick 3</dt>
+<dd><p>Is 5 greater than 3? Yes. Shift 5 right.</p><p>Is 2 greater than 3? No. Insert 3 after 2.</p><samp>1 2 3 5 | 4</samp><p>Count: 2 comparisons.</p></dd>
+<dt>Pass 4 · Pick 4</dt>
+<dd><p>Is 5 greater than 4? Yes. Shift 5 right.</p><p>Is 3 greater than 4? No. Insert 4 after 3.</p><samp>1 2 3 4 5</samp><p>Count: 2 comparisons.</p></dd>
+</dl>
 
-> **Answer: 1 + 1 + 2 + 2 = 6 comparisons.** Only two tests said yes, so **2** would answer a different question: the number of shifts.
+> **Answer: 1 + 1 + 2 + 2 = 6 comparisons.**
+>
+> Only two tests said yes. That gives **2 shifts**, not 2 comparisons.
 
 **With less work**
 
-1. `5` is the larger card in both backwards pairs: `(5,3)` and `(5,4)`. That gives **2 yes tests**.
-2. `1` stays first, so no picked key runs off the left edge. Each of the four insertions ends on a **no**. Add **2 + 4 = 6**.
+1. The only backwards pairs are `(5,3)` and `(5,4)` → **2 yes tests**.
+2. `1` stays first, so no picked key runs off the left edge.
+3. Each of the four insertions stops on a **no** → **4 no tests**.
+4. Total comparisons: **2 + 4 = 6**.
 
 </section>
 
-<details class="worked-example"><summary>One more: why does bubble check an array that is already sorted?</summary>
+<section class="worked-example">
+<div class="eyebrow">Worked example · A3</div>
+
+### Why does bubble check an array that is already sorted?
 
 <dl class="example-brief">
 <dt>Given</dt><dd><samp>2 1 3 4 5</samp></dd>
 <dt>Find</dt><dd>How many key comparisons does each sort make?</dd>
 </dl>
 
-**Bubble:** scan left to right, skip one more final slot each pass, and stop after a pass with no swaps.
+#### Bubble · Stop only after a clean sweep
 
-**Selection:** always scan the full remaining suffix.
+<dl class="pass-trace">
+<dt>Pass 1 · Scan all five cards</dt>
+<dd><p>Compare 2 with 1 → swap.</p><samp>1 2 3 4 5</samp><p>Compare 2 with 3 → keep.</p><p>Compare 3 with 4 → keep.</p><p>Compare 4 with 5 → keep.</p><p><strong>4 comparisons.</strong></p><p>The array is sorted, but a swap happened. The loop must run again.</p></dd>
+<dt>Pass 2 · Skip the final slot</dt>
+<dd><p>Compare 1 with 2 → keep.</p><p>Compare 2 with 3 → keep.</p><p>Compare 3 with 4 → keep.</p><p><strong>3 comparisons.</strong></p><p>No swaps this time. Stop.</p></dd>
+</dl>
 
-1. **Bubble, pass 1.** Swap 2 with 1. Keep the next three pairs: (2,3), (3,4), (4,5). <samp>1 2 3 4 | 5</samp> Four comparisons. A swap happened, so the loop continues.
-2. **Bubble, pass 2.** Check (1,2), (2,3), (3,4).<br>Three comparisons. No swaps. Stop.
-3. **Selection.** It cannot stop just because the array looks sorted.<br>Five remaining keys take four comparisons; four take three; then two, then one.
+#### Selection · Always scan the remaining cards
 
-> **Answer: bubble = 4 + 3 = 7; selection = 4 + 3 + 2 + 1 = 10.**
+1. Pass 1: five cards left → 4 comparisons.
+2. Pass 2: four cards left → 3 comparisons.
+3. Pass 3: three cards left → 2 comparisons.
+4. Pass 4: two cards left → 1 comparison.
+
+> **Answer**
+>
+> Bubble: **4 + 3 = 7 comparisons.**
+>
+> Selection: **4 + 3 + 2 + 1 = 10 comparisons.**
 
 **With less work**
 
-1. Spot the only backwards pair: `2,1`. Bubble fixes it in its first sweep, then needs one clean sweep to know it is done.
-2. Add just the first two scan lengths for bubble; add all four for selection.
+1. Spot the only backwards pair: `2,1`.
+2. Bubble fixes it on the first sweep and stops on the next clean sweep.
+3. For bubble, add just the first two scan lengths.
+4. For selection, add all four.
 
-</details>
+</section>
 
 ## Algo A4 · Test a property
 
@@ -232,14 +298,22 @@ Count a shift when a larger card slides right. Writing the picked card into the 
 <dt>Find</dt><dd>Does <strong>3a stay before 3b</strong> when selection sort picks the first minimum and swaps it into place?</dd>
 </dl>
 
-Both 3s have the same key. The letters are name tags; the sort **does not compare** them.
+The letters are name tags. Compare only the numbers.
 
-1. **Before sorting:** read only the tags of the 3s: **a, b**. Keep this order to check.
-2. **Pass 1:** the minimum is 1. Swap it with 3a. The middle card, 3b, stays put. <samp>1 | 3b 3a</samp>
-3. **Pass 2:** the remaining keys are equal. The first minimum, 3b, is already in slot 2; leave it there. <samp>1 3b | 3a</samp>
-4. **After sorting:** the numbers are sorted, but the tags read **b, a**. Their order has reversed.
+<dl class="pass-trace">
+<dt>Before sorting</dt>
+<dd><p>Read only the two tags: <strong>a, then b</strong>.</p></dd>
+<dt>Pass 1</dt>
+<dd><p>The smallest number is 1.</p><p>Swap 1 with the first card, 3a.</p><p>The middle card, 3b, does not move.</p><samp>1 | 3b 3a</samp></dd>
+<dt>Pass 2</dt>
+<dd><p>The remaining numbers are both 3.</p><p>The first minimum is 3b, already in slot 2.</p><p>No exchange is needed.</p><samp>1 3b | 3a</samp></dd>
+<dt>Check the tags again</dt>
+<dd><p>The numbers are sorted.</p><p>The tags now read <strong>b, then a</strong>.</p></dd>
+</dl>
 
-> **Answer: no.** This one input is enough to show that swap-based selection sort is **not stable**, even when it picks the first minimum.
+> **Answer: no.**
+>
+> The equal keys reversed order. This counterexample shows that swap-based selection is **not stable**.
 
 **With less work**
 
@@ -270,24 +344,35 @@ Both 3s have the same key. The letters are name tags; the sort **does not compar
 <dt>Find</dt><dd>What is $\det(P)$?</dd>
 </dl>
 
-The identity has determinant $+1$. Swapping two rows flips its sign. Use the row labels instead of writing out 16 entries.
+#### Restore the identity matrix
 
-1. **Sorting step:** put the rows back in order using neighbour swaps. Each arrow below is **one row swap**.
+Use the row labels instead of writing all 16 entries.
 
-   | Swap | New row order |
-   |---|---|
-   | `4` with `1` | `2 1 4 3` |
-   | `4` with `3` | `2 1 3 4` |
-   | `2` with `1` | `1 2 3 4` (identity) |
+<dl class="pass-trace">
+<dt>Swap 1</dt>
+<dd><p>Exchange row labels 4 and 1.</p><samp>2 1 4 3</samp></dd>
+<dt>Swap 2</dt>
+<dd><p>Exchange row labels 4 and 3.</p><samp>2 1 3 4</samp></dd>
+<dt>Swap 3</dt>
+<dd><p>Exchange row labels 2 and 1.</p><samp>1 2 3 4</samp><p>The rows are back in identity order.</p></dd>
+</dl>
 
-2. **Determinant step:** three flips take $P$ to the identity, so $(-1)^3\det(P)=+1$. That is $-\det(P)=1$.
+#### Read the determinant
 
-> **Answer: $\det(P)=-1$.** Three is the swap count; the question asks for the sign after those swaps.
+1. The identity matrix has determinant $+1$.
+2. Each row swap flips the sign.
+3. Undo swap 3: $+1\to-1$.
+4. Undo swap 2: $-1\to+1$.
+5. Undo swap 1: $+1\to-1$. This is the sign of the original matrix.
+
+> **Answer: $\det(P)=-1$.**
 
 **With less work**
 
-1. Count smaller labels on the right: `2` has `1` (one); `4` has `1, 3` (two); the rest have none.
-2. The total is odd. Pairs of sign flips cancel, leaving one flip from $+1$ to $-1$.
+1. `2` has one smaller label to its right: `1`.
+2. `4` has two: `1` and `3`.
+3. The remaining labels have none. Total: **1 + 2 = 3 crossings**.
+4. Three is odd: two sign flips cancel, leaving one flip from $+1$ to $-1$.
 
 </section>
 
