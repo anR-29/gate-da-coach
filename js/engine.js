@@ -1,6 +1,6 @@
 // Content loading, derived progress state, spaced revision and the adaptive daily session.
 
-import { addEvent, allEvents, cfg } from './store.js?v=202612011437';
+import { addEvent, allEvents, cfg } from './store.js?v=202612011444';
 
 // A card is checked 1, 3, 7 and 14 days apart; the fourth clean pass finishes it.
 export const INTERVALS = [1, 3, 7, 14];

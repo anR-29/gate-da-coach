@@ -1,6 +1,6 @@
-# Day 32 · Sorting in four moves
+# Day 32 · Four algos for sorting questions
 
-**Newest method** · Try this first: after two passes, must the first two numbers be the two smallest? **Yes for selection. No for insertion:** it has only looked at the first three numbers.
+**Newest algo** · Try this first: after two passes, must the first two numbers be the two smallest? **Yes for selection. No for insertion:** it has only looked at the first three numbers.
 
 ## Remember this picture
 
@@ -16,16 +16,16 @@ One **pass** means one outer-loop iteration. Here we sort smallest first. Watch 
 2. **Insertion:** pick the next card. Slide larger cards right until it fits. Leave equal cards alone.
 3. **Bubble:** scan neighbours **left to right**. Swap only if the left one is larger. The largest remaining card ends up on the right.
 
-## Which move?
+## Which algo?
 
 | What does the question ask? | What should you look at? |
 |---|---|
-| **M1.** Where is an item after a pass? Which sort produced this array? | The part that the pass fixes or leaves untouched. |
-| **M2.** How many adjacent swaps or insertion shifts? Which missing key fits a swap count? | Pairs in the wrong order, not just neighbours. |
-| **M3.** How many comparisons? Which method is faster here? | The actual loop bounds and what stops the loop. |
-| **M4.** Can equal records change order? Which statement must hold? | Label the equal keys. Try the smallest input that can break the claim. |
+| **A1.** Where is an item after a pass? Which sort produced this array? | The part that the pass fixes or leaves untouched. |
+| **A2.** How many adjacent swaps or insertion shifts? Which missing key fits a swap count? | Pairs in the wrong order, not just neighbours. |
+| **A3.** How many comparisons? Which sort is faster here? | The actual loop bounds and what stops the loop. |
+| **A4.** Can equal records change order? Which statement must hold? | Label the equal keys. Try the smallest input that can break the claim. |
 
-## M1 · Read a pass
+## Algo A1 · Read a pass
 
 **Given:** an array, a sort and a pass number. **Find:** the new array, or the sort that could have made it.
 
@@ -47,7 +47,7 @@ One **pass** means one outer-loop iteration. Here we sort smallest first. Watch 
 1. Selection would put `1` first. Bubble would put `5` last. Neither happened.
 2. Sort just `[4, 2, 5]` and keep `[1, 3]`. It matches.
 
-## M2 · Count wrong pairs
+## Algo A2 · Count wrong pairs
 
 **Given:** keys in input order. **Find:** bubble swaps, insertion shifts, or minimum adjacent swaps.
 
@@ -76,7 +76,7 @@ One **pass** means one outer-loop iteration. Here we sort smallest first. Watch 
 1. Pair each shuffle with its reverse. Every one of the six pairs is backwards in exactly one of the two shuffles.
 2. Their swap counts add to six, so the average is **three**. No need to list 24 shuffles.
 
-## M3 · Count the work the question names
+## Algo A3 · Count the work the question names
 
 **Given:** a loop, an input and a counting rule. **Find:** comparisons, actual exchanges, or time. A comparison can happen without a swap.
 
@@ -97,7 +97,7 @@ One **pass** means one outer-loop iteration. Here we sort smallest first. Watch 
 1. Only `5` is out of place: two shifts.
 2. `1` stays first, so each of the four insertions also makes one final failed comparison: **2 + 4 = 6**.
 
-## M4 · Test a property
+## Algo A4 · Test a property
 
 **Given:** a rule about ties, writes or time. **Find:** whether it must hold.
 
