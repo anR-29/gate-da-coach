@@ -1,6 +1,6 @@
 // Content loading, derived progress state, spaced revision and the adaptive daily session.
 
-import { addEvent, allEvents, cfg } from './store.js?v=202612011521';
+import { addEvent, allEvents, cfg } from './store.js?v=202612050118';
 
 // A card is checked 1, 3, 7 and 14 days apart; the fourth clean pass finishes it.
 export const INTERVALS = [1, 3, 7, 14];
@@ -491,7 +491,14 @@ export function sessionCounts(session, state) {
   const count = (m) => mine.filter((a) => a.mode === m).length;
   const firstPass = mine.filter((a) => ['diag', 'topic', 'mixed'].includes(a.mode) && !a.repeated);
   // "own" = right without Guess and without a hint; this drives the adaptive targets
-  const fpOk = firstPass.filter((a) => a.correct && a.conf !== 'Guess' && !a.hint).length;
+  // Replay the first-pass history so a target already reduced stays reduced,
+  // including for unfinished days resumed on another date/device or after an update.
+  let fpOk = 0, reducedAt = 0;
+  firstPass.forEach((a, i) => {
+    if (a.correct && a.conf !== 'Guess' && !a.hint) fpOk++;
+    const n = i + 1;
+    if (!reducedAt && n >= 6 && fpOk * 5 < n * 3) reducedAt = n;
+  });
   // plain right/answered per part, for the accuracy ring (Seekho is learning, not scored)
   const partOf = (a) => (a.mode === 'diag' ? 'topic' : a.mode);
   const scored = mine.filter((a) => a.mode !== 'learn' && a.mode !== 'relearn');
@@ -521,6 +528,7 @@ export function sessionCounts(session, state) {
     repair: count('repair'),
     firstPass: firstPass.length,
     firstPassOk: fpOk,
+    reducedAt,
     firstPassGuessed: firstPass.filter((a) => a.correct && (a.conf === 'Guess' || a.hint)).length,
     scored: scored.length,
     scoredOk: scored.filter((a) => a.correct).length,
@@ -567,12 +575,10 @@ export function targets(session, counts) {
   const t = { ...session.base, note: '' };
   if (session.mode !== 'normal' || counts.firstPass < 6) return t;
   const acc = counts.firstPassOk / counts.firstPass;
-  if (acc < 0.6) {
-    // a fixed, smaller target (never below what is already done) — it must not move
-    // ahead with every answer, or the part never ends
+  if (counts.reducedAt) {
     t.topic = Math.max(counts.topic, Math.round(t.topic * 0.75));
-    t.mixed = Math.round(t.mixed * 0.5);
-    t.note = `Naye Topic/Mixed sawaal pehli baar me khud se sahi: ${counts.firstPassOk}/${counts.firstPass} (${Math.round(acc * 100)}%)${counts.firstPassGuessed ? ` — ${counts.firstPassGuessed} sahi the par Guess/ishara se, wo isme nahi gine` : ''}. Isliye aaj naye sawaal thode kam, repair zyada.`;
+    t.mixed = Math.max(counts.mixed, Math.round(t.mixed * 0.5));
+    t.note = `Pehle ${counts.reducedAt} naye Topic/Mixed sawaalon par khud se sahi 60% se kam the, isliye target ghata tha. Ab accuracy badhne par bhi is din ka ghata hua target wahi rahega.`;
   } else if (acc >= 0.8) {
     t.mixed = t.mixed + 4;
     t.note = `Naye Topic/Mixed sawaal pehli baar me khud se sahi: ${counts.firstPassOk}/${counts.firstPass} (${Math.round(acc * 100)}%). Isliye purane topics ke 4 extra mixed sawaal.`;
@@ -878,7 +884,7 @@ export function submit(session, item, response, conf, ms) {
 export function topicShort(session, state) {
   if (session.mode === 'revision' || !session.topicSkills.length) return false;
   const c = sessionCounts(session, state);
-  return c.topic < Math.ceil(session.base.topic / 2);
+  return c.topic < Math.ceil(targets(session, c).topic / 2);
 }
 
 export function endSession(session, { hours, anxiety, notes, partial = false }) {
@@ -887,7 +893,7 @@ export function endSession(session, { hours, anxiety, notes, partial = false }) 
   addEvent('daylog', {
     day: session.day, date: session.date, hours, anxiety, notes, mode: session.reattempt ? 'reattempt' : session.mode,
     fallback: session.mode === 'fallback', sid: session.sid, order: session.order,
-    partial: !!partial && !session.reattempt, stopped: !!session.stopped, topicDone: c.topic, topicTarget: session.base.topic,
+    partial: !!partial && !session.reattempt, stopped: !!session.stopped, topicDone: c.topic, topicTarget: targets(session, c).topic,
     attempts: c.attempts, correct: c.correct, firstPass: c.firstPass, firstPassOk: c.firstPassOk,
   });
   session.ended = true;

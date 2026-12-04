@@ -1,12 +1,12 @@
-import { cfg, setCfg, onChange, sync, syncState, testConnection, exportJson, importJson } from './store.js?v=202612011521';
+import { cfg, setCfg, onChange, sync, syncState, testConnection, exportJson, importJson } from './store.js?v=202612050118';
 import {
   content, loadContent, loadQuestions, loadHints, loadRecall, derive, dueCards, planStatus, newSession, loadSession, saveSession, nextItem, submit,
   endSession, sessionCounts, targets, timeUp, skillStats, today, addDays, INTERVALS, MASTERED_AFTER, HOLD_DAYS, TRAP_CLASSES,
   TARGET, target72, focusSkills, dayStatus, PARTS, getOrder, setOrder, sessionAttempts, natHint, topicShort, dayCarry, grade, dataUrl, partHasItem,
   reviewLeft, reviewQuota, REVIEW_CARDS, REVIEW_CARDS_BACKLOG, REVIEW_CARDS_FALLBACK, BACKLOG, isLeech, LEECH_FAILS, RELEARN_PER_DAY,
-} from './engine.js?v=202612011521';
-import { md, typeset, esc, fmtDate, pct } from './render.js?v=202612011521';
-import { loadMock, startMock, showExam, viewMockResult, mockShare, MOCK_MIN } from './mock.js?v=202612011521';
+} from './engine.js?v=202612050118';
+import { md, typeset, esc, fmtDate, pct } from './render.js?v=202612050118';
+import { loadMock, startMock, showExam, viewMockResult, mockShare, MOCK_MIN } from './mock.js?v=202612050118';
 
 const main = document.getElementById('main');
 const IDLE_MS = 5 * 60000;
@@ -510,6 +510,12 @@ function restoreCurrent(state) {
   const c = session.cur;
   if (!c || !content.questions[c.qid]) return null;
   if (sessionAttempts(session, state).some((a) => a.qid === c.qid)) return null;
+  // An older build may have left an extra question open after a reduced target rebounded.
+  const part = PART_OF_MODE[c.mode];
+  if (part === 'topic' || part === 'mixed') {
+    const counts = sessionCounts(session, state);
+    if (counts[part] >= targets(session, counts)[part]) return null;
+  }
   return { q: content.questions[c.qid], skill: c.skill, mode: c.mode, label: c.label, repeated: c.repeated, hints: c.hints || 0, from: c.from, shownAt: Date.now() };
 }
 
@@ -533,7 +539,7 @@ function partProgress(state, counts, t) {
   // roughly what is left today: new questions of every part + queued repairs
   const left = shown.reduce((s, p) => s + Math.max(0, parts[p][1] - parts[p][0]), 0) + session.repairQueue.length;
   const loose = Object.entries(rep).filter(([p]) => !shown.includes(p)).reduce((s, [, n]) => s + n, 0);
-  // each part: name on top; below, new questions done (+ repairs ↻) and how many are left.
+  // Show the planned questions and completed repairs on separate lines.
   // Each chip is a one-tap switcher: the tapped part's questions come next.
   const chips = shown.map((p) => {
     const [done, target] = parts[p];
@@ -545,12 +551,12 @@ function partProgress(state, counts, t) {
       ? `Revision: aaj ${done} card${rep[p] ? ` + ${rep[p]} repair` : ''}, ${rest} baaki (aaj ke ${reviewQuota(session, state)} cards me se)`
       : `${MODE_LABEL[p]}: ${done} naye${rep[p] ? ` + ${rep[p]} repair` : ''}, ${rest} baaki (target ${target})`;
     const inner = `<span class="pt1">${fin ? '✓ ' : ''}${MODE_LABEL[p]}</span>
-      <span class="pt2">${done}${rep[p] ? `<i class="rp">+${rep[p]}↻</i>` : ''} · ${empty ? 'sawaal khatam' : fin ? 'done' : `${rest} baaki`}</span>`;
+      <span class="pt2">${done}/${target} · ${empty ? 'sawaal khatam' : fin ? 'done' : `${rest} baaki`}</span>${rep[p] ? `<span class="pt2">${rep[p]} repair kiye</span>` : ''}`;
     const cls = `pt pt2l ${p === on ? 'on' : fin ? 'fin' : ''}`;
     if (!switchable) return `<span class="${cls}" title="${esc(tip)}">${inner}</span>`;
     return `<button type="button" class="${cls}" data-part="${p}" ${fin && p !== on ? 'disabled' : ''}
       aria-pressed="${p === on}" title="${esc(tip)}${fin || p === on ? '' : ' · tap = is part pe switch'}">${inner}</button>`;
-  }).join('') + (loose ? `<span class="pt pt2l"><span class="pt1">Repair</span><span class="pt2">+${loose}↻</span></span>` : '');
+  }).join('') + (loose ? `<span class="pt pt2l"><span class="pt1">Repair</span><span class="pt2">${loose} kiye</span></span>` : '');
   return { chips, left, newLeft: left - session.repairQueue.length };
 }
 
@@ -861,7 +867,7 @@ function renderFeedback() {
       <div class="chips">${Object.entries(STUCK).map(([k, l]) => `<button type="button" class="chip ${f.stuck === k ? 'on' : ''}" data-why="${k}">${l}</button>`).join('')}</div></div>` : '';
   const piece = learning && skill.theory ? '<div class="learnstep" id="learnstep"><p class="muted">Theory ka tukda aa raha hai…</p></div>' : '';
   const next = f.repairQueued
-    ? `<p class="banner">Agla sawaal <b>isi skill ka naya variant</b> hoga (repair). Check: ${md(skill.check || '', true)}<br><span class="small muted">Repair "${esc(MODE_LABEL[current.from || PART_OF_MODE[current.mode]] || 'part')}" ka naya-sawaal number nahi badhata — wo us part me "+N↻" aur Day ke total me gina jaata hai.</span></p>`
+    ? `<p class="banner">Agla sawaal <b>isi skill ka naya variant</b> hoga (repair). Check: ${md(skill.check || '', true)}<br><span class="small muted">Repair karne par "${esc(MODE_LABEL[current.from || PART_OF_MODE[current.mode]] || 'part')}" mein “repair kiye” badhega. Naye sawaalon ka target wahi rahega.</span></p>`
     : f.stopSkill
       ? '<p class="banner warn">Is skill pe aaj ke repair khatam. Ye kal revision me aayegi. Pehle theory dekh lo.</p>'
       : '';
@@ -938,7 +944,7 @@ function renderEnd(state) {
         <div><b>${newCards}</b><span>naye cards</span></div>
       </div>
       <form id="log">
-        ${short ? `<fieldset class="choice"><legend>Topic part abhi baaki hai (${c.topic}/${session.base.topic}). Is din ko kya maanein?</legend>
+        ${short ? `<fieldset class="choice"><legend>Topic part abhi baaki hai (${c.topic}/${targets(session, c).topic}). Is din ko kya maanein?</legend>
           <label><input type="radio" name="dstate" value="partial" checked> ◐ Adhoora — kal yahi din continue karunga</label>
           <label><input type="radio" name="dstate" value="done"> ✓ Done mark karo, aage badho</label></fieldset>` : ''}
         <label>Focused ghante (breaks nahi) <input id="hours" type="number" step="any" min="0" max="16" value="${(session.activeMs / 3600000).toFixed(2)}"></label>
@@ -1933,7 +1939,7 @@ setInterval(() => {
 // ---------- boot ----------
 
 async function boot() {
-  const store = await import('./store.js?v=202612011521');
+  const store = await import('./store.js?v=202612050118');
   window.__store = store;
   main.innerHTML = '<section class="card"><p class="muted">Loading…</p></section>';
   try { await loadContent(); } catch { return loadError(boot); }
